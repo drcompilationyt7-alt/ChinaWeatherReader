@@ -142,7 +142,25 @@ jobs:
           mkdir -p /tmp/st
           gh release download edit-pools-staging --repo "$GITHUB_REPOSITORY" --pattern quiz-grow-state.json --dir /tmp/st \
             || echo '{}' > /tmp/st/quiz-grow-state.json
+      - name: Kaggle CLI (art shard)
+        if: startsWith(matrix.shard, 'art') && vars.MINE_ON_KAGGLE != 'off'
+        run: python -m pip install -q kaggle six
+      - name: Mine (${{ matrix.shard }}) on Kaggle
+        # 2026-11-28: the art shard found 0 pictures for every character on GitHub (its Danbooru / image hosts refuse the
+        # runners, like YouTube): it runs on Kaggle now; the light shard (Wikimedia photos) still works here
+        if: startsWith(matrix.shard, 'art') && vars.MINE_ON_KAGGLE != 'off'
+        timeout-minutes: 127
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+        run: |
+          mkdir -p /tmp/popm && cp "$POP_MODELS/extras-cache.json" /tmp/popm/ 2>/dev/null || true
+          B="${{ inputs.budget_min || '115' }}"; B=$(( B > 100 ? 100 : B ))
+          python scripts/kaggle_run.py --slug mine-quiz-art --inputs /tmp/st /tmp/popm --outputs work/out             --pip "onnxruntime opencv-python-headless sentencepiece" --apt "" --wait-min $((B + 20))             --env QUIZ_MINE_SCALE=2 --env POP_MODELS=/tmp/popm --env CLIP_FINDER_CACHE=/tmp/popm --env POP_THREADS=4             --env OMP_NUM_THREADS=4 --env POP_MIN_FREE_GB=0 --env MEMORY_DIR=memory/quiz-channel --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/quiz/quiz_pool_grow.py mine --shard ${{ matrix.shard }} --work work --state /tmp/st/quiz-grow-state.json --budget-min $B | tail -c 3000"
+          du -sh work/out || true
       - name: Mine (${{ matrix.shard }})
+        if: ${{ !startsWith(matrix.shard, 'art') || vars.MINE_ON_KAGGLE == 'off' }}
         # the step stops before the job's 135 min, so 'Upload the shard' still gets the checkpointed candidates
         # (2026-11-14: the light shard hit the job timeout and its 56 candidates were lost)
         timeout-minutes: 127
