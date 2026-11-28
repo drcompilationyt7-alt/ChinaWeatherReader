@@ -556,7 +556,11 @@ class PopRenderer(QuizRenderer):
                 continue
             safe = self.safe_line(m['slot'], m.get('i'))
             lines[k] = safe if safe and not self._line_problems(safe, m, None) else None
-        if self.v2 and self.fmt in V2_SPOKEN_Q:   # the spoken question starts at frame 0
+        # 2026-11-28 analytics: opening / voice keep only 27-32 % of viewers past the first seconds vs 50-58 % for idol / shape.
+        # Their first ~2.5 s were a still icon + flat waveform + frozen countdown while the spoken intro played (the first clip
+        # waited for it); the idol quiz moves from frame 0. No spoken intro for the audio-clip formats: round 1 starts at frame 0
+        # like rounds 2-3 (the title on screen already says what to do). QUIZ_CLIP_INTRO=1 brings the intro back.
+        if (self.v2 and self.fmt in V2_SPOKEN_Q) or (self.fmt in ('opening', 'voice', 'song') and os.environ.get('QUIZ_CLIP_INTRO') != '1'):
             lines[0] = None
             self.ai_slots.pop(0, None)
             self.ai_tmpl.pop(0, None)
