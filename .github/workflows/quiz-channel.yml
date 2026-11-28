@@ -98,6 +98,14 @@ jobs:
     timeout-minutes: 150
 
     steps:
+      - name: Shorts per day (back to 2 once the S1 intern Shorts end)
+        # owner 2026-11-28: back to 2 a day (8 AM + 8 PM New York) once the intern Shorts series on Mainland Unpacked is
+        # done (last part 2026-12-12): one shared Google project = ~6 uploads a day for all channels. QUIZ_TWO_FROM moves the date.
+        run: |
+          FROM="${{ vars.QUIZ_TWO_FROM || '2026-12-13' }}"
+          if [ "$(date -u +%F)" \> "$FROM" ] || [ "$(date -u +%F)" = "$FROM" ]; then
+            echo "QUIZ_PER_DAY=2" >> "$GITHUB_ENV"; echo "from $FROM: 2 quiz shorts a day"
+          fi
       - name: Check channel secrets
         id: gate
         run: |
