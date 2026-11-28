@@ -62,8 +62,11 @@ const FALLBACK_WEIGHTS = FORMATS.some(isPop)
   // 2026-11-12 medians (2+ days old): scene 1200, character 1193, idol 1178, outfit 1164, shape 1082 (79 % watched, the best),
   // cuisine 1035, city photo 991, eyes 974, silhouette 859, emoji 706, vtuber 658, voice 507, duel 499, song 474 (42 / 15
   // lately), opening 354, trivia 298, would-you-rather 167
-  ? { emoji: 0.3, trivia: 0.08, wyr: 0.1, city: 0.02, character: 0.35, idol: 0.45, opening: 0.04, flag: 0.05, shape: 0.4,
-    cityphoto: 0.25, nightcity: 0.2, cuisine: 0.3, vtuber: 0.15, duel: 0.08, scene: 0.35, voice: 0.05, song: 0.08, silhouette: 0.25, eyes: 0.25, outfit: 0.35 }
+  // 2026-11-28 analytics (engaged views / views = viewers who did not swipe): idol 54 %, character 52 %, shape 50 %, scene 49 %,
+  // outfit 49 %, emoji 48 %, vtuber 46 %, cuisine 44 %, trivia 41 %, silhouette 41 %, cityphoto 40 %, eyes 40 %, wyr 34 %; the
+  // weights lean toward the winners (city / opening / duel / voice are paused in QUIZ_FORMATS, their weights kept)
+  ? { emoji: 0.35, trivia: 0.08, wyr: 0.06, city: 0.02, character: 0.42, idol: 0.5, opening: 0.04, flag: 0.05, shape: 0.45,
+    cityphoto: 0.2, nightcity: 0.2, cuisine: 0.28, vtuber: 0.18, duel: 0.08, scene: 0.38, voice: 0.05, song: 0.08, silhouette: 0.2, eyes: 0.2, outfit: 0.38 }
   : { flag: 0.3, shape: 0.2, capital: 0.15, bigger: 0.2, crowd: 0.15 };
 const ROTATE_RECENT = 3;  // formats of the last 3 uploads are drawn less (and the last one never), so days rotate
 // owner 2026-10-15: no format repeats within NO_REPEAT_DAYS uploads, geography at most 1 in GEO_EVERY uploads,
