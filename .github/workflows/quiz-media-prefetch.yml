@@ -1,0 +1,65 @@
+name: Quiz media prefetch (Kaggle -> runner cache, daily)
+
+# 2026-11-28: GitHub runners cannot download from YouTube, and the quiz fetches its songs / openings / scenes / voice clips while it
+# renders (wFJ2vtC9ie0: a reveal went out without its song). A Kaggle CPU session (scripts/kaggle_run.py; spare / mining cookie
+# jars alternate) runs core/quiz/prefetch.py: the same fetches with the same lengths as the renderer, only for items not cached
+# yet; the new files are merged into the runner cache 'quiz-media-*' that quiz-channel.yml restores (newest key wins).
+# 13:30 UTC: clear of the nightly mining session (one Kaggle job at a time). Off: repository variable QUIZ_PREFETCH=off.
+
+on:
+  schedule:
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+    inputs:
+      budget_min:
+        description: 'Kaggle fetch budget (minutes)'
+        required: false
+        default: '150'
+
+concurrency:
+  group: quiz-media-prefetch
+  cancel-in-progress: false
+
+jobs:
+  prefetch:
+    if: vars.QUIZ_PREFETCH != 'off' && vars.MINE_ON_KAGGLE != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+      K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
+      K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q kaggle six
+      - name: Restore the quiz media cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /home/runner/.cache/quiz-media
+          key: quiz-media-none
+          restore-keys: quiz-media-
+      - name: Fetch the missing items on Kaggle
+        run: |
+          mkdir -p /home/runner/.cache/quiz-media
+          ls /home/runner/.cache/quiz-media > /tmp/quiz-cached.txt
+          echo "cached files: $(wc -l < /tmp/quiz-cached.txt)"
+          B="${{ inputs.budget_min || '150' }}"
+          python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug quiz-prefetch --inputs /tmp/quiz-cached.txt \
+            --outputs /tmp/quiz-media-new --pip "yt-dlp[default] yt-dlp-ejs deno faster-whisper soundfile" --wait-min $((B + 40)) \
+            --env QUIZ_MEDIA_CACHE=/tmp/quiz-media-new --env YT_JS_RUNTIMES=deno --env PYTHONIOENCODING=utf-8 -- \
+            "set -o pipefail; mkdir -p /tmp/quiz-media-new && python core/quiz/prefetch.py --cached /tmp/quiz-cached.txt --budget-min $B | tail -c 3000" \
+            || echo "::warning::kaggle prefetch exit $?"
+          n=0; if [ -d /tmp/quiz-media-new ]; then n=$(ls /tmp/quiz-media-new | wc -l); cp -n /tmp/quiz-media-new/* /home/runner/.cache/quiz-media/ 2>/dev/null || true; fi
+          echo "new files: $n"; echo "NEW=$n" >> "$GITHUB_ENV"
+          { echo "### Quiz media prefetch"; echo "new files from Kaggle: $n"; du -sh /home/runner/.cache/quiz-media; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the merged cache
+        if: env.NEW != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/.cache/quiz-media
+          key: quiz-media-${{ github.run_id }}
