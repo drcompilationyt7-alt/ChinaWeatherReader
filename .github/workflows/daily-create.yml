@@ -312,12 +312,13 @@ jobs:
             printf '%s\n' "$YOUTUBE_COOKIES" > /tmp/yt_cookies.txt
           fi
 
-      - name: Set publishAt (8:00 AM EDT = 12:00 UTC)
+      - name: Set publishAt (12:00 UTC, or this week's slot of the 2026-11-29..12-19 time test)
         run: |
           if [ -n "${{ github.event.inputs.publishAt }}" ]; then
             echo "PUBLISH_AT=${{ github.event.inputs.publishAt }}" >> $GITHUB_ENV
           else
-            echo "PUBLISH_AT=$(date -u -d "today ${PUBLISH_HOUR_UTC}:00:00" +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
+            H=$(node scripts/publish-hour.js); echo "publish hour today: $H UTC (scripts/publish-hour.js; weekly time test to 12-19)"
+            echo "PUBLISH_AT=$(date -u -d "today ${H}:00:00" +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
           fi
 
       - name: Fetch the sound / slow-mo pools (release edit-pools; a failure only means a stem edit today)

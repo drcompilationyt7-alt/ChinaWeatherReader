@@ -55,7 +55,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8'))
     if (fit && fit !== e.title) { console.log(`prebuilt-queue: title "${e.title}" breaks the title style (${ts.check(e.title, 'meme', o).reasons.join('; ')}) -> "${fit}"`); e.title = fit; }
     else if (!fit) console.warn(`prebuilt-queue: ! no title variant fits the style; keeping "${e.title}"`);
   }
-  const hour = String(process.env.PUBLISH_HOUR_UTC || '12').padStart(2, '0');
+  const hour = String(require('./publish-hour').publishHour(today)).padStart(2, '0');   // weekly time test (publish-hour.js)
   const publishAt = `${today}T${hour}:00:00.000Z`;
   console.log(`prebuilt-queue: ${dry ? '[dry run] would upload' : 'uploading'} "${e.title}" (${e.asset}) publishAt ${publishAt}; ${e.clipIds.length} clips; song ${e.song}`);
   if (dry) return;
