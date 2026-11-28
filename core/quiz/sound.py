@@ -280,9 +280,34 @@ def chatterbox_lines(lines):
     return out
 
 
+def _heard(a, text):
+    """Word overlap between `text` and what Whisper (tiny, CPU; core/quiz/media.py) hears in the line: 1.0 = every word heard,
+    None = no checker installed. Catches garbled / glitched takes whose length looks fine."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import media as _M
+        with _M._whisper_lock:
+            m = _M._whisper_model()
+    except Exception:  # noqa: BLE001
+        return None
+    x = np.asarray(a, dtype=np.float32)
+    x16 = np.interp(np.linspace(0, len(x) - 1, int(len(x) * 16000 / SR)), np.arange(len(x)), x).astype(np.float32)
+    with _M._whisper_lock:
+        segs, _ = m.transcribe(x16, language='en', beam_size=1, condition_on_previous_text=False, without_timestamps=True,
+                               vad_filter=False)
+        got = ' '.join(s_.text for s_ in segs)
+    want = [w for w in re.findall(r"[a-z0-9']+", str(text).lower()) if len(w) > 1]
+    have = set(re.findall(r"[a-z0-9']+", got.lower()))
+    if not want:
+        return None
+    return sum(1 for w in want if w in have) / len(want)
+
+
 def speech_problem(a, text):
     """Why a synthesised line is not usable (None = fine): the active speech must last about as long as the words need, neither
-    cut off (Chatterbox stops early on short lines) nor running on (it babbles), and not be near-silent."""
+    cut off (Chatterbox stops early on short lines) nor dragged out / babbling, no static under the words, and (when Whisper is
+    installed) the words must be heard. Owner 2026-11-28 (wFJ2vtC9ie0): "the voice is very static and slow and glitchy like
+    the intro" - the old bound let ~6 letters/s through and nothing checked noise or the words."""
     if a is None or not len(a):
         return 'empty'
     letters = len(re.sub(r'[^A-Za-z0-9]', '', str(text)))
@@ -293,11 +318,18 @@ def speech_problem(a, text):
         return f'near-silent (peak {peak:.3f})'
     active = float((env > 0.12 * peak).sum()) / SR
     lo = max(0.30, 0.045 * letters)          # ~22 letters a second is already fast speech
-    hi = 1.2 + 0.16 * letters                # far slower than the narrator ever speaks = babble / a stuck take
+    hi = 0.8 + float(os.environ.get('QUIZ_TTS_SLOW_S_PER_LETTER', '0.095')) * letters   # slower than ~10.5 letters/s = dragged out
     if active < lo:
         return f'cut short ({active:.2f} s of speech for {letters} letters, need >= {lo:.2f} s)'
     if active > hi:
-        return f'runs on ({active:.2f} s for {letters} letters, max {hi:.2f} s)'
+        return f'too slow / runs on ({active:.2f} s for {letters} letters, max {hi:.2f} s)'
+    floor = float(np.percentile(env, 15)) / peak
+    if floor > float(os.environ.get('QUIZ_TTS_NOISE_FLOOR', '0.07')):
+        return f'static / noise under the words (floor {floor:.2f} of peak)'
+    if letters >= 6 and os.environ.get('QUIZ_TTS_WORD_CHECK', '1') != '0':
+        h = _heard(a, text)
+        if h is not None and h < float(os.environ.get('QUIZ_TTS_MIN_HEARD', '0.6')):
+            return f'words not heard ({h:.0%} of the words)'
     return None
 
 

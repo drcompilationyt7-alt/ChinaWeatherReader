@@ -2089,15 +2089,23 @@ class PopRenderer(QuizRenderer):
         rounds = self.plan['rounds']
         res = media.run_parallel(lambda r: emoji_media(r, self.topic, seconds=max(6.0, SONG_REVEAL + 1.0)), rounds, workers=4,
                                  budget=EMOJI_MEDIA_BUDGET)
-        ok = 0
+        # owner 2026-11-28 (wFJ2vtC9ie0: "Boy With Luv did not play"): a reveal without its song is a broken round. Like trivia,
+        # a round whose media fails is DROPPED and the closest spare takes its place; fewer than 3 = the render fails and the
+        # pipeline falls back to another format, so a silent reveal never goes out.
+        want = int(self.plan.get('want') or len(rounds))
+        ok = {}
         for k, r in enumerate(rounds):
             got, err = res.get(k, (None, 'time budget used up'))
             if got:
                 r.update(got)
-                ok += 1
+                ok[k] = r
             else:
-                print(f"emoji media skipped: {r.get('answer')}: {str(err)[:160]}", file=sys.stderr)
-        self.fetch_log.update({'media': f'{ok}/{len(rounds)}', 'clips': sum(bool(r.get('_clip')) for r in rounds)})
+                print(f"emoji round dropped (no song / clip for the reveal): {r.get('answer')}: {str(err)[:160]}", file=sys.stderr)
+        kept = keep_ramp(rounds, ok, want)
+        self.fetch_log.update({'media': f'{len(ok)}/{len(rounds)}', 'kept': len(kept), 'clips': sum(bool(r.get('_clip')) for r in kept)})
+        if len(kept) < min(3, want):
+            raise RuntimeError(f'emoji: only {len(kept)} rounds have their reveal media (needs {min(3, want)})')
+        self.plan['rounds'] = kept
 
     def _load_trivia_visuals(self):
         """
