@@ -33,6 +33,13 @@ import vibe_pool as VP  # noqa: E402
 import watermark as WM  # noqa: E402
 
 SHORT_LEN = (30.0, 50.0)
+# 2026-11-28 slow-mo length A/B (analytics: 20 % of viewers stay on the ~42 s slow-mos): SLOWMO_SHORT_LEN="25,30" (the slow-mo
+# judge passes 25-50 s); set per upload by pipeline/newtype-pipeline.js
+if os.environ.get('SLOWMO_SHORT_LEN'):
+    try:
+        SHORT_LEN = tuple(float(x) for x in os.environ['SLOWMO_SHORT_LEN'].split(','))[:2]
+    except ValueError:
+        pass
 SOUND_SHORT_LEN = (8.5, 50.0)   # sound: ~20 s (sound_edit SOUND_SHORT_TARGET_S, owner 2026-11-19; was ~10 s since 10-31)
 LONG_LEN = (90.0, 180.0)
 
@@ -246,8 +253,9 @@ def render(kind, song, shots, out, aspect, length, seed, workdir, vibe_def):
         if os.environ.get('SOUND_VERTICAL_NATIVE', '1') != '0':
             # judge 2026-10-13: crop the 9:16 window from the SOURCE-resolution clips, compose the vertical natively at 1080x1920
             os.environ['SOUND_DELIVER'] = 'vertical'
+            # 2026-11-28 (upright A/B arm): the music pool's verified section, like the rotated branch
             return M.render_vibe(song['file'], shots, out, aspect=aspect, length=length, seed=seed, workdir=workdir,
-                                 theme=vibe_def.get('theme'), title=song.get('title'))
+                                 theme=vibe_def.get('theme'), title=song.get('title'), music_start=ms)
         os.environ['SOUND_DELIVER'] = 'master'
         master = os.path.splitext(out)[0] + '_master.mp4'
         r = M.render_vibe(song['file'], shots, master, aspect=aspect, length=length, seed=seed, workdir=workdir,

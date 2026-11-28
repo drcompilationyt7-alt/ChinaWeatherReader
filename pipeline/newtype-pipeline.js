@@ -281,6 +281,28 @@ async function runNewType({ type, outputDir, wantLong = false } = {}) {
   const userArgs = process.env.NEWTYPE_CLI_ARGS ? process.env.NEWTYPE_CLI_ARGS.split(' ').filter(Boolean) : [];
   const partCache = path.join(outputDir, `partcache-${type}`);
   const tenv = typeEnv(type);
+  // 2026-11-28 A/B (owner: "post some with these edits and some without and see which is better"): analytics showed the
+  // rotated (rot90 + rotate-phone hint) sound edits keep 26 % of viewers past the first seconds vs 57-62 % for the upright
+  // stems / ranking. Sound uploads alternate: even count = rotated (as before), odd = upright (vertical_native, the 9:16
+  // reframe). SOUND_AB=off or an explicit SOUND_VERTICAL_NATIVE keeps one layout. The variant is saved in settings.layout.
+  let abLayout = null;
+  if (type === 'sound' && process.env.SOUND_AB !== 'off' && !process.env.SOUND_VERTICAL_NATIVE) {
+    let n = 0;
+    try { n = (JSON.parse(fs.readFileSync(HISTORY_FILE(), 'utf8')).uploads || []).filter(u => u.contentType === CT.sound && !u.long).length; } catch (e) { /* no history */ }
+    abLayout = n % 2 === 0 ? 'rot90' : 'upright';
+    tenv.SOUND_VERTICAL_NATIVE = abLayout === 'rot90' ? 'rot90' : '1';
+    if (abLayout === 'upright') tenv.EDIT_ROTATE_HINT = '0';
+    logger.info(`sound A/B: layout ${abLayout} (sound upload #${n + 1})`);
+  }
+  // slow-mo A/B (same owner request): 20 % of viewers stay on the ~42 s slow-mos; alternate uploads render 25-30 s
+  // (SLOWMO_SHORT_LEN, inside the judge's 25-50 s). SLOWMO_AB=off keeps the old length. Saved as settings.layout 'short' / 'long'.
+  if (type === 'slowmo' && process.env.SLOWMO_AB !== 'off' && !process.env.SLOWMO_SHORT_LEN) {
+    let n = 0;
+    try { n = (JSON.parse(fs.readFileSync(HISTORY_FILE(), 'utf8')).uploads || []).filter(u => u.contentType === CT.slowmo && !u.long).length; } catch (e) { /* no history */ }
+    abLayout = n % 2 === 0 ? 'short' : 'long';
+    if (abLayout === 'short') tenv.SLOWMO_SHORT_LEN = '25,30';
+    logger.info(`slow-mo A/B: ${abLayout} (slow-mo upload #${n + 1})`);
+  }
   logger.info(`${type} render env: ${Object.entries(tenv).map(([k, v]) => `${k}=${v}`).join(' ')}`);
   const tLoop = Date.now();
   const attempts = [];
@@ -364,7 +386,7 @@ async function runNewType({ type, outputDir, wantLong = false } = {}) {
     if (J.pass && !problems.length && !J.hard) {
       await reportAttempts(type, attempts, true);
       logger.success(`${type}: judge PASS on attempt ${n} (overall ${J.overall})`);
-      return finishNewType(type, rep, work, videoPath, abs, t0, attempts);
+      return finishNewType(type, Object.assign(rep, { ab_layout: abLayout }), work, videoPath, abs, t0, attempts);
     }
     // what next: the judge's own repair first (same song + seed), then another clip order, then another song
     song = att.song; seed = att.seed;
@@ -401,7 +423,7 @@ async function runNewType({ type, outputDir, wantLong = false } = {}) {
   if (mustPublish && best) {
     await reportAttempts(type, attempts, false, `${stopReason || 'attempts used up'}; MUST PUBLISH: attempt ${best.n} (score ${best.score})`, true);
     logger.warn(`${type}: no attempt passed the judge; the day's type must post -> attempt ${best.n} (score ${best.score})`);
-    return finishNewType(type, best.rep, best.work, best.videoPath, f => (f ? (path.isAbsolute(f) ? f : path.resolve(best.work, f)) : null),
+    return finishNewType(type, Object.assign(best.rep, { ab_layout: abLayout }), best.work, best.videoPath, f => (f ? (path.isAbsolute(f) ? f : path.resolve(best.work, f)) : null),
       best.t0, attempts);
   }
   await reportAttempts(type, attempts, false, stopReason || 'attempts used up');
@@ -553,7 +575,7 @@ async function finishNewType(type, rep, work, videoPath, abs, t0, attempts) {
     categoryId: '1', playlistTitle: PLAYLIST[type], comment: meta.comment, country: 'Global',
     category: `edit-${type}`, editType: 'edit', long: false, facts,
     meme: { song: song || rep.vibe || type, theme: 'anime', emoji: meta.emoji, clipIds: rep.clips_used || [], clipChannels: [],
-      settings: { vibe: rep.vibe, duration: rep.duration_short, pool: type, render_s: rep.render_s, attempts: attempts.length },
+      settings: { vibe: rep.vibe, duration: rep.duration_short, pool: type, render_s: rep.render_s, attempts: attempts.length, layout: rep.ab_layout || null },
       onVideoTitle: meta.onVideoTitle, meta: meta.arms, metaChoice: meta.choice, contentType: CT[type], why: `rotation ${type}`,
       long: false, vibe: rep.vibe, musicPoolId: rep.music_pool ? rep.song : null, songSection: rep.song_section || null },
     workDir: work,
