@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=GhkRuBc4ydM",
-      "title": "Anime Fans Picked... Do You Agree? ⚡ #anime",
-      "country": "Global",
-      "postedAt": "2026-10-30T08:53:18.673Z",
-      "videoId": "GhkRuBc4ydM",
-      "category": "quiz-duel",
-      "titleSource": "duel-fans",
-      "quizFormat": "duel",
-      "quizTheme": "anime"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=7Ie5ZVe8wGo",
-      "title": "How Well Do You Know Asian Food? 👀 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-10-30T08:59:22.242Z",
-      "videoId": "7Ie5ZVe8wGo",
-      "category": "quiz-trivia",
-      "titleSource": "trivia-howwell",
-      "quizFormat": "trivia",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=oMkWqD4FR4k",
       "title": "would you rather (kpop edition) 👀",
       "country": "Global",
@@ -505,6 +483,17 @@
       "titleSource": "emoji-llm",
       "quizFormat": "emoji",
       "quizTheme": "kpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zl0Rdfc2eDo",
+      "title": "guess the anime character by outfit ⚡ #anime",
+      "country": "Global",
+      "postedAt": "2026-11-29T10:50:04.584Z",
+      "videoId": "zl0Rdfc2eDo",
+      "category": "quiz-outfit",
+      "titleSource": "outfit-llm",
+      "quizFormat": "outfit",
+      "quizTheme": "anime"
     }
   ]
 }

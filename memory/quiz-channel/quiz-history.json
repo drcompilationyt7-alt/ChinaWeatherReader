@@ -3705,6 +3705,61 @@
     "titleStyle": "op-exact-search",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "zl0Rdfc2eDo",
+   "url": "https://www.youtube.com/watch?v=zl0Rdfc2eDo",
+   "postedAt": "2026-11-29T10:50:04.382Z",
+   "publishAt": "2026-11-29T13:00:00.000Z",
+   "format": "outfit",
+   "theme": "anime",
+   "seed": 631017916,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai",
+     "line": "Can you guess the anime character from their outfit?",
+     "template": "Can you guess the anime character from their outfit?",
+     "sec": 2.52
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Frieren. Did you get it?",
+     "template": null,
+     "sec": 1.48
+    },
+    {
+     "slot": "reveal 2",
+     "used": "ai-short",
+     "line": "Shinobu Kocho! Nice one!",
+     "template": "{a}! Nice one!",
+     "sec": 2.04
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "It's Kobeni Higashiyama!",
+     "template": null,
+     "sec": 1.79
+    }
+   ],
+   "titleTemplate": "outfit-llm",
+   "title": "guess the anime character by outfit ⚡ #anime",
+   "answers": [
+    "outfit:frieren#16h4jrv",
+    "outfit:shinobu kocho#lauu2",
+    "outfit:kobeni higashiyama#1lp152y"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-sparks",
+    "hashtagSet": "title-tag",
+    "titleStyle": "op-exact-search",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }
