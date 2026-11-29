@@ -127,7 +127,7 @@ while ($true) {
       Set-Content -Path $redoF -Value @($redo | Select-Object -Skip $take.Count) -Encoding ascii
       Say ("cycle {0}: redo {1} lost video(s) ({2} left after this): {3}" -f $k, $take.Count, ($redo.Count - $take.Count), ($take -join ','))
       $cmdline = "`"$Py`" core/edit/ranking_pool.py mine-trusted --budget-min $CycleBudgetMin --work output/ranking-mine " +
-                 "--max-dl $($take.Count) --ids $($take -join ',') 1> `"$out`" 2>> `"$mineLog`""
+                 "--max-dl $($take.Count) --ids=$($take -join ',') 1> `"$out`" 2>> `"$mineLog`""
     } elseif ($Mode -eq 'trusted') {
       Say ("cycle {0}: the owner's named editors only (refs 'trusted'), every anime edit kept" -f $k)
       $cmdline = "`"$Py`" core/edit/ranking_pool.py mine-trusted --budget-min $CycleBudgetMin --work output/ranking-mine " +
