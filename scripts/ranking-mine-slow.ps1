@@ -24,6 +24,7 @@ param(
   [int]$CpuPercent = 10,
   [double]$MinRamGB = 3.5,
   [int]$Focus = 8,           # > 0: plan-shows gives the owner's mining order (ranking_pool.mining_order: focus shows, action / strong, romance + couples, the rest)
+  [int]$BatchSize = 20,       # owner 2026-11-29: every ~20 staged sections, import + push --add --prune-local, then mine on
   [string]$DlRate = '1M',    # download speed cap (yt-dlp --limit-rate: 1M = 1 MB/s ~ 8 Mbit/s; '' = no cap)
   # owner 2026-11-15: "just download from the youtubers I tell you, nothing else" / "keep all, they are the best sources":
   #   trusted  = only the editors the owner named (refs/ranking-style-refs.json 'trusted': Mila, Purgify, Kimyo, Xyuno ...),
@@ -157,6 +158,24 @@ while ($true) {
       }
     } catch { Say "cycle $k done (exit $code): no summary" }
     if ($left -eq 0) { Say "$Mode editors: nothing left to download - add channels to core/edit/refs/ranking-style-refs.json; waiting 6 h"; Start-Sleep -Seconds 21600; continue }
+    # owner 2026-11-29 ("update every 20 videos or so, pause, push, start again"): batch import + push between cycles
+    try {
+      $env:PYTHONIOENCODING = 'utf-8'
+      $staged = @(& $Py core/edit/ranking_pool.py review 2>$null | Where-Object { $_ -match '^r_' } | ForEach-Object { ($_ -split '\s+')[0] })
+      if ($staged.Count -ge $BatchSize) {
+        Say ("batch: {0} staged sections -> import + push" -f $staged.Count)
+        & $Py core/edit/ranking_pool.py import "--ids=$($staged -join ',')" 2>&1 | Out-Null
+        $env:GH_TOKEN = (& gh auth token --user drcompilationyt7-alt 2>$null)
+        $pushOut = (& node scripts/edit-pools-store.js push --add --preset ranking --prune-local 2>&1) -join ' | '
+        if ($LASTEXITCODE -eq 0) {
+          $clean = (& $Py scripts/ranking-clean-staged.py 2>&1) -join ' '
+          SyncState 'after push'
+          Say ("batch pushed: {0} | staged clean-up {1}" -f ($pushOut.Substring([Math]::Max(0, $pushOut.Length - 220))), $clean)
+        } else {
+          Say ("batch push FAILED (exit {0}), local clips kept: {1}" -f $LASTEXITCODE, ($pushOut.Substring([Math]::Max(0, $pushOut.Length - 220))))
+        }
+      }
+    } catch { Say "batch error: $($_.Exception.Message)" }
     Start-Sleep -Seconds ($PauseMin * 60)
     continue
   }
