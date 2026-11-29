@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=tCxxeIhDZJU",
-      "title": "fatal acapella gemn edit 🎧",
-      "country": "Global",
-      "postedAt": "2026-10-30T09:52:23.112Z",
-      "videoId": "tCxxeIhDZJU",
-      "category": "meme-anime",
-      "titleSource": "fatal"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=WCMyUokCVf4",
       "title": "pink venom acapella but the beat drops 🗿",
       "country": "Global",
@@ -269,6 +260,15 @@
       "videoId": "8dyjN3AcRAY",
       "category": "edit-ranking",
       "titleSource": "naruto_strongest"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=a4tf-_dgxvk",
+      "title": "golden hour anime edit 💿",
+      "country": "Global",
+      "postedAt": "2026-11-29T12:08:07.132Z",
+      "videoId": "a4tf-_dgxvk",
+      "category": "edit-slowmo",
+      "titleSource": "Golden Hour"
     }
   ]
 }

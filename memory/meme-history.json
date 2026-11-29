@@ -3619,6 +3619,62 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "a4tf-_dgxvk",
+   "url": "https://www.youtube.com/watch?v=a4tf-_dgxvk",
+   "postedAt": "2026-11-29T12:08:06.837Z",
+   "publishAt": "2026-11-29T12:00:00.000Z",
+   "contentType": "slowmo-edit",
+   "song": "Golden Hour",
+   "theme": "anime",
+   "emoji": "💿,✨",
+   "title": "golden hour anime edit 💿",
+   "clipIds": [
+    "c_4i1wh2PH_sg_8000",
+    "c_8BeEF89HTZM_61000",
+    "c_DyX4tduQRU4_5300",
+    "c_Fayq32jCPyc_77900",
+    "c_QyxzVjf5Xlc_151300",
+    "c_Sgk1qFYrd0I_10000",
+    "c_W1uBeTXPcZA_38100",
+    "c_ZK9RxMzGgQk_166500",
+    "c__nAObEu6UJc_62100",
+    "c_aU3DiMqHFxU_5600",
+    "c_pPkXWZRwIp0_32600",
+    "c_wDMwvB_0Tmw_5900",
+    "c_xsX9PJnjBrA_124600"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "summer_glow",
+    "duration": 26.767,
+    "pool": "slowmo",
+    "render_s": {
+     "short": 470.4,
+     "watermark_short": 34.7,
+     "total": 505.1
+    },
+    "attempts": 5,
+    "layout": "short"
+   },
+   "onVideoTitle": "anime slowmo edit",
+   "meta": {
+    "contentType": "slowmo-edit",
+    "emojiSet": "music",
+    "hashtagSet": "minimal",
+    "titleStyle": "llm-free",
+    "ovStyle": "op-ov-slowmo-kw",
+    "descHook": "kw-line",
+    "titlePattern": "{song} anime edit {e}",
+    "titleMode": "explore"
+   },
+   "vibe": "summer_glow",
+   "musicPoolId": "jvke_golden_hour@v1",
+   "songSection": [
+    117.74,
+    156.42
+   ]
   }
  ]
 }

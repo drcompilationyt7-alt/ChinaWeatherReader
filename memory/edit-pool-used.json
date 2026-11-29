@@ -217,8 +217,8 @@
    "role": "short"
   },
   "slowmo/summer_glow/sound/jvke_golden_hour@v1": {
-   "used_at": "2026-10-21T06:03:51Z",
-   "video": "prebuilt-slowmo-3j.mp4",
+   "used_at": "2026-11-29T12:08:06Z",
+   "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
   },
   "sound/impact/sound/le_sserafim_antifragile": {
@@ -883,6 +883,26 @@
      "c_Hw3j0cStHmk_88600",
      "c_56jgd7Nxq1g_18600",
      "c_IHh-6W5jgXw_142000"
+    ]
+   },
+   {
+    "at": "2026-11-29T12:08:06Z",
+    "video": "slowmo-summer_glow-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_wDMwvB_0Tmw_5900",
+     "c_pPkXWZRwIp0_32600",
+     "c__nAObEu6UJc_62100",
+     "c_aU3DiMqHFxU_5600",
+     "c_QyxzVjf5Xlc_151300",
+     "c_Fayq32jCPyc_77900",
+     "c_4i1wh2PH_sg_8000",
+     "c_DyX4tduQRU4_5300",
+     "c_xsX9PJnjBrA_124600",
+     "c_8BeEF89HTZM_61000",
+     "c_ZK9RxMzGgQk_166500",
+     "c_Sgk1qFYrd0I_10000",
+     "c_W1uBeTXPcZA_38100"
     ]
    }
   ]

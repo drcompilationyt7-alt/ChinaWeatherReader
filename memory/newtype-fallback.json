@@ -1,47 +1,84 @@
 {
- "at": "2026-11-27T12:20:03.506Z",
- "type": "sound",
+ "at": "2026-11-29T12:07:57.302Z",
+ "type": "slowmo",
  "ok": false,
  "posted": true,
- "reason": "pool too small: pool_too_small: reuse 33% > 30% with 20 fresh clips; MUST PUBLISH: attempt 1 (score 9.65)",
+ "reason": "attempts used up; MUST PUBLISH: attempt 1 (score 9.52)",
  "dryRun": false,
  "attempts": [
   {
    "n": 1,
-   "song": "le_sserafim_antifragile",
-   "seed": 79096,
+   "song": "jvke_golden_hour@v1",
+   "seed": 50420,
    "input": "first",
-   "work": "work-sound-1795779096385",
-   "min": 34,
-   "overall": 9.65,
+   "work": "work-slowmo-1795950420659",
+   "min": 12.3,
+   "overall": 9.52,
    "failed": {
-    "6_vertical_framing_quality": 7.5
+    "13_hold_outro": 6
    },
    "result": "NOT PASS",
-   "next": "new_song"
+   "next": "recut"
   },
   {
    "n": 2,
-   "song": "imagine_dragons_believer",
-   "seed": 79307,
-   "input": "new_song",
-   "work": "work-sound-1795781138898",
-   "min": 11.7,
-   "overall": 9.63,
+   "song": "jvke_golden_hour@v1",
+   "seed": 50420,
+   "input": "recut",
+   "work": "work-slowmo-1795951161026",
+   "min": 11.6,
+   "overall": 8.81,
    "failed": {
-    "5_density_no_dead": 7.4
+    "11_waves": 7,
+    "12_sync": 0
+   },
+   "result": "NOT PASS",
+   "next": "recut"
+  },
+  {
+   "n": 3,
+   "song": "jvke_golden_hour@v1",
+   "seed": 50420,
+   "input": "recut",
+   "work": "work-slowmo-1795951856020",
+   "min": 11.8,
+   "overall": 9.06,
+   "failed": {
+    "12_sync": 0
    },
    "result": "NOT PASS",
    "next": "new_song"
   },
   {
-   "n": 3,
-   "song": "the_weeknd_blinding_lights",
-   "seed": 79518,
+   "n": 4,
+   "song": "keane_somewhere_only_we_know@v0.95",
+   "seed": 50631,
    "input": "new_song",
-   "work": "work-sound-1795781842280",
-   "min": 2.7,
-   "result": "pool too small"
+   "work": "work-slowmo-1795952565849",
+   "min": 13.1,
+   "overall": 8.12,
+   "failed": {
+    "3_lyrics": 0,
+    "11_waves": 6,
+    "12_sync": 0
+   },
+   "result": "NOT PASS (HARD: lyrics_wrong)",
+   "next": "new_song"
+  },
+  {
+   "n": 5,
+   "song": "ruth_b_dandelions@v0.9",
+   "seed": 50842,
+   "input": "new_song",
+   "work": "work-slowmo-1795953352310",
+   "min": 12.1,
+   "overall": 8.15,
+   "failed": {
+    "11_waves": 0,
+    "12_sync": 0
+   },
+   "result": "NOT PASS",
+   "next": "recut"
   }
  ]
 }
