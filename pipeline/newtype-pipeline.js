@@ -577,7 +577,7 @@ async function finishNewType(type, rep, work, videoPath, abs, t0, attempts) {
     meme: { song: song || rep.vibe || type, theme: 'anime', emoji: meta.emoji, clipIds: rep.clips_used || [], clipChannels: [],
       settings: { vibe: rep.vibe, duration: rep.duration_short, pool: type, render_s: rep.render_s, attempts: attempts.length, layout: rep.ab_layout || null },
       onVideoTitle: meta.onVideoTitle, meta: meta.arms, metaChoice: meta.choice, contentType: CT[type], why: `rotation ${type}`,
-      long: false, vibe: rep.vibe, musicPoolId: rep.music_pool ? rep.song : null, songSection: rep.song_section || null },
+      long: false, vibe: rep.vibe, musicPoolId: rep.music_pool ? rep.song : null, songSection: rep.song_section || null, songId: rep.song || null },
     workDir: work,
   };
 }
@@ -650,4 +650,31 @@ function recordUpload(result, upload) {
   if (m.metaChoice) recordMetadataChoice(m.metaChoice, { videoId: upload.videoId });
 }
 
-module.exports = { guardRender, guardRanking, rankingTitle, soundTitle, runRanking, rankingTopics, runNewType, recordUpload, readyVibes, poolSizes, poolMin, poolRoot, markUsed, musicPoolFeedback, typeEnv, SOUND_ENV, SLOWMO_ENV, CT };
+/**
+ * The long (16:9, full song) version of a posted sound / slow-mo short, rendered AFTER the short is uploaded (owner 2026-11-29:
+ * "long form from the shorts we post, with good thumbnails, posted a week later"), with the same song, plus its thumbnail
+ * (core/edit/long_thumb.py). Rendering it before the upload (the old wantLong) could push the short past its publish slot.
+ * -> { longPath, thumbPath } or null.
+ */
+async function renderLong({ type, songId, title, outputDir }) {
+  if (!['sound', 'slowmo'].includes(type) || !songId) return null;
+  const work = path.join(outputDir, `long-${type}-${Date.now()}`);
+  fs.mkdirSync(work, { recursive: true });
+  const tenv = typeEnv(type);
+  const args = [CORE('vibe_edit.py'), '--type', type, '--out', work, '--long-only', '--no-mark', '--song', String(songId)];
+  logger.info(`long version: ${type} song ${songId}`);
+  const { err } = await runCli(args, Number(process.env.LONG_RENDER_TIMEOUT_MIN || 90), tenv);
+  const rep = readJson(path.join(work, 'result.json'), null);
+  const longPath = rep && rep.long ? (path.isAbsolute(rep.long) ? rep.long : path.resolve(work, rep.long)) : null;
+  if (!longPath || !fs.existsSync(longPath)) {
+    logger.warn(`long version failed: ${(rep && (rep.long_error || rep.reason)) || (err && err.message) || 'no file'}`.slice(0, 200));
+    return null;
+  }
+  // the thumbnail text: the song name only (<= 5 words), tagged
+  const song = String(title || songId).replace(/\s*\((Anime Remix|slowed[^)]*)\)\s*$/i, '').replace(/\s+but it'?s anime.*$/i, '').split(' - ').slice(-1)[0];
+  const thumbPath = path.join(work, 'thumb.jpg');
+  const t = await runCli([CORE('long_thumb.py'), longPath, thumbPath, '--title', song, '--tag', type === 'slowmo' ? 'FULL SLOWED' : 'FULL VERSION'], 10, {});
+  return { longPath, thumbPath: fs.existsSync(thumbPath) ? thumbPath : null, workDir: work, durationS: rep.duration_long || null };
+}
+
+module.exports = { renderLong, guardRender, guardRanking, rankingTitle, soundTitle, runRanking, rankingTopics, runNewType, recordUpload, readyVibes, poolSizes, poolMin, poolRoot, markUsed, musicPoolFeedback, typeEnv, SOUND_ENV, SLOWMO_ENV, CT };

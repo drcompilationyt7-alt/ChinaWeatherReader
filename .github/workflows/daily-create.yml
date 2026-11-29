@@ -113,6 +113,9 @@ env:
   LONG_MIN_GAP_DAYS: ${{ vars.LONG_MIN_GAP_DAYS || '3' }}
   LONG_MAX_PER_WEEK: ${{ vars.LONG_MAX_PER_WEEK || '3' }}
   LONG_PUBLISH_HOUR_UTC: ${{ vars.LONG_PUBLISH_HOUR_UTC || '16' }}
+  LONG_QUEUE_MAX: ${{ vars.LONG_QUEUE_MAX || '10' }}
+  LONG_MAX_WAIT_DAYS: ${{ vars.LONG_MAX_WAIT_DAYS || '30' }}
+  LONG_UPLOAD_FROM: ${{ vars.LONG_UPLOAD_FROM || '2026-12-13' }}
   GITHUB_TOKEN: ${{ secrets.GH_PAT || github.token }}
   EDIT_POOL_DIR: output/edit-pools
 
@@ -389,7 +392,7 @@ jobs:
                    memory/playlists.json memory/meme-history.json memory/river-views-model.pkl memory/river-seen.json \
                    memory/dspy-title-program.json memory/dspy-title-status.json config/channel-pool.json config/trend-banks \
                    memory/experiments.jsonl memory/outcomes.json memory/metadata-choices.jsonl memory/metadata-arms.json \
-                   memory/yt-suggest-cache.json memory/longform-queue.json memory/edit-pool-used.json \
+                   memory/yt-suggest-cache.json memory/longform-queue.json memory/longform-todo.json memory/edit-pool-used.json \
                    memory/newtype-repairs.jsonl memory/newtype-fallback.json \
                    core/edit/assets/sound-music-pool.json core/edit/assets/slowmo-music-pool.json; do
             if [ -e "$f" ]; then git add "$f"; fi
@@ -400,6 +403,22 @@ jobs:
             git -c rebase.autoStash=true pull --rebase -X theirs origin main && git push && break
             sleep 5
           done
+
+      - name: Render the long versions (after the short is up and the memory is saved)
+        # owner 2026-11-29: every posted sound / slow-mo short gets its full-length 16:9 version + a custom thumbnail, queued
+        # for a week later (pipeline/longform-queue.js). Here, after "Save memory", so a slow render never risks today's short.
+        if: always() && github.event.inputs.dry_run != 'true' && env.LONG_ENABLED != 'off' && hashFiles('memory/longform-todo.json') != ''
+        continue-on-error: true
+        timeout-minutes: 200
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+        run: |
+          node scripts/longform-render.js
+          git config user.name "Bot" && git config user.email "bot@bot.com"
+          for f in memory/longform-queue.json memory/longform-todo.json; do [ -e "$f" ] && git add "$f"; done
+          git diff --staged --quiet && exit 0
+          git commit -m "Long versions $(date +%F)"
+          for i in 1 2 3; do git -c rebase.autoStash=true pull --rebase -X theirs origin main && git push && break; sleep 5; done
 
       - name: Cleanup
         if: always()

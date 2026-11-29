@@ -43,6 +43,20 @@ const cfg = () => ({
   tag: process.env.LONG_RELEASE_TAG || 'longform-queue',
 });
 
+// 2026-11-29: the daily run only NOTES the long version to make (addTodo); scripts/longform-render.js renders it in a later
+// step of the same job, after the short is up and the memory is saved (a 2-3 min long can take hours to render)
+const TODO_FILE = () => path.join(MEM(), 'longform-todo.json');
+function loadTodo() { try { return JSON.parse(fs.readFileSync(TODO_FILE(), 'utf8')); } catch { return { items: [] }; } }
+function saveTodo(t) { fs.mkdirSync(MEM(), { recursive: true }); fs.writeFileSync(TODO_FILE(), JSON.stringify(t, null, 1)); }
+function addTodo(entry) {
+  if (!cfg().enabled) return null;
+  const t = loadTodo();
+  t.items.push({ ...entry, at: new Date().toISOString() });
+  saveTodo(t);
+  logger.info(`long version noted for later: ${entry.type} ${entry.songId}`);
+  return entry;
+}
+
 function loadQueue() {
   try { return JSON.parse(fs.readFileSync(QUEUE_FILE(), 'utf8')); } catch { return { items: [] }; }
 }
@@ -154,7 +168,9 @@ async function enqueue(result, upload) {
   const shortUrl = upload.url || (upload.videoId ? `https://www.youtube.com/watch?v=${upload.videoId}` : '');
   const shortPublishAt = upload.publishAt || new Date().toISOString();
   // metadata of the long: its own pool (sound-long / slowmo-long), the link to the short in the description
-  const meta = await optimizeMetadata({ channel: 'meme', contentType: `${type}-long`, facts: { ...(result.facts || {}), shortUrl } });
+  // owner rule (2026-10-22, a quiz video was removed over a link): NO links in descriptions / comments, so the short's URL
+  // is not given to the metadata (it is kept in the queue item only)
+  const meta = await optimizeMetadata({ channel: 'meme', contentType: `${type}-long`, facts: { ...(result.facts || {}) } });
   // sound (owner 2026-11-15): the short's "Artist - Song (Anime Remix)" title, marked as the full version
   if (type === 'sound' && / \(Anime Remix\)$/.test(result.title || '')) {
     meta.title = result.title.replace(/ \(Anime Remix\)$/, ' (Anime Remix, Full Version)');
@@ -163,11 +179,16 @@ async function enqueue(result, upload) {
   const name = `${type}-${(upload.videoId || Date.now())}.mp4`;
   const st = store();
   await st.put(result.longPath, name);
+  let thumb = null;
+  if (result.thumbPath && fs.existsSync(result.thumbPath)) {   // its custom thumbnail (core/edit/long_thumb.py), stored next to it
+    thumb = name.replace(/\.mp4$/, '.jpg');
+    try { await st.put(result.thumbPath, thumb); } catch (e) { thumb = null; logger.warn(`thumbnail store failed: ${e.message}`); }
+  }
   const item = {
     id: name.replace(/\.mp4$/, ''), type, status: 'queued', createdAt: new Date().toISOString(), shortVideoId: upload.videoId || null, shortUrl,
-    shortTitle: result.title, shortPublishAt, dueAt: dueAt(shortPublishAt, c).toISOString(), asset: { store: st.name, name },
+    shortTitle: result.title, shortPublishAt, dueAt: dueAt(shortPublishAt, c).toISOString(), asset: { store: st.name, name, thumb },
     title: meta.title,
-    description: buildDescription(meta, `Short version: ${shortUrl}`, 'More edits every day on this channel.'),
+    description: buildDescription(meta, 'The full-length version of one of our Shorts.', 'More edits every day on this channel.'),
     tags: meta.tags, categoryId: result.categoryId, playlistTitle: 'full edits', metaChoice: meta.choice || null,
   };
   const q = loadQueue();
@@ -199,10 +220,14 @@ async function uploadDue({ youtubeBridge, now = new Date(), perf = null, dryRun 
   const { item, slot, expired } = pickDue(q, now, { perf, c });
   for (const e of expired) {
     e.status = 'expired';
-    if (!dryRun) await st.del(e.asset.name);
+    if (!dryRun) { await st.del(e.asset.name); if (e.asset.thumb) await st.del(e.asset.thumb); }
     logger.warn(`Long expired (no slot in ${c.maxWaitDays} days): ${e.id}`);
   }
   if (!item) { if (expired.length && !dryRun) saveQueue(q); logger.info('Long-form: nothing due'); return null; }
+  // shared upload quota (one Google project for all channels): longs go out from LONG_UPLOAD_FROM (default 2026-12-13, the day
+  // after the S1 intern Shorts end); until then they wait in the queue (LONG_MAX_WAIT_DAYS is counted from that date)
+  const from = process.env.LONG_UPLOAD_FROM || '2026-12-13';
+  if (now.toISOString().slice(0, 10) < from) { logger.info(`Long-form: ${item.id} due, uploads start ${from}`); return null; }
   logger.info(`Long-form due: ${item.id}, slot ${slot.toISOString()}`);
   if (dryRun) { logger.info('[dry run] would upload the long and link both videos'); return { item, slot, dryRun: true }; }
   if (!youtubeBridge || !youtubeBridge.isAuthenticated()) { logger.warn('YouTube not authenticated; long stays queued'); return null; }
@@ -219,7 +244,18 @@ async function uploadDue({ youtubeBridge, now = new Date(), perf = null, dryRun 
     item.uploadedAt = new Date().toISOString();
     saveQueue(q);   // saved first: the upload exists even if a later step fails
     try { if (item.playlistTitle) await youtubeBridge.addToPlaylist(up.videoId, item.playlistTitle, 'Full-length versions of the daily edits.'); } catch (e) { logger.warn(`playlist: ${e.message}`); }
-    try { await appendLinkToShort(youtubeBridge.youtube, item, up.url, up.publishAt); } catch (e) { logger.warn(`link on the short failed: ${(e.message || '').slice(0, 120)}`); }
+    if (item.asset.thumb) {   // the custom thumbnail (needs a verified channel; a refusal only logs)
+      try {
+        const tf = path.join(dir, item.asset.thumb);
+        await st.get(item.asset.thumb, tf);
+        await youtubeBridge.youtube.thumbnails.set({ videoId: up.videoId, media: { mimeType: 'image/jpeg', body: fs.createReadStream(tf) } });
+        item.thumbSet = true;
+        logger.success('custom thumbnail set');
+      } catch (e) { logger.warn(`thumbnail: ${(e.message || '').slice(0, 160)}`); }
+      try { await st.del(item.asset.thumb); } catch {}
+    }
+    // no link on the short (owner rule: no links in descriptions / comments); LONG_LINKS=on would add it back
+    if (process.env.LONG_LINKS === 'on') { try { await appendLinkToShort(youtubeBridge.youtube, item, up.url, up.publishAt); } catch (e) { logger.warn(`link on the short failed: ${(e.message || '').slice(0, 120)}`); } }
     if (item.metaChoice) { try { recordMetadataChoice(item.metaChoice, { videoId: up.videoId }); } catch {} }
     await st.del(item.asset.name);
     logger.success(`Long ${up.publishAt ? 'scheduled for ' + up.publishAt : 'uploaded'}: ${up.url}`);
@@ -240,4 +276,4 @@ function prune(q = loadQueue(), now = new Date()) {
   return q;
 }
 
-module.exports = { enqueue, uploadDue, shouldRender, pickDue, planSlot, dueAt, loadQueue, saveQueue, prune, cfg, store, QUEUE_FILE };
+module.exports = { addTodo, loadTodo, saveTodo, enqueue, uploadDue, shouldRender, pickDue, planSlot, dueAt, loadQueue, saveQueue, prune, cfg, store, QUEUE_FILE };

@@ -376,7 +376,8 @@ class DailyRunner {
           if (result) { kind = 'stem'; recordUpload = recordStem; }
         } else {
           try {
-            result = await newTypes.runNewType({ type, outputDir: outDir, wantLong: longform.shouldRender() });
+            // the long version is rendered AFTER the short is up (newTypes.renderLong), never before it (2026-11-29)
+            result = await newTypes.runNewType({ type, outputDir: outDir, wantLong: false });
             kind = type;
             recordUpload = newTypes.recordUpload;
           } catch (e) {
@@ -399,8 +400,15 @@ class DailyRunner {
       const up = await this._uploadToYouTube({ ...result, publishAt });
       if (!up) { errors.push('upload failed'); continue; }
       try { recordUpload(result, { ...up, publishAt }); } catch (e) { logger.warn(`Meme history save failed: ${e.message}`); }
-      if (kind !== 'stem' && result.longPath) {
-        try { await longform.enqueue(result, { ...up, publishAt }); } catch (e) { logger.warn(`Long-form queue failed (the short is up): ${(e.message || '').substring(0, 200)}`); }
+      if (kind !== 'stem' && kind !== 'ranking' && longform.shouldRender()) {
+        // owner 2026-11-29: the full-length version of every posted sound / slow-mo edit, with its own thumbnail, queued for
+        // a week later (pipeline/longform-queue.js); the short is already uploaded, so a long failure never touches it
+        // noted only: scripts/longform-render.js renders it after the memory is saved (daily-create.yml)
+        try {
+          longform.addTodo({ type: kind, songId: result.meme.songId || result.meme.musicPoolId, title: result.title,
+            contentType: result.meme.contentType, categoryId: result.categoryId, facts: result.facts || {},
+            shortVideoId: up.videoId || null, shortUrl: up.url || null, publishAt });
+        } catch (e) { logger.warn(`Long version note failed: ${(e.message || '').substring(0, 200)}`); }
       }
       this._trackPostedVideo(up.url, result.title, result.country, { videoId: up.videoId || null, category: result.category, titleSource: result.meme.song });
       this.memory.totalVideosPosted = (this.memory.totalVideosPosted || 0) + 1;
