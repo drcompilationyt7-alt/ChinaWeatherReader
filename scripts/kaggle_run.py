@@ -40,7 +40,13 @@ def sh(c, **kw):
 t0 = time.time()
 if JOB['apt']:
     sh('command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq %%s)' %% JOB['apt'])
+if any(x.startswith('opencv') for x in JOB['pip']):
+    # 2026-11-29: Kaggle's preinstalled opencv(-contrib)-python 4.14 shadowed ours and cannot read the NudeNet ONNX (every
+    # slow-mo source failed in nude_level, 0 shots): remove every OpenCV build, then install the pinned one
+    sh([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'opencv-python', 'opencv-contrib-python', 'opencv-python-headless',
+        'opencv-contrib-python-headless'])
 sh([sys.executable, '-m', 'pip', 'install', '-q'] + JOB['pip'])
+sh([sys.executable, '-c', 'import cv2; print("cv2", cv2.__version__)'])
 os.makedirs(REPO, exist_ok=True)
 sh(f"cd {REPO} && git init -q && git fetch -q --depth 1 https://github.com/{JOB['repo']} {JOB['sha']} && git checkout -q FETCH_HEAD", check=True)
 if JOB['inputs_url']:

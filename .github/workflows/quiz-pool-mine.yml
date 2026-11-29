@@ -115,7 +115,7 @@ jobs:
           python -m pip install numpy pillow
           if [ "${{ startsWith(matrix.shard, 'art') }}" = "true" ]; then
             python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-            python -m pip install onnxruntime opencv-python-headless transformers sentencepiece
+            python -m pip install onnxruntime "opencv-python-headless>=5" transformers sentencepiece
           fi
       - name: Cache models + build state (art shards)
         if: startsWith(matrix.shard, 'art')
@@ -157,7 +157,7 @@ jobs:
         run: |
           mkdir -p /tmp/popm && cp "$POP_MODELS/extras-cache.json" /tmp/popm/ 2>/dev/null || true
           B="${{ inputs.budget_min || '115' }}"; B=$(( B > 100 ? 100 : B ))
-          python scripts/kaggle_run.py --slug mine-quiz-art --inputs /tmp/st /tmp/popm --outputs work/out             --pip "onnxruntime opencv-python-headless sentencepiece" --apt "" --wait-min $((B + 20))             --env QUIZ_MINE_SCALE=2 --env POP_MODELS=/tmp/popm --env CLIP_FINDER_CACHE=/tmp/popm --env POP_THREADS=4             --env OMP_NUM_THREADS=4 --env POP_MIN_FREE_GB=0 --env MEMORY_DIR=memory/quiz-channel --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/quiz/quiz_pool_grow.py mine --shard ${{ matrix.shard }} --work work --state /tmp/st/quiz-grow-state.json --budget-min $B | tail -c 3000"
+          python scripts/kaggle_run.py --slug mine-quiz-art --inputs /tmp/st /tmp/popm --outputs work/out             --pip "onnxruntime opencv-python-headless>=5 sentencepiece" --apt "" --wait-min $((B + 20))             --env QUIZ_MINE_SCALE=2 --env POP_MODELS=/tmp/popm --env CLIP_FINDER_CACHE=/tmp/popm --env POP_THREADS=4             --env OMP_NUM_THREADS=4 --env POP_MIN_FREE_GB=0 --env MEMORY_DIR=memory/quiz-channel --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/quiz/quiz_pool_grow.py mine --shard ${{ matrix.shard }} --work work --state /tmp/st/quiz-grow-state.json --budget-min $B | tail -c 3000"
           du -sh work/out || true
       - name: Mine (${{ matrix.shard }})
         if: ${{ !startsWith(matrix.shard, 'art') || vars.MINE_ON_KAGGLE == 'off' }}

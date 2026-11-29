@@ -1,0 +1,192 @@
+name: Pop quiz pool refresh (monthly)
+
+# Monthly refresh of the silhouette / eyes / outfit / theme pools (core/quiz/NEW-FORMATS-PROGRESS.md).
+# OFF until the owner sets the repository variable POP_POOL_REFRESH=on (and adds the KAGGLE_API_TOKEN secret + the
+# KAGGLE_USERNAME variable). Nothing in the daily quiz workflow changes: it just reads the refreshed pool.
+#
+# Schedule: the FIRST WEDNESDAY of the month. GitHub cron ORs day-of-month and day-of-week, so it runs every Wednesday at
+# 06:00 UTC and the first step exits unless the day of the month is <= 7.
+#
+# Kaggle (free tier, figures from secondary sources on 2026-10-09; confirm on the account page): GPU quota ~30 h / week,
+# resetting Saturday 00:00 UTC; one session max 12 h. The same account runs the owner's other project, which has priority
+# on weekends. This job therefore:
+#   * starts Kaggle work only Monday-Thursday UTC (a manual run on Friday-Sunday uses the CPU fallback); the first
+#     Wednesday is late in the quota week, after that weekend, and the quota resets the following Saturday;
+#   * uses at most 180 GPU minutes per month, one session <= 120 min (scripts/pop-pool-kaggle.py, ledger in
+#     memory/quiz-channel/pop-pool-kaggle.json); the network work runs here first (prefetch), so the GPU session only
+#     computes; whatever is left continues next month (everything is resumable);
+#   * falls back to time-boxed CPU batches on this runner when Kaggle is unavailable, over budget or fails.
+#
+# Safe swap (core/quiz/pool_refresh.py): the new batch is built in staging (core/quiz/assets/pop2_next +
+# character-extras.next.json), validated (files, gate results, counts, duplicates, age / content rules, quality baseline,
+# a test frame per format / theme) and only then promoted (new batch + the live pool's unused items; used items retire).
+# A failed refresh leaves the live pool untouched; the report and the gate sheets are uploaded as an artifact either way.
+# Without an owner-approved quality baseline (core/quiz/assets/pool-baseline.json) nothing is promoted.
+
+on:
+  schedule:
+    - cron: '0 6 * * 3'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and validate in staging, show the Kaggle commands, push / promote / commit nothing'
+        required: false
+        default: 'true'
+      kaggle:
+        description: 'Use Kaggle for the model phases (auto = when allowed and in budget; off = CPU only)'
+        required: false
+        default: 'auto'
+
+concurrency:
+  group: pop-pool-refresh
+  cancel-in-progress: false
+
+env:
+  MEMORY_DIR: memory/quiz-channel
+  POP_MODELS: /home/runner/.cache/pop_quiz_models
+  CLIP_FINDER_CACHE: /home/runner/.cache/pop_quiz_models
+  POP_IMG_CACHE: /home/runner/pop-img-cache
+  POP2_DIR: core/quiz/assets/pop2_next
+  POP_EXTRAS_FILE: core/quiz/assets/character-extras.next.json
+  POP_SHEETS_OUT: output/gate-sheets
+  POP_THREADS: '4'
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+  KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+  DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+  USE_KAGGLE: ${{ github.event.inputs.kaggle || 'auto' }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    if: vars.POP_POOL_REFRESH == 'on'
+    steps:
+      - name: First Wednesday only (scheduled runs)
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%d)" -gt 7 ]; then
+            echo "Not the first Wednesday of the month: nothing to do."; echo "go=false" >> $GITHUB_OUTPUT
+          else
+            echo "go=true" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
+        with:
+          node-version: 20
+
+      - name: Install
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YOUTUBE_DL_SKIP_DOWNLOAD: "1"
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install onnxruntime opencv-python-headless pillow numpy transformers sentencepiece kaggle
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          # 2026-11-08: a transient GitHub / npm 5xx (504 on a package's binary download) failed both quiz + edit runs:
+          # retry, then fall back to npm install
+          ok=0
+          for i in 1 2 3; do
+            if npm ci --no-audit --no-fund; then ok=1; break; fi
+            echo "npm ci failed (attempt $i of 3), retrying in 30 s"; sleep 30
+          done
+          [ "$ok" = 1 ] || npm install --no-audit --no-fund
+
+      - name: Cache models + build state (results of earlier months, Danbooru answers, appearance auto-flags)
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/.cache/pop_quiz_models
+            /home/runner/.cache/huggingface
+          key: pop-pool-state-${{ github.run_id }}
+          restore-keys: pop-pool-state-
+
+      - name: Stage (copy of the live pool; the live pool is not touched until the promote)
+        if: steps.gate.outputs.go == 'true'
+        run: python core/quiz/pool_refresh.py stage
+
+      - name: Light phase (network) - character snapshot, descriptions, wiki pages, age classes
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          python -u scripts/build-pop-media.py --characters
+          python -u scripts/build-pop-media.py --newformats2 --phase light --minutes 60
+
+      - name: Prefetch (network) - Danbooru answers, pictures, on-model references
+        if: steps.gate.outputs.go == 'true'
+        run: python -u scripts/build-pop-media.py --newformats2 --phase prefetch --minutes 75
+
+      - name: Model phases on Kaggle (Mon-Thu only, monthly GPU budget)
+        id: kaggle
+        if: steps.gate.outputs.go == 'true' && env.USE_KAGGLE != 'off'
+        continue-on-error: true
+        run: |
+          python scripts/pop-pool-kaggle.py check
+          if [ "$DRY_RUN" = "true" ]; then python scripts/pop-pool-kaggle.py run --dry-run; exit 1; fi
+          python scripts/pop-pool-kaggle.py run
+
+      - name: CPU fallback (time-boxed batches on this runner)
+        if: steps.gate.outputs.go == 'true' && steps.kaggle.outcome != 'success'
+        run: |
+          python -u scripts/build-pop-media.py --newformats2 --phase eyes --minutes 30
+          python -u scripts/build-pop-media.py --newformats2 --phase models --minutes 60
+          for t in beach festival halloween winter maid gym valentine; do
+            python -u scripts/build-pop-media.py --newformats2 --phase theme --theme $t --minutes 8
+          done
+
+      - name: Selector themes, re-gate, merge, compact (staging)
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          python -u scripts/build-pop-media.py --newformats2 --phase theme --theme villains --minutes 3
+          python -u scripts/build-pop-media.py --newformats2 --phase theme --theme glasses --minutes 20
+          python -u scripts/build-pop-media.py --newformats2 --phase regate
+          python -u scripts/build-pop-media.py --newformats2 --phase compact
+
+      - name: Gate sheets (staging)
+        if: steps.gate.outputs.go == 'true'
+        run: python scripts/pop-gate-sheets.py
+
+      - name: Validate against the quality baseline, then promote
+        id: swap
+        if: steps.gate.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then python core/quiz/pool_refresh.py validate; else python core/quiz/pool_refresh.py run --used "$MEMORY_DIR/pop-bank.json"; fi
+
+      - name: Upload report + gate sheets
+        if: always() && steps.gate.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pop-pool-refresh-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            output/gate-sheets/*.jpg
+            core/quiz/assets/pop2_next/refresh-report.json
+          retention-days: 30
+
+      - name: Commit the promoted pool (+ the Kaggle ledger)
+        if: steps.gate.outputs.go == 'true' && steps.swap.outcome == 'success' && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "Bot" && git config user.email "bot@bot.com"
+          git add core/quiz/assets/anime-characters.json core/quiz/assets/character-extras.json core/quiz/assets/appearance-overrides.json core/quiz/assets/pop2 "$MEMORY_DIR/pop-pool-kaggle.json" 2>/dev/null || true
+          git add -A core/quiz/assets/pop2
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "Monthly pop quiz pool refresh $(date +%F)"
+          for i in 1 2 3; do git -c rebase.autoStash=true pull --rebase -X theirs origin main && git push && break; sleep 5; done
+
+      - name: Refresh failed - the live pool stays (see the artifact)
+        if: steps.gate.outputs.go == 'true' && steps.swap.outcome != 'success'
+        run: |
+          echo "::warning::Pool refresh not promoted: see refresh-report.json in the artifact. The daily quiz keeps the old pool."
+          cat core/quiz/assets/pop2_next/refresh-report.json 2>/dev/null | head -c 4000 || true
