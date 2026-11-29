@@ -117,7 +117,18 @@ while ($true) {
     Set-Content -Path $StateF -Value $k -Encoding ascii
     $mineLog = Join-Path $Work 'slow-mine.log'
     SyncState 'before'
-    if ($Mode -eq 'trusted') {
+    # 2026-11-29: output/ranking-mine/redo-ids.txt (one YouTube id per line) = videos to mine again first (48 sections lost
+    # to an interrupted upload); each cycle takes the next $TrustedDl ids and removes them from the file
+    $redoF = Join-Path $Work 'redo-ids.txt'
+    $redo = @()
+    if (Test-Path $redoF) { $redo = @(Get-Content $redoF | Where-Object { $_.Trim() }) }
+    if ($Mode -eq 'trusted' -and $redo.Count -gt 0) {
+      $take = @($redo | Select-Object -First $TrustedDl)
+      Set-Content -Path $redoF -Value @($redo | Select-Object -Skip $take.Count) -Encoding ascii
+      Say ("cycle {0}: redo {1} lost video(s) ({2} left after this): {3}" -f $k, $take.Count, ($redo.Count - $take.Count), ($take -join ','))
+      $cmdline = "`"$Py`" core/edit/ranking_pool.py mine-trusted --budget-min $CycleBudgetMin --work output/ranking-mine " +
+                 "--max-dl $($take.Count) --ids $($take -join ',') 1> `"$out`" 2>> `"$mineLog`""
+    } elseif ($Mode -eq 'trusted') {
       Say ("cycle {0}: the owner's named editors only (refs 'trusted'), every anime edit kept" -f $k)
       $cmdline = "`"$Py`" core/edit/ranking_pool.py mine-trusted --budget-min $CycleBudgetMin --work output/ranking-mine " +
                  "--max-dl $TrustedDl 1> `"$out`" 2>> `"$mineLog`""
