@@ -373,19 +373,23 @@ function push() {
     const tar = path.join(tmp, name);
     execFileSync(TAR, ['-cf', tar, '-C', dir, '-T', listFile]);
     fs.rmSync(listFile);
+    // 2026-11-29: the new store-files.json goes INTO the tar, but on disk the old record stays until the upload has finished.
+    // A push killed mid-upload (11-28) left the new record behind; the next --add then saw no new media, uploaded only the
+    // manifests and --prune-local deleted 48 clips that were never on the release.
+    const sfNew = fs.readFileSync(sfPath, 'utf8');
+    if (sfOld === null) fs.rmSync(sfPath, { force: true }); else fs.writeFileSync(sfPath, sfOld);
     const bytes = fs.statSync(tar).size;
     total += bytes;
     const parts = addMode ? [tar] : split(tar, PART);
     for (const p of parts) keep.add(path.basename(p));
     console.log(`push ${name}: ${up.length} files, ${(bytes / 1048576).toFixed(0)} MB in ${parts.length} asset(s)`);
-    try {
-      for (const p of parts) (addMode ? uploadRaw : upload)(p);
-    } catch (e) {   // not on the release: the local record goes back to what it was
-      if (sfOld === null) fs.rmSync(sfPath, { force: true }); else fs.writeFileSync(sfPath, sfOld);
-      throw e;
-    }
+    for (const p of parts) (addMode ? uploadRaw : upload)(p);
+    fs.writeFileSync(sfPath, sfNew);   // on the release now: record it
     if (pruneLocal) {
-      if (verifyUploaded(parts)) verified.push({ preset, vibe, files });
+      // add-on: only media INSIDE this upload or already on the release before it may be deleted locally (2026-11-29)
+      const upSet = new Set(up);
+      const safe = addMode ? files.filter(f => upSet.has(f) || known.has(f.slice(prefix.length))) : files;
+      if (verifyUploaded(parts)) verified.push({ preset, vibe, files: safe });
       else console.error(`prune: ${name} NOT verified on the release: local copy kept`);
     }
     for (const p of parts) fs.rmSync(p, { force: true });
