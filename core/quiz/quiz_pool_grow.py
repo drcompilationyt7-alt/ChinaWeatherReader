@@ -884,7 +884,12 @@ def mine_llm(cats, st, seen, out_dir, deadline, dry=False):
 def mine_theme_art(st, quota, seen, out_dir, budget_min, slot=0):
     """Anime theme art through the snapshot builder (every gate of the live theme pools), on a staging copy of the pool.
     Popular characters collect up to 4 different pictures per theme (POP_THEME_VARIANTS; dHash-distinct)."""
-    tid = rotation('theme_art', ART_THEMES, st)[slot % len(ART_THEMES)]
+    # 2026-11-30: 'halloween' was mined at the end of November (0 new art from ~730 characters). Seasonal themes (a date
+    # window in themes.json) only while their window is open or opens within 21 days; the year-round ones always
+    windowed = {t for t, th in (rj(os.path.join(HERE, 'themes.json'), {}).get('themes', {}) or {}).items() if th.get('window')}
+    now = set(season_editions())
+    pool = [t for t in ART_THEMES if t not in windowed or t in now] or ART_THEMES
+    tid = rotation('theme_art', pool, st)[slot % len(pool)]
     mark_tried(st, 'theme_art', tid)
     stage = os.path.join(out_dir, 'art_stage')
     pop2 = os.path.join(stage, 'pop2')
