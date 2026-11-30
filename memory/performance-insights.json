@@ -1,63 +1,63 @@
 {
-  "updatedAt": "2026-11-30T12:27:57.627Z",
+  "updatedAt": "2026-11-30T17:16:05.413Z",
   "channel": {
     "title": "Zero Yen Otaku",
     "subscribers": 43,
     "totalViews": 52843,
-    "totalVideos": 72
+    "totalVideos": 73
   },
   "sampleSize": 71,
   "reliable": true,
-  "globalMeanScore": 58,
-  "typicalScore": 19.6,
+  "globalMeanScore": 56.6,
+  "typicalScore": 19.5,
   "topTitles": [
     {
       "videoId": "8dyjN3AcRAY",
       "title": "strongest naruto characters 🔥 #naruto",
-      "views": 1080,
-      "score": 580.5,
+      "views": 1088,
+      "score": 531.8,
       "country": "Global",
-      "ageDays": 2
+      "ageDays": 2.2
     },
     {
       "videoId": "ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "views": 2310,
-      "score": 381.2,
+      "views": 2315,
+      "score": 371.4,
       "country": "Global",
-      "ageDays": 7
+      "ageDays": 7.2
     },
     {
       "videoId": "j8C8-qXQln0",
       "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "views": 1648,
-      "score": 343.9,
+      "views": 1657,
+      "score": 328.5,
       "country": "Global",
-      "ageDays": 4
+      "ageDays": 4.2
     },
     {
       "videoId": "Q2sHEUBLuOE",
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
       "views": 2913,
-      "score": 191.7,
+      "score": 187.9,
       "country": "Global",
-      "ageDays": 10
+      "ageDays": 10.2
     },
     {
       "videoId": "8bZT3PReCyM",
       "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
       "views": 1200,
-      "score": 164.4,
+      "score": 160.4,
       "country": "Global",
-      "ageDays": 8
+      "ageDays": 8.2
     },
     {
       "videoId": "Bw95121fb80",
       "title": "montero anime edit sound design 🗿",
-      "views": 1132,
-      "score": 125.3,
+      "views": 1133,
+      "score": 125.4,
       "country": "Global",
-      "ageDays": 25
+      "ageDays": 25.2
     },
     {
       "videoId": "bX7DiNYiQxQ",
@@ -65,23 +65,15 @@
       "views": 1585,
       "score": 119.2,
       "country": "Global",
-      "ageDays": 26
+      "ageDays": 26.2
     },
     {
       "videoId": "OP4oWjr6juI",
       "title": "yoru ni kakeru acapella but the beat drops 🎶",
-      "views": 1050,
-      "score": 113.4,
+      "views": 1051,
+      "score": 113.5,
       "country": null,
-      "ageDays": 36
-    },
-    {
-      "videoId": "1bARQblOx1I",
-      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "views": 361,
-      "score": 109.7,
-      "country": "Global",
-      "ageDays": 3
+      "ageDays": 36.2
     },
     {
       "videoId": "FxlEq_ZFMBA",
@@ -89,7 +81,15 @@
       "views": 932,
       "score": 104.1,
       "country": "Global",
-      "ageDays": 21.9
+      "ageDays": 22.1
+    },
+    {
+      "videoId": "1bARQblOx1I",
+      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
+      "views": 361,
+      "score": 102.9,
+      "country": "Global",
+      "ageDays": 3.2
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,7 @@
       "views": 1,
       "score": 0.1,
       "country": null,
-      "ageDays": 63
+      "ageDays": 63.2
     },
     {
       "videoId": "aJ9WPdgjEoU",
@@ -107,7 +107,7 @@
       "views": 5,
       "score": 0.1,
       "country": null,
-      "ageDays": 55
+      "ageDays": 55.2
     },
     {
       "videoId": "dXj0c9t-rqY",
@@ -115,7 +115,7 @@
       "views": 6,
       "score": 0.2,
       "country": null,
-      "ageDays": 59
+      "ageDays": 59.2
     },
     {
       "videoId": "TU8oZz2apfk",
@@ -123,7 +123,7 @@
       "views": 6,
       "score": 0.3,
       "country": null,
-      "ageDays": 64
+      "ageDays": 64.2
     },
     {
       "videoId": "h469omNRzVE",
@@ -131,20 +131,20 @@
       "views": 3,
       "score": 0.3,
       "country": null,
-      "ageDays": 61
+      "ageDays": 61.2
     }
   ],
   "titlePatterns": [
     {
       "name": "short (<= 40 chars)",
       "n": 41,
-      "lift": 1.41
+      "lift": 1.4
     }
   ],
   "countries": {
     "Global": {
-      "n": 29,
-      "meanScore": 104.9,
+      "n": 28,
+      "meanScore": 103.2,
       "weight": 1.6
     }
   },
@@ -152,28 +152,28 @@
   "categories": {
     "edit-ranking": {
       "n": 3,
-      "meanScore": 285.8,
+      "meanScore": 267.4,
       "weight": 1.6
     },
     "edit-sound": {
       "n": 7,
-      "meanScore": 126.4,
+      "meanScore": 123.9,
       "weight": 1.6
     },
     "meme-anime": {
       "n": 8,
-      "meanScore": 107.4,
+      "meanScore": 104.9,
       "weight": 1.6
     },
     "meme-kpop": {
-      "n": 4,
-      "meanScore": 49.2,
-      "weight": 1.19
+      "n": 3,
+      "meanScore": 47.1,
+      "weight": 1.03
     },
     "edit-slowmo": {
       "n": 6,
-      "meanScore": 31.9,
-      "weight": 1.21
+      "meanScore": 31.4,
+      "weight": 1.2
     },
     "meme-japanese": {
       "n": 1,
@@ -185,27 +185,27 @@
   "history": [
     {
       "title": "strongest naruto characters 🔥 #naruto",
-      "score": 6.366
+      "score": 6.278
     },
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "score": 5.946
+      "score": 5.92
     },
     {
       "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "score": 5.843
+      "score": 5.798
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
-      "score": 5.261
+      "score": 5.241
     },
     {
       "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
-      "score": 5.108
+      "score": 5.084
     },
     {
       "title": "montero anime edit sound design 🗿",
-      "score": 4.838
+      "score": 4.839
     },
     {
       "title": "bling bang bang born acapella 🎧",
@@ -213,15 +213,15 @@
     },
     {
       "title": "yoru ni kakeru acapella but the beat drops 🎶",
-      "score": 4.739
-    },
-    {
-      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "score": 4.707
+      "score": 4.74
     },
     {
       "title": "havana anime edit sound design 🗿",
       "score": 4.655
+    },
+    {
+      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
+      "score": 4.643
     },
     {
       "title": "how you like that acapella but the beat drops 🗿⚡",
@@ -237,7 +237,7 @@
     },
     {
       "title": "strongest anime characters 🔥 #anime",
-      "score": 4.456
+      "score": 4.423
     },
     {
       "title": "show acapella but the beat drops 🔥",
@@ -249,7 +249,7 @@
     },
     {
       "title": "blue but it's anime ✨",
-      "score": 4.219
+      "score": 4.18
     },
     {
       "title": "anime sound design edit goes insane on believer 🔥",
@@ -257,7 +257,7 @@
     },
     {
       "title": "Tones and I - Dance Monkey (Anime Remix)",
-      "score": 4.132
+      "score": 4.115
     },
     {
       "title": "odoriko acapella but the drums kick in 🗿🔥",
@@ -285,7 +285,7 @@
     },
     {
       "title": "golden hour (slowed) but every frame is an anime girl ✨ #anime",
-      "score": 3.942
+      "score": 3.944
     },
     {
       "title": "cupid acapella until the bass drops 🎧",
@@ -305,7 +305,7 @@
     },
     {
       "title": "hanaichi monme acapella but the beat drops 🗿",
-      "score": 3.762
+      "score": 3.764
     },
     {
       "title": "idol acapella yoasobi 🔥🗿 #oshinoko",
@@ -324,12 +324,12 @@
       "score": 3.743
     },
     {
-      "title": "imagination acapella but the beat drops 🔥",
-      "score": 3.738
-    },
-    {
       "title": "odoriko acapella but the beat drops 🗿",
       "score": 3.726
+    },
+    {
+      "title": "imagination acapella but the beat drops 🔥",
+      "score": 3.723
     },
     {
       "title": "yoru ni kakeru acapella yoasobi edit 🔥",
@@ -349,7 +349,7 @@
     },
     {
       "title": "golden hour but it's anime girls ✨ #anime",
-      "score": 3.56
+      "score": 3.561
     },
     {
       "title": "those eyes anime edit hits different 🔥",
@@ -365,7 +365,7 @@
     },
     {
       "title": "ditto but it's anime ✨ #anime",
-      "score": 3.034
+      "score": 3.013
     },
     {
       "title": "don't start now anime edit sfx 🗿 #anime",
@@ -408,16 +408,16 @@
       "score": 0.927
     },
     {
-      "title": "how you like that acapella but beat drops 🗿",
-      "score": 0.813
-    },
-    {
       "title": "hana ni natte acapella the apothecary diaries edit ✨🔥",
       "score": 0.833
     },
     {
       "title": "clattanoia acapella but each stem makes the edit harder 🔥",
       "score": 0.852
+    },
+    {
+      "title": "how you like that acapella but beat drops 🗿",
+      "score": 0.803
     },
     {
       "title": "redo acapella but the drums kick in 🎶🎧",
@@ -468,6 +468,6 @@
       "score": 0.069
     }
   ],
-  "promptSummary": "Based on 71 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 19.6/day):\nTitles that performed BEST for us:\n  - \"strongest naruto characters 🔥 #naruto\" (1,080 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,310 views, Global)\n  - \"bling bang bang born (mashle opening) acapella 🎧\" (1,648 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,913 views, Global)\n  - \"love dramatic (kaguya-sama opening) acapella but drums kick in 🔥\" (1,200 views, Global)\n  - \"montero anime edit sound design 🗿\" (1,132 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.41)",
-  "summaryLine": "Best recent: \"strongest naruto characters 🔥 #naruto\" (1,080 views, 580.5/day) — typical short 19.6/day over 71 shorts"
+  "promptSummary": "Based on 71 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 19.5/day):\nTitles that performed BEST for us:\n  - \"strongest naruto characters 🔥 #naruto\" (1,088 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,315 views, Global)\n  - \"bling bang bang born (mashle opening) acapella 🎧\" (1,657 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,913 views, Global)\n  - \"love dramatic (kaguya-sama opening) acapella but drums kick in 🔥\" (1,200 views, Global)\n  - \"montero anime edit sound design 🗿\" (1,133 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.4)",
+  "summaryLine": "Best recent: \"strongest naruto characters 🔥 #naruto\" (1,088 views, 531.8/day) — typical short 19.5/day over 71 shorts"
 }
