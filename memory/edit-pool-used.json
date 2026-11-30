@@ -336,6 +336,26 @@
   "ranking/clip/r_km-jpcx0xRM_2000": {
    "used_at": "2026-11-28T11:00:54Z",
    "video": "ranking_naruto_strongest.mp4"
+  },
+  "ranking/clip/r_a8esT_RZwEE_14160": {
+   "used_at": "2026-11-30T12:57:54Z",
+   "video": "ranking_best_waifu.mp4"
+  },
+  "ranking/clip/r_0opAd_BsqwM_5640": {
+   "used_at": "2026-11-30T12:57:54Z",
+   "video": "ranking_best_waifu.mp4"
+  },
+  "ranking/clip/r_XRFsFVLAHnM_0": {
+   "used_at": "2026-11-30T12:57:54Z",
+   "video": "ranking_best_waifu.mp4"
+  },
+  "ranking/clip/r_jp5nWaL7V5Q_1580": {
+   "used_at": "2026-11-30T12:57:54Z",
+   "video": "ranking_best_waifu.mp4"
+  },
+  "ranking/clip/r_doP32YsApms_7760": {
+   "used_at": "2026-11-30T12:57:54Z",
+   "video": "ranking_best_waifu.mp4"
   }
  },
  "moments": {},
@@ -916,12 +936,18 @@
   "2owfmwfXB84",
   "HATCWr__2Dc",
   "wMb0WABzi8o",
-  "km-jpcx0xRM"
+  "km-jpcx0xRM",
+  "a8esT_RZwEE",
+  "0opAd_BsqwM",
+  "XRFsFVLAHnM",
+  "jp5nWaL7V5Q",
+  "doP32YsApms"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
   "strongest_overall",
-  "naruto_strongest"
+  "naruto_strongest",
+  "best_waifu"
  ],
  "ranking_lists": [
   {
@@ -950,6 +976,17 @@
     "NARUTO"
    ],
    "format": "open2"
+  },
+  {
+   "topic": "best_waifu",
+   "entries": [
+    "YOR",
+    "MAKIMA",
+    "FRIEREN",
+    "MIKASA",
+    "ZERO TWO"
+   ],
+   "format": "full5"
   }
  ]
 }

@@ -3675,6 +3675,45 @@
     117.74,
     156.42
    ]
+  },
+  {
+   "videoId": "E2sRguiaJao",
+   "url": "https://www.youtube.com/watch?v=E2sRguiaJao",
+   "postedAt": "2026-11-30T12:57:54.328Z",
+   "publishAt": "2026-11-30T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "best_waifu",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "best anime waifu ranked by fans 🔥 #waifu",
+   "clipIds": [
+    "a8esT_RZwEE",
+    "0opAd_BsqwM",
+    "XRFsFVLAHnM",
+    "jp5nWaL7V5Q",
+    "doP32YsApms"
+   ],
+   "clipChannels": [
+    "@ridg.",
+    "@GOJO",
+    "@xParagonEditz",
+    "@purgify.mp4",
+    "@s1xzn"
+   ],
+   "settings": {
+    "topic": "best_waifu",
+    "entries": [
+     "#5 YOR",
+     "#4 MAKIMA",
+     "#3 FRIEREN",
+     "#2 MIKASA",
+     "#1 ZERO TWO"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
