@@ -424,7 +424,29 @@ async function captionClips(manifestPath, theme) {
 
 function python() { return process.env.MEME_PYTHON || (process.platform === 'win32' ? 'python' : 'python3'); }
 
+// 2026-11-30: GitHub runners cannot reach YouTube (every stem attempt failed "no song found" since ~11-25): the song first comes
+// from the release STEM_AUDIO_RELEASE ('stem-audio': <slug>.mp3 + <slug>.json, filled on Kaggle by stem-audio-fill.yml)
+const stemSlug = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+function releaseSong(song, workDir) {
+  if (process.env.STEM_AUDIO_RELEASE_OFF === '1') return null;
+  const sl = stemSlug(song.name);
+  try {
+    require('child_process').execFileSync('gh', ['release', 'download', process.env.STEM_AUDIO_RELEASE || 'stem-audio', '--pattern', `${sl}.*`,
+      '--dir', workDir, '--clobber'], { stdio: 'ignore', timeout: 180000 });
+  } catch { return null; }
+  const mp3 = path.join(workDir, `${sl}.mp3`), meta = path.join(workDir, `${sl}.json`);
+  if (!fs.existsSync(mp3)) return null;
+  let m = {};
+  try { m = JSON.parse(fs.readFileSync(meta, 'utf8')); } catch {}
+  fs.renameSync(mp3, path.join(workDir, 'song.mp3'));
+  let heat = null;
+  if (m.heatmap) { heat = path.join(workDir, 'heatmap.json'); fs.writeFileSync(heat, JSON.stringify(m.heatmap)); }
+  return { audio: path.join(workDir, 'song.mp3'), heatmap: heat, source: m.id || null, sourceTitle: m.title || song.name };
+}
+
 async function downloadSong(song, workDir) {
+  const stored = releaseSong(song, workDir);
+  if (stored) { logger.info(`song from the stem-audio release: ${song.name}`); return stored; }
   const out = path.join(workDir, 'song.%(ext)s');
   const base = ['-m', 'yt_dlp', '--no-playlist', '--no-warnings'];
   if (process.env.YT_COOKIES && fs.existsSync(process.env.YT_COOKIES)) base.push('--cookies', process.env.YT_COOKIES);

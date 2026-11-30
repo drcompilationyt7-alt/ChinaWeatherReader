@@ -1,0 +1,59 @@
+name: Stem song store (Kaggle -> release stem-audio)
+
+# 2026-11-30: GitHub runners cannot reach YouTube, so every stem (acapella) attempt failed "no song found" since ~11-25.
+# A Kaggle CPU session (scripts/kaggle_run.py, spare / mining cookie jars alternate) fetches the stem songs that the release
+# 'stem-audio' does not hold yet (scripts/stem_audio_fill.py); this job uploads them. pipeline/meme-pipeline.js reads the
+# release first. Weekly (new songs come from the song top-up) + on demand; 16:30 UTC is clear of the other Kaggle jobs.
+
+on:
+  schedule:
+    - cron: '30 16 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: stem-audio-fill
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    if: vars.MINE_ON_KAGGLE != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+      K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
+      K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
+      YOUTUBE_DL_SKIP_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund || npm install --ignore-scripts --no-audit --no-fund
+          python -m pip install -q kaggle six
+      - name: Songs to fetch
+        run: |
+          node -e "const {SONGS}=require('./pipeline/meme-pipeline'); require('fs').writeFileSync('/tmp/stem-songs.json', JSON.stringify(SONGS.map(s=>({name:s.name,query:s.query}))))"
+          gh release view stem-audio >/dev/null 2>&1 || gh release create stem-audio --title "Stem songs (audio)" --notes "Songs of the stem / acapella edit (<slug>.mp3 + <slug>.json), filled on Kaggle by stem-audio-fill.yml; read by pipeline/meme-pipeline.js."
+          gh release view stem-audio --json assets -q '.assets[].name' | sed -n 's/\.mp3$//p' > /tmp/stem-have.txt
+          echo "songs: $(python -c "import json;print(len(json.load(open('/tmp/stem-songs.json'))))"), stored: $(wc -l < /tmp/stem-have.txt)"
+      - name: Fetch on Kaggle
+        run: |
+          python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug stem-audio --inputs /tmp/stem-songs.json /tmp/stem-have.txt \
+            --outputs /tmp/stem-new --pip "yt-dlp[default] yt-dlp-ejs deno" --apt ffmpeg --wait-min 150 --env PYTHONIOENCODING=utf-8 -- \
+            "python scripts/stem_audio_fill.py /tmp/stem-songs.json /tmp/stem-have.txt /tmp/stem-new" || echo "::warning::kaggle exit $?"
+      - name: Store on the release
+        run: |
+          n=0
+          for f in /tmp/stem-new/*.mp3; do
+            [ -e "$f" ] || continue
+            j="${f%.mp3}.json"
+            gh release upload stem-audio "$f" "$j" --clobber && n=$((n+1))
+          done
+          echo "stored $n new songs" | tee -a "$GITHUB_STEP_SUMMARY"
