@@ -77,10 +77,16 @@ def main():
     t_end = time.time() + a.budget_min * 60
     todo = [j for j in jobs() if j[3] not in have]
     log(f'{len(todo)} items not in the runner cache ({len(have)} cached files)')
-    ok = fail = 0
+    ok = fail = streak = 0
+    pace = float(os.environ.get('PREFETCH_PACE_S', '8'))
     for _, label, fn, _ in todo:
         if time.time() > t_end:
             log('budget used up')
+            break
+        if streak >= int(os.environ.get('PREFETCH_STOP_STREAK', '8')):
+            # 2026-11-30 first run: ~100 items in, YouTube answered every request with its rate-limit notice (500 fails in a
+            # row); stop instead of hammering (the cookie account gets flagged); the next day picks up the rest
+            log(f'{streak} rate-limited fetches in a row: stopping for today')
             break
         try:
             got, info = fn()
@@ -88,11 +94,14 @@ def main():
             got, info = None, f'{type(e).__name__}: {e}'
         if got is None:
             fail += 1
+            rl = any(k in str(info).lower() for k in ('rate limit', 'rate-limit', 'too many requests', '429', 'not a bot'))
+            streak = streak + 1 if rl else 0
             log(f'FAIL {label}: {str(info)[:140]}')
         else:
             ok += 1
+            streak = 0
             log(f'ok   {label}')
-        time.sleep(2)
+        time.sleep(pace)
     n = len(os.listdir(media.CACHE)) if os.path.isdir(media.CACHE) else 0
     log(f'done: {ok} ok, {fail} failed, {n} files in {media.CACHE}')
     print(json.dumps({'ok': ok, 'failed': fail, 'files': n}))
