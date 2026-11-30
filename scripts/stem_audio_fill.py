@@ -21,7 +21,13 @@ def main(songs_p, have_p, out):
     have = {x.strip() for x in open(have_p, encoding='utf-8')} if os.path.exists(have_p) else set()
     os.makedirs(out, exist_ok=True)
     cookies = os.environ.get('YT_COOKIES')
-    base = [sys.executable, '-m', 'yt_dlp', '--no-playlist', '--no-warnings'] + (['--cookies', cookies] if cookies and os.path.exists(cookies) else [])
+    import shutil
+    deno = shutil.which('deno')
+    # 2026-11-30 first fill: every DOWNLOAD with the cookie jar got HTTP 403 (searches were fine); the 11-27 probe downloaded an
+    # official song with no cookies and an explicit deno runtime -> no cookies first, the jar only as a fallback
+    plain = [sys.executable, '-m', 'yt_dlp', '--no-playlist', '--no-warnings'] + (['--js-runtimes', f'deno:{deno}'] if deno else [])
+    withck = plain + (['--cookies', cookies] if cookies and os.path.exists(cookies) else [])
+    base = plain
     ok = fail = streak = 0
     for s in songs:
         sl = slug(s['name'])
@@ -43,8 +49,10 @@ def main(songs_p, have_p, out):
             print(f'FAIL search {s["name"]}: {(r.stderr or "")[-160:]}', flush=True)
             time.sleep(8)
             continue
-        d = subprocess.run(base + ['-f', 'bestaudio', '-x', '--audio-format', 'mp3', '-o', os.path.join(out, sl + '.%(ext)s'),
-                                   f"https://www.youtube.com/watch?v={e['id']}"], capture_output=True, text=True, timeout=600)
+        dl = ['-f', 'bestaudio/best', '-x', '--audio-format', 'mp3', '-o', os.path.join(out, sl + '.%(ext)s'), f"https://www.youtube.com/watch?v={e['id']}"]
+        d = subprocess.run(plain + dl, capture_output=True, text=True, timeout=600)
+        if (d.returncode or not os.path.exists(os.path.join(out, sl + '.mp3'))) and withck != plain:
+            d = subprocess.run(withck + dl, capture_output=True, text=True, timeout=600)
         if d.returncode or not os.path.exists(os.path.join(out, sl + '.mp3')):
             fail += 1
             streak = streak + 1 if re.search(r'rate.?limit|not a bot|429', d.stderr or '', re.I) else 0
