@@ -3760,6 +3760,31 @@
     "titleStyle": "op-exact-search",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "d7jwXwE6qL0",
+   "url": "https://www.youtube.com/watch?v=d7jwXwE6qL0",
+   "postedAt": "2026-11-30T12:03:31.220Z",
+   "publishAt": "2026-11-30T13:00:00.000Z",
+   "format": "wyr",
+   "theme": "cities",
+   "seed": 23241991,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "wyr-edition",
+   "title": "Would You Rather: Asian Cities Edition 🔥 #asia",
+   "answers": [
+    "wyr:ascend namsan tower in seoul|savor fresh seafood in busan",
+    "wyr:explore yokohama's futuristic port|navigate chongqing's 3d skyline",
+    "wyr:relax on haeundae beach in busan|see canton tower in guangzhou"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-fire-brain",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "challenge"
+   }
   }
  ]
 }

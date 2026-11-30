@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=oMkWqD4FR4k",
-      "title": "would you rather (kpop edition) 👀",
-      "country": "Global",
-      "postedAt": "2026-10-31T08:41:16.028Z",
-      "videoId": "oMkWqD4FR4k",
-      "category": "quiz-wyr",
-      "titleSource": "wyr-casual",
-      "quizFormat": "wyr",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=aXK_mABHRXE",
-      "title": "Name the Anime Character From Their Shadow ⚡",
-      "country": "Global",
-      "postedAt": "2026-10-31T08:53:00.294Z",
-      "videoId": "aXK_mABHRXE",
-      "category": "quiz-silhouette",
-      "titleSource": "sil-shadow",
-      "quizFormat": "silhouette",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=Fb4_pUo3H1Q",
       "title": "Name the K-Pop Idol Before It Unblurs ⚡ #kpop",
       "country": "Global",
@@ -494,6 +472,17 @@
       "titleSource": "outfit-llm",
       "quizFormat": "outfit",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=d7jwXwE6qL0",
+      "title": "Would You Rather: Asian Cities Edition 🔥 #asia",
+      "country": "Global",
+      "postedAt": "2026-11-30T12:03:31.497Z",
+      "videoId": "d7jwXwE6qL0",
+      "category": "quiz-wyr",
+      "titleSource": "wyr-edition",
+      "quizFormat": "wyr",
+      "quizTheme": "cities"
     }
   ]
 }

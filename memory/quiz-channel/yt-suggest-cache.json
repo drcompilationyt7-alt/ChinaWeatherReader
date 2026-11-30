@@ -1,4 +1,19 @@
 {
+ "would you rather": {
+  "at": "2026-11-30T12:01:48.150Z",
+  "s": [
+   "would you rather",
+   "would you rather christmas edition",
+   "would you rather food edition",
+   "would you rather squishy edition",
+   "would you rather brain break",
+   "would you rather workout",
+   "would you rather kids",
+   "would you rather house edition",
+   "would you rather mystery gift",
+   "would you rather pokemon"
+  ]
+ },
  "guess the anime character by outfit": {
   "at": "2026-11-29T10:47:53.245Z",
   "s": []
@@ -108,21 +123,6 @@
    "guess the country ndl"
   ]
  },
- "would you rather": {
-  "at": "2026-11-23T11:02:50.232Z",
-  "s": [
-   "would you rather",
-   "would you rather christmas edition",
-   "would you rather food edition",
-   "would you rather squishy edition",
-   "would you rather brain break",
-   "would you rather kids",
-   "would you rather workout",
-   "would you rather house edition",
-   "would you rather thanksgiving",
-   "would you rather mystery gift"
-  ]
- },
  "guess the city": {
   "at": "2026-11-20T10:16:12.727Z",
   "s": [
@@ -224,12 +224,6 @@
    "chinese map",
    "chinese trivia",
    "chinese countries name"
-  ]
- },
- "guess the anime character silhouette": {
-  "at": "2026-11-08T14:29:50.526Z",
-  "s": [
-   "guess the anime character silhouette"
   ]
  }
 }
