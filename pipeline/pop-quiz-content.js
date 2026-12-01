@@ -575,7 +575,9 @@ function genPrompt(fmt, topic, n, avoid, edition = null) {
     // a song_season edition (kpop_xmas): answers only from its songs.json list, whose reveal songs are prefetched
     const list = seasonSongs(edition);
     const only = list.length ? `Use ONLY these songs as answers (one puzzle per song, "answer" = "Title (Artist)" exactly as written here): ${
-      list.map(x => `${x.title} (${x.artist})`).join('; ')}. ` : '';
+      list.map(x => `${x.title} (${x.artist})`).join('; ')}. The emojis hint at THAT song's own title words (e.g. "Christmas Tree" `
+      + '🎄🌲 ..., "Winter Sleep" ❄️😴 ...), never only generic Christmas emojis every song shares; the fact is a plain, certain one '
+      + '(the artist, the year, the album or drama it is from), never a chart record or a number you are unsure of. ' : '';
     return [`You write "guess it from the emojis" puzzles for a YouTube Shorts quiz channel about Asian pop culture. ${SAFETY}`,
       `Write ${list.length ? Math.min(n, list.length) : n} puzzles about ${TOPIC_DESC[topic]}. ${only}Each: "answer" (official English name), "emojis" (exactly 4 emojis `
       + 'that hint at famous visual details; never letters, digits or flags that spell the answer), "difficulty" 1-3 '
