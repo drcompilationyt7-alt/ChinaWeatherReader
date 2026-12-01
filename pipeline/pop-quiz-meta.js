@@ -17,6 +17,8 @@ const shortShow = t => String(t || '').split(/:| -/)[0].replace(/\s*\((tv|\d{4})
 const CITY_ADJ = { CN: 'Chinese', JP: 'Japanese', KR: 'Korean' };
 const CITY_FLAG = { CN: '🇨🇳', JP: '🇯🇵', KR: '🇰🇷' };
 const n = p => p.rounds.length;
+// the song / opening snippet really is this long (render_pop.SONG_GUESS, owner 2026-11-13: 5 s); titles said '3 Seconds' until 12-01
+const SNIP = String(Math.round(Number(process.env.POP_SONG_GUESS_SEC || 5)));
 const is = (...topics) => p => topics.includes(p.topic);
 
 const POP_TITLE_TEMPLATES = {
@@ -49,6 +51,7 @@ const POP_TITLE_TEMPLATES = {
     { id: 'char-otaku', style: 'fans', text: p => `Anime Character Quiz: Only Otakus Get ${n(p)}/${n(p)} 🔥` },
     { id: 'char-casual', style: 'casual', text: () => 'guess the anime character 🔥' },
     { id: 'char-blur', style: 'speed', text: () => 'Guess the Anime Character Before It Unblurs 👀' },
+    { id: 'char-blur-kw', style: 'keyword', text: () => 'Name the Anime Character Before It Unblurs 🔥' },
     { id: 'char-ramp', style: 'ramp', text: () => 'Anime Character Quiz: Easy to IMPOSSIBLE 🔥' },
   ],
   silhouette: [
@@ -77,9 +80,10 @@ const POP_TITLE_TEMPLATES = {
     { id: 'idol-fans', style: 'fans', text: p => `K-Pop Idol Quiz: Only Real Fans Get ${n(p)}/${n(p)} 💜` },
     { id: 'idol-casual', style: 'casual', text: () => 'guess the kpop idol 🔥' },
     { id: 'idol-blur', style: 'speed', text: () => 'Name the K-Pop Idol Before It Unblurs 👀' },
+    { id: 'idol-blur-kw', style: 'keyword', text: () => 'Name the K-Pop Idol Before It Unblurs 🔥' },   // 12-01: the channel's best title (3.0K)
   ],
   opening: [
-    { id: 'op-3sec', style: 'speed', text: () => 'Guess the Anime Opening in 3 Seconds 🎶' },
+    { id: 'op-3sec', style: 'speed', text: () => `Guess the Anime Opening in ${SNIP} Seconds 🎶` },
     { id: 'op-otaku', style: 'fans', text: p => `Anime Opening Quiz: Only Otakus Get ${n(p)}/${n(p)} 🎧` },
     { id: 'op-casual', style: 'casual', text: () => 'guess the anime opening 🔥' },
     { id: 'op-ramp', style: 'ramp', text: () => 'Anime Opening Quiz: Easy to IMPOSSIBLE 🔥' },
@@ -108,6 +112,7 @@ const POP_TITLE_TEMPLATES = {
     { id: 'vt-fans', style: 'fans', text: p => `VTuber Quiz: Only Real Fans Get ${n(p)}/${n(p)} 🔥` },
     { id: 'vt-casual', style: 'casual', text: () => 'guess the vtuber 🔥' },
     { id: 'vt-blur', style: 'speed', text: () => 'Name the VTuber Before It Unblurs 👀' },
+    { id: 'vt-blur-kw', style: 'keyword', text: () => 'Name the VTuber Before It Unblurs 🔥' },
     { id: 'vt-ramp', style: 'ramp', text: () => 'VTuber Quiz: Easy to IMPOSSIBLE 🔥' },
     { id: 'vt-holo', style: 'fans', text: () => 'Hololive Quiz: Only True Fans Get This 🦈', when: p => p.rounds.filter(r => /hololive/i.test(r.agency || '')).length >= 3 },
   ],
@@ -131,12 +136,12 @@ const POP_TITLE_TEMPLATES = {
     { id: 'voice-ramp', style: 'ramp', text: () => 'Anime Voice Quiz: Easy to IMPOSSIBLE 🔥' },
   ],
   song: [
-    { id: 'song-3sec', style: 'speed', text: () => 'Guess the Song in 3 Seconds 🎶' },
-    { id: 'song-casual', style: 'casual', text: () => 'guess the song in 3 seconds 🔥' },
+    { id: 'song-3sec', style: 'speed', text: () => `Guess the Song in ${SNIP} Seconds 🎶` },
+    { id: 'song-casual', style: 'casual', text: () => `guess the song in ${SNIP} seconds 🔥` },
     { id: 'song-ramp', style: 'ramp', text: p => `${p.topic === 'kpop' ? 'K-Pop' : p.topic === 'anime' ? 'Anime' : 'Asian Pop'} Song Quiz: Easy to IMPOSSIBLE 🔥` },
-    { id: 'song-kpop', style: 'speed', text: () => 'Guess the K-Pop Song in 3 Seconds 🎧', when: is('kpop') },
+    { id: 'song-kpop', style: 'speed', text: () => `Guess the K-Pop Song in ${SNIP} Seconds 🎧`, when: is('kpop') },
     { id: 'song-kpop-fans', style: 'fans', text: p => `K-Pop Song Quiz: Only Real Fans Get ${n(p)}/${n(p)} 💜`, when: is('kpop') },
-    { id: 'song-anime', style: 'speed', text: () => 'Guess the Anime Song in 3 Seconds 🎧', when: is('anime') },
+    { id: 'song-anime', style: 'speed', text: () => `Guess the Anime Song in ${SNIP} Seconds 🎧`, when: is('anime') },
     { id: 'song-anime-otaku', style: 'fans', text: p => `Anime Song Quiz: Only Otakus Get ${n(p)}/${n(p)} 🎶`, when: is('anime') },
     { id: 'song-mixed', style: 'keyword', text: () => 'Name the Song: K-Pop, Anime or J-Pop? 🎶', when: is('mixed') },
   ],
@@ -203,7 +208,7 @@ function popPlaylist(p) {
 }
 
 function popHook(p) {
-  if (p.format === 'song') return `Can you name all ${n(p)} songs from 3 seconds of each?`;
+  if (p.format === 'song') return `Can you name all ${n(p)} songs from ${SNIP} seconds of each?`;
   if (p.format === 'cityphoto') return `Can you name all ${n(p)} Asian cities from a single photo?`;
   if (p.format === 'nightcity') return `Can you name all ${n(p)} Asian cities from their lights at night?`;
   if (p.format === 'cuisine') return `Can you name all ${n(p)} Asian dishes from one photo?`;
@@ -219,7 +224,7 @@ function popHook(p) {
   if (p.format === 'eyes') return `Can you name all ${n(p)} anime characters from just their eyes?`;
   if (p.format === 'outfit') return `Can you name all ${n(p)} anime characters from just their outfit?`;
   if (p.format === 'idol') return `Can you name all ${n(p)} K-pop idols before the photo gets sharp?`;
-  if (p.format === 'opening') return `Can you name the anime from 3 seconds of its opening?`;
+  if (p.format === 'opening') return `Can you name the anime from ${SNIP} seconds of its opening?`;
   return `How many of these ${n(p)} can you get right?`;
 }
 

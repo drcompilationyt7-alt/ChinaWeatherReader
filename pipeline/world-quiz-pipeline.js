@@ -417,9 +417,15 @@ function hasHardRound(plan) {
 }
 
 /** The title templates that fit this plan: "Easy to IMPOSSIBLE" only when a hard round made it into the video. */
+// owner 2026-12-01 ("our titles need fixing"): the 'Only X Get 3/3' / 'can you get 3/3' titles lost every time (15-354 views vs
+// ~1-3K for the subject + how-you-play ones); they stay in the code but are not posted (QUIZ_TITLE_FANS=1 brings them back)
+const DROPPED_TITLE = /only.*get|\d+\/\d+/i;
 function titleOptions(plan) {
   const noHard = !hasHardRound(plan);
-  return TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && /-ramp$/.test(t.id)));
+  const all = TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && /-ramp$/.test(t.id)));
+  if (process.env.QUIZ_TITLE_FANS === '1') return all;
+  const kept = all.filter(t => t.style !== 'fans' && !(typeof t.text === 'function' && DROPPED_TITLE.test(t.text(plan))));
+  return kept.length ? kept : all;
 }
 
 /**

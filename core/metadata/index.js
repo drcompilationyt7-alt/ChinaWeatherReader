@@ -485,7 +485,22 @@ async function optimizeMetadata({ channel = 'meme', contentType = 'stem-edit', f
   // edit-channel titles; MIMIC_EXPLORE (30%) of them explore through the learned arms instead. Never an exact earlier title.
   let titleMode = null;
   let mimicked = null;
-  if (pool.startsWith('meme/') && process.env.META_MIMIC !== 'off') {
+  // owner 2026-12-01 ("our titles need fixing"): stems and slow-mo use ONE fixed line each, the best-performing wording
+  // (stems "<song> acapella but the beat drops" ~1-1.8K; slow-mo "<song> (slowed) but every frame is ..." 1.1K vs
+  // "<song> but it's anime" 226-575); the '(<anime> opening)' label is added below (withSongTheme). META_FIXED_TITLES=off = old learner.
+  if (process.env.META_FIXED_TITLES !== 'off' && (pool === 'meme/stem-edit' || pool === 'meme/slowmo-edit')) {
+    const sn = catalog.songName(f);
+    if (sn) {
+      const STEM_E = ['🔥', '🗿', '🎧', '⚡'];
+      const e = STEM_E[Math.floor(rng() * STEM_E.length)];
+      const opts = pool === 'meme/stem-edit'
+        ? [`${sn} acapella but the beat drops ${e}`]
+        : [`${sn} (slowed) but every frame is anime ✨`, `${sn} (slowed) anime edit ✨`];
+      const pick = opts.map(t => clean(t)).find(t => len(t) <= 70);
+      if (pick) { title = pick; titleSource = 'fixed'; used.titleStyle = 'fixed'; templateId = `fixed:${pool.slice(5)}`; moveTitleTags(); }
+    }
+  }
+  if (!title && pool.startsWith('meme/') && process.env.META_MIMIC !== 'off') {
     let ins = f.insights;
     if (ins === undefined) { try { ins = editInsights.computeInsights({ write: false }); } catch { ins = null; } }   // fresh from the history + stats
     const tpls = editInsights.mimicTemplates(ins, pool);
@@ -667,8 +682,12 @@ function pickQuizTitle({ plan, options, llmAvailable, recentIds = [], facts = {}
   const spec = specFor('quiz/quiz');
   const templates = options.map(t => ({ id: t.id, style: t.style || quizStyleOf(t.id), text: t.text(plan) }));
   const ctx = makeCtx(spec, { ...facts, templates, recentTemplateIds: recentIds }, { llmOk: llmAvailable && llm.available(), rng });
+  // owner 2026-12-01: only the written templates are posted; the LLM-written and weekly-evolved title styles produced the odd,
+  // weakest titles ("asia city quiz: ice festival capital bund" 44 views). QUIZ_TITLE_FREE=1 lets them back in.
+  const fixedOnly = process.env.QUIZ_TITLE_FREE !== '1';
+  const styles = new Set(templates.map(t => t.style));
   const r = choose(armsFor('quiz/quiz').titleStyle || [], observations('quiz/quiz'), 'titleStyle',
-    { rng, eligible: a => eligibleFor('titleStyle', a, ctx) });
+    { rng, eligible: a => eligibleFor('titleStyle', a, ctx) && (!fixedOnly || (!a.llm && a.fromTemplates && styles.has(a.id))) });
   if (!r) return null;
   const arm = r.arm;
   if (arm.llm) return { id: `${plan.format}-llm`, llm: true, style: arm.id, mode: r.mode };
