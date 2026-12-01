@@ -26,6 +26,10 @@ on:
         description: 'Render only, attach the mp4s to the run, upload nothing'
         required: false
         default: 'false'
+      edition:
+        description: 'Force a themed edition (optional: a themes.json id, e.g. winter, kpop_xmas; test runs)'
+        required: false
+        default: ''
 
 concurrency:
   group: quiz-channel
@@ -73,7 +77,7 @@ env:
   # beach / festival ~1 in 4, winter and valentine in their windows), animated looping backgrounds, AI narrator lines (fixed pools as
   # fallback), moving watermark. Off until verified: POP_PRONOUNCE (phonetic respelling).
   POP_NEW_FORMATS: "1"
-  POP_THEMES: "halloween,beach,festival,winter,valentine,glasses,villains,maid"
+  POP_THEMES: "halloween,beach,festival,winter,kpop_xmas,valentine,glasses,villains,maid"
   POP_SEASONAL_RATE: "0.34"    # Halloween (Oct 15-31) on about 1 in 3 videos (owner 2026-10-12)
   POP_ANIM_BG: "1"
   POP_AI_LINES: "1"
@@ -94,6 +98,7 @@ env:
   KOKORO_PITCH: "-2"
   KOKORO_DIR: /home/runner/.cache/kokoro
   QUIZ_FORMAT: ${{ github.event.inputs.format }}
+  POP_EDITION: ${{ github.event.inputs.edition }}
   DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
 
 jobs:

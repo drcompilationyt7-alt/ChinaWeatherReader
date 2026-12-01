@@ -1,5 +1,5 @@
 {
- "about": "Themed editions (owner 2026-10-09). One place per theme: title card, palette, decoration, narrator lines, music mood, art query, age rule, formats, optional date window (MM-DD, inclusive), duel questions, LLM topic. Art formats (character / silhouette / eyes / outfit) use the theme pool built by `python scripts/build-pop-media.py --newformats2 --phase theme --theme <id>` (character-extras.json -> themes.<id>); duel uses the pool's characters + the theme's questions; wyr / trivia / emoji use `topic` in the generator prompt (fact-check kept). Content rules are the same as everywhere: age_rule 'adults' = age_class adult and NO appearance override; 'any' = every age, minors / unknown / strict overrides through the strict gate. Live only with POP_NEW_FORMATS=1 and the theme in POP_THEMES (comma list or 'all'); POP_THEME_RATE (default 0.25) = share of videos that are themed outside a seasonal window.",
+ "about": "Themed editions (owner 2026-10-09). One place per theme: title card, palette, decoration, narrator lines, music mood, art query, age rule, formats, optional date window (MM-DD, inclusive), duel questions, LLM topic. Art formats (character / silhouette / eyes / outfit) use the theme pool built by `python scripts/build-pop-media.py --newformats2 --phase theme --theme <id>` (character-extras.json -> themes.<id>); duel uses the pool's characters + the theme's questions; wyr / trivia / emoji use `topic` in the generator prompt (fact-check kept). Content rules are the same as everywhere: age_rule 'adults' = age_class adult and NO appearance override; 'any' = every age, minors / unknown / strict overrides through the strict gate. Live only with POP_NEW_FORMATS=1 and the theme in POP_THEMES (comma list or 'all'); POP_THEME_RATE (default 0.25) = share of videos that are themed outside a seasonal window. Topic-aware editions (2026-12-01, kpop_xmas): `topics` maps a format to the pop topic its items are built with (default anime), `format_lines` gives the narrator's own intro / outro per format, `song_season` limits emoji answers to songs.json entries with that season (their reveal songs are prefetched), its Christmas words pass the line check through core/quiz/line-rules.json edition_alias, `title_word` = a title already naming it needs no '(Christmas Edition)' suffix.",
  "rate": 0.4,
  "seasonal_rate": 0.5,
  "themes": {
@@ -354,6 +354,89 @@
     }
    ],
    "topic": "Christmas, New Year and winter episodes in popular anime"
+  },
+  "kpop_xmas": {
+   "name": "K-Pop Christmas",
+   "label": "CHRISTMAS EDITION",
+   "emoji": "🎄",
+   "hashtags": [
+    "#kpop",
+    "#christmas"
+   ],
+   "palette": [
+    [
+     16,
+     24,
+     72
+    ],
+    [
+     196,
+     28,
+     84
+    ],
+    [
+     255,
+     255,
+     255
+    ]
+   ],
+   "deco": "snow",
+   "music": "sleigh",
+   "intro": [
+    "K-pop Christmas edition! How many can you get right?",
+    "Christmas edition, K-pop style! Let's go!"
+   ],
+   "outro": [
+    "How many did you get? Merry Christmas, comment your score!"
+   ],
+   "format_lines": {
+    "emoji": {
+     "intro": [
+      "K-pop Christmas edition! Guess the song from the emojis!",
+      "Christmas edition! Name the K-pop song from the emojis!"
+     ],
+     "outro": [
+      "How many K-pop Christmas songs did you get? Comment your score!",
+      "Merry Christmas! Drop your score below!"
+     ]
+    },
+    "trivia": {
+     "intro": [
+      "K-pop Christmas edition! How many can you get right?",
+      "Christmas K-pop trivia! Real fans get these!"
+     ],
+     "outro": [
+      "How many did you get? Merry Christmas, comment your score!"
+     ]
+    },
+    "wyr": {
+     "intro": [
+      "K-pop Christmas edition! Which would you pick?",
+      "Christmas edition, K-pop style! Pick one!"
+     ],
+     "outro": [
+      "Which would you pick? Comment below, and merry Christmas!"
+     ]
+    }
+   },
+   "age_rule": "any",
+   "window": [
+    "12-01",
+    "12-31"
+   ],
+   "formats": [
+    "emoji",
+    "wyr",
+    "trivia"
+   ],
+   "topics": {
+    "emoji": "kpop song",
+    "wyr": "kpop",
+    "trivia": "kpop"
+   },
+   "song_season": "christmas",
+   "title_word": "Christmas",
+   "topic": "K-pop Christmas and winter songs and K-pop idols at Christmas: Christmas / winter releases (e.g. EXO 'Miracles in December', V 'Christmas Tree', IU 'Merry Christmas Ahead' and 'Winter Sleep', TWICE 'Merry & Happy', aespa 'Dreams Come True', NCT DREAM 'Candy'), winter albums, holiday specials and year-end music shows"
   },
   "maid": {
    "name": "Maid Cafe",

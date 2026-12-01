@@ -180,7 +180,8 @@ function mediaPool(fmt, items) {
   // voice-lines.json: only characters with a verified clip (difficulty by popularity rank); no fan-service shows
   if (fmt === 'voice') return items.filter(c => !c.nsfw && !SCENE_SKIP.some(s => sameSeries(c.anime, s)));
   // anime songs from nsfw-flagged or fan-service shows stay out
-  if (fmt === 'song') return items.filter(s => s.type !== 'anime' || !s.anime || animeSafe(s.anime));
+  // K-pop Christmas songs (songs.json season_only, added for the kpop_xmas edition 2026-12-01) only in December
+  if (fmt === 'song') return items.filter(s => (s.type !== 'anime' || !s.anime || animeSafe(s.anime)) && (!s.season_only || new Date().getMonth() === 11));
   return items;
 }
 
@@ -273,6 +274,29 @@ function themePool(tid, fmt) {
   return mediaPool(fmt, withFile);
 }
 
+/** The pop topic a theme's format is built with: themes.json `topics` (2026-12-01 kpop_xmas: emoji 'kpop song', wyr / trivia
+ * 'kpop'), else 'anime' (every anime edition). */
+function themeTopic(th, fmt) {
+  return (((th && th.topics) || {})[fmt]) || 'anime';
+}
+
+/** songs.json entries of a theme's song_season (kpop_xmas: the K-pop Christmas songs; their reveal songs are prefetched). */
+function seasonSongs(th) {
+  if (!th || !th.song_season) return [];
+  try {
+    return (JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'quiz', 'assets', 'songs.json'), 'utf8')).songs || [])
+      .filter(x => x.season === th.song_season);
+  } catch { return []; }
+}
+const foldName = x => String(x || '').toLowerCase().replace(/[^a-z0-9ㄱ-힣]+/g, ' ').trim();
+/** An emoji item of a song_season edition answers with one of the season's songs (else its reveal has nothing to play). */
+function seasonSongOk(th, it) {
+  const songs = seasonSongs(th);
+  if (!songs.length) return true;
+  const t = foldName(it.song || String(it.answer || '').split(' (')[0]);
+  return songs.some(x => foldName(x.title) === t);
+}
+
 const mmdd = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const inWindow = (th, now) => !!th.window && th.window[0] <= mmdd(now) && mmdd(now) <= th.window[1];
 
@@ -319,7 +343,24 @@ function seasonalFormats(due) {
   return new Set(due.flatMap(t => (spec.themes[t].formats || []).filter(f => themeFits(t, spec.themes[t], f))));
 }
 
-function pickEdition(fmt, recent, now = new Date()) {
+/** (edition, format, topic) a due seasonal theme can make right now: the anime winter edition's formats with topic anime, the
+ * K-pop Christmas one's with its K-pop topics (2026-12-01; the balancer's candidates are matched against these). */
+function seasonalOptions(due) {
+  const { spec } = enabledThemes();
+  return due.flatMap(t => (spec.themes[t].formats || []).filter(f => themeFits(t, spec.themes[t], f))
+    .map(f => ({ edition: t, format: f, topic: themeTopic(spec.themes[t], f) })));
+}
+
+/** Of several due themes, the one with the fewest videos among the recent editions first (anime / K-pop Christmas take turns:
+ * owner 2026-12-01 "roughly half each"); ties random. */
+function leastRecent(ids, recent, rng = Math.random) {
+  const eds = Array.isArray(recent) ? recent : [recent];
+  const n = t => eds.filter(e => e === t).length;
+  const last = t => eds.lastIndexOf(t);
+  return [...ids].map(t => [t, rng()]).sort((a, b) => n(a[0]) - n(b[0]) || last(a[0]) - last(b[0]) || a[1] - b[1]).map(x => x[0]);
+}
+
+function pickEdition(fmt, recent, now = new Date(), topic = null) {
   if (!NEW_FORMATS_ON) return null;
   const lastEdition = Array.isArray(recent) ? (recent[recent.length - 1] || null) : recent;
   {
@@ -327,7 +368,9 @@ function pickEdition(fmt, recent, now = new Date()) {
     const inSeason = ids.filter(t => inWindow(spec.themes[t], now));
     if (inSeason.length) {
       const due = seasonalDue(recent, now).filter(t => themeFits(t, spec.themes[t], fmt));
-      if (due.length) return due[Math.floor(Math.random() * due.length)];
+      // the theme whose topic is the balancer's topic (K-pop wyr -> kpop_xmas, anime wyr -> winter), else any due one
+      const same = topic ? due.filter(t => fmt === 'duel' || themeTopic(spec.themes[t], fmt) === topic) : [];
+      if (due.length) return leastRecent(same.length ? same : due, recent)[0];
       // the off video of the alternation: no second seasonal one in a row, but a year-round theme (beach, maid cafe, festival ...)
       // may still run (owner 2026-11-13: "yes it is winter but we should still put up some themes like cafe and beach")
       if (inSeason.includes(lastEdition)) {
@@ -393,8 +436,10 @@ function freshCount(fmt, edition = null) {
     // emoji / trivia / wyr: only the edition's items already in the bank count. 2026-10-19 this returned Infinity
     // ("generated on demand"); the LLM was down, no festival emoji existed, and a 0-round video was published.
     // The pipeline calls topUpEdition() first, so a working generator still gets its chance.
-    if (fmt === 'trivia') return triviaFresh(bank, 'anime', edition);
-    if (LLM_FORMATS.includes(fmt)) return (bank[fmt] || []).filter(i => i.edition === edition && i.topic === 'anime' && isFresh(bank, fmt, i)).length;
+    const th = loadThemes().themes[edition] || {};
+    if (fmt === 'trivia') return triviaFresh(bank, themeTopic(th, 'trivia'), edition);
+    if (LLM_FORMATS.includes(fmt)) return (bank[fmt] || []).filter(i => i.edition === edition && i.topic === themeTopic(th, fmt)
+      && (fmt !== 'emoji' || seasonSongOk(th, i)) && isFresh(bank, fmt, i)).length;
     if (!ART_FORMATS.includes(fmt)) return 0;                             // no themed material for this format
     return themePool(edition, fmt).filter(i => isFresh(bank, fmt, i)).length;
   }
@@ -410,7 +455,7 @@ async function topUpEdition(fmt, edition, need) {
   if (freshCount(fmt, edition) >= need) return freshCount(fmt, edition);
   const th = loadThemes().themes[edition];
   if (!th) return 0;
-  try { await generate(loadBank(), fmt, 'anime', 12, { ...th, id: edition }); } catch (e) { logger.warn(`Edition generation failed: ${(e.message || '').slice(0, 100)}`); }
+  try { await generate(loadBank(), fmt, themeTopic(th, fmt), 12, { ...th, id: edition }); } catch (e) { logger.warn(`Edition generation failed: ${(e.message || '').slice(0, 100)}`); }
   return freshCount(fmt, edition);
 }
 
@@ -527,8 +572,12 @@ function genPrompt(fmt, topic, n, avoid, edition = null) {
         + 'the official music video, e.g. "BLACKPINK How You Like That M/V"). '
       : 'For an anime FILM only (no TV series), "song" (its best-known theme song title) and "artist" (the singer); '
         + 'for a TV series leave "song" and "artist" empty (the reveal plays its first opening). No fan-service shows. ';
+    // a song_season edition (kpop_xmas): answers only from its songs.json list, whose reveal songs are prefetched
+    const list = seasonSongs(edition);
+    const only = list.length ? `Use ONLY these songs as answers (one puzzle per song, "answer" = "Title (Artist)" exactly as written here): ${
+      list.map(x => `${x.title} (${x.artist})`).join('; ')}. ` : '';
     return [`You write "guess it from the emojis" puzzles for a YouTube Shorts quiz channel about Asian pop culture. ${SAFETY}`,
-      `Write ${n} puzzles about ${TOPIC_DESC[topic]}. Each: "answer" (official English name), "emojis" (exactly 4 emojis `
+      `Write ${list.length ? Math.min(n, list.length) : n} puzzles about ${TOPIC_DESC[topic]}. ${only}Each: "answer" (official English name), "emojis" (exactly 4 emojis `
       + 'that hint at famous visual details; never letters, digits or flags that spell the answer), "difficulty" 1-3 '
       + '(1 = everyone knows it), "fact" (true fun fact, max 50 characters), ' + songSpec + 'Mix difficulties. ' + avoidLine
       + '\nReturn JSON: {"items": [{"answer": "", "emojis": ["", "", "", ""], "difficulty": 1, "fact": "", "song": "", "artist": "", "query": ""}]}'];
@@ -642,7 +691,7 @@ async function propose(bank, fmt, topic, n = 12, edition = null, extraAvoid = []
   const r = await llmJSON(sys, msg);
   const raw = (r && Array.isArray(r.items) ? r.items : []).map(it => ({ ...it, topic, ...(edition ? { edition: edition.id } : {}) }));
   const seen = new Set([...bank[fmt].map(i => key(fmt, i)), ...extraAvoid.map(x => String(x).toLowerCase())]);
-  const candidates = raw.filter(it => validItem(fmt, it) && !seen.has(key(fmt, it)));
+  const candidates = raw.filter(it => validItem(fmt, it) && !seen.has(key(fmt, it)) && (fmt !== 'emoji' || seasonSongOk(edition, it)));
   const kept = candidates.length ? await verify(fmt, candidates) : [];
   logger.info(`Proposed ${fmt}/${topic}${edition ? `/${edition.id}` : ''}: ${raw.length} written, ${candidates.length} valid, ${kept.length} passed the fact-check`);
   return kept;
@@ -700,7 +749,7 @@ async function buildPopPlan(fmt, { topic = null, rounds = null, edition = null }
     return { plan: { format: fmt, topic: 'anime', want: spare ? n : undefined, rounds: chosen.map(i => ({ ...i, answer: i.name })), edition: th },
       keys: chosen.map(i => key(fmt, i)) };
   }
-  if (th && LLM_FORMATS.includes(fmt)) topic = 'anime';   // themed questions are about anime; items carry the edition
+  if (th && LLM_FORMATS.includes(fmt)) topic = themeTopic(th, fmt);   // the theme's topic (anime, or K-pop for kpop_xmas); items carry the edition
   if (fmt === 'duel') {
     let picked = duelRounds(bank.duel, n, freshKey);
     if (picked.length < Math.min(3, n)) picked = duelRounds(bank.duel, n, () => true);  // every pair used lately: allow repeats
@@ -708,7 +757,7 @@ async function buildPopPlan(fmt, { topic = null, rounds = null, edition = null }
   }
   // songs: a K-pop or anime quiz draws from its type, the mixed one from all (K-pop, anime, J-pop, C-pop)
   const inTopic = i => (fmt === 'song' ? (SONG_TOPICS[topic] || SONG_TOPICS.mixed).includes(i.type)
-    : i.topic === topic && (!th || i.edition === th.id) && (fmt !== 'trivia' || hasRevealImage(i)));
+    : i.topic === topic && (!th || i.edition === th.id) && (fmt !== 'trivia' || hasRevealImage(i)) && (!th || fmt !== 'emoji' || seasonSongOk(th, i)));
   const fresh = () => bank[fmt].filter(i => inTopic(i) && isFresh(bank, fmt, i));
   // would you rather: the generator keeps up with picks + photos; older items without a pick don't count
   const usable = fmt === 'wyr' ? () => fresh().filter(i => i.pick) : fresh;
@@ -765,4 +814,4 @@ function markUsed(keys) {
 /** The nightly mining runs many LLM jobs: one failed call must not switch the LLM off for the rest of the run. */
 function resetLLM() { llmDown = false; }
 
-module.exports = { seasonalDue, seasonalFormats, resetLLM, REUSE_GAP, isFresh, imageId, baseKey, propose, validItem, hasRevealImage, triviaFresh, topicFresh, TOPIC_WEIGHTS, llmJSON, NEW_FORMATS, NEW_FORMATS_ON, freshCount, topUpEdition, MIN_REUSE_DAYS, pickEdition, loadThemes, themePool, buildPopPlan, markUsed, loadBank, TOPICS, generate, key, franchise, duelRounds };
+module.exports = { themeTopic, seasonalOptions, leastRecent, seasonSongs, seasonSongOk, seasonalDue, seasonalFormats, resetLLM, REUSE_GAP, isFresh, imageId, baseKey, propose, validItem, hasRevealImage, triviaFresh, topicFresh, TOPIC_WEIGHTS, llmJSON, NEW_FORMATS, NEW_FORMATS_ON, freshCount, topUpEdition, MIN_REUSE_DAYS, pickEdition, loadThemes, themePool, buildPopPlan, markUsed, loadBank, TOPICS, generate, key, franchise, duelRounds };

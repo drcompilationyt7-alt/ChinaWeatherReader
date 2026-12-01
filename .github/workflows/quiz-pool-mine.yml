@@ -25,6 +25,9 @@ on:
       shards:
         type: string
         default: 'both'
+      cats:
+        type: string
+        default: ''
   workflow_dispatch:
     inputs:
       called:
@@ -39,6 +42,10 @@ on:
         description: 'Shards: light, art or both (one after the other)'
         required: false
         default: 'both'
+      cats:
+        description: 'Only these categories (optional comma list, e.g. emoji,trivia for a quick seasonal batch; empty = the whole shard)'
+        required: false
+        default: ''
 
 concurrency:
   group: ${{ inputs.called == 'true' && format('pool-mine-called-{0}', github.run_id) || 'pool-mine' }}
@@ -168,7 +175,7 @@ jobs:
         run: |
           python core/quiz/quiz_pool_grow.py selftest
           python core/quiz/quiz_pool_grow.py mine --shard ${{ matrix.shard }} --work work --state /tmp/st/quiz-grow-state.json \
-            --budget-min "${{ inputs.budget_min || '115' }}" | tail -c 3000
+            --budget-min "${{ inputs.budget_min || '115' }}" ${{ inputs.cats && format('--cats {0}', inputs.cats) || '' }} | tail -c 3000
           du -sh work/out || true
       - name: Upload the shard
         if: always()

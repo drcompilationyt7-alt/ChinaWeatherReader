@@ -28,7 +28,7 @@ const { execFile } = require('child_process');
 const { Logger } = require('../core/logger');
 const learn = require('../core/learning-models');
 const { loadStats } = require('../core/performance-tracker');
-const { seasonalDue, seasonalFormats, buildPopPlan, markUsed, key: popKey, pickEdition, freshCount, topUpEdition, llmJSON, topicFresh, loadBank } = require('./pop-quiz-content');
+const { seasonalDue, seasonalOptions, leastRecent, buildPopPlan, markUsed, key: popKey, pickEdition, freshCount, topUpEdition, llmJSON, topicFresh, loadBank } = require('./pop-quiz-content');
 const balancer = require('./quiz-balancer');
 const guard = require('./quiz-guard');
 const { aiNarratorLines, recordAiLines } = require('./pop-narrator-ai');
@@ -324,20 +324,29 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
   if (!b.candidates.length) return null;
   // a seasonal edition is due (every other video in its month, anime themes only: owner 2026-10-31): only formats the
   // theme has material for; the balancer is re-drawn (up to 12 times) until its family / topic can carry the edition
-  const due = seasonalDue(uploads.slice(-6).map(u => u.edition || null), new Date(now));
+  const recentEds = uploads.slice(-6).map(u => u.edition || null);
+  const due = seasonalDue(recentEds, new Date(now));
   if (due.length) {
-    const fits = seasonalFormats(due);
+    // 2026-12-01 (owner: a K-pop Christmas edition next to the anime one): every due theme brings its own (format, topic)
+    // options (winter: anime formats, kpop_xmas: K-pop emoji / wyr / trivia); the theme with fewer recent videos goes first, so
+    // the two take turns (~half each), and the balancer is re-drawn (up to 12 times) until its candidates fit that theme
+    const opts = seasonalOptions(due).filter(o => FORMATS.includes(o.format));
+    const order = leastRecent([...new Set(opts.map(o => o.edition))], recentEds, rng);
+    const fitOf = (c, ed) => opts.find(o => o.edition === ed && o.format === c.format && (!c.topic || c.topic === o.topic || c.format === 'duel'));
     let found = false;
-    for (let i = 0; i < 12 && !found; i++) {
-      const seasonal = b.candidates.filter(c => fits.has(c.format) && (!c.topic || c.topic === 'anime' || c.format === 'duel'));
-      if (seasonal.length) { b.candidates = seasonal; b.why = `${b.why}; seasonal ${due.join('/')} due`; found = true; break; }
-      const nb = planB();
-      if (nb.candidates.length) b = nb;
+    for (const ed of order) {
+      for (let i = 0; i < 12 && !found; i++) {
+        const seasonal = b.candidates.filter(c => fitOf(c, ed)).map(c => ({ ...c, topic: fitOf(c, ed).topic, edition: ed }));
+        if (seasonal.length) { b.candidates = seasonal; b.why = `${b.why}; seasonal ${ed} due`; found = true; break; }
+        const nb = planB();
+        if (nb.candidates.length) b = nb;
+      }
+      if (found) break;
     }
     // 2026-12-01: the first Christmas day went out as a K-pop idol quiz (12 re-draws all landed on k-pop / geo): the
-    // seasonal edition wins over the balancer, anime candidates built from the theme's own formats
-    const forced = [...fits].filter(f => FORMATS.includes(f)).map(f => ({ format: f, topic: 'anime' }));
-    if (!found && forced.length) { b.candidates = forced; b.why = `${b.why}; seasonal ${due.join('/')} due (forced)`; }
+    // seasonal edition wins over the balancer, candidates built from the first theme's own formats and topic
+    const forced = order.length ? opts.filter(o => o.edition === order[0]) : [];
+    if (!found && forced.length) { b.candidates = forced.map(o => ({ ...o })); b.why = `${b.why}; seasonal ${order[0]} due (forced)`; }
   }
   const scored = percentileRewards(scoredQuizUploads(stats, history));
   const meanReward = f => { const r = scored.filter(u => u.format === f); return r.length ? r.reduce((a, u) => a + u.reward, 0) / r.length : 0.5; };
@@ -361,7 +370,7 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
     pick = best.c;
     mode = 'thompson';
   }
-  return { format: pick.format, topic: pick.topic, bucket: b.bucket, family: b.family, why: `${b.why}; ${mode}` };
+  return { format: pick.format, topic: pick.topic, edition: pick.edition || null, bucket: b.bucket, family: b.family, why: `${b.why}; ${mode}` };
 }
 
 function pickTheme(format, forced) {
@@ -422,7 +431,10 @@ function hasHardRound(plan) {
 const DROPPED_TITLE = /only.*get|\d+\/\d+/i;
 function titleOptions(plan) {
   const noHard = !hasHardRound(plan);
-  const all = TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && /-ramp$/.test(t.id)));
+  const edId = plan.edition && (plan.edition.id || plan.edition);
+  let all = TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && /-ramp$/.test(t.id)) && (!t.edition || t.edition === edId));
+  // an edition with its own written titles (kpop_xmas, owner 2026-12-01) uses only those
+  if (all.some(t => t.edition)) all = all.filter(t => t.edition);
   if (process.env.QUIZ_TITLE_FANS === '1') return all;
   const kept = all.filter(t => t.style !== 'fans' && !(typeof t.text === 'function' && DROPPED_TITLE.test(t.text(plan))));
   return kept.length ? kept : all;
@@ -439,7 +451,9 @@ function fitQuizTitle(title, plan) {
   const bases = [title, ...titleOptions(plan).filter(t => !t.llm && typeof t.text === 'function').map(t => t.text(plan))];
   const ed = plan.edition;
   const cands = [];
-  if (ed && !String(title).toUpperCase().includes(String(ed.label || '').toUpperCase())) {
+  // a title that already names the edition (title_word: "Guess the K-Pop Christmas Song From Emojis") gets no suffix
+  const named = ed && ed.title_word && new RegExp(`\\b${ed.title_word}\\b`, 'i').test(String(title));
+  if (ed && !named && !String(title).toUpperCase().includes(String(ed.label || '').toUpperCase())) {
     const name = titleStyle.titleCase(ed.label || `${ed.name} edition`);
     const e = ed.emoji || '';
     const cores = bases.map(b => titleStyle.coreOf(b)).filter(c => c && c !== c.toLowerCase());   // not the lowercase casual ones
@@ -634,13 +648,13 @@ async function runWorldQuizPipeline(opts = {}) {
   const lastFormat = (history.uploads[history.uploads.length - 1] || {}).format;
   let hit = !forcedFormat && Math.random() < 0.2 ? findHit(stats, history) : null;
   if (hit && (hit.format === lastFormat || blockedFormats(history).has(hit.format)) && FORMATS.length > 1) hit = null;  // follow-ups obey the no-repeat / geography caps
-  let format, why, theme, length, balancedTopic = null;
+  let format, why, theme, length, balancedTopic = null, balancedEdition = null;
   if (hit && FORMATS.includes(hit.format)) {
     ({ format, theme } = hit);
     length = hit.length || 'standard';
     why = `follow-up to hit "${hit.title}" (${hit.stat.views} views)`;
   } else {
-    ({ format, why, topic: balancedTopic = null } = pickFormat(stats, history, forcedFormat));
+    ({ format, why, topic: balancedTopic = null, edition: balancedEdition = null } = pickFormat(stats, history, forcedFormat));
     theme = pickTheme(format, opts.theme || process.env.QUIZ_THEME);
     length = opts.length || process.env.QUIZ_LENGTH || pickLength(stats, history);
   }
@@ -661,7 +675,8 @@ async function runWorldQuizPipeline(opts = {}) {
   if (isPop(format)) {
     // themed edition (POP_NEW_FORMATS=1 + POP_THEMES): seasonal first, else ~1 in 4, never the same theme twice in a row
     const recentEds = history.uploads.filter(u => !u.excluded).slice(-6).map(u => u.edition || null);
-    let edition = hit ? null : (opts.edition || process.env.POP_EDITION || pickEdition(format, recentEds));
+    // the balancer names the seasonal edition it built the (format, topic) for (anime winter or K-pop Christmas)
+    let edition = hit ? null : (opts.edition || process.env.POP_EDITION || balancedEdition || pickEdition(format, recentEds, new Date(), balancedTopic));
     // a pool that ran out of fresh items: switch theme / format first, reuse (LRU) only when nothing else has fresh items
     const need = guard.requiredRounds(format, length, LENGTHS);
     // themed emoji / trivia / wyr: the edition's items are written on demand; only keep the edition if they exist

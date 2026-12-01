@@ -775,9 +775,12 @@ def mine_vtubers(st, quota, seen, out_dir, deadline):
 def llm_spec(cats, st, seen):
     """The LLM jobs for tonight (pipeline/quiz-pool-llm.js)."""
     jobs, songs = [], None
+    themes = rj(os.path.join(HERE, 'themes.json'), {}).get('themes') or {}
+    # 2026-12-01 (kpop_xmas): an edition's items are built with its own topic (themes.json `topics`, default anime)
+    ed_topic = lambda ed, fmt: ((themes.get(ed) or {}).get('topics') or {}).get(fmt) or 'anime'  # noqa: E731
     if 'emoji' in cats:
         jobs += [{'fmt': 'emoji', 'topic': 'anime', 'n': 6}, {'fmt': 'emoji', 'topic': 'kpop song', 'n': 6}]
-        eds = season_editions()[:2]
+        eds = [t for t in season_editions() if 'emoji' in ((themes.get(t) or {}).get('formats') or [])][:3]
         # 2026-11-13: the year-round themes (maid, festival, beach, glasses, villains ...) had no emoji items, so their
         # editions never ran; one of them per night, in rotation (day of the year)
         year_round = [t for t, th in (rj(os.path.join(HERE, 'themes.json'), {}).get('themes') or {}).items()
@@ -785,9 +788,13 @@ def llm_spec(cats, st, seen):
         if year_round:
             eds.append(year_round[datetime.date.fromisoformat(today()).timetuple().tm_yday % len(year_round)])
         for ed in eds:
-            jobs.append({'fmt': 'emoji', 'topic': 'anime', 'n': 6, 'edition': ed})
+            jobs.append({'fmt': 'emoji', 'topic': ed_topic(ed, 'emoji'), 'n': 6, 'edition': ed})
     if 'trivia' in cats:
         jobs += [{'fmt': 'trivia', 'topic': t, 'n': n + 2} for t, n in TRIVIA_TOPICS.items()]
+        # themed trivia is pre-generated only (never written at render time), and no job wrote any: the seasonal editions with
+        # a trivia format get theirs here (2026-12-01: K-pop Christmas trivia; anime winter trivia too)
+        for ed in [t for t in season_editions() if 'trivia' in ((themes.get(t) or {}).get('formats') or [])][:3]:
+            jobs.append({'fmt': 'trivia', 'topic': ed_topic(ed, 'trivia'), 'n': 6, 'edition': ed})
     for c in ('wyr_food', 'wyr_travel'):
         if c in cats:
             jobs.append({'fmt': 'wyr', 'topic': WYR_TOPIC[c], 'n': QUOTA[c] + 3})
@@ -830,7 +837,13 @@ def mine_llm(cats, st, seen, out_dir, deadline, dry=False):
         return img, info
 
     if 'emoji' in cats:
-        for it in got.get('emoji', [])[:QUOTA['emoji']]:
+        # edition items come after the plain jobs and were cut by the plain quota (2026-12-01): they get their own (6 each)
+        plain = [it for it in got.get('emoji', []) if not it.get('edition')][:QUOTA['emoji']]
+        eds = {}
+        for it in got.get('emoji', []):
+            if it.get('edition'):
+                eds.setdefault(it['edition'], []).append(it)
+        for it in plain + [x for v in eds.values() for x in v[:6]]:
             if cand_key('emoji', it) not in seen:
                 out['emoji'].append(it)
                 seen.add(cand_key('emoji', it))
@@ -840,9 +853,13 @@ def mine_llm(cats, st, seen, out_dir, deadline, dry=False):
                 out['kpop_song'].append(it)
                 seen.add(cand_key('kpop_song', it))
     if 'trivia' in cats:
+        n_ed = {}
         for it in got.get('trivia', []):
-            if len(out['trivia']) >= QUOTA['trivia'] or time.time() > deadline:
+            if time.time() > deadline:
                 break
+            ed = it.get('edition')
+            if (ed and n_ed.get(ed, 0) >= 6) or (not ed and len([x for x in out['trivia'] if not x.get('edition')]) >= QUOTA['trivia']):
+                continue
             if cand_key('trivia', it) in seen:
                 continue
             img, info = pic(it.get('image'), it['question'])
@@ -852,6 +869,8 @@ def mine_llm(cats, st, seen, out_dir, deadline, dry=False):
             it['imageCredit'] = info.get('credit')
             it['imagePage'] = info.get('page')
             it['_thumb'] = thumb(img, os.path.join(out_dir, 'thumbs', 'trivia', f"{len(out['trivia'])}.jpg"))
+            if ed:
+                n_ed[ed] = n_ed.get(ed, 0) + 1
             out['trivia'].append(it)
             seen.add(cand_key('trivia', it))
     for c in ('wyr_food', 'wyr_travel'):

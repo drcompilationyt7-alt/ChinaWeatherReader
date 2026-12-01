@@ -23,7 +23,9 @@ const SLASH = /\b(\d+)\s*\/\s*(\d+)\b/g;
 const CAPITAL_OK = new RegExp(RULES.capital_ok);
 const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const editionId = plan => (plan.edition && (plan.edition.id || plan.edition)) || null;
+// kpop_xmas speaks the winter edition's words (Christmas): line-rules.json edition_alias
+const ALIAS = RULES.edition_alias || {};
+const editionId = plan => { const e = (plan.edition && (plan.edition.id || plan.edition)) || null; return (e && !String(e).startsWith('_') && ALIAS[e]) || e; };
 
 /** Word categories a line of this quiz may use. */
 function allowed(plan) {

@@ -495,7 +495,11 @@ class PopRenderer(QuizRenderer):
                  else self.rng.choice(V2_OUTRO_POOL if self.v2 else OUTRO_POOL))
         ans = [line_check.tidy(a) for a in ans]   # 'Toradora!. Did you get it?'
         if self.edition:   # themed intro / outro lines (the theme's own lines are about characters: art formats only)
-            if self.fmt in EDITION_LINE_FORMATS:
+            own = (self.edition.get('format_lines') or {}).get(self.fmt) or {}
+            if own.get('intro') and own.get('outro'):   # an edition's own lines for this format (kpop_xmas, 2026-12-01)
+                intro = self.rng.choice(own['intro'])
+                outro = self.rng.choice(own['outro'])
+            elif self.fmt in EDITION_LINE_FORMATS:
                 intro = self.rng.choice(self.edition['intro'])
                 outro = self.rng.choice(self.edition['outro'])
             else:

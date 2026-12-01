@@ -1,5 +1,5 @@
 {
- "_about": "Songs for the guess-the-song quiz (and the emoji reveals): K-pop hits, anime openings/themes, J-pop and C-pop viral songs. Metadata only. difficulty 1-3 by popularity. query: the YouTube search; match: every group (a list of alternatives) must be named by the upload title or channel, so a search that drifts to another song, a cover or a remix is never used (core/quiz/media.py song_matches). say / sayArtist: how the narrator pronounces it. clip: false = the upload has words on screen, the reveal shows its thumbnail.",
+ "_about": "Songs for the guess-the-song quiz (and the emoji reveals): K-pop hits, anime openings/themes, J-pop and C-pop viral songs. Metadata only. difficulty 1-3 by popularity. query: the YouTube search; match: every group (a list of alternatives) must be named by the upload title or channel, so a search that drifts to another song, a cover or a remix is never used (core/quiz/media.py song_matches). say / sayArtist: how the narrator pronounces it. clip: false = the upload has words on screen, the reveal shows its thumbnail. season: 'christmas' = a K-pop Christmas / winter song (the kpop_xmas edition's emoji answers come only from these, so their reveal songs are prefetched); season_only: outside December the guess-the-song quiz skips it (Spring Day and Ditto stay year-round).",
  "songs": [
   {
    "title": "Gangnam Style",
@@ -415,7 +415,8 @@
      "bts",
      "방탄소년단"
     ]
-   ]
+   ],
+   "season": "christmas"
   },
   {
    "title": "Lovesick Girls",
@@ -447,7 +448,8 @@
      "newjeans",
      "뉴진스"
     ]
-   ]
+   ],
+   "season": "christmas"
   },
   {
    "title": "Whiplash",
@@ -1866,6 +1868,244 @@
     ]
    ],
    "reviewed": "2026-10-24"
+  },
+  {
+   "title": "Miracles in December",
+   "artist": "EXO",
+   "type": "kpop",
+   "difficulty": 1,
+   "year": 2013,
+   "season": "christmas",
+   "query": "EXO Miracles in December MV Korean Ver.",
+   "match": [
+    [
+     "miracles in december",
+     "12월의 기적"
+    ],
+    [
+     "exo",
+     "엑소"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Christmas Tree",
+   "artist": "V",
+   "type": "kpop",
+   "difficulty": 1,
+   "year": 2021,
+   "season": "christmas",
+   "query": "V Christmas Tree Our Beloved Summer OST",
+   "match": [
+    [
+     "christmas tree"
+    ],
+    [
+     "v",
+     "뷔",
+     "bts",
+     "방탄소년단"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Merry Christmas Ahead",
+   "artist": "IU",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2011,
+   "season": "christmas",
+   "query": "IU Merry Christmas Ahead feat. Thunder MV",
+   "match": [
+    [
+     "merry christmas ahead",
+     "merry christmas in advance",
+     "미리 메리 크리스마스"
+    ],
+    [
+     "iu",
+     "아이유"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Winter Sleep",
+   "artist": "IU",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2020,
+   "season": "christmas",
+   "query": "IU Winter Sleep",
+   "match": [
+    [
+     "winter sleep",
+     "겨울잠"
+    ],
+    [
+     "iu",
+     "아이유"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Merry & Happy",
+   "artist": "TWICE",
+   "type": "kpop",
+   "difficulty": 1,
+   "year": 2017,
+   "season": "christmas",
+   "query": "TWICE Merry & Happy M/V",
+   "match": [
+    [
+     "merry & happy",
+     "merry and happy",
+     "merry happy"
+    ],
+    [
+     "twice",
+     "트와이스"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Dreams Come True",
+   "artist": "aespa",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2021,
+   "season": "christmas",
+   "query": "aespa Dreams Come True MV",
+   "match": [
+    [
+     "dreams come true"
+    ],
+    [
+     "aespa",
+     "에스파"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Candy",
+   "artist": "NCT DREAM",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2022,
+   "season": "christmas",
+   "query": "NCT DREAM Candy MV",
+   "match": [
+    [
+     "candy"
+    ],
+    [
+     "nct dream",
+     "엔시티 드림"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Candle Light",
+   "artist": "NCT DREAM",
+   "type": "kpop",
+   "difficulty": 3,
+   "year": 2019,
+   "season": "christmas",
+   "query": "NCT DREAM Candle Light MV",
+   "match": [
+    [
+     "candle light"
+    ],
+    [
+     "nct dream",
+     "엔시티 드림"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Christmas EveL",
+   "artist": "Stray Kids",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2021,
+   "season": "christmas",
+   "query": "Stray Kids Christmas EveL M/V",
+   "match": [
+    [
+     "christmas evel"
+    ],
+    [
+     "stray kids",
+     "스트레이 키즈"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "This Christmas",
+   "artist": "TAEYEON",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2017,
+   "season": "christmas",
+   "query": "TAEYEON This Christmas MV",
+   "match": [
+    [
+     "this christmas"
+    ],
+    [
+     "taeyeon",
+     "태연"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Sing For You",
+   "artist": "EXO",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2015,
+   "season": "christmas",
+   "query": "EXO Sing For You MV Korean Ver.",
+   "match": [
+    [
+     "sing for you"
+    ],
+    [
+     "exo",
+     "엑소"
+    ]
+   ],
+   "season_only": true
+  },
+  {
+   "title": "Dear Santa",
+   "artist": "Girls' Generation-TTS",
+   "type": "kpop",
+   "difficulty": 3,
+   "year": 2015,
+   "season": "christmas",
+   "query": "Girls' Generation TTS Dear Santa MV",
+   "match": [
+    [
+     "dear santa"
+    ],
+    [
+     "tts",
+     "태티서",
+     "girls generation",
+     "snsd"
+    ]
+   ],
+   "season_only": true
   }
  ]
 }

@@ -20,6 +20,9 @@ const n = p => p.rounds.length;
 // the song / opening snippet really is this long (render_pop.SONG_GUESS, owner 2026-11-13: 5 s); titles said '3 Seconds' until 12-01
 const SNIP = String(Math.round(Number(process.env.POP_SONG_GUESS_SEC || 5)));
 const is = (...topics) => p => topics.includes(p.topic);
+// owner 2026-12-01: the K-pop Christmas edition (themes.json kpop_xmas) has its own written titles; a template with `edition`
+// is only used for that edition, and an edition with templates uses only those (world-quiz-pipeline.js titleOptions)
+const XMAS = 'kpop_xmas';
 
 const POP_TITLE_TEMPLATES = {
   emoji: [
@@ -30,12 +33,19 @@ const POP_TITLE_TEMPLATES = {
     { id: 'emoji-kpop-guess', style: 'keyword', text: () => 'Guess the K-Pop Song From Emojis 🎶', when: is('kpop song') },
     { id: 'emoji-kpop-fans', style: 'fans', text: p => `K-Pop Emoji Quiz: Only Fans Get ${n(p)}/${n(p)} 💜`, when: is('kpop song') },
     { id: 'emoji-kpop-casual', style: 'casual', text: () => 'guess the kpop song from emojis 🎶', when: is('kpop song') },
+    { id: 'emoji-kxmas-guess', style: 'keyword', edition: XMAS, text: () => 'Guess the K-Pop Christmas Song From Emojis 🎄 #kpop' },
+    { id: 'emoji-kxmas-casual', style: 'casual', edition: XMAS, text: () => 'guess the kpop christmas song from emojis 🎄' },
+    { id: 'emoji-kxmas-name', style: 'speed', edition: XMAS, text: () => 'Name the K-Pop Christmas Song From Emojis 🎄' },
   ],
   trivia: [
     { id: 'trivia-fans', style: 'fans', text: p => `${TOPIC_LABEL[p.topic]} Quiz: Only Real Fans Get ${n(p)}/${n(p)} 🔥`, when: is('kpop', 'anime', 'vtubers') },
     { id: 'trivia-howwell', style: 'challenge', text: p => `How Well Do You Know ${p.topic === 'kpop' ? 'K-Pop' : p.topic === 'anime' ? 'Anime' : p.topic === 'vtubers' ? 'VTubers' : p.topic === 'cdrama' ? 'Chinese Movies' : p.topic === 'food' ? 'Asian Food' : 'Asian Cities'}? 🤔` },
     { id: 'trivia-ramp', style: 'ramp', text: p => `${TOPIC_LABEL[p.topic]} Quiz: Easy to IMPOSSIBLE 🔥` },
     { id: 'trivia-casual', style: 'casual', text: p => `${p.topic === 'kpop' ? 'kpop' : p.topic === 'anime' ? 'anime' : p.topic === 'vtubers' ? 'vtuber' : p.topic === 'food' ? 'asian food' : p.topic === 'cdrama' ? 'c-drama' : 'asian cities'} quiz but it gets hard fast 🔥` },
+    { id: 'trivia-kxmas-kw', style: 'keyword', edition: XMAS, text: () => 'K-Pop Christmas Quiz 🎄 #kpop' },
+    { id: 'trivia-kxmas-howwell', style: 'challenge', edition: XMAS, text: () => 'How Well Do You Know K-Pop Christmas? 🎄' },
+    { id: 'trivia-kxmas-ramp', style: 'ramp', edition: XMAS, text: () => 'K-Pop Christmas Quiz: Easy to IMPOSSIBLE 🎄' },
+    { id: 'trivia-kxmas-casual', style: 'casual', edition: XMAS, text: () => 'kpop christmas quiz but it gets hard fast 🎄' },
     { id: 'trivia-holo', style: 'fans', text: () => 'Hololive Quiz: Only True Fans Get This 🦈', when: p => p.topic === 'vtubers' && p.rounds.some(r => /hololive|gura|pekora|marine/i.test(JSON.stringify(r))) },
   ],
   wyr: [
@@ -45,6 +55,9 @@ const POP_TITLE_TEMPLATES = {
     { id: 'wyr-anime-powers', style: 'keyword', text: () => 'Would You Rather: Anime Powers ⚡', when: is('anime') },
     { id: 'wyr-idol', style: 'keyword', text: () => 'Would You Rather: K-Pop Idol Life 💜', when: is('kpop') },
     { id: 'wyr-food', style: 'keyword', text: () => 'Would You Rather: Asian Food Edition 🍜', when: is('food') },
+    { id: 'wyr-kxmas', style: 'keyword', edition: XMAS, text: () => 'Would You Rather: K-Pop Christmas Edition 🎄 #kpop' },
+    { id: 'wyr-kxmas-casual', style: 'casual', edition: XMAS, text: () => 'would you rather (kpop christmas edition) 🎄' },
+    { id: 'wyr-kxmas-hard', style: 'challenge', edition: XMAS, text: () => 'The Hardest K-Pop Christmas Would You Rather 🎄' },
   ],
   character: [
     { id: 'char-guess', style: 'keyword', text: () => 'Guess the Anime Character 🤔' },

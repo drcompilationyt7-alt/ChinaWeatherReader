@@ -21,9 +21,13 @@ ALL_N = re.compile(r'\ball\s+(\d+|' + '|'.join(NUM) + r')\b', re.I)
 SLASH = re.compile(r'\b(\d+)\s*/\s*(\d+)\b')
 
 
+ALIAS = {k: v for k, v in (RULES.get('edition_alias') or {}).items() if not k.startswith('_')}
+
+
 def edition_id(plan):
     ed = plan.get('edition')
-    return (ed.get('id') if isinstance(ed, dict) else ed) or None
+    ed = (ed.get('id') if isinstance(ed, dict) else ed) or None
+    return ALIAS.get(ed, ed)   # kpop_xmas speaks the winter edition's words (Christmas)
 
 
 def allowed(plan):
