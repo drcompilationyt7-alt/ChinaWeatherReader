@@ -324,16 +324,20 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
   if (!b.candidates.length) return null;
   // a seasonal edition is due (every other video in its month, anime themes only: owner 2026-10-31): only formats the
   // theme has material for; the balancer is re-drawn (up to 12 times) until its family / topic can carry the edition
-  const lastEd = (uploads[uploads.length - 1] || {}).edition || null;
-  const due = seasonalDue(lastEd, new Date(now));
+  const due = seasonalDue(uploads.slice(-6).map(u => u.edition || null), new Date(now));
   if (due.length) {
     const fits = seasonalFormats(due);
-    for (let i = 0; i < 12; i++) {
+    let found = false;
+    for (let i = 0; i < 12 && !found; i++) {
       const seasonal = b.candidates.filter(c => fits.has(c.format) && (!c.topic || c.topic === 'anime' || c.format === 'duel'));
-      if (seasonal.length) { b.candidates = seasonal; b.why = `${b.why}; seasonal ${due.join('/')} due`; break; }
+      if (seasonal.length) { b.candidates = seasonal; b.why = `${b.why}; seasonal ${due.join('/')} due`; found = true; break; }
       const nb = planB();
       if (nb.candidates.length) b = nb;
     }
+    // 2026-12-01: the first Christmas day went out as a K-pop idol quiz (12 re-draws all landed on k-pop / geo): the
+    // seasonal edition wins over the balancer, anime candidates built from the theme's own formats
+    const forced = [...fits].filter(f => FORMATS.includes(f)).map(f => ({ format: f, topic: 'anime' }));
+    if (!found && forced.length) { b.candidates = forced; b.why = `${b.why}; seasonal ${due.join('/')} due (forced)`; }
   }
   const scored = percentileRewards(scoredQuizUploads(stats, history));
   const meanReward = f => { const r = scored.filter(u => u.format === f); return r.length ? r.reduce((a, u) => a + u.reward, 0) / r.length : 0.5; };
@@ -650,8 +654,8 @@ async function runWorldQuizPipeline(opts = {}) {
   const candidates = [];
   if (isPop(format)) {
     // themed edition (POP_NEW_FORMATS=1 + POP_THEMES): seasonal first, else ~1 in 4, never the same theme twice in a row
-    const lastEdition = (history.uploads[history.uploads.length - 1] || {}).edition || null;
-    let edition = hit ? null : (opts.edition || process.env.POP_EDITION || pickEdition(format, lastEdition));
+    const recentEds = history.uploads.filter(u => !u.excluded).slice(-6).map(u => u.edition || null);
+    let edition = hit ? null : (opts.edition || process.env.POP_EDITION || pickEdition(format, recentEds));
     // a pool that ran out of fresh items: switch theme / format first, reuse (LRU) only when nothing else has fresh items
     const need = guard.requiredRounds(format, length, LENGTHS);
     // themed emoji / trivia / wyr: the edition's items are written on demand; only keep the edition if they exist

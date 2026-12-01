@@ -300,12 +300,17 @@ function enabledThemes() {
 /** owner 2026-10-31: a seasonal theme runs its whole month and every other video is its edition (strict alternation, was a
  * 1-in-3 draw: 1 Halloween video in 28). -> the seasonal themes due for THIS video ([] = none in season, or the previous
  * video already was one) */
-function seasonalDue(lastEdition, now = new Date()) {
+// owner 2026-12-01 (Christmas): "more frequent, more than 1 in 2" -> a seasonal theme may run POP_SEASONAL_RUN (default 3)
+// videos in a row, then one other video: 3 in 4. `recent` = the latest editions, newest last (a single string still works).
+function seasonalDue(recent, now = new Date()) {
   if (!NEW_FORMATS_ON) return [];
   const { spec, ids } = enabledThemes();
   const seasonal = ids.filter(t => inWindow(spec.themes[t], now));
-  if (!seasonal.length || (lastEdition && seasonal.includes(lastEdition))) return [];
-  return seasonal;
+  if (!seasonal.length) return [];
+  const eds = Array.isArray(recent) ? recent : [recent];
+  let run = 0;
+  for (let i = eds.length - 1; i >= 0 && eds[i] && seasonal.includes(eds[i]); i--) run++;
+  return run >= Math.max(1, Number(process.env.POP_SEASONAL_RUN || 3)) ? [] : seasonal;
 }
 
 /** Formats a due seasonal theme has material for (the format picker prefers them when a seasonal video is due). */
@@ -314,13 +319,14 @@ function seasonalFormats(due) {
   return new Set(due.flatMap(t => (spec.themes[t].formats || []).filter(f => themeFits(t, spec.themes[t], f))));
 }
 
-function pickEdition(fmt, lastEdition, now = new Date()) {
+function pickEdition(fmt, recent, now = new Date()) {
   if (!NEW_FORMATS_ON) return null;
+  const lastEdition = Array.isArray(recent) ? (recent[recent.length - 1] || null) : recent;
   {
     const { spec, ids } = enabledThemes();
     const inSeason = ids.filter(t => inWindow(spec.themes[t], now));
     if (inSeason.length) {
-      const due = seasonalDue(lastEdition, now).filter(t => themeFits(t, spec.themes[t], fmt));
+      const due = seasonalDue(recent, now).filter(t => themeFits(t, spec.themes[t], fmt));
       if (due.length) return due[Math.floor(Math.random() * due.length)];
       // the off video of the alternation: no second seasonal one in a row, but a year-round theme (beach, maid cafe, festival ...)
       // may still run (owner 2026-11-13: "yes it is winter but we should still put up some themes like cafe and beach")
