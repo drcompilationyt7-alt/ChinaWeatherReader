@@ -3785,6 +3785,31 @@
     "titleStyle": "keyword",
     "descHook": "challenge"
    }
+  },
+  {
+   "videoId": "67gIasGaKFk",
+   "url": "https://www.youtube.com/watch?v=67gIasGaKFk",
+   "postedAt": "2026-12-01T15:37:33.514Z",
+   "publishAt": "2026-12-01T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 53455521,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "idol-guess",
+   "title": "Guess the K-Pop Idol 🤯 #kpop",
+   "answers": [
+    "idol:lisa#gaqj7w",
+    "idol:i.n#wp2voa",
+    "idol:choi young-jae#15zzf2s"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

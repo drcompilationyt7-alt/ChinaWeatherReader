@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=Fb4_pUo3H1Q",
-      "title": "Name the K-Pop Idol Before It Unblurs ⚡ #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-01T09:27:54.176Z",
-      "videoId": "Fb4_pUo3H1Q",
-      "category": "quiz-idol",
-      "titleSource": "idol-blur",
-      "quizFormat": "idol",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=eiUCabdMpqM",
-      "title": "Can You Name These Anime Outfits? 🎧 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-01T09:34:27.638Z",
-      "videoId": "eiUCabdMpqM",
-      "category": "quiz-outfit",
-      "titleSource": "outfit-design",
-      "quizFormat": "outfit",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=FhtfLQot5QQ",
       "title": "guess the city photo quiz asia #asia",
       "country": "Global",
@@ -483,6 +461,17 @@
       "titleSource": "wyr-edition",
       "quizFormat": "wyr",
       "quizTheme": "cities"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=67gIasGaKFk",
+      "title": "Guess the K-Pop Idol 🤯 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-01T15:37:33.757Z",
+      "videoId": "67gIasGaKFk",
+      "category": "quiz-idol",
+      "titleSource": "idol-guess",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }
