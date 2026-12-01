@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=Uz9xG1BHnz4",
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "country": "Global",
-      "postedAt": "2026-11-01T10:58:23.782Z",
-      "videoId": "Uz9xG1BHnz4",
-      "category": "meme-kpop",
-      "titleSource": "gangnam style"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=nKCu_ouNdNM",
       "title": "cupid acapella until the bass drops 🎧",
       "country": "Global",
@@ -269,6 +260,15 @@
       "videoId": "E2sRguiaJao",
       "category": "edit-ranking",
       "titleSource": "best_waifu"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=d_HRMQ5ia34",
+      "title": "highest acapella (the eminence in shadow opening) 🗿",
+      "country": "Global",
+      "postedAt": "2026-12-01T15:58:44.904Z",
+      "videoId": "d_HRMQ5ia34",
+      "category": "meme-anime",
+      "titleSource": "highest"
     }
   ]
 }

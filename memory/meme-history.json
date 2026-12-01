@@ -3714,6 +3714,59 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "d_HRMQ5ia34",
+   "url": "https://www.youtube.com/watch?v=d_HRMQ5ia34",
+   "postedAt": "2026-12-01T15:58:44.901Z",
+   "publishAt": "2026-12-01T12:00:00.000Z",
+   "song": "highest",
+   "theme": "anime",
+   "emoji": "🗿,⚡",
+   "title": "highest acapella (the eminence in shadow opening) 🗿",
+   "clipIds": [
+    "IYC79j7k6J8",
+    "lqUXh7wSn1g",
+    "Ss1go3o_W4s",
+    "-yIBR-VpMHc",
+    "HhVt3tXAUSo",
+    "gnGr21FAwo0",
+    "scf0l9j_PIM",
+    "9iQVgj4z-I4"
+   ],
+   "clipChannels": [
+    "Anicrad",
+    "Auzo",
+    "FirDoney",
+    "Jack The Anime Ripper",
+    "KADOKAWAanime",
+    "Kirisaki Chitoge",
+    "Waruda Twixtors",
+    "salt"
+   ],
+   "clipSource": "The Eminence in Shadow",
+   "settings": {
+    "drop": 10,
+    "edit": 10,
+    "look": "cinematic",
+    "hashtag": false,
+    "hook": "layers"
+   },
+   "onVideoTitle": "highest acapella",
+   "meta": {
+    "contentType": "stem-edit",
+    "emojiSet": "op-fire-moai",
+    "hashtagSet": "op-source-acapella",
+    "titleStyle": "kw-source",
+    "ovStyle": "ov-kw",
+    "descHook": "layers",
+    "titlePattern": "{song} acapella ({source}) {e}",
+    "titleMode": "explore"
+   },
+   "why": "thompson + insights (bonus -0.12)",
+   "whyMode": "insight-driven",
+   "bpm": 119.97,
+   "titlePattern": "{song} acapella ({source}) {e}"
   }
  ]
 }
