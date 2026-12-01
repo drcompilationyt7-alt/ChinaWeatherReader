@@ -518,7 +518,9 @@ async function quizMetadata(plan, tpl, { hitMeta = null, baseTags = [], comment 
     channel: 'quiz', contentType: plan.format,
     facts: { ...facts, templates, templateId: tpl.llm ? null : tpl.id, baseTags, comment,
       recentTemplateIds: loadHistory().uploads.filter(u => u.format === plan.format).slice(-2).map(u => u.titleTemplate) },
-    style: { ...(hitMeta || {}), titleStyle: tpl.style || metadata.quizStyleOf(tpl.id) },
+    style: { ...(hitMeta || {}), titleStyle: tpl.style || metadata.quizStyleOf(tpl.id),
+      // an edition's own written titles keep their emoji (🎄, the 12-01 dry run got 🔥) and their own #tag (no second one)
+      ...(options.some(t => t.edition) ? { emojiSet: 'template', ...(typeof tpl.text === 'function' && /#\w/.test(tpl.text(plan)) ? { hashtagSet: 'format3' } : {}) } : {}) },
     llm: process.env.QUIZ_LLM !== 'off',
   });
   if (tpl.mode && meta.modes) meta.modes.titleStyle = tpl.mode;  // how pickTitleTemplate chose the style (thompson / explore)
