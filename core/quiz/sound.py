@@ -256,6 +256,7 @@ def chatterbox_lines(lines):
             out.append(None)
             continue
         got = None
+        best = None
         for attempt in range(1 + int(os.environ.get('CHATTERBOX_RETRIES', '2'))):
             try:
                 with torch.inference_mode():
@@ -270,9 +271,23 @@ def chatterbox_lines(lines):
                 continue
             why = speech_problem(a, text)
             if not why:
-                got = a
-                break
+                # owner 2026-12-02 (aEFCIVT9rQw: "the voice is laggy and scary, very robotic ... it might be passing"): the intro
+                # "Guess these festive anime silhouettes" was heard as "Guests these festive anime solo wets" (3/5 words = the
+                # old 60 % bar) and posted. A take is now graded (words heard x Whisper's confidence); a clean take is kept at
+                # once, otherwise the best take of all attempts must still reach QUIZ_TTS_GOOD, else Kokoro voices the line.
+                q = _quality(a, text)
+                if q is None or q >= float(os.environ.get('QUIZ_TTS_ACCEPT', '0.85')):
+                    got = a
+                    break
+                if best is None or q > best[0]:
+                    best = (q, a)
+                print(f'chatterbox take {attempt + 1} of {text!r}: quality {q:.2f}, trying again', file=sys.stderr)
+                continue
             print(f'chatterbox take {attempt + 1} of {text!r} rejected: {why}', file=sys.stderr)
+        if got is None and best is not None and best[0] >= float(os.environ.get('QUIZ_TTS_GOOD', '0.7')):
+            got = best[1]
+        elif got is None and best is not None:
+            print(f'chatterbox: best take of {text!r} only {best[0]:.2f}: Kokoro voices it', file=sys.stderr)
         # owner 2026-11-25 ("the 2nd one sometimes doesn't read out correctly, it gets interrupted"): Chatterbox garbles / cuts
         # short lines ("Nepal!", "TT!") and nothing checked its output, so a round could go near-silent. A line that fails every
         # take is left None and tts_lines voices it with Kokoro instead.
@@ -303,6 +318,42 @@ def _heard(a, text):
     return sum(1 for w in want if w in have) / len(want)
 
 
+def _quality(a, text):
+    """0..1 grade of a synthesised line: the share of its words Whisper hears x Whisper's mean word confidence (a garbled /
+    robotic take is misheard or heard with low confidence). None = no checker, or a line too short to grade."""
+    # names (capitalised words after the first: "Frieren", "Uchiha") are left out: Whisper mishears them on clean takes too
+    toks = re.findall(r"[A-Za-z0-9']+", str(text))
+    want = [w.lower() for i, w in enumerate(toks) if len(w) > 1 and (i == 0 or not w[0].isupper())]
+    if len(want) < 2:
+        return None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import media as _M
+        with _M._whisper_lock:
+            m = _M._whisper_model()
+    except Exception:  # noqa: BLE001
+        return None
+    x = np.asarray(a, dtype=np.float32)
+    x16 = np.interp(np.linspace(0, len(x) - 1, int(len(x) * 16000 / SR)), np.arange(len(x)), x).astype(np.float32)
+    with _M._whisper_lock:
+        segs, _ = m.transcribe(x16, language='en', beam_size=1, condition_on_previous_text=False, word_timestamps=True,
+                               vad_filter=False)
+        words = [w for s_ in segs for w in (s_.words or [])]
+    have = {re.sub(r"[^a-z0-9']", '', w.word.lower()) for w in words}
+    heard = sum(1 for w in want if w in have) / len(want)
+    conf = float(np.mean([w.probability for w in words])) if words else 0.0
+    # pacing (owner 2026-12-02 "laggy ... pacing"): a word dragged far past its letters, or a long pause inside the line
+    pace = 1.0
+    for i, w in enumerate(words):
+        n = max(1, len(re.sub(r"[^A-Za-z0-9]", '', w.word)))
+        if (w.end - w.start) > 0.3 + 0.12 * n:
+            pace -= 0.25
+        if i and (w.start - words[i - 1].end) > float(os.environ.get('QUIZ_TTS_MAX_PAUSE', '0.45')):
+            pace -= 0.25
+    pace = max(0.0, pace)
+    return round(heard * (0.5 + 0.5 * conf) * pace, 3)
+
+
 def speech_problem(a, text):
     """Why a synthesised line is not usable (None = fine): the active speech must last about as long as the words need, neither
     cut off (Chatterbox stops early on short lines) nor dragged out / babbling, no static under the words, and (when Whisper is
@@ -328,7 +379,7 @@ def speech_problem(a, text):
         return f'static / noise under the words (floor {floor:.2f} of peak)'
     if letters >= 6 and os.environ.get('QUIZ_TTS_WORD_CHECK', '1') != '0':
         h = _heard(a, text)
-        if h is not None and h < float(os.environ.get('QUIZ_TTS_MIN_HEARD', '0.6')):
+        if h is not None and h < float(os.environ.get('QUIZ_TTS_MIN_HEARD', '0.75')):
             return f'words not heard ({h:.0%} of the words)'
     return None
 
