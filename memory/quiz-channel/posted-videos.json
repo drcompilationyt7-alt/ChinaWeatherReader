@@ -472,6 +472,17 @@
       "titleSource": "idol-guess",
       "quizFormat": "idol",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aEFCIVT9rQw",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-02T04:47:15.470Z",
+      "videoId": "aEFCIVT9rQw",
+      "category": "quiz-silhouette",
+      "titleSource": "sil-guess",
+      "quizFormat": "silhouette",
+      "quizTheme": "anime"
     }
   ]
 }

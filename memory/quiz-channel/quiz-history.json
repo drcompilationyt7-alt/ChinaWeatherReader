@@ -3810,6 +3810,78 @@
     "titleStyle": "keyword",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "aEFCIVT9rQw",
+   "url": "https://www.youtube.com/watch?v=aEFCIVT9rQw",
+   "postedAt": "2026-12-02T04:47:15.256Z",
+   "publishAt": "2026-12-02T13:00:00.000Z",
+   "format": "silhouette",
+   "theme": "anime",
+   "seed": 800033322,
+   "length": "standard",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Guess these festive anime silhouettes!",
+     "template": "Guess these festive anime silhouettes!",
+     "sec": 2.2
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "That was Itachi Uchiha.",
+     "template": null,
+     "sec": 1.77
+    },
+    {
+     "slot": "reveal 2",
+     "used": "ai",
+     "line": "Look at that, it is Frieren!",
+     "template": "Look at that, it is {a}!",
+     "sec": 1.65
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "That was Tatsumaki.",
+     "template": null,
+     "sec": 1.43
+    },
+    {
+     "slot": "reveal 4",
+     "used": "pool",
+     "line": "That was Tohru Honda.",
+     "template": null,
+     "sec": 1.47
+    },
+    {
+     "slot": "reveal 5",
+     "used": "pool",
+     "line": "Boa Hancock. Did you get it?",
+     "template": null,
+     "sec": 1.45
+    }
+   ],
+   "titleTemplate": "sil-guess",
+   "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+   "answers": [
+    "silhouette:itachi uchiha#10vayqo",
+    "silhouette:frieren#8vvbwi",
+    "silhouette:tatsumaki#y2vhot",
+    "silhouette:tohru honda#1bxwdd5",
+    "silhouette:boa hancock#1m73yb8"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-sparks",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
