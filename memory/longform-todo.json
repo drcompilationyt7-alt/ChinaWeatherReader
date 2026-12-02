@@ -1,23 +1,3 @@
 {
- "items": [
-  {
-   "type": "sound",
-   "songId": "michael_jackson_smooth_criminal",
-   "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-   "contentType": "sound-edit",
-   "categoryId": "1",
-   "facts": {
-    "keyword": "anime sound design edit",
-    "vibe": "impact",
-    "song": "Smooth Criminal",
-    "artist": "Michael Jackson",
-    "source": null,
-    "theme": "anime"
-   },
-   "shortVideoId": "FsAHMJ7PJT0",
-   "shortUrl": "https://www.youtube.com/watch?v=FsAHMJ7PJT0",
-   "publishAt": "2026-12-02T12:00:00.000Z",
-   "at": "2026-12-02T05:53:16.777Z"
-  }
- ]
+ "items": []
 }
