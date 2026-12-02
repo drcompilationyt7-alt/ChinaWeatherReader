@@ -341,6 +341,17 @@
     "lead": 0.3,
     "what": "a glowing planet with his avatar on a dark starfield + light ray + rainbow arc (blue or green variant, ~5-6 s), often after a 'BY XPARAGON' title on black/white (~1 s, the dark-tail rule / review); 'XPARAGON (PRESENTS)' titles inside the edit are marks (kept)"
    }
+  },
+  "UCAEGhZOT5_supQR1IvOwf0w": {
+   "name": "Kratos",
+   "handle": "@KRATOS-AMV",
+   "added": "2026-12-02",
+   "what": "owner 2026-12-02: romance / couple / waifu edits (Waguri Kaoruko 'Into You', The Tunnel to Summer, Mitsuri) plus shonen (Rengoku, Gojo, Naruto, Black Clover) - for cutest couple, best romance anime, waifu and Waguri Kaoruko lists",
+   "tag": {
+    "kind": "card",
+    "lead": 0.5,
+    "what": "round avatar card (green-eyed character, 'KRATOS' text) on black ~1.5 s, fading to black; then ~2 s black"
+   }
   }
  },
  "_trusted_tag_about": "Owner 2026-11-17 'keep the whole edit, just try to not get the tag in': each named editor's tag profile (core/edit/ranking_compilation.py trusted_tag). kind card = template frames in refs/trusted_tags/<channel>.npy (ranking_pool.py tag-template --channel C --video V --s <card start>), cut 'lead' s before the detected card; black = trailing black only; a new editor without a profile: the last 2.5 s."

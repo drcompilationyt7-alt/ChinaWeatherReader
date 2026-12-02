@@ -1961,6 +1961,33 @@
      }
     },
     {
+     "name": "WAGURI",
+     "chars": [
+      "Kaoruko Waguri"
+     ],
+     "tags": [
+      "waguri_kaoruko"
+     ],
+     "anime": "The Fragrant Flower Blooms with Dignity",
+     "search": "waguri kaoruko",
+     "q": [
+      "waguri kaoruko edit 4k",
+      "waguri amv edit"
+     ],
+     "alias": [
+      "waguri",
+      "kaoruko",
+      "kaoru hana",
+      "fragrant flower"
+     ],
+     "anilist": {
+      "id": 268676,
+      "favourites": 5878,
+      "in_pool": true
+     },
+     "added": "2026-12-02 owner (Kratos 'Waguri Kaoruko - Into You' example)"
+    },
+    {
      "name": "ALYA",
      "chars": [
       "Alisa Kujou"
@@ -3385,6 +3412,51 @@
       "mitsuha",
       "taki"
      ]
+    },
+    {
+     "name": "RINTARO X WAGURI",
+     "kind": "couple",
+     "anime": "The Fragrant Flower Blooms with Dignity",
+     "chars": [
+      "Rintarou Tsumugi",
+      "Kaoruko Waguri"
+     ],
+     "members": [
+      {
+       "name": "RINTARO",
+       "chars": [
+        "Rintarou Tsumugi"
+       ],
+       "tags": [
+        "tsumugi_rintarou"
+       ],
+       "search": "rintaro tsumugi"
+      },
+      {
+       "name": "WAGURI",
+       "chars": [
+        "Kaoruko Waguri"
+       ],
+       "tags": [
+        "waguri_kaoruko"
+       ],
+       "search": "waguri"
+      }
+     ],
+     "search": "rintaro x waguri",
+     "q": [
+      "rintaro x waguri edit",
+      "waguri kaoruko edit 4k",
+      "fragrant flower blooms with dignity edit"
+     ],
+     "alias": [
+      "waguri",
+      "kaoruko",
+      "rintaro",
+      "fragrant flower",
+      "kaoru hana"
+     ],
+     "added": "2026-12-02 owner: an anime edit of the show like Kratos' Waguri edit counts"
     }
    ]
   }
