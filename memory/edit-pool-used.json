@@ -356,6 +356,11 @@
   "ranking/clip/r_doP32YsApms_7760": {
    "used_at": "2026-11-30T12:57:54Z",
    "video": "ranking_best_waifu.mp4"
+  },
+  "sound/impact/sound/michael_jackson_smooth_criminal": {
+   "used_at": "2026-12-02T05:53:16Z",
+   "video": "sound-impact-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -658,6 +663,34 @@
      "c_3iKoZbmQKo0_76816",
      "c_xT66YPk0Q5w_366354",
      "c_A7ZZTRzKd9c_81832"
+    ]
+   },
+   {
+    "at": "2026-12-02T05:53:16Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_FCANUP9Xo3U_73604",
+     "c_UQvmIq570dE_8631",
+     "c_cyZQa2s7Aqc_57265",
+     "c_8s6pu6QvkxY_106480",
+     "c_utLWiscq8d4_35350",
+     "c_ZaJlKP4sjj0_48245",
+     "c_ZcPIoGELylA_18966",
+     "c_UQvmIq570dE_3348",
+     "c_xT66YPk0Q5w_366354",
+     "c_cd7fEl_Bnw0_108305",
+     "c_BOKrwNqPoY8_39903",
+     "c_bZdd8k6wKsI_676873",
+     "c_MnELmsLLEwY_17629",
+     "c_E6j5-a-vI14_130338",
+     "c_IEXTLOJKKcM_33196",
+     "c_T8Z-AgkwL3g_66322",
+     "c_MWEQ-6iQSUM_57129",
+     "c_lDzXBSxAxKw_53147",
+     "c_hkTFgxkntTI_196093",
+     "c_4TJNIquRzAc_80322",
+     "c_47f-C11UNBc_13230"
     ]
    }
   ],

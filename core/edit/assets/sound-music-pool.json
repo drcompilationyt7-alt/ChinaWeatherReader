@@ -677,8 +677,8 @@
    "total": 0.711,
    "status": "probation",
    "added": "2026-10-17T21:21:05Z",
-   "last_used": null,
-   "uses": 0,
+   "last_used": "2026-12-02T05:53:16Z",
+   "uses": 1,
    "perf": {
     "n": 0,
     "sum": 0.0

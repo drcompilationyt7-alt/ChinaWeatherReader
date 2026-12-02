@@ -3767,6 +3767,70 @@
    "whyMode": "insight-driven",
    "bpm": 119.97,
    "titlePattern": "{song} acapella ({source}) {e}"
+  },
+  {
+   "videoId": "FsAHMJ7PJT0",
+   "url": "https://www.youtube.com/watch?v=FsAHMJ7PJT0",
+   "postedAt": "2026-12-02T05:53:16.532Z",
+   "publishAt": "2026-12-02T12:00:00.000Z",
+   "contentType": "sound-edit",
+   "song": "Smooth Criminal",
+   "theme": "anime",
+   "emoji": "✨,🔥",
+   "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
+   "clipIds": [
+    "c_47f-C11UNBc_13230",
+    "c_4TJNIquRzAc_80322",
+    "c_8s6pu6QvkxY_106480",
+    "c_BOKrwNqPoY8_39903",
+    "c_E6j5-a-vI14_130338",
+    "c_FCANUP9Xo3U_73604",
+    "c_IEXTLOJKKcM_33196",
+    "c_MWEQ-6iQSUM_57129",
+    "c_MnELmsLLEwY_17629",
+    "c_T8Z-AgkwL3g_66322",
+    "c_UQvmIq570dE_3348",
+    "c_UQvmIq570dE_8631",
+    "c_ZaJlKP4sjj0_48245",
+    "c_ZcPIoGELylA_18966",
+    "c_bZdd8k6wKsI_676873",
+    "c_cd7fEl_Bnw0_108305",
+    "c_cyZQa2s7Aqc_57265",
+    "c_hkTFgxkntTI_196093",
+    "c_lDzXBSxAxKw_53147",
+    "c_utLWiscq8d4_35350",
+    "c_xT66YPk0Q5w_366354"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "impact",
+    "duration": 18.733,
+    "pool": "sound",
+    "render_s": {
+     "short": 449.2,
+     "watermark_short": 36.5,
+     "total": 485.7
+    },
+    "attempts": 5,
+    "layout": "rot90"
+   },
+   "onVideoTitle": "smooth criminal anime edit",
+   "meta": {
+    "contentType": "sound-edit",
+    "emojiSet": "spark",
+    "hashtagSet": "niche3",
+    "titleStyle": "artist-remix",
+    "ovStyle": "ov-kw",
+    "descHook": "kw-line",
+    "titlePattern": "{song} anime edit sound design {e}",
+    "titleMode": "mimic"
+   },
+   "vibe": "impact",
+   "musicPoolId": "michael_jackson_smooth_criminal",
+   "songSection": [
+    99.164,
+    131.661
+   ]
   }
  ]
 }
