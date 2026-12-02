@@ -3407,7 +3407,12 @@ def load_edition(tid):
 
 
 def theme_pool(tid, fmt):
-    """Items of a theme pool for an art format (character items get their themed art file)."""
+    """Items of a theme pool for an art format (character items get their themed art file). A format with a theme pool file
+    (themes.json pool_files, e.g. kpop_xmas idol -> kpop-xmas-idols.json, 2026-12-03) reads that file: reviewed items only."""
+    own = ((json.load(open(THEMES_FILE, encoding='utf-8'))['themes'].get(tid) or {}).get('pool_files') or {}).get(fmt)
+    if own:
+        data = json.load(open(os.path.join(HERE, 'assets', own[0]), encoding='utf-8')).get(own[1]) or []
+        return [it for it in data if it.get('id') and it.get('name') and it.get('image') and it.get('review') == 'ok']
     ex = json.load(open(EXTRAS_FILE, encoding='utf-8'))
     items = ((ex.get('themes') or {}).get(tid) or {}).get(fmt) or []
     if fmt == 'character':
@@ -3427,6 +3432,19 @@ def plan_from_bank(fmt, topic=None, seed=None, n=None, country=None, edition=Non
                 chars = json.load(open(os.path.join(HERE, 'assets', 'anime-characters.json'), encoding='utf-8'))['characters']
             return {'format': 'duel', 'topic': 'anime', 'seed': seed, 'edition': ed,
                     'rounds': duel_rounds(chars, n or 4, rng, questions=ed.get('duel_questions'))}
+        if (ed.get('pool_files') or {}).get(fmt):   # a theme's own photo pool (kpop_xmas idol): the plain ramp, one idol once
+            pool = theme_pool(edition, fmt)
+            n = n or 5
+            rounds = []
+            for d in RAMPS.get(n, RAMPS[5]):
+                ok = [x for x in pool if not any(x['name'] == r['name'] for r in rounds)]
+                cand = [x for x in ok if x.get('difficulty', 2) == d] or ok
+                if not cand:
+                    break
+                it = rng.choice(cand)
+                rounds.append({**it, 'answer': it['name']})
+            return {'format': fmt, 'topic': (ed.get('topics') or {}).get(fmt) or MEDIA_TOPIC.get(fmt, 'anime'), 'seed': seed,
+                    'rounds': rounds, 'edition': ed}
         if fmt in ('character',) + EXTRA_FORMATS:
             pool = media_pool(fmt, theme_pool(edition, fmt))
             n = n or 5

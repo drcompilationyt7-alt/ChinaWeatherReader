@@ -94,6 +94,11 @@ const POP_TITLE_TEMPLATES = {
     { id: 'idol-casual', style: 'casual', text: () => 'guess the kpop idol 🔥' },
     { id: 'idol-blur', style: 'speed', text: () => 'Name the K-Pop Idol Before It Unblurs 👀' },
     { id: 'idol-blur-kw', style: 'keyword', text: () => 'Name the K-Pop Idol Before It Unblurs 🔥' },   // 12-01: the channel's best title (3.0K)
+    // owner 2026-12-03 (K-pop Christmas option 2): idols in Christmas / winter looks. 'Name the K-Pop Idol Before It Unblurs:
+    // Christmas Edition' is 56 characters (title-style quiz limit 45), so the edition titles use the short keyword
+    { id: 'idol-kxmas-guess', style: 'keyword', edition: XMAS, text: () => 'Guess the K-Pop Idol: Christmas Edition 🎄 #kpop' },
+    { id: 'idol-kxmas-quiz', style: 'challenge', edition: XMAS, text: () => 'K-Pop Idol Quiz: Christmas Edition 🎄' },
+    { id: 'idol-kxmas-casual', style: 'casual', edition: XMAS, text: () => 'guess the kpop idol (christmas edition) 🎄' },
   ],
   opening: [
     { id: 'op-3sec', style: 'speed', text: () => `Guess the Anime Opening in ${SNIP} Seconds 🎶` },

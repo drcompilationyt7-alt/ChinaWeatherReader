@@ -417,6 +417,16 @@
      "outro": [
       "Which would you pick? Comment below, and merry Christmas!"
      ]
+    },
+    "idol": {
+     "intro": [
+      "K-pop Christmas edition! Name the idol before the photo clears up!",
+      "Christmas edition! Guess the K-pop idol in their holiday look!"
+     ],
+     "outro": [
+      "How many idols did you get? Merry Christmas, comment your score!",
+      "Merry Christmas! Drop your score below!"
+     ]
     }
    },
    "age_rule": "any",
@@ -427,12 +437,20 @@
    "formats": [
     "emoji",
     "wyr",
-    "trivia"
+    "trivia",
+    "idol"
    ],
    "topics": {
     "emoji": "kpop song",
     "wyr": "kpop",
-    "trivia": "kpop"
+    "trivia": "kpop",
+    "idol": "kpop"
+   },
+   "pool_files": {
+    "idol": [
+     "kpop-xmas-idols.json",
+     "idols"
+    ]
    },
    "song_season": "christmas",
    "title_word": "Christmas",

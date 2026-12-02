@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const learn = require('../core/learning-models');
-const { themePool, loadThemes, hasRevealImage } = require('./pop-quiz-content');
+const { themePool, loadThemes, hasRevealImage, poolFileOf } = require('./pop-quiz-content');
 const lineCheck = require('./quiz-line-check');
 
 const ROOT = path.join(__dirname, '..');
@@ -67,7 +67,9 @@ function editionProblems(plan) {
   if (!ed) return [];
   const out = [];
   const fmt = plan.format;
-  if (ART_FORMATS.includes(fmt)) {
+  let own = null;
+  try { own = poolFileOf(loadThemes().themes[ed], fmt); } catch {}
+  if (ART_FORMATS.includes(fmt) || own) {   // own: a theme pool file (kpop_xmas idol photos), reviewed items only
     const ids = new Set(themePool(ed, fmt).map(i => String(i.id)));
     plan.rounds.forEach((r, i) => { if (!ids.has(String(r.id))) out.push(`round ${i + 1} (${roundLabel(r)}) is not a ${ed} ${fmt} item`); });
   } else if (LLM_FORMATS.includes(fmt)) {

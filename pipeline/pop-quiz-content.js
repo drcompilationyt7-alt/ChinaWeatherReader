@@ -258,8 +258,22 @@ function loadThemes() {
   try { return JSON.parse(fs.readFileSync(THEMES_FILE, 'utf8')); } catch { return { themes: {} }; }
 }
 
-/** A theme's pool for an art format (built by build-pop-media.py --phase theme); character items get their themed art file. */
+/** A theme's own pool file for a format (themes.json `pool_files`, e.g. kpop_xmas idol -> ['kpop-xmas-idols.json', 'idols']:
+ * reviewed K-pop idol Christmas / winter photos, 2026-12-03), or null. Kept out of character-extras.json. */
+function poolFileOf(th, fmt) {
+  const pf = ((th || {}).pool_files || {})[fmt];
+  return Array.isArray(pf) && pf.length === 2 ? pf : null;
+}
+
+/** A theme's pool for an art format (built by build-pop-media.py --phase theme); character items get their themed art file.
+ * A format with a theme pool file (pool_files) reads that file instead (only reviewed items, `review: 'ok'`). */
 function themePool(tid, fmt) {
+  const own = poolFileOf((loadThemes().themes || {})[tid], fmt);
+  if (own) {
+    let data = [];
+    try { data = JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'quiz', 'assets', own[0]), 'utf8'))[own[1]] || []; } catch {}
+    return mediaPool(fmt, data.filter(it => it && it.id && it.name && it.image && it.review === 'ok'));
+  }
   let ex = {};
   try { ex = JSON.parse(fs.readFileSync(EXTRAS_FILE, 'utf8')); } catch {}
   let items = (((ex.themes || {})[tid] || {})[fmt]) || [];
@@ -304,6 +318,8 @@ const inWindow = (th, now) => !!th.window && th.window[0] <= mmdd(now) && mmdd(n
 function themeFits(tid, th, fmt) {
   if (!(th.formats || []).includes(fmt)) return false;
   if (ART_FORMATS.includes(fmt)) return themePool(tid, fmt).length >= 6;
+  // a theme pool file (kpop_xmas idol photos): at least 6 items not shown in the last REUSE_GAP uploads
+  if (poolFileOf(th, fmt)) return freshCount(fmt, tid) >= 6;
   if (fmt === 'duel') return th.duel_base_art || themePool(tid, 'character').length >= 10;   // duel_base_art: normal character art + the theme's deco / questions
   // 2026-11-13 (owner: "what happened to themes"): emoji / trivia items are pre-generated only, and no year-round theme had
   // any, so every themed emoji / trivia roll fell back to a plain video (none since 10-26). A theme fits only with items.
@@ -440,7 +456,7 @@ function freshCount(fmt, edition = null) {
     if (fmt === 'trivia') return triviaFresh(bank, themeTopic(th, 'trivia'), edition);
     if (LLM_FORMATS.includes(fmt)) return (bank[fmt] || []).filter(i => i.edition === edition && i.topic === themeTopic(th, fmt)
       && (fmt !== 'emoji' || seasonSongOk(th, i)) && isFresh(bank, fmt, i)).length;
-    if (!ART_FORMATS.includes(fmt)) return 0;                             // no themed material for this format
+    if (!ART_FORMATS.includes(fmt) && !poolFileOf(th, fmt)) return 0;   // no themed material for this format
     return themePool(edition, fmt).filter(i => isFresh(bank, fmt, i)).length;
   }
   if (fmt === 'trivia') return Math.max(0, ...TOPICS.trivia.map(t => triviaFresh(bank, t)));   // the best topic's stored, picture-ready items
@@ -751,6 +767,23 @@ async function buildPopPlan(fmt, { topic = null, rounds = null, edition = null }
     return { plan: { format: fmt, topic: 'anime', want: spare ? n : undefined, rounds: chosen.map(i => ({ ...i, answer: i.name })), edition: th },
       keys: chosen.map(i => key(fmt, i)) };
   }
+  if (th && poolFileOf(th, fmt)) {
+    // a theme's own photo pool (kpop_xmas idol: reviewed Christmas / winter photos): the normal easy-to-hard ramp, never one
+    // idol twice, at most two of one group, the same blur reveal as the plain idol quiz (render_pop _prep_idol)
+    topic = themeTopic(th, fmt);
+    const pool = themePool(edition, fmt).filter(i => isFresh(bank, fmt, i)).map(i => ({ ...i, topic }));
+    const chosen = [];
+    const groupOf = i => String(i.group || i.name).toLowerCase();
+    for (const d of RAMPS[n] || RAMPS[5]) {
+      const any = pool.filter(i => !chosen.includes(i) && !chosen.some(c => sameName(i, c))
+        && chosen.filter(c => groupOf(c) === groupOf(i)).length < 2);
+      const c = any.filter(i => (i.difficulty || 2) === d);
+      const src = c.length ? c : any;
+      if (!src.length) break;
+      chosen.push(pickLRU(bank, fmt, src, recent));
+    }
+    return { plan: { format: fmt, topic, rounds: chosen.map(i => ({ ...i, answer: i.name })), edition: th }, keys: chosen.map(i => key(fmt, i)) };
+  }
   if (th && LLM_FORMATS.includes(fmt)) topic = themeTopic(th, fmt);   // the theme's topic (anime, or K-pop for kpop_xmas); items carry the edition
   if (fmt === 'duel') {
     let picked = duelRounds(bank.duel, n, freshKey);
@@ -816,4 +849,4 @@ function markUsed(keys) {
 /** The nightly mining runs many LLM jobs: one failed call must not switch the LLM off for the rest of the run. */
 function resetLLM() { llmDown = false; }
 
-module.exports = { themeTopic, seasonalOptions, leastRecent, seasonSongs, seasonSongOk, seasonalDue, seasonalFormats, resetLLM, REUSE_GAP, isFresh, imageId, baseKey, propose, validItem, hasRevealImage, triviaFresh, topicFresh, TOPIC_WEIGHTS, llmJSON, NEW_FORMATS, NEW_FORMATS_ON, freshCount, topUpEdition, MIN_REUSE_DAYS, pickEdition, loadThemes, themePool, buildPopPlan, markUsed, loadBank, TOPICS, generate, key, franchise, duelRounds };
+module.exports = { poolFileOf, themeTopic, seasonalOptions, leastRecent, seasonSongs, seasonSongOk, seasonalDue, seasonalFormats, resetLLM, REUSE_GAP, isFresh, imageId, baseKey, propose, validItem, hasRevealImage, triviaFresh, topicFresh, TOPIC_WEIGHTS, llmJSON, NEW_FORMATS, NEW_FORMATS_ON, freshCount, topUpEdition, MIN_REUSE_DAYS, pickEdition, loadThemes, themePool, buildPopPlan, markUsed, loadBank, TOPICS, generate, key, franchise, duelRounds };

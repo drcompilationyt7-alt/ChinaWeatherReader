@@ -20,6 +20,9 @@ Nothing reaches the live quiz without that review. Categories (QUOTA = candidate
     cuisine     Chinese / Asian dishes (Commons photo, dish + country) -> the new "guess the dish" format
     kpop_song   K-pop songs for "guess the song" (LLM-proposed + fact-checked; title / artist / year only, NEVER lyrics)
     kpop_idol   K-pop idols (Wikidata members of K-pop groups with a Commons photo, adults only, licence + author kept)
+    kpop_xmas_idol  K-pop idols in Christmas / winter looks for the K-pop Christmas idol quiz (core/quiz/kpop_xmas_idols.py: Kpop Wiki
+                official Christmas / winter concept photos, the face must match the idol's reference portrait, idol_face.py); only
+                while a theme with this pool is in season (December); the picture rides along in pop2/mirror
     vtuber      VTubers (official portraits from the Virtual YouTuber Wiki, as the live vtuber format)
     emoji       pre-generated emoji puzzles (anime, K-pop songs, the season's edition), fact-checked; no on-demand writing
     trivia      pre-generated multiple-choice questions whose reveal picture was fetched and checked here
@@ -64,18 +67,18 @@ PREFIX = 'quiz-cand-'
 STATE_ASSET = 'quiz-grow-state.json'
 REJECTS_FILE = os.path.join(ASSETS, 'quiz-pool-rejects.json')
 KEEP_DAYS = 30            # an item tried without success comes back after this many nights
-CATS = ('theme_art', 'geo', 'nightcity', 'cuisine', 'kpop_song', 'kpop_idol', 'vtuber', 'emoji', 'trivia', 'wyr_food', 'wyr_travel')
+CATS = ('theme_art', 'geo', 'nightcity', 'cuisine', 'kpop_song', 'kpop_idol', 'kpop_xmas_idol', 'vtuber', 'emoji', 'trivia', 'wyr_food', 'wyr_travel')
 # nightly: light + art; BACKFILL (workflow input mode=backfill, QUIZ_MINE_SCALE=4): the light categories split over 3 jobs and
 # 3 art jobs on different themes, so the first review gets a big batch
 SHARDS = {'light': [c for c in CATS if c != 'theme_art'], 'art': ['theme_art'],
-          'photos': ['geo', 'nightcity', 'cuisine'], 'people': ['kpop_idol', 'vtuber'],
+          'photos': ['geo', 'nightcity', 'cuisine'], 'people': ['kpop_idol', 'kpop_xmas_idol', 'vtuber'],
           'llm': ['emoji', 'trivia', 'wyr_food', 'wyr_travel', 'kpop_song'],
           'art0': ['theme_art'], 'art1': ['theme_art'], 'art2': ['theme_art']}
 # owner 2026-10-21 "we have to up pool": per-night candidates, weighted to the thinnest pools (K-pop, VTuber, IRL geo / night /
 # food, theme costumes); ~40+ should survive review. x QUIZ_MINE_SCALE (backfill: 4).
 SCALE = max(1.0, float(os.environ.get('QUIZ_MINE_SCALE') or 1))
 QUOTA = {k: int(round(v * SCALE)) for k, v in {
-    'theme_art': 20, 'geo': 10, 'nightcity': 12, 'cuisine': 12, 'kpop_song': 8, 'kpop_idol': 10, 'vtuber': 8,
+    'theme_art': 20, 'geo': 10, 'nightcity': 12, 'cuisine': 12, 'kpop_song': 8, 'kpop_idol': 10, 'kpop_xmas_idol': 12, 'vtuber': 8,
     'emoji': 12, 'trivia': 16, 'wyr_food': 6, 'wyr_travel': 6}.items()}
 NEAR_DUP_BITS = 10        # dHash distance: at or below = the same picture
 ART_THEMES = ['beach', 'halloween', 'festival', 'glasses', 'villains', 'maid', 'winter', 'valentine', 'gym']
@@ -197,6 +200,8 @@ def live_keys():
             keys.add(f"kpop_idol:{i['wikidata']}")
     for v in rj(os.path.join(ASSETS, 'vtubers.json'), {}).get('vtubers', []):
         keys.add(f"vtuber:{fold(v['name'])}")
+    for i in rj(os.path.join(ASSETS, 'kpop-xmas-idols.json'), {}).get('idols', []):
+        keys.add(cand_key('kpop_xmas_idol', i))
     bank = rj(os.path.join(ASSETS, 'pop-bank.json'), {})
     for it in bank.get('emoji', []):
         keys.add(f"emoji:{fold(it['answer'])}")
@@ -228,6 +233,8 @@ def cand_key(cat, it):
         return f"kpop_idol:{it.get('wikidata') or fold(it['name'])}"
     if cat == 'vtuber':
         return f"vtuber:{fold(it['name'])}"
+    if cat == 'kpop_xmas_idol':   # the picture (the wiki file name), not the idol: several photos per idol
+        return f"kpop_xmas_idol:{fold(urllib.parse.unquote(re.sub(r'/revision/.*$', '', str(it.get('image') or '')).rsplit('/', 1)[-1]))[:90]}"
     if cat == 'emoji':
         return f"emoji:{fold(it['answer'])}"
     if cat == 'trivia':
@@ -723,6 +730,96 @@ def mine_idols(st, quota, seen, out_dir, deadline, hashes):
     return found
 
 
+def xmas_idol_editions(day=None):
+    """Themes in season (or within 21 days) with their own idol photo pool (themes.json pool_files.idol)."""
+    themes = rj(os.path.join(HERE, 'themes.json'), {}).get('themes', {})
+    return [t for t in season_editions(day) if ((themes.get(t) or {}).get('pool_files') or {}).get('idol')]
+
+
+def mine_xmas_idols(st, quota, seen, out_dir, deadline, hashes):
+    """K-pop idols in Christmas / winter looks (core/quiz/kpop_xmas_idols.py): official Christmas / winter concept photos from the
+    Kpop Wiki, one idol per photo, the main face must match the idol's reference portrait (idol_face.py, when OpenCV is there; else
+    the sheet says 'face unchecked' and the review decides). At most 2 photos of one idol and 4 of one group a night."""
+    if not xmas_idol_editions():
+        log('kpop_xmas_idol: no theme with an idol photo pool in season: skipped')
+        return []
+    import hashlib
+    import io
+    import media
+    import idol_face
+    import kpop_xmas_idols as kx
+    from PIL import Image
+    from render_pop import picture_ok
+    face_on = idol_face.available()
+    found, per_idol, per_group, why = [], {}, {}, {}
+    bump = lambda k: why.__setitem__(k, why.get(k, 0) + 1)
+    ref_cache = {}
+    for g in rotation('kpop_xmas_idol', list(kx.GROUPS), st):
+        if len(found) >= quota or time.time() > deadline:
+            break
+        mark_tried(st, 'kpop_xmas_idol', g)
+        cands = kx.search([g], deadline=deadline)
+        new = [(t, v) for t, v in sorted(cands.items()) if cand_key('kpop_xmas_idol', {'image': t[5:].replace(' ', '_')}) not in seen]
+        info = kx.image_info([t for t, _ in new[:40]], width=1280)
+        for t, (grp, member, release) in new[:40]:
+            if len(found) >= quota or time.time() > deadline or per_group.get(grp, 0) >= 4:
+                break
+            if per_idol.get(member, 0) >= 2 or t not in info:
+                continue
+            url = kx.clean_url(info[t]['url'])
+            it = {'name': member, 'group': grp, 'image': url}
+            k = cand_key('kpop_xmas_idol', it)
+            if k in seen:
+                continue
+            data = kx.fetch(info[t]['thumb'])
+            try:
+                img = Image.open(io.BytesIO(data)).convert('RGB') if data else None
+            except Exception:  # noqa: BLE001
+                img = None
+            if img is None or min(img.size) < 480 or not picture_ok(img):
+                bump('small / unreadable')
+                continue
+            h = dhash(img)
+            if near_dup(h, hashes):
+                bump('near-duplicate')
+                continue
+            face = None
+            if face_on:
+                key = (grp, member)
+                if key not in ref_cache:
+                    refs = []
+                    for u in kx.references(grp, member):
+                        try:
+                            refs.append(media.fetch_image(u))
+                        except Exception:  # noqa: BLE001
+                            pass
+                    ref_cache[key] = idol_face.ref_features(refs)
+                if not ref_cache[key]:
+                    bump('no reference portrait')
+                    continue
+                face = idol_face.check(img, ref_cache[key])
+                if not face['ok']:
+                    bump((face.get('why') or 'face').split(' (')[0])
+                    continue
+            mk = media.mirror_key(url)
+            rel = f'mirror/{mk}.jpg'
+            os.makedirs(os.path.join(out_dir, 'pop2', 'mirror'), exist_ok=True)
+            im = img.copy()
+            im.thumbnail((1280, 1280))
+            im.save(os.path.join(out_dir, 'pop2', rel), quality=90)
+            it.update({'id': 'kx-' + hashlib.sha1(url.encode()).hexdigest()[:10], 'page': kx.clean_url(info[t]['page']), 'release': release,
+                       'source': kx.SOURCE, 'difficulty': kx.difficulty(grp, member), 'files': [rel], 'dhash': format(h, '016x'), 'mined': today(),
+                       'face': {'score': face['score'], 'faces': face['faces']} if face else {'score': None, 'why': 'face unchecked (no OpenCV)'}})
+            it['_thumb'] = thumb(img, os.path.join(out_dir, 'thumbs', 'kpop_xmas_idol', f'{len(found)}.jpg'))
+            found.append(it)
+            seen.add(k)
+            hashes.append(h)
+            per_idol[member] = per_idol.get(member, 0) + 1
+            per_group[grp] = per_group.get(grp, 0) + 1
+    log(f'kpop_xmas_idol: {len(found)} staged (face check {"on" if face_on else "OFF"}); drops {why}')
+    return found
+
+
 def mine_vtubers(st, quota, seen, out_dir, deadline):
     """VTubers: the official portrait from the Virtual YouTuber Wiki (the same rule as the live vtuber pool)."""
     import media
@@ -972,6 +1069,9 @@ def label_lines(cat, it):
         return [f"{it['name']} / {it['group']}", f"{it['wikidata']} links {it.get('sitelinks')}", it.get('credit', '')]
     if cat == 'vtuber':
         return [f"{it['name']} ({it['agency']})", it.get('file', '')]
+    if cat == 'kpop_xmas_idol':
+        f = it.get('face') or {}
+        return [f"{it['name']} / {it['group']}", f"{it.get('release', '')}", f"face {f.get('score')} {f.get('why') or ''}".strip()]
     if cat == 'trivia':
         return [it['question'], f"-> {it['options'][it['answer']]}  | {' / '.join(it['options'])}", it.get('image', ''), it.get('imageCredit', '')]
     if cat in ('wyr_food', 'wyr_travel'):
@@ -1033,6 +1133,13 @@ def cmd_mine(a):
             res['kpop_idol'] = mine_idols(st, QUOTA['kpop_idol'], seen, out_dir, deadline, live_hashes('kpop_idol') + staged_h)
         except Exception as e:  # noqa: BLE001
             log(f'kpop_idol failed: {e}')
+        checkpoint()
+    if 'kpop_xmas_idol' in cats:
+        try:
+            xh = [int(i['dhash'], 16) for i in rj(os.path.join(ASSETS, 'kpop-xmas-idols.json'), {}).get('idols', []) if i.get('dhash')]
+            res['kpop_xmas_idol'] = mine_xmas_idols(st, QUOTA['kpop_xmas_idol'], seen, out_dir, deadline, xh + staged_h)
+        except Exception as e:  # noqa: BLE001
+            log(f'kpop_xmas_idol failed: {e}')
         checkpoint()
     if 'vtuber' in cats:
         try:
@@ -1243,6 +1350,15 @@ def cmd_import(a):
             _append_json('kpop-idols.json', 'idols', items, 'Wikidata + Wikimedia Commons')
         elif cat == 'vtuber':
             _append_json('vtubers.json', 'vtubers', items, 'Virtual YouTuber Wiki official portraits')
+        elif cat == 'kpop_xmas_idol':   # the reviewed picture goes into pop2/mirror (the render never fetches from the wiki)
+            for (r, it) in pairs:
+                for rel in it.get('files') or []:
+                    src = os.path.join(r['dir'], 'pop2', rel)
+                    if os.path.exists(src):
+                        os.makedirs(os.path.dirname(os.path.join(ASSETS, 'pop2', rel)), exist_ok=True)
+                        shutil.copy2(src, os.path.join(ASSETS, 'pop2', rel))
+            _append_json('kpop-xmas-idols.json', 'idols', [dict({k: v for k, v in it.items() if k != 'files'}, review='ok') for it in items],
+                         'Kpop Wiki (Fandom) official Christmas / winter promo photos, face-checked + reviewed (core/quiz/kpop_xmas_idols.py)')
         elif cat == 'kpop_song':
             _append_json('songs.json', 'songs', items, 'songs')
         elif cat == 'emoji':
@@ -1334,6 +1450,14 @@ def selftest(nights=60):
     assert set(SHARDS['photos'] + SHARDS['people'] + SHARDS['llm']) == set(SHARDS['light'])
     assert cand_key('trivia', {'question': 'What?'}) == 'trivia:what'
     assert fold('Rosé') == 'rose'
+    # K-pop Christmas idol photos: one idol's Christmas / winter photo only (the aespa member Winter is not the season)
+    import kpop_xmas_idols as kx
+    assert kx.parse_title('File:TWICE Mina Merry & Happy concept photo (2).png') == ('TWICE', 'Mina', 'Merry & Happy')
+    assert kx.parse_title('File:Aespa Winter Next Level concept photo 1.png') is None
+    assert kx.parse_title('File:Aespa Winter Beautiful Christmas concept photo 1.png') == ('aespa', 'Winter', 'Beautiful Christmas')
+    assert kx.parse_title("File:Girls' Generation Tiffany Holiday Night concept photo (6).png") is None
+    assert kx.parse_title('File:Stray Kids Christmas EveL group concept photo 1.png') is None
+    assert cand_key('kpop_xmas_idol', {'image': 'https://static.wikia.nocookie.net/kpop/images/a/ab/TWICE_Mina_X.png/revision/latest'}) == 'kpop_xmas_idol:twice mina x png'
     # editions ahead of their window
     assert isinstance(season_editions('2026-10-20'), list)
     # live keys load (the repo pools)

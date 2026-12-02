@@ -1,0 +1,626 @@
+{
+ "about": "K-pop idols in Christmas / winter looks for the K-pop Christmas idol quiz (themes.json kpop_xmas, format idol). Only items with review \"ok\" reach the quiz; the picture is mirrored in pop2/mirror (keyed by the image URL).",
+ "source": "Kpop Wiki (Fandom) official Christmas / winter promo photos, face-checked + reviewed (core/quiz/kpop_xmas_idols.py)",
+ "idols": [
+  {
+   "name": "Chaeyoung",
+   "group": "TWICE",
+   "id": "kx-ebec1c12a8",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/c0/TWICE_Chaeyoung_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Chaeyoung_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.594,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "c692929296960d07",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Dahyun",
+   "group": "TWICE",
+   "id": "kx-4abc37ba9d",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/07/TWICE_Dahyun_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Dahyun_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.444,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "c696b2b2e9cc6c31",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Jeongyeon",
+   "group": "TWICE",
+   "id": "kx-780967e62b",
+   "image": "https://static.wikia.nocookie.net/kpop/images/d/dd/TWICE_Jeongyeon_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Jeongyeon_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.458,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "0f95d4f4d9cac363",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Jihyo",
+   "group": "TWICE",
+   "id": "kx-778a7b5bd8",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/cd/TWICE_Jihyo_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Jihyo_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.502,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "c696b67257796652",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Mina",
+   "group": "TWICE",
+   "id": "kx-1c1ba9e1a6",
+   "image": "https://static.wikia.nocookie.net/kpop/images/1/19/TWICE_Mina_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Mina_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.438,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "cbd3929292a6262e",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Nayeon",
+   "group": "TWICE",
+   "id": "kx-fef4cba4b8",
+   "image": "https://static.wikia.nocookie.net/kpop/images/a/a2/TWICE_Nayeon_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Nayeon_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.508,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "c3d3d1d99a9ac664",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Tzuyu",
+   "group": "TWICE",
+   "id": "kx-e686074765",
+   "image": "https://static.wikia.nocookie.net/kpop/images/3/30/TWICE_Tzuyu_Merry_%26_Happy_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TWICE_Tzuyu_Merry_%26_Happy_promo_photo.png",
+   "release": "Merry & Happy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.508,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "96969292929ab634",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Karina",
+   "group": "aespa",
+   "id": "kx-e1f3179c88",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/0c/Aespa_Karina_Beautiful_Christmas_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Karina_Beautiful_Christmas_concept_photo_1.png",
+   "release": "Beautiful Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.454,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "9b37260f96929369",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Karina",
+   "group": "aespa",
+   "id": "kx-52f30f6015",
+   "image": "https://static.wikia.nocookie.net/kpop/images/f/fa/Aespa_Karina_Merry_aespa-mas_2020_%281%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Karina_Merry_aespa-mas_2020_(1).png",
+   "release": "Merry aespa-mas 2020 (1).png",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.411,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "8f8d21437124246c",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Ningning",
+   "group": "aespa",
+   "id": "kx-7ba34b00f0",
+   "image": "https://static.wikia.nocookie.net/kpop/images/b/bb/Aespa_Ningning_Beautiful_Christmas_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Ningning_Beautiful_Christmas_concept_photo_1.png",
+   "release": "Beautiful Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.536,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "6327163233335a9f",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Winter",
+   "group": "aespa",
+   "id": "kx-ff0e73996f",
+   "image": "https://static.wikia.nocookie.net/kpop/images/3/3a/Aespa_Winter_Beautiful_Christmas_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Winter_Beautiful_Christmas_concept_photo_1.png",
+   "release": "Beautiful Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.476,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "0d0623362749b19b",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Changbin",
+   "group": "Stray Kids",
+   "id": "kx-55f9d1a53d",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/26/Stray_Kids_Changbin_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Changbin_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.72,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "e0bfcf3b708c9eda",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Felix",
+   "group": "Stray Kids",
+   "id": "kx-9e097fc036",
+   "image": "https://static.wikia.nocookie.net/kpop/images/b/b1/Stray_Kids_Felix_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Felix_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.678,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "d9a5e1d1e061535a",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Han",
+   "group": "Stray Kids",
+   "id": "kx-ac5646c5e5",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/0a/Stray_Kids_Han_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Han_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.448,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "96aa993323cb9b9a",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Hyunjin",
+   "group": "Stray Kids",
+   "id": "kx-e3f8eedd8a",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/50/Stray_Kids_Hyunjin_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Hyunjin_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "face": {
+    "score": 0.647,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "6f3f53d29cb6c693",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Seungmin",
+   "group": "Stray Kids",
+   "id": "kx-fafe2c6ecd",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/26/Stray_Kids_Seungmin_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Seungmin_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 3,
+   "face": {
+    "score": 0.543,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "5323735b3b731d98",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Gaeul",
+   "group": "IVE",
+   "id": "kx-53ab0f3f33",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/78/IVE_Gaeul_2023_Christmas_message.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:IVE_Gaeul_2023_Christmas_message.png",
+   "release": "2023 Christmas message.png",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.551,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "cc96165496a62733",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Leeseo",
+   "group": "IVE",
+   "id": "kx-1eded6c539",
+   "image": "https://static.wikia.nocookie.net/kpop/images/b/b9/IVE_Leeseo_2023_Christmas_message.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:IVE_Leeseo_2023_Christmas_message.png",
+   "release": "2023 Christmas message.png",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.655,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "cc969617131bbb3b",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Chanyeol",
+   "group": "EXO",
+   "id": "kx-10cccade27",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/29/EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.501,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "16173931b10dc6e6",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Chen",
+   "group": "EXO",
+   "id": "kx-82331ef287",
+   "image": "https://static.wikia.nocookie.net/kpop/images/8/8e/EXO_Chen_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Chen_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.453,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "60b1b3f0e2591b07",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "D.O.",
+   "group": "EXO",
+   "id": "kx-e3d56409c4",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/c0/EXO_D.O._Miracles_In_December_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_D.O._Miracles_In_December_promo_photo.png",
+   "release": "Miracles In December",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.404,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "24464d9a7ab39796",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Lay",
+   "group": "EXO",
+   "id": "kx-656e896afd",
+   "image": "https://static.wikia.nocookie.net/kpop/images/d/d2/EXO_Lay_Miracles_in_December_promo_photo.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Lay_Miracles_in_December_promo_photo.png",
+   "release": "Miracles in December",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.514,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "0d1d9717293a1a9d",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Suho",
+   "group": "EXO",
+   "id": "kx-41e5ad39d6",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/5f/EXO_Suho_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Suho_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.453,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "0b96313173970b2b",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Xiumin",
+   "group": "EXO",
+   "id": "kx-6907130efc",
+   "image": "https://static.wikia.nocookie.net/kpop/images/d/d8/EXO_Xiumin_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Xiumin_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 3,
+   "face": {
+    "score": 0.403,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "b97070e030236932",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Yeri",
+   "group": "Red Velvet",
+   "id": "kx-b961eeae55",
+   "image": "https://static.wikia.nocookie.net/kpop/images/f/f7/Red_Velvet_Yeri_Beautiful_Christmas_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Red_Velvet_Yeri_Beautiful_Christmas_concept_photo_1.png",
+   "release": "Beautiful Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.527,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "938784993c6cdacc",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Doyoung",
+   "group": "NCT",
+   "id": "kx-91103cc94c",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/78/NCT_Doyoung_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_Doyoung_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.554,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "71607a3677336e69",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Jaehyun",
+   "group": "NCT",
+   "id": "kx-271540fe9d",
+   "image": "https://static.wikia.nocookie.net/kpop/images/4/49/NCT_Jaehyun_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_Jaehyun_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.627,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "1f0d8ef033f03912",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Jaemin",
+   "group": "NCT",
+   "id": "kx-171cd30925",
+   "image": "https://static.wikia.nocookie.net/kpop/images/1/1e/NCT_DREAM_Jaemin_Candy_concept_photo_2.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_DREAM_Jaemin_Candy_concept_photo_2.png",
+   "release": "Candy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.434,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "4c6c646c8d19cacd",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Taeyong",
+   "group": "NCT",
+   "id": "kx-c9d1d4c93c",
+   "image": "https://static.wikia.nocookie.net/kpop/images/d/d2/NCT_Taeyong_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_Taeyong_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.422,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "c24b5999b6261979",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Hyoyeon",
+   "group": "Girls' Generation",
+   "id": "kx-8267378210",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/74/Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.6,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "8e1f33538a0b4948",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Yeonjun",
+   "group": "TXT",
+   "id": "kx-9c0edfb307",
+   "image": "https://static.wikia.nocookie.net/kpop/images/3/34/TXT_Yeonjun_2025_Season%27s_Greetings_concept_photo_2.png/revision/latest",
+   "page": "https://kpop.fandom.com/wiki/File:TXT_Yeonjun_2025_Season%27s_Greetings_concept_photo_2.png",
+   "release": "2025 Season's Greetings",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "face": {
+    "score": 0.477,
+    "faces": 1,
+    "ref": "Wikidata P18 portrait of the member",
+    "best_in_group": true
+   },
+   "dhash": "f8f8f46f59d93d3e",
+   "mined": "2026-12-02",
+   "review": "ok",
+   "reviewed": "2026-12-02"
+  }
+ ]
+}

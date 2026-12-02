@@ -120,6 +120,8 @@ jobs:
           [ "$ok" = 1 ] || npm install --no-audit --no-fund
           python -m pip install -U pip
           python -m pip install numpy pillow
+          # 2026-12-03: the K-pop Christmas idol photos (kpop_xmas_idol, light shard) need OpenCV's face models (idol_face.py)
+          python -m pip install "opencv-python-headless>=4.8" || echo "opencv install failed: kpop_xmas_idol stages face-unchecked"
           if [ "${{ startsWith(matrix.shard, 'art') }}" = "true" ]; then
             python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
             python -m pip install onnxruntime "opencv-python-headless>=5" transformers sentencepiece
