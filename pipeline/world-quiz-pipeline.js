@@ -456,7 +456,10 @@ function fitQuizTitle(title, plan) {
   if (ed && !named && !String(title).toUpperCase().includes(String(ed.label || '').toUpperCase())) {
     const name = titleStyle.titleCase(ed.label || `${ed.name} edition`);
     const e = ed.emoji || '';
-    const cores = bases.map(b => titleStyle.coreOf(b)).filter(c => c && c !== c.toLowerCase());   // not the lowercase casual ones
+    // 2026-12-02: the "<Format> Quiz: <Edition>" label also comes from the templates titleOptions no longer posts (fans / ramp):
+    // without them a themed video lost its edition in the title ("Name the Anime Character From Their Shadow" for Christmas)
+    const allBases = [...bases, ...TITLE_TEMPLATES[plan.format].filter(t => !t.llm && typeof t.text === 'function' && (!t.when || t.when(plan))).map(t => t.text(plan))];
+    const cores = allBases.map(b => titleStyle.coreOf(b)).filter(c => c && c !== c.toLowerCase());   // not the lowercase casual ones
     for (const c of cores) cands.push(`${c} (${name}) ${e}`);
     // the short format label of the plan's own templates ("Anime Eyes Quiz: Easy to IMPOSSIBLE" -> "Anime Eyes Quiz: Glasses Edition")
     for (const c of cores) { const m = c.match(/^(.{4,30}?\bQuiz)\b/); if (m) cands.push(`${m[1]}: ${name} ${e}`); }
