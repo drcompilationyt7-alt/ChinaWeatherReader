@@ -505,13 +505,32 @@ async function runMemePipeline(opts = {}) {
   if (blocked.length) logger.info(`Skipping ${blocked.length} clip channels that got videos blocked`);
   const options = CLIP_THEMES[song.theme] || ['funny', 'cute'];
   // the kind of footage (the judge checks anime vs real): the source's kind decides it
-  const theme = song.source ? (song.kind === 'anime' ? 'anime' : { kpop: 'kpop', jpop: 'japanese', chinese: 'chinese' }[song.theme] || 'funny')
+  let theme = song.source ? (song.kind === 'anime' ? 'anime' : { kpop: 'kpop', jpop: 'japanese', chinese: 'chinese' }[song.theme] || 'funny')
     : options[Math.floor(Math.random() * options.length)];
   const baseArgs = [path.join(ROOT, 'core', 'meme', 'clip_finder.py'), '--out-dir', path.join(work, 'clips'),
     '--theme', theme, '--used', usedFile, '--block', blockFile];
   if (process.env.YT_COOKIES && fs.existsSync(process.env.YT_COOKIES)) baseArgs.push('--cookies', process.env.YT_COOKIES);
   let clips = null;
-  if (song.source) {
+  // 2026-12-02: GitHub runners cannot download from YouTube (since ~11-25): the clip search below spent ~10 min and
+  // failed, and with sound out too nothing posted. On GitHub the clips come from the pulled edit pools first
+  // (core/meme/pool_clips.py: anime, reviewed, safety-gated; the song's anime first); everywhere they are the fallback
+  // when the YouTube search fails. MEME_POOL_CLIPS=1 forces pool-first, =0 turns the pool off.
+  const poolMode = process.env.MEME_POOL_CLIPS || (process.env.GITHUB_ACTIONS === 'true' ? '1' : 'fallback');
+  const poolClips = async () => {
+    if (poolMode === '0') return null;
+    try {
+      const r = await run(python(), [path.join(ROOT, 'core', 'meme', 'pool_clips.py'), '--out-dir', path.join(work, 'pool-clips'),
+        '--source', song.source || '', '--aliases', (song.aliases || []).join(','), '--used', usedFile,
+        '--edit', String(Math.max(6, settings.edit))], 5);
+      logger.success(`Clips from the edit pools: ${r.count} tiles (${r.matched} of ${song.source || 'the song'}), ${r.edit_count} edit shots`);
+      return r;
+    } catch (e) {
+      logger.warn(`Edit-pool clips failed: ${(e.message || '').slice(0, 160)}`);
+      return null;
+    }
+  };
+  if (poolMode === '1') clips = await poolClips();
+  if (!clips && song.source) {
     logger.info(`Clip source: ${song.source} (${song.kind})`);
     const srcArgs = [...baseArgs, '--source', song.source, '--source-kind', song.kind || 'anime',
       '--aliases', (song.aliases || []).join(','), '--song-name', song.name, '--edit', String(settings.edit)];
@@ -528,9 +547,18 @@ async function runMemePipeline(opts = {}) {
   }
   if (!clips) {
     logger.info(`Clip theme: ${theme}`);
-    clips = await run(python(), baseArgs, 12);
-    logger.success(`Clips: ${clips.count}`);
+    try {
+      clips = await run(python(), baseArgs, 12);
+      logger.success(`Clips: ${clips.count}`);
+    } catch (e) {
+      if (poolMode !== 'fallback') throw e;
+      logger.warn(`Clip search failed (${(e.message || '').slice(0, 100)}), trying the edit pools`);
+      clips = await poolClips();
+      if (!clips) throw e;
+    }
   }
+  // pool clips are anime footage: the judge, tags and playlist follow them
+  if (clips.pool) theme = 'anime';
   // second opinion from a small vision model (SigLIP): vibe, theme, quality, safety
   // 2026-11-18: Ado "Show" failed twice (2 and 3 clips kept): a J-pop artist's own MVs are often animated (Ado, YOASOBI, Eve)
   // and the 'japanese' theme dropped them as "anime in a real-footage theme". Owner: "anime is fine". An artist's own
@@ -539,7 +567,7 @@ async function runMemePipeline(opts = {}) {
   const judgeTheme = clips.source && song.kind !== 'anime' ? 'source' : theme;
   try {
     const judged = await run(python(), [path.join(ROOT, 'core', 'meme', 'clip_judge.py'), '--clips', clips.manifest, '--theme', judgeTheme,
-      ...(clips.source ? ['--no-vibe'] : [])], 8);
+      ...(clips.source || clips.pool ? ['--no-vibe'] : [])], 8);
     if (judged.skipped) logger.warn(`Clip judge skipped: ${judged.skipped}`);
     else logger.info(`Clip judge kept ${judged.kept}, dropped ${(judged.rejected || []).length}: ${(judged.rejected || []).map(r => r[1]).join('; ')}`);
   } catch (e) {
