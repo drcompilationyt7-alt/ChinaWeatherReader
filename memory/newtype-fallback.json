@@ -1,88 +1,19 @@
 {
- "at": "2026-12-02T05:51:43.421Z",
+ "at": "2026-12-02T14:35:07.718Z",
  "type": "sound",
  "ok": false,
- "posted": true,
- "reason": "attempts used up; MUST PUBLISH: attempt 2 (score 9.23)",
- "dryRun": false,
+ "posted": false,
+ "reason": "pool too small: pool_too_small: pool_low: 0 usable scenes (0 with a crisp hit) for 11 hits (9 audible) over 9.6 s (reuse cap 30%)",
+ "dryRun": true,
  "attempts": [
   {
    "n": 1,
    "song": "imagine_dragons_believer",
-   "seed": 87847,
+   "seed": 20915,
    "input": "first",
-   "work": "work-sound-1796187847239",
-   "min": 24.1,
-   "result": "render failed: too_short: 19.5 s (< 8.5 s) / hold 0.604 s (> 0.15 s) with 14 fresh clips",
-   "next": "new_song"
-  },
-  {
-   "n": 2,
-   "song": "michael_jackson_smooth_criminal",
-   "seed": 88058,
-   "input": "new_song",
-   "work": "work-sound-1796189294505",
-   "min": 8.6,
-   "overall": 9.23,
-   "failed": {
-    "5_density_no_dead": 7.5,
-    "6_vertical_framing_quality": 6.9,
-    "16_drum_onsets_recreated": 4.2,
-    "9_overall_vs_ref": 6.7
-   },
-   "result": "NOT PASS",
-   "next": "new_song"
-  },
-  {
-   "n": 3,
-   "song": "dua_lipa_levitating",
-   "seed": 88269,
-   "input": "new_song",
-   "work": "work-sound-1796189808909",
-   "min": 3.7,
-   "overall": 9.23,
-   "failed": {
-    "6_vertical_framing_quality": 7.2,
-    "16_drum_onsets_recreated": 5.1,
-    "18_song_audible": 7.7,
-    "9_overall_vs_ref": 7.6
-   },
-   "result": "NOT PASS",
-   "next": "new_song"
-  },
-  {
-   "n": 4,
-   "song": "alan_walker_faded",
-   "seed": 88480,
-   "input": "new_song",
-   "work": "work-sound-1796190032096",
-   "min": 7.4,
-   "overall": 9.21,
-   "failed": {
-    "6_vertical_framing_quality": 6.9,
-    "16_drum_onsets_recreated": 5.6,
-    "18_song_audible": 7.6
-   },
-   "result": "NOT PASS",
-   "next": "new_song"
-  },
-  {
-   "n": 5,
-   "song": "michael_jackson_billie_jean",
-   "seed": 88691,
-   "input": "new_song",
-   "work": "work-sound-1796190477353",
-   "min": 3.8,
-   "overall": 9.11,
-   "failed": {
-    "5_density_no_dead": 7.2,
-    "6_vertical_framing_quality": 7.3,
-    "16_drum_onsets_recreated": 6.5,
-    "20_song_level_constant": 4.4,
-    "9_overall_vs_ref": 6.9
-   },
-   "result": "NOT PASS",
-   "next": "new_song"
+   "work": "work-sound-1796220915295",
+   "min": 19.9,
+   "result": "pool too small"
   }
  ]
 }
