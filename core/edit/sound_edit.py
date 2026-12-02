@@ -2118,7 +2118,8 @@ def _reuse_cap():
         return 0.30
 
 
-REUSE_CAP = _reuse_cap()                                              # share of the shots from clips in the last 5 sound videos
+BASE_REUSE_CAP = REUSE_CAP = _reuse_cap()                                              # share of the shots from clips in the last 5 sound videos
+REUSE_FILL_MIN = int(os.environ.get('SOUND_REUSE_FILL_MIN', '12'))  # fewer usable fresh slots -> no reuse cap (0 = off)
 REUSE_LRU_W = float(os.environ.get('SOUND_REUSE_LRU_W', '0.08'))      # LRU tie-break (cost units; a match term is ~0.3-1)
 _REUSE_INFO = {}
 
@@ -2135,10 +2136,19 @@ def reuse_limit(events, cap_scale=1.0):
     """Hard reuse cap, before the hit count is set (the beat remake plays every usable scene: hit count = pool): keep the
     recent clips' events only for the best K recent clips, K = CAP / (1 - CAP) x the fresh clips' usable slots, so the pool
     the planner sizes the edit on already respects the cap. Best = the clip's best event score, then the longest unused."""
+    global REUSE_CAP
+    REUSE_CAP = BASE_REUSE_CAP
     if not reuse_active(events):
         return events
     fresh = [e for e in events if not e.get('rot_recent')]
     f_slots = avail_slots([e for e in fresh if not e.get('silent_only')], cap_scale)
+    if f_slots < REUSE_FILL_MIN:
+        # owner 2026-12-02 "we can reuse tbh": too few usable fresh clips for a capped edit -> no cap this render; the
+        # LRU tie-break still puts the fresh and the longest-unused clips first (a sound day posts sound, not stem)
+        REUSE_CAP = 1.0
+        _REUSE_INFO.update(cap=1.0, fresh_slots=f_slots, reuse_fill=True)
+        log(f'clip rotation: {f_slots} usable fresh slots (< {REUSE_FILL_MIN}) -> reuse fill, no cap (longest-unused first)')
+        return events
     k = int(math.floor(REUSE_CAP / (1.0 - REUSE_CAP) * f_slots + 1e-9))
     best = {}
     for e in events:
@@ -4775,7 +4785,7 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
                 if (_rank(alt) > _rank(plan) and alt['duration'] >= 0.85 * plan['duration']
                         and (not capped or share_a <= REUSE_CAP + 1e-6)):
                     plan = alt
-        if capped and not long_form:
+        if capped and REUSE_CAP < 1.0 and not long_form:
             # owner 2026-10-22 "no variety and good match need both": a short under the length / hold bar, or over the reuse
             # cap, is not made (vibe_edit exits 2 -> the daily run posts stem). Measured on the plan's shots (distinct clips).
             ids, rec_ids = _clip_share(plan)

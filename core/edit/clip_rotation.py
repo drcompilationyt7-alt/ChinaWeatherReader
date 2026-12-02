@@ -40,7 +40,7 @@ CONFIG = {
     # recent_days: a video older than this no longer counts as recent (a stem-only fortnight would otherwise freeze the window
     # on the same 5 videos until the pool grows); 0 = no age limit
     'sound': dict(target=39, want=50, min_need=45, window=5, cap=0.30, per_clip=3, days=30, hard=1, min_fresh=20,
-                  recent_days=14),
+                  recent_days=14, reuse_fill=1),
 }
 
 
@@ -185,6 +185,14 @@ def choose_hard(items, hist, cfg, U, rng, key, counts):
         # TIMING TEST ONLY (vibe_edit --fresh-override): the recent clips come back after the fresh ones; the result is
         # labelled fresh_override and the pre-upload guard never lets it post
         lru = [it for it in lru if not it['rot_recent']] + [it for it in lru if it['rot_recent']]
+    elif cfg.get('reuse_fill') and fresh < int(cfg.get('min_fresh') or 0):
+        # sound (owner 2026-12-02 "we can reuse tbh"): too few fresh clips -> the recent ones (already offered, LRU order)
+        # and the per-clip-capped ones (after them) carry the short; sound_edit lifts its cap when the fresh slots run out
+        for it in pool:
+            if it not in allowed:
+                it['rot_recent'], it['rot_age'] = True, since.get(key(it))
+        lru += [it for it in pool if it not in allowed]
+        filled = len(lru) - fresh
     info = {'pool': len(pool), 'mode': 'hard_cap', 'cap': float(cfg['cap']), 'per_clip_cap': cap_n, 'fresh': fresh,
             'recent': len(lru) - fresh + excluded, 'excluded_recent': excluded, 'given': len(lru),
             'skipped_per_clip': len(pool) - len(allowed)}
