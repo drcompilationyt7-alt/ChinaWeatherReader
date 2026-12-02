@@ -1564,6 +1564,41 @@ def plan_cinematic_slowmo(A, shots, opts):
             if opts.get('cine_body_s'):
                 n_pulses = max(8, int(round(body_s / pulse)))
             end = d + n_pulses * pulse
+    if not pin and opts.get('cine_len_range') and len(bt) > 16 and os.environ.get('SLOWMO_LOOP_PHRASE', '1') != '0':
+        # owner 2026-12-02: the whole chorus / part, never ending mid-phrase, and the end loops back into the start like the
+        # song going on. The body (from the hero downbeat d, a section start) ends on a whole phrase: 16 tracked beats
+        # (4 bars; 8 when the tracker counts half notes), 8 beats when no whole phrase fits; inside the caller's length
+        # range; among those the end whose next bar sounds most like the window start (core/edit/loop_phrase.loop_sim)
+        try:
+            import loop_phrase as LPH
+            lo_t, hi_t = (float(x) for x in opts['cine_len_range'])
+            i_d = int(np.argmin(np.abs(bt - d)))
+            beat = float(np.median(np.diff(bt)))
+            cands = []
+            for step in (16, 8):
+                for j in range(i_d + step, len(bt), step):
+                    e_ = float(bt[j])
+                    if lo_t - 0.1 <= e_ - start <= hi_t + 0.1:
+                        cands.append((e_, j - i_d))
+                if cands:
+                    break
+            if cands and A.get('path') and os.path.exists(str(A['path'])):
+                import librosa
+                y_, sr_ = librosa.load(str(A['path']), sr=22050, mono=True, offset=max(0.0, start - 0.5),
+                                       duration=(max(c[0] for c in cands) - start) + 4 * beat + 1.0)
+                off_ = max(0.0, start - 0.5)
+                rows = []
+                for e_, nb in cands:
+                    sim = LPH.loop_sim(y_, sr_, start - off_, e_ - off_, bar_s=max(1.6, 2 * beat))
+                    rows.append((sim - 0.08 * abs(e_ - end) / max(beat, 0.3) / 4 + (0.1 if nb % 32 == 0 else 0.0), e_, nb, sim))
+                rows.sort(reverse=True)
+                _, e_best, nb_best, sim_best = rows[0]
+                cine_log['loop_phrase'] = dict(end_from=round(end, 3), end=round(e_best, 3), beats=nb_best, loop=sim_best,
+                                               cands=[(round(r[1], 2), r[2], r[3]) for r in rows[:4]])
+                end = e_best
+                n_pulses = max(8, int(round((end - d) / pulse)))
+        except Exception as e:  # noqa: BLE001  (never fails the plan: the old pulse-count end stays)
+            cine_log['loop_phrase'] = f'skipped: {type(e).__name__}: {str(e)[:120]}'
     if pin:
         end = start + float(pin['duration'])
         n_pulses = max(13, n_pulses)

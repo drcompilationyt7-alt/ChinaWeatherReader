@@ -3093,6 +3093,22 @@ def plan_sound_edit(music, shots, music_start=None, duration=None, mode='accent'
             d = ph + round((best[0] - ph) / P) * P
             L = n_bars * 4 * P
         log(f'beat remake: section at {d:.2f} s (longest drum pause {best[1] if best else None:.2f} s)')
+    if length_range and os.environ.get('SOUND_LOOP_PHRASE', '1') != '0':
+        # owner 2026-12-02: the whole chorus / part, never cut mid-phrase, and the end loops back into the start like the song
+        # going on: whole 4-bar phrases (8 / 16 bars preferred), the bar count whose loop joins best (core/edit/loop_phrase.py)
+        import loop_phrase as LPH
+        lo_r, hi_r = float(length_range[0]), float(length_range[1])
+        want_s = min(max(float(duration), lo_r), hi_r) if duration is not None else lo_r + 0.3 * (hi_r - lo_r)
+
+        def _gap(n):
+            w = window_drum_onsets(music, d, n * 4 * P)
+            return float(np.max(np.diff(np.concatenate([[0.0], w, [n * 4 * P]])))) if len(w) else 99.0
+        gap0 = _gap(n_bars) if REMAKE else 0.0
+        nb = LPH.pick_bars(song.y, SR, d, 4 * P, lo_r, hi_r, want_s, song.dur,
+                           ok=(lambda n: _gap(n) <= max(REMAKE_DRUM_GAP, gap0 + 0.05)) if REMAKE else None, log=log)
+        if nb and nb != n_bars:
+            log(f'loop phrase: {n_bars} -> {nb} bars ({L:.2f} -> {nb * 4 * P:.2f} s)')
+            n_bars, L = nb, nb * 4 * P
     log(f'song {os.path.basename(music)}: {60 / P:.1f} bpm, hook at {d:.2f} s, {n_bars} bars = {L:.2f} s')
     bed = None
     level_ref = None

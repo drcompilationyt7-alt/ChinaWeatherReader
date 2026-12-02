@@ -383,7 +383,8 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
         body, long_v, max_shots = _lengths(aspect, length, pr['clean'], float(pr['pulse']), float(A['duration']), intro, rng)
         lo_s, hi_s = float(length[0]), float(length[1])
         for _try in range(3):
-            opts = dict(base_opts, cine_body_s=body, cine_loose=long_v, cine_max_shots=max_shots)
+            # cine_len_range: the planner ends the body on a whole phrase inside this range (owner 12-02, loop_phrase)
+            opts = dict(base_opts, cine_body_s=body, cine_loose=long_v, cine_max_shots=max_shots, cine_len_range=(lo_s, hi_s))
             plan = PL.plan_cinematic_slowmo(A, shots, opts)
             D = float(plan['duration'])
             if lo_s - 0.02 <= D <= hi_s + 0.02:
