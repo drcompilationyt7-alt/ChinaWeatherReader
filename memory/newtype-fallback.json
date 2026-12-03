@@ -1,19 +1,19 @@
 {
- "at": "2026-12-02T14:35:07.718Z",
+ "at": "2026-12-02T23:53:27.295Z",
  "type": "sound",
  "ok": false,
  "posted": false,
- "reason": "pool too small: pool_too_small: pool_low: 0 usable scenes (0 with a crisp hit) for 11 hits (9 audible) over 9.6 s (reuse cap 30%)",
+ "reason": "pool too small (reuse)",
  "dryRun": true,
  "attempts": [
   {
    "n": 1,
    "song": "imagine_dragons_believer",
-   "seed": 20915,
+   "seed": 54189,
    "input": "first",
-   "work": "work-sound-1796220915295",
-   "min": 19.9,
-   "result": "pool too small"
+   "work": "work-sound-1796254189386",
+   "min": 23.6,
+   "result": "pool too small: reuse 100 % > 30 %"
   }
  ]
 }
