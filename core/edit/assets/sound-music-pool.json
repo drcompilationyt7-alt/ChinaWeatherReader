@@ -2908,6 +2908,1308 @@
     "n": 0,
     "sum": 0.0
    }
+  },
+  {
+   "id": "50_cent_in_da_club",
+   "song": "In Da Club",
+   "artist": "50 Cent",
+   "video_id": "wPmXE1nCukg",
+   "url": "https://www.youtube.com/watch?v=wPmXE1nCukg",
+   "query": "50 Cent In Da Club official audio",
+   "views": 2854568655,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 90.05,
+   "bar_s": 2.6652,
+   "downbeat": 0.008,
+   "duration": 249.13,
+   "section": {
+    "start": 170.582,
+    "end": 202.565,
+    "bars": 12,
+    "score": 0.755,
+    "parts": {
+     "density": 0.721,
+     "regularity": 0.72,
+     "energy": 0.905,
+     "hook": 0.918,
+     "boundary": 0.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.814
+    },
+    "alternatives": [
+     [
+      117.278,
+      149.26,
+      0.735
+     ],
+     [
+      213.225,
+      245.208,
+      0.705
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.829,
+    "regularity": 0.592,
+    "tempo_stability": 0.979,
+    "drum_share": 0.637,
+    "audio": 0.761,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.755
+   },
+   "total": 0.695,
+   "status": "probation",
+   "added": "2026-12-03T05:58:20Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "the_weeknd_starboy",
+   "song": "Starboy",
+   "artist": "The Weeknd",
+   "video_id": "Rif-RTvmmss",
+   "url": "https://www.youtube.com/watch?v=Rif-RTvmmss",
+   "query": "The Weeknd Starboy official audio",
+   "views": 2827327688,
+   "trend_uploads": 4,
+   "source": "llm",
+   "tempo": 93.03,
+   "bar_s": 2.5798,
+   "downbeat": 0.993,
+   "duration": 230.67,
+   "section": {
+    "start": 181.581,
+    "end": 209.959,
+    "bars": 11,
+    "score": 0.814,
+    "parts": {
+     "density": 0.624,
+     "regularity": 0.816,
+     "energy": 0.985,
+     "hook": 0.964,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.784
+    },
+    "alternatives": [
+     [
+      62.909,
+      91.287,
+      0.758
+     ],
+     [
+      6.153,
+      37.111,
+      0.751
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.39,
+    "regularity": 0.858,
+    "tempo_stability": 0.778,
+    "drum_share": 0.614,
+    "audio": 0.629,
+    "popularity": 1.0,
+    "trend": 0.667,
+    "section": 0.814
+   },
+   "total": 0.709,
+   "status": "probation",
+   "added": "2026-12-03T06:00:03Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "rihanna_work",
+   "song": "Work",
+   "artist": "Rihanna",
+   "video_id": "6ma3y4yz2mw",
+   "url": "https://www.youtube.com/watch?v=6ma3y4yz2mw",
+   "query": "Rihanna Work official audio",
+   "views": 34448402,
+   "trend_uploads": 1,
+   "source": "llm",
+   "tempo": 92.01,
+   "bar_s": 2.6084,
+   "downbeat": 1.1,
+   "duration": 220.08,
+   "section": {
+    "start": 11.534,
+    "end": 42.835,
+    "bars": 12,
+    "score": 0.837,
+    "parts": {
+     "density": 0.825,
+     "regularity": 0.791,
+     "energy": 0.807,
+     "hook": 0.827,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.706
+    },
+    "alternatives": [
+     [
+      115.871,
+      147.173,
+      0.77
+     ],
+     [
+      53.269,
+      81.962,
+      0.754
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.353,
+    "regularity": 0.923,
+    "tempo_stability": 0.488,
+    "drum_share": 0.587,
+    "audio": 0.57,
+    "popularity": 0.815,
+    "trend": 0.167,
+    "section": 0.837
+   },
+   "total": 0.558,
+   "status": "probation",
+   "added": "2026-12-03T06:00:52Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "avicii_levels",
+   "song": "Levels",
+   "artist": "Avicii",
+   "video_id": "6EQuVQyNavg",
+   "url": "https://www.youtube.com/watch?v=6EQuVQyNavg",
+   "query": "Avicii Levels official audio",
+   "views": 792427231,
+   "trend_uploads": 2,
+   "source": "llm",
+   "tempo": 126.05,
+   "bar_s": 1.904,
+   "downbeat": 1.196,
+   "duration": 198.11,
+   "section": {
+    "start": 161.135,
+    "end": 189.696,
+    "bars": 15,
+    "score": 0.819,
+    "parts": {
+     "density": 0.736,
+     "regularity": 0.811,
+     "energy": 0.859,
+     "hook": 0.941,
+     "boundary": 0.627,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 4.272
+    },
+    "alternatives": [
+     [
+      46.893,
+      75.453,
+      0.718
+     ],
+     [
+      8.812,
+      39.277,
+      0.651
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.303,
+    "regularity": 0.834,
+    "tempo_stability": 0.605,
+    "drum_share": 0.672,
+    "audio": 0.57,
+    "popularity": 1.0,
+    "trend": 0.333,
+    "section": 0.819
+   },
+   "total": 0.621,
+   "status": "probation",
+   "added": "2026-12-03T06:02:29Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "skrillex_scary_monsters_and_nice_sprites",
+   "song": "Scary Monsters and Nice Sprites",
+   "artist": "Skrillex",
+   "video_id": "WSeNSzJ2-Jw",
+   "url": "https://www.youtube.com/watch?v=WSeNSzJ2-Jw",
+   "query": "Skrillex Scary Monsters and Nice Sprites official audio",
+   "views": 350843793,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 139.95,
+   "bar_s": 1.7148,
+   "downbeat": 0.124,
+   "duration": 245.16,
+   "section": {
+    "start": 41.28,
+    "end": 72.147,
+    "bars": 18,
+    "score": 0.735,
+    "parts": {
+     "density": 0.611,
+     "regularity": 0.409,
+     "energy": 0.881,
+     "hook": 0.894,
+     "boundary": 1.0,
+     "dead_bars": 0.056,
+     "break_s": 0.0,
+     "drums_per_s": 2.721
+    },
+    "alternatives": [
+     [
+      120.163,
+      147.6,
+      0.706
+     ],
+     [
+      75.577,
+      103.014,
+      0.663
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.234,
+    "regularity": 0.646,
+    "tempo_stability": 0.667,
+    "drum_share": 0.651,
+    "audio": 0.507,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.735
+   },
+   "total": 0.53,
+   "status": "probation",
+   "added": "2026-12-03T06:04:02Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "post_malone_congratulations",
+   "song": "Congratulations",
+   "artist": "Post Malone",
+   "video_id": "m_DG4shGECI",
+   "url": "https://www.youtube.com/watch?v=m_DG4shGECI",
+   "query": "Post Malone Congratulations official audio",
+   "views": 1742547618,
+   "trend_uploads": 1,
+   "source": "llm",
+   "tempo": 123.05,
+   "bar_s": 1.9505,
+   "downbeat": 1.103,
+   "duration": 226.86,
+   "section": {
+    "start": 141.538,
+    "end": 170.795,
+    "bars": 15,
+    "score": 0.703,
+    "parts": {
+     "density": 0.739,
+     "regularity": 0.445,
+     "energy": 0.687,
+     "hook": 0.801,
+     "boundary": 0.522,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 4.033
+    },
+    "alternatives": [
+     [
+      40.113,
+      69.37,
+      0.698
+     ],
+     [
+      86.924,
+      118.132,
+      0.588
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.247,
+    "regularity": 0.757,
+    "tempo_stability": 0.841,
+    "drum_share": 0.637,
+    "audio": 0.571,
+    "popularity": 1.0,
+    "trend": 0.167,
+    "section": 0.703
+   },
+   "total": 0.596,
+   "status": "probation",
+   "added": "2026-12-03T06:04:56Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "doja_cat_paint_the_town_red",
+   "song": "Paint The Town Red",
+   "artist": "Doja Cat",
+   "video_id": "WTKEa7kikcg",
+   "url": "https://www.youtube.com/watch?v=WTKEa7kikcg",
+   "query": "Doja Cat Paint The Town Red official audio",
+   "views": 427940586,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 100.03,
+   "bar_s": 2.3992,
+   "downbeat": 0.58,
+   "duration": 231.92,
+   "section": {
+    "start": 19.774,
+    "end": 48.565,
+    "bars": 12,
+    "score": 0.799,
+    "parts": {
+     "density": 0.683,
+     "regularity": 0.645,
+     "energy": 0.787,
+     "hook": 0.844,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.674
+    },
+    "alternatives": [
+     [
+      96.549,
+      125.34,
+      0.785
+     ],
+     [
+      173.324,
+      202.115,
+      0.762
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.244,
+    "regularity": 0.716,
+    "tempo_stability": 0.956,
+    "drum_share": 0.514,
+    "audio": 0.558,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.799
+   },
+   "total": 0.563,
+   "status": "probation",
+   "added": "2026-12-03T06:05:52Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "teriyaki_boyz_tokyo_drift_fast_furious",
+   "song": "Tokyo Drift (Fast & Furious)",
+   "artist": "Teriyaki Boyz",
+   "video_id": "pS5d77DQHOI",
+   "url": "https://www.youtube.com/watch?v=pS5d77DQHOI",
+   "query": "Teriyaki Boyz Tokyo Drift (Fast & Furious) official audio",
+   "views": 286026411,
+   "trend_uploads": 1,
+   "source": "llm",
+   "tempo": 126.94,
+   "bar_s": 1.8907,
+   "downbeat": 0.316,
+   "duration": 255.17,
+   "section": {
+    "start": 212.075,
+    "end": 240.436,
+    "bars": 15,
+    "score": 0.765,
+    "parts": {
+     "density": 0.59,
+     "regularity": 0.701,
+     "energy": 0.965,
+     "hook": 0.914,
+     "boundary": 0.342,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.398
+    },
+    "alternatives": [
+     [
+      4.097,
+      34.349,
+      0.756
+     ],
+     [
+      83.507,
+      111.868,
+      0.719
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.578,
+    "regularity": 0.524,
+    "tempo_stability": 0.66,
+    "drum_share": 0.571,
+    "audio": 0.58,
+    "popularity": 1.0,
+    "trend": 0.167,
+    "section": 0.765
+   },
+   "total": 0.602,
+   "status": "probation",
+   "added": "2026-12-03T06:06:49Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "lisa_money",
+   "song": "MONEY",
+   "artist": "LISA",
+   "video_id": "k3BKwS4efxk",
+   "url": "https://www.youtube.com/watch?v=k3BKwS4efxk",
+   "query": "LISA MONEY official audio",
+   "views": 1257679394,
+   "trend_uploads": 11,
+   "source": "llm",
+   "tempo": 139.95,
+   "bar_s": 1.7148,
+   "downbeat": 0.424,
+   "duration": 167.76,
+   "section": {
+    "start": 7.283,
+    "end": 34.721,
+    "bars": 16,
+    "score": 0.657,
+    "parts": {
+     "density": 0.782,
+     "regularity": 0.618,
+     "energy": 0.124,
+     "hook": 0.831,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.766,
+     "drums_per_s": 3.9
+    },
+    "alternatives": [
+     [
+      103.314,
+      134.182,
+      0.564
+     ],
+     [
+      36.436,
+      63.873,
+      0.44
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.407,
+    "regularity": 0.877,
+    "tempo_stability": 0.969,
+    "drum_share": 0.533,
+    "audio": 0.662,
+    "popularity": 1.0,
+    "trend": 1.0,
+    "section": 0.657
+   },
+   "total": 0.78,
+   "status": "probation",
+   "added": "2026-12-03T06:08:22Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "the_neighbourhood_sweater_weather",
+   "song": "Sweater Weather",
+   "artist": "The Neighbourhood",
+   "video_id": "08WiUcJmnZc",
+   "url": "https://www.youtube.com/watch?v=08WiUcJmnZc",
+   "query": "The Neighbourhood Sweater Weather official audio",
+   "views": 1044063105,
+   "trend_uploads": 3,
+   "source": "llm",
+   "tempo": 124.04,
+   "bar_s": 1.9349,
+   "downbeat": 0.252,
+   "duration": 236.59,
+   "section": {
+    "start": 7.991,
+    "end": 38.949,
+    "bars": 16,
+    "score": 0.773,
+    "parts": {
+     "density": 0.825,
+     "regularity": 0.78,
+     "energy": 0.563,
+     "hook": 0.709,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.812
+    },
+    "alternatives": [
+     [
+      89.256,
+      118.279,
+      0.707
+     ],
+     [
+      38.949,
+      67.973,
+      0.676
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.428,
+    "regularity": 0.833,
+    "tempo_stability": 0.891,
+    "drum_share": 0.596,
+    "audio": 0.655,
+    "popularity": 1.0,
+    "trend": 0.5,
+    "section": 0.773
+   },
+   "total": 0.701,
+   "status": "probation",
+   "added": "2026-12-03T06:09:10Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "floy_menor_cris_mj_gata_only",
+   "song": "GATA ONLY",
+   "artist": "Floy Menor & Cris Mj",
+   "video_id": "TVEuKyr0M58",
+   "url": "https://www.youtube.com/watch?v=TVEuKyr0M58",
+   "query": "Floy Menor & Cris Mj GATA ONLY official audio",
+   "views": 1028093653,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 99.98,
+   "bar_s": 2.4004,
+   "downbeat": 0.712,
+   "duration": 222.12,
+   "section": {
+    "start": 115.931,
+    "end": 147.136,
+    "bars": 13,
+    "score": 0.845,
+    "parts": {
+     "density": 0.83,
+     "regularity": 0.838,
+     "energy": 0.94,
+     "hook": 0.875,
+     "boundary": 0.504,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.589
+    },
+    "alternatives": [
+     [
+      19.915,
+      51.12,
+      0.827
+     ],
+     [
+      67.923,
+      99.128,
+      0.795
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.744,
+    "regularity": 0.869,
+    "tempo_stability": 0.744,
+    "drum_share": 0.542,
+    "audio": 0.735,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.845
+   },
+   "total": 0.678,
+   "status": "probation",
+   "added": "2026-12-03T06:09:58Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "imagine_dragons_whatever_it_takes",
+   "song": "Whatever It Takes",
+   "artist": "Imagine Dragons",
+   "video_id": "rGlEZpOVjGo",
+   "url": "https://www.youtube.com/watch?v=rGlEZpOVjGo",
+   "query": "Imagine Dragons Whatever It Takes official audio",
+   "views": 1101093428,
+   "trend_uploads": 7,
+   "source": "llm",
+   "tempo": 135.05,
+   "bar_s": 1.7771,
+   "downbeat": 0.12,
+   "duration": 199.74,
+   "section": {
+    "start": 28.553,
+    "end": 56.986,
+    "bars": 16,
+    "score": 0.825,
+    "parts": {
+     "density": 0.754,
+     "regularity": 0.81,
+     "energy": 0.907,
+     "hook": 0.7,
+     "boundary": 0.978,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.989
+    },
+    "alternatives": [
+     [
+      85.419,
+      113.852,
+      0.79
+     ],
+     [
+      167.165,
+      195.598,
+      0.71
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.263,
+    "regularity": 0.812,
+    "tempo_stability": 0.816,
+    "drum_share": 0.544,
+    "audio": 0.567,
+    "popularity": 1.0,
+    "trend": 1.0,
+    "section": 0.825
+   },
+   "total": 0.719,
+   "status": "probation",
+   "added": "2026-12-03T06:10:42Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "ac_dc_back_in_black",
+   "song": "Back In Black",
+   "artist": "AC/DC",
+   "video_id": "EBcW4KRXo94",
+   "url": "https://www.youtube.com/watch?v=EBcW4KRXo94",
+   "query": "AC/DC Back In Black official audio",
+   "views": 1246310051,
+   "trend_uploads": 1,
+   "source": "llm",
+   "tempo": 92.3,
+   "bar_s": 2.6002,
+   "downbeat": 0.44,
+   "duration": 270.07,
+   "section": {
+    "start": 114.848,
+    "end": 143.449,
+    "bars": 11,
+    "score": 0.664,
+    "parts": {
+     "density": 0.721,
+     "regularity": 0.452,
+     "energy": 0.797,
+     "hook": 0.83,
+     "boundary": 0.115,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.762
+    },
+    "alternatives": [
+     [
+      23.842,
+      52.443,
+      0.633
+     ],
+     [
+      62.844,
+      91.446,
+      0.624
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.67,
+    "regularity": 0.497,
+    "tempo_stability": 0.327,
+    "drum_share": 0.541,
+    "audio": 0.532,
+    "popularity": 1.0,
+    "trend": 0.167,
+    "section": 0.664
+   },
+   "total": 0.571,
+   "status": "probation",
+   "added": "2026-12-03T06:12:18Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "chic_le_freak",
+   "song": "Le Freak",
+   "artist": "Chic",
+   "video_id": "MGJ7nmJf8Bc",
+   "url": "https://www.youtube.com/watch?v=MGJ7nmJf8Bc",
+   "query": "Chic Le Freak official audio",
+   "views": 37739537,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 119.95,
+   "bar_s": 2.0009,
+   "downbeat": 0.492,
+   "duration": 217.13,
+   "section": {
+    "start": 160.565,
+    "end": 190.578,
+    "bars": 15,
+    "score": 0.759,
+    "parts": {
+     "density": 0.688,
+     "regularity": 0.701,
+     "energy": 0.928,
+     "hook": 0.918,
+     "boundary": 0.115,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.665
+    },
+    "alternatives": [
+     [
+      56.517,
+      88.532,
+      0.739
+     ],
+     [
+      96.536,
+      128.55,
+      0.729
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.821,
+    "regularity": 0.694,
+    "tempo_stability": 0.286,
+    "drum_share": 0.603,
+    "audio": 0.639,
+    "popularity": 0.831,
+    "trend": 0.0,
+    "section": 0.759
+   },
+   "total": 0.581,
+   "status": "probation",
+   "added": "2026-12-03T06:13:13Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "michael_jackson_don_t_stop_til_you_get_enough",
+   "song": "Don't Stop 'Til You Get Enough",
+   "artist": "Michael Jackson",
+   "video_id": "G06-S3ARie4",
+   "url": "https://www.youtube.com/watch?v=G06-S3ARie4",
+   "query": "Michael Jackson Don't Stop 'Til You Get Enough official audio",
+   "views": 611810149,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 119.0,
+   "bar_s": 2.0169,
+   "downbeat": 0.388,
+   "duration": 251.1,
+   "section": {
+    "start": 194.009,
+    "end": 226.279,
+    "bars": 16,
+    "score": 0.784,
+    "parts": {
+     "density": 0.684,
+     "regularity": 0.671,
+     "energy": 0.942,
+     "hook": 1.0,
+     "boundary": 0.213,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.068
+    },
+    "alternatives": [
+     [
+      89.131,
+      119.384,
+      0.696
+     ],
+     [
+      40.726,
+      72.996,
+      0.681
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.845,
+    "regularity": 0.978,
+    "tempo_stability": 0.979,
+    "drum_share": 0.51,
+    "audio": 0.838,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.784
+   },
+   "total": 0.745,
+   "status": "probation",
+   "added": "2026-12-03T06:14:06Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "lipps_inc_funky_town",
+   "song": "Funky Town",
+   "artist": "Lipps Inc.",
+   "video_id": "NkIr7GqbJ-0",
+   "url": "https://www.youtube.com/watch?v=NkIr7GqbJ-0",
+   "query": "Lipps Inc. Funky Town official audio",
+   "views": 5688461,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 122.92,
+   "bar_s": 1.9524,
+   "downbeat": 1.424,
+   "duration": 236.59,
+   "section": {
+    "start": 63.902,
+    "end": 93.188,
+    "bars": 15,
+    "score": 0.793,
+    "parts": {
+     "density": 0.54,
+     "regularity": 0.848,
+     "energy": 0.88,
+     "hook": 0.746,
+     "boundary": 1.0,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.219
+    },
+    "alternatives": [
+     [
+      1.424,
+      30.711,
+      0.786
+     ],
+     [
+      192.762,
+      222.048,
+      0.772
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.674,
+    "regularity": 0.946,
+    "tempo_stability": 0.913,
+    "drum_share": 0.52,
+    "audio": 0.759,
+    "popularity": 0.502,
+    "trend": 0.0,
+    "section": 0.793
+   },
+   "total": 0.594,
+   "status": "probation",
+   "added": "2026-12-03T06:14:55Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "michael_jackson_beat_it",
+   "song": "Beat It",
+   "artist": "Michael Jackson",
+   "video_id": "ZiozRklUEJg",
+   "url": "https://www.youtube.com/watch?v=ZiozRklUEJg",
+   "query": "Michael Jackson Beat It official audio",
+   "views": 1551716803,
+   "trend_uploads": 2,
+   "source": "llm",
+   "tempo": 138.84,
+   "bar_s": 1.7286,
+   "downbeat": 0.512,
+   "duration": 258.18,
+   "section": {
+    "start": 100.77,
+    "end": 128.428,
+    "bars": 16,
+    "score": 0.728,
+    "parts": {
+     "density": 0.745,
+     "regularity": 0.78,
+     "energy": 0.852,
+     "hook": 0.793,
+     "boundary": 0.54,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.893
+    },
+    "alternatives": [
+     [
+      62.741,
+      93.856,
+      0.716
+     ],
+     [
+      26.441,
+      57.555,
+      0.709
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.778,
+    "regularity": 0.925,
+    "tempo_stability": 0.98,
+    "drum_share": 0.495,
+    "audio": 0.799,
+    "popularity": 1.0,
+    "trend": 0.333,
+    "section": 0.728
+   },
+   "total": 0.769,
+   "status": "probation",
+   "added": "2026-12-03T06:15:47Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "wild_cherry_play_that_funky_music",
+   "song": "Play That Funky Music",
+   "artist": "Wild Cherry",
+   "video_id": "JTvlujbJ5vg",
+   "url": "https://www.youtube.com/watch?v=JTvlujbJ5vg",
+   "query": "Wild Cherry Play That Funky Music official audio",
+   "views": 27595585,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 109.96,
+   "bar_s": 2.1827,
+   "downbeat": 1.022,
+   "duration": 302.39,
+   "section": {
+    "start": 210.559,
+    "end": 236.751,
+    "bars": 12,
+    "score": 0.731,
+    "parts": {
+     "density": 0.655,
+     "regularity": 0.558,
+     "energy": 0.913,
+     "hook": 0.88,
+     "boundary": 0.273,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 2.749
+    },
+    "alternatives": [
+     [
+      9.752,
+      35.944,
+      0.727
+     ],
+     [
+      123.252,
+      149.444,
+      0.713
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.775,
+    "regularity": 0.648,
+    "tempo_stability": 0.356,
+    "drum_share": 0.594,
+    "audio": 0.623,
+    "popularity": 0.776,
+    "trend": 0.0,
+    "section": 0.731
+   },
+   "total": 0.56,
+   "status": "probation",
+   "added": "2026-12-03T06:16:43Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "tears_for_fears_everybody_wants_to_rule_the_world",
+   "song": "Everybody Wants to Rule the World",
+   "artist": "Tears for Fears",
+   "video_id": "SFU1GeGFpzY",
+   "url": "https://www.youtube.com/watch?v=SFU1GeGFpzY",
+   "query": "Tears for Fears Everybody Wants to Rule the World official audio",
+   "views": 603501353,
+   "trend_uploads": 1,
+   "source": "llm",
+   "tempo": 112.01,
+   "bar_s": 2.1426,
+   "downbeat": 0.108,
+   "duration": 250.66,
+   "section": {
+    "start": 34.39,
+    "end": 64.387,
+    "bars": 14,
+    "score": 0.729,
+    "parts": {
+     "density": 0.74,
+     "regularity": 0.872,
+     "energy": 0.873,
+     "hook": 0.684,
+     "boundary": 0.033,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.334
+    },
+    "alternatives": [
+     [
+      137.237,
+      167.234,
+      0.688
+     ],
+     [
+      64.387,
+      94.384,
+      0.666
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.525,
+    "regularity": 0.615,
+    "tempo_stability": 0.857,
+    "drum_share": 0.566,
+    "audio": 0.622,
+    "popularity": 1.0,
+    "trend": 0.167,
+    "section": 0.729
+   },
+   "total": 0.629,
+   "status": "probation",
+   "added": "2026-12-03T06:17:34Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "guns_n_roses_sweet_child_o_mine",
+   "song": "Sweet Child O' Mine",
+   "artist": "Guns N' Roses",
+   "video_id": "aEMool3DlIU",
+   "url": "https://www.youtube.com/watch?v=aEMool3DlIU",
+   "query": "Guns N' Roses Sweet Child O' Mine official audio",
+   "views": 2043337666,
+   "trend_uploads": 0,
+   "source": "llm",
+   "tempo": 124.43,
+   "bar_s": 1.9288,
+   "downbeat": 1.899,
+   "duration": 362.32,
+   "section": {
+    "start": 17.329,
+    "end": 46.261,
+    "bars": 15,
+    "score": 0.7,
+    "parts": {
+     "density": 0.806,
+     "regularity": 0.641,
+     "energy": 0.721,
+     "hook": 0.681,
+     "boundary": 0.232,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 3.042
+    },
+    "alternatives": [
+     [
+      202.493,
+      231.424,
+      0.63
+     ],
+     [
+      79.05,
+      109.911,
+      0.616
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.46,
+    "regularity": 0.676,
+    "tempo_stability": 0.366,
+    "drum_share": 0.639,
+    "audio": 0.531,
+    "popularity": 1.0,
+    "trend": 0.0,
+    "section": 0.7
+   },
+   "total": 0.545,
+   "status": "probation",
+   "added": "2026-12-03T06:18:35Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
+  },
+  {
+   "id": "serena_safari",
+   "song": "Safari",
+   "artist": "Serena",
+   "video_id": "lpeuIu-ZYJY",
+   "url": "https://www.youtube.com/watch?v=lpeuIu-ZYJY",
+   "query": "Serena Safari official audio",
+   "views": 425076955,
+   "trend_uploads": 14,
+   "source": "trending",
+   "tempo": 102.95,
+   "bar_s": 2.3313,
+   "downbeat": 0.064,
+   "duration": 189.43,
+   "section": {
+    "start": 149.266,
+    "end": 179.573,
+    "bars": 13,
+    "score": 0.788,
+    "parts": {
+     "density": 0.78,
+     "regularity": 0.749,
+     "energy": 0.833,
+     "hook": 0.79,
+     "boundary": 0.553,
+     "dead_bars": 0.0,
+     "break_s": 0.0,
+     "drums_per_s": 4.026
+    },
+    "alternatives": [
+     [
+      93.315,
+      123.622,
+      0.75
+     ],
+     [
+      18.714,
+      46.69,
+      0.738
+     ]
+    ]
+   },
+   "scores": {
+    "drum_clarity": 0.572,
+    "regularity": 0.751,
+    "tempo_stability": 0.972,
+    "drum_share": 0.418,
+    "audio": 0.666,
+    "popularity": 1.0,
+    "trend": 1.0,
+    "section": 0.788
+   },
+   "total": 0.783,
+   "status": "probation",
+   "added": "2026-12-03T06:19:19Z",
+   "last_used": null,
+   "uses": 0,
+   "perf": {
+    "n": 0,
+    "sum": 0.0
+   }
   }
  ],
  "rejected": [
@@ -3032,6 +4334,42 @@
    "song": "Blank Space",
    "artist": "Taylor Swift",
    "at": "2026-11-27T20:07:22Z",
+   "why": "views 0"
+  },
+  {
+   "song": "Power",
+   "artist": "Kanye West",
+   "at": "2026-12-03T05:59:14Z",
+   "why": "drums not clear enough (audio 0.394)"
+  },
+  {
+   "song": "Mask Off",
+   "artist": "Future",
+   "at": "2026-12-03T06:01:44Z",
+   "why": "tempo 75.03 outside 85-140"
+  },
+  {
+   "song": "Don't Let Me Down",
+   "artist": "The Chainsmokers",
+   "at": "2026-12-03T06:03:14Z",
+   "why": "tempo 80.03 outside 85-140"
+  },
+  {
+   "song": "Industry Baby",
+   "artist": "Lil Nas X & Jack Harlow",
+   "at": "2026-12-03T06:07:39Z",
+   "why": "tempo 75.03 outside 85-140"
+  },
+  {
+   "song": "Just Wanna Rock",
+   "artist": "Lil Uzi Vert",
+   "at": "2026-12-03T06:11:25Z",
+   "why": "drums not clear enough (audio 0.404)"
+  },
+  {
+   "song": "Enter Sandman",
+   "artist": "Metallica",
+   "at": "2026-12-03T06:13:19Z",
    "why": "views 0"
   }
  ]
