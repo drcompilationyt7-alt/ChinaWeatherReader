@@ -320,7 +320,7 @@ LIST_FORMATS = {                 # name: (slots on the list, the slots filled, i
     'open2': (5, [5, 4, 3]),       # #2 and #1 left open
     'top3': (3, [3, 2, 1]),
 }
-LIST_FORMAT_W = {'full5': 0.40, 'open1': 0.20, 'open2': 0.15, 'top3': 0.25}   # mostly full lists, open slots sometimes
+LIST_FORMAT_W = {'full5': 0.45, 'open1': 0.10, 'open2': 0.30, 'top3': 0.15}   # owner 12-02: a 5-slot list may show 5 or only 3 (viewers can't tell, watch to the end)
 LIST_MIN = 3
 LIST_MAX_S = float(os.environ.get('RANKING_LIST_MAX_S', '58'))   # the whole video; sections shorten when a list has 4-5 entries
 LIST_SEC_MIN_S = 9.0
