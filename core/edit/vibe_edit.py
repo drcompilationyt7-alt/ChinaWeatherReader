@@ -412,6 +412,17 @@ def main():
                 rep = CR.report(used_short, CR.history(VP.load_ledger(), kind) + VP.queued_prebuilt(kind),
                                 int(CR.config(kind)['window']), int(CR.config(kind).get('recent_days') or 0))
                 res['clip_rotation'] = dict(rep, choice={k: v for k, v in VP.LAST_ROTATION.items()})
+                pl = r.get('plan')
+                try:
+                    if isinstance(pl, str):
+                        with open(pl, encoding='utf-8') as f:
+                            pl = json.load(f)
+                except Exception:  # noqa: BLE001
+                    pl = {}
+                ru = (((pl or {}).get('sound_edit') or {}).get('reuse') or {})
+                if ru.get('reuse_fill'):
+                    # owner 2026-12-02 "we can reuse tbh": too few fresh clips -> the reuse cap was lifted for this render
+                    res['clip_rotation']['reuse_fill'] = True
                 log(f"clip rotation: {rep['reused']} of {rep['shots']} shots reused from the last {rep['window']} {kind} videos "
                     f"({rep['reuse_share']:.0%}; from the previous video {rep['from_last_video']:.0%})")
         if a.landscape_long or a.long_only:

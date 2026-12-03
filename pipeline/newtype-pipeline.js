@@ -150,7 +150,8 @@ function guardRender(type, rep, videoPath, work) {
   if (type === 'sound' && rep.clip_rotation && rep.clip_rotation.reuse_share != null && !(rep.fresh_override && process.env.DRY_RUN === 'true')) {
     // owner 2026-10-22 "no variety and good match need both": <= SOUND_REUSE_CAP (30 %) of the shots from the last 5 sound videos
     const cap = Number(process.env.SOUND_REUSE_CAP || 0.30);
-    if (rep.clip_rotation.reuse_share > cap + 1e-6) bad.push(`pool too small: reuse ${Math.round(rep.clip_rotation.reuse_share * 100)} % > ${Math.round(cap * 100)} %`);
+    // owner 2026-12-02 "we can reuse tbh": a reuse-fill render (too few fresh clips, cap lifted in sound_edit) passes
+    if (rep.clip_rotation.reuse_share > cap + 1e-6 && !rep.clip_rotation.reuse_fill) bad.push(`pool too small: reuse ${Math.round(rep.clip_rotation.reuse_share * 100)} % > ${Math.round(cap * 100)} %`);
   }
   try {
     const out = execFileSync(python(), [path.join(ROOT, 'core', 'quiz', 'qa_guard.py'), '--video', videoPath, '--samples', '16'],
