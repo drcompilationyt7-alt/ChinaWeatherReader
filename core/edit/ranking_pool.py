@@ -344,6 +344,11 @@ def plan_list(T, items, led, seed=None):
     """-> {'format', 'slots', 'rows': [{slot, entry, item}] in play order} or None (fewer than LIST_MIN entries with footage).
     seed None = deterministic (the first fit: the eligibility check)."""
     th, smap = topic_theme(T), shows()
+    ld = live_dir()
+    if os.path.isdir(os.path.join(ld, 'clips')) and any(f.endswith('.mp4') for f in os.listdir(os.path.join(ld, 'clips'))):
+        # 2026-12-03: 10 manifest items (added 11-14) have no media on the release -> assemble stopped on 'missing clip';
+        # with the pool's media present (the runner), an item whose file is missing is not offered
+        items = [it for it in items if os.path.exists(os.path.join(ld, it['file']))]
     avail = [(i, e, entry_clips(T, e, items, led, th, smap)) for i, e in enumerate(T['entries'])]
     avail = [x for x in avail if x[2]]
     if len(avail) < LIST_MIN:
