@@ -3831,6 +3831,39 @@
     99.164,
     131.661
    ]
+  },
+  {
+   "videoId": "39E9PnqJai0",
+   "url": "https://www.youtube.com/watch?v=39E9PnqJai0",
+   "postedAt": "2026-12-03T01:14:57.823Z",
+   "publishAt": "2026-12-03T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "romance_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "best romance anime 🔥 #romanceanime",
+   "clipIds": [
+    "9vQ2eD3F33s",
+    "HO-RzJ45FRM",
+    "lkQJ55asXtE"
+   ],
+   "clipChannels": [
+    "@popcat001",
+    "@Flobyedit",
+    "@xyunovfx"
+   ],
+   "settings": {
+    "topic": "romance_peak",
+    "entries": [
+     "#5 ROSHIDERE",
+     "#4 MY DRESS-UP DARLING",
+     "#3 HORIMIYA"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

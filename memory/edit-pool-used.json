@@ -361,6 +361,18 @@
    "used_at": "2026-12-02T05:53:16Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_9vQ2eD3F33s_10590": {
+   "used_at": "2026-12-03T01:14:57Z",
+   "video": "ranking_romance_peak.mp4"
+  },
+  "ranking/clip/r_HO-RzJ45FRM_670": {
+   "used_at": "2026-12-03T01:14:57Z",
+   "video": "ranking_romance_peak.mp4"
+  },
+  "ranking/clip/r_lkQJ55asXtE_0": {
+   "used_at": "2026-12-03T01:14:57Z",
+   "video": "ranking_romance_peak.mp4"
   }
  },
  "moments": {},
@@ -974,13 +986,17 @@
   "0opAd_BsqwM",
   "XRFsFVLAHnM",
   "jp5nWaL7V5Q",
-  "doP32YsApms"
+  "doP32YsApms",
+  "9vQ2eD3F33s",
+  "HO-RzJ45FRM",
+  "lkQJ55asXtE"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
   "strongest_overall",
   "naruto_strongest",
-  "best_waifu"
+  "best_waifu",
+  "romance_peak"
  ],
  "ranking_lists": [
   {
@@ -1020,6 +1036,15 @@
     "ZERO TWO"
    ],
    "format": "full5"
+  },
+  {
+   "topic": "romance_peak",
+   "entries": [
+    "ROSHIDERE",
+    "MY DRESS-UP DARLING",
+    "HORIMIYA"
+   ],
+   "format": "open2"
   }
  ]
 }
