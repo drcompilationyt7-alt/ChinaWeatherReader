@@ -1,0 +1,33 @@
+name: Manual upload (owner-approved file)
+# Uploads one finished video from the 'manual-upload' release to the daily-create channel (owner-approved re-uploads only).
+on:
+  workflow_dispatch:
+    inputs:
+      asset: { description: 'asset name on release manual-upload', required: true }
+      title: { required: true }
+      description: { required: false, default: '' }
+      tags: { required: false, default: '' }
+      playlist: { required: false, default: '' }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci --no-audit --no-fund
+      - name: Fetch the file
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release download manual-upload -p "${{ inputs.asset }}" -D /tmp/up
+      - name: Upload
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FILE: /tmp/up/${{ inputs.asset }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          TAGS: ${{ inputs.tags }}
+          PLAYLIST: ${{ inputs.playlist }}
+        run: node scripts/manual-upload.js
