@@ -300,7 +300,8 @@
    "tag": {
     "kind": "card",
     "lead": 1.2,
-    "what": "spade logo card on a dark gradient, 4-6 s; the spade forms over the last shot 0.5-1 s before"
+    "what": "spade logo card on a dark gradient, 4-6 s; the spade forms over the last shot 0.5-1 s before",
+    "audit_2026_12_03": "end variants: TV / spade outro (bgNMUct7xxA 17.6, LGbr149cPLA 13.7), white helmet logo forming over the last shot (BIBTJcQgLao 13.6, QJMoERMKBJM 17.7 over a grey recap), two round avatars + helmet on dark grey (hhgDX-Es--M 18.7, template added). Lyrics on black at the end are the edit (kept). Intro: once a live-action song promo before the edit (rPksPfNcD8E to 5.45, known cut only). Lead 1.2 over-cuts ~1-1.7 s on some (K1_7_DH3E9o: content lost, no card shown)"
    }
   },
   "UCt3S_q9SK_wslTJpSrbantw": {
@@ -317,8 +318,10 @@
    "handle": "@xyunovfx",
    "added": "2026-11-15",
    "tag": {
-    "kind": "black",
-    "what": "~6 s of black, no logo"
+    "kind": "card",
+    "lead": 0.3,
+    "what": "2026-12-03 (was 'black, no logo': WRONG, 39E9PnqJai0 ended on it): a round avatar logo on a deep-blue light-ray background, ~4.5 s, fading to black (lkQJ55asXtE card 18.25-23.0); template from 18.5-22.6",
+    "audit_2026_12_03": "end variants: blue round-avatar light-ray card ~4.5 s (lkQJ55asXtE 18.15, 9IIGadoAf8E 29.3, wZMU9KdXD50 23.6), teal avatar card ~3 s, sometimes with text ('Thanks for 2k<3' S665wHH7NSQ 28.8; KyGyXXtu1gw, RNWO4T70sQE, siAOyvkqR6s, 8i6EWAe3vSU, SK9u1H6bOLM), logo row (byviUXN_o9M, L8dBITTrlH0), a one-off greeting text card on a starfield ('EID MUBARAK EVERYONE!' RUmbKz26g58 21.7, known cut only). The small 'Copyright @xyuno.mp4 All Rights Reserved' line through an edit is a watermark (kept). No intro card"
    }
   },
   "UCbRv7bFNayyM-DZ3k0ynWCQ": {
@@ -328,7 +331,8 @@
    "tag": {
     "kind": "card",
     "lead": 0.3,
-    "what": "round avatar card on a dark background with light rays (~2 s), then 3 small glowing logos (R, flower emblem, crescent) on black (~1.5 s), then black; the '//' edits end on a credit line on black ('... by Minatox'). The logos / credit are caught by the dark-tail rule, the avatar card by templates; newer edits also have an 'End' chapter"
+    "what": "round avatar card on a dark background with light rays (~2 s), then 3 small glowing logos (R, flower emblem, crescent) on black (~1.5 s), then black; the '//' edits end on a credit line on black ('... by Minatox'). The logos / credit are caught by the dark-tail rule, the avatar card by templates; newer edits also have an 'End' chapter",
+    "audit_2026_12_03": "end: 'thanks for watching' card (anfcvvqIUDw 19.45, OCR), avatar card (C3G8NdmwD7I 16.6), 5 round avatar logos on black under a spotlight (q_dWoDhEvUc 27.2, template added). INTRO: 'edited by minatox' in small yellow glowing text on black, ~2.9 s, fading out (KgtZRPdKeSY to 3.0; OCR + the fade rule, too dark for a template). 'EDITED BY' titles over footage are the edit (kept)"
    }
   },
   "UCTe7swvQi0UCQjvRRDakCFA": {
@@ -339,7 +343,8 @@
    "tag": {
     "kind": "card",
     "lead": 0.3,
-    "what": "a glowing planet with his avatar on a dark starfield + light ray + rainbow arc (blue or green variant, ~5-6 s), often after a 'BY XPARAGON' title on black/white (~1 s, the dark-tail rule / review); 'XPARAGON (PRESENTS)' titles inside the edit are marks (kept)"
+    "what": "a glowing planet with his avatar on a dark starfield + light ray + rainbow arc (blue or green variant, ~5-6 s), often after a 'BY XPARAGON' title on black/white (~1 s, the dark-tail rule / review); 'XPARAGON (PRESENTS)' titles inside the edit are marks (kept)",
+    "audit_2026_12_03": "the planet card ends 12 of his pool clips (1-2 s blue or green planet with his avatar, an atom logo and a rainbow arc; 0.3-0.5 s orbit/ring frame before it): templates re-added from KGPKu-NnNgM, IIL61dqZgaQ, zhfnrzMKzQ0, NNDS_6ah-KY (the 11-19 template scored only 0.74-0.77 on these); 'THANKS FOR WATCHING' card once (XRFsFVLAHnM 81.05, OCR). No intro card"
    }
   },
   "UCAEGhZOT5_supQR1IvOwf0w": {

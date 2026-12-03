@@ -1767,24 +1767,46 @@ def _tag_zooms(g):
     return out
 
 
-def tag_templates(channel_id):
-    p = os.path.join(TAG_DIR, f'{channel_id}.npy')
+def tag_templates(channel_id, intro=False):
+    """the editor's END card templates (<channel>.npy), or with intro=True his INTRO card ones (<channel>.intro.npy)"""
+    p = os.path.join(TAG_DIR, f'{channel_id}{".intro" if intro else ""}.npy')
     if not channel_id or not os.path.exists(p):
         return None
     return np.stack([_tag_norm(g.astype(np.float32)) for g in np.load(p)])
 
 
-def add_tag_template(channel_id, path, start, end=None):
+def add_tag_template(channel_id, path, start, end=None, intro=False):
     """the editor's card frames of one sample edit (start = where the card begins, read off a contact sheet) -> appended
-    to refs/trusted_tags/<channel>.npy (uint8 36x64 grey; near-black frames left out)"""
+    to refs/trusted_tags/<channel>.npy (uint8 36x64 grey; near-black frames left out); intro=True: <channel>.intro.npy"""
     fr = [g for t, g in _grey_frames(path, start, end) if g.mean() >= TAG_BLACK]
     if not fr:
         return 0
     os.makedirs(TAG_DIR, exist_ok=True)
-    p = os.path.join(TAG_DIR, f'{channel_id}.npy')
+    p = os.path.join(TAG_DIR, f'{channel_id}{".intro" if intro else ""}.npy')
     new = np.stack(fr).round().clip(0, 255).astype(np.uint8)
     np.save(p, np.concatenate([np.load(p), new]) if os.path.exists(p) else new)
     return len(fr)
+
+
+def intro_tag(path, dur, channel_id, max_s=8.0):
+    """A named editor's INTRO card (owner 2026-12-03: name / logo / avatar card before the edit starts, same treatment as the
+    end): walk forward from 0 over black and frames matching his intro templates (one miss allowed) -> the end of the card
+    (seconds; 0.0 = none). Only template frames count: the edit's own stylised opening never matches."""
+    T = tag_templates(channel_id, intro=True)
+    if T is None or dur <= 0:
+        return 0.0
+    fr = _grey_frames(path, 0.0, min(max_s, dur))
+    end, miss = 0.0, 0
+    for t, g in fr:
+        if _is_black(g):
+            continue
+        if max(float((T @ _tag_norm(z)).max()) for z in _tag_zooms(g)) >= TAG_THR:
+            end, miss = t + 1.0 / TAG_FPS, 0
+        else:
+            miss += 1
+            if miss > 1:
+                break
+    return round(end, 2)
 
 
 def trusted_tag(path, dur, channel_id, end_chapter=None, profile=None):
@@ -1849,6 +1871,175 @@ def trusted_tag(path, dur, channel_id, end_chapter=None, profile=None):
     return res
 
 
+# ------------------------------------------------------------------ generic end credit / tag card (owner 2026-12-03)
+# "every ranking clip must have the editor's END credit / tag screen removed ... you should cut those out already when you
+# upload the clips": 39E9PnqJai0 ended on Xyuno's 'XYUNO' name card (his profile said 'black, no logo', and a named edit's
+# span ignored the OCR'd name). This works for EVERY editor, profiled or not: walk back from the end over black, logos /
+# credits on black, and frames whose OCR text is the editor's name / a handle / 'thanks for watching' / 'subscribe' shown
+# as a CARD (a still picture, or big / centred text - a small corner watermark over moving footage is the edit's own and
+# stays), plus the still frames of the same card. The head gets the same check (a name card before the edit starts).
+END_CARD_TAIL_S, END_CARD_HEAD_S, END_CARD_FPS = 10.0, 4.0, 8.0   # 8 fps: a card can be the last 2-3 frames
+END_CARD_STILL = 3.0               # mean abs grey difference (64x36, 0-255) under which two frames are the same picture
+END_CARD_WORDS = re.compile(r"th(a|e)nk\w* *(you|u)? *(for|4) *w|thanks? for|subscri|follow (me|my)|\bsub\b|"
+                            r"\bed\w{1,4} *by|for watch|\bmade by|\bby\s*@|\bcc\s*[:@]|tik ?tok|instagram|\.com\b|@\w", re.I)
+# a small 'Copyright @xyuno.mp4 All Rights Reserved' line runs through a whole edit: a watermark, never a card
+END_CARD_WATERMARK = re.compile(r'copyright|rights reserved|\(c\)|©', re.I)
+
+
+def _end_card_frames(path, t0, t1, fps=END_CARD_FPS, width=640):
+    """(t, bgr width-640 frame, 36x64 float grey) every 1/fps s in [t0, t1): one ffmpeg pass"""
+    pr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                         '-of', 'csv=p=0', path], capture_output=True, text=True)
+    try:
+        W, H = [int(x) for x in pr.stdout.strip().split('\n')[0].split(',')[:2]]
+    except ValueError:
+        return []
+    h = max(2, int(round(H * width / W / 2)) * 2)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0.0, t0):.3f}', '-i', path, '-t', f'{max(0.1, t1 - t0):.3f}',
+                          '-vf', f'fps={fps},scale={width}:{h}', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
+                         capture_output=True, timeout=300).stdout
+    n = len(raw) // (width * h * 3)
+    a = np.frombuffer(raw[:n * width * h * 3], np.uint8).reshape(n, h, width, 3)
+    out = []
+    for i, f in enumerate(a):
+        g = cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (64, 36), interpolation=cv2.INTER_AREA).astype(np.float32)
+        out.append((round(max(0.0, t0) + i / fps, 3), f, g))
+    return out
+
+
+def _card_text(f, keys):
+    """OCR of one frame -> ([(text, box, big)] that read as an editor credit: the editor's name, a handle, a credit word],
+    other text: a lyric / subtitle line)"""
+    hits, other = [], []
+    for tx, b in ocr(f):
+        if len(re.sub(r'[^A-Za-z]', '', tx)) < 3:
+            continue
+        if END_CARD_WATERMARK.search(tx):
+            continue
+        if END_CARD_WORDS.search(tx) or (keys and fuzzy_handle(tx, keys)):
+            cx = 0.5 * (b[0] + b[2])
+            big = (b[2] - b[0]) * (b[3] - b[1]) >= 0.012 or (0.3 <= cx <= 0.7 and (b[3] - b[1]) >= 0.05)
+            hits.append((tx, b, big))
+        else:
+            other.append(tx)
+    return hits, other
+
+
+def _flat(f):
+    """share of the picture within +-12 grey levels of its most common level (a plain card background)"""
+    g = cv2.cvtColor(cv2.resize(f, (160, 90), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    hist = np.bincount((g // 8).ravel(), minlength=32)
+    k = int(hist.argmax())
+    return float(hist[max(0, k - 1):k + 2].sum()) / g.size
+
+
+def _logo_on_black(f):
+    """a logo / avatar on black: >= 80 % near-black, a lit element (luma > 80) of 0.2-25 % of the picture, centred
+    (card_frame wants a > 150 element: Minatox's blue avatar ring stays under it)"""
+    g = cv2.cvtColor(cv2.resize(f, (160, 90), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+    if (g < 28).mean() < 0.8:
+        return False
+    m = g > 80
+    if not 0.002 <= m.mean() <= 0.25:
+        return False
+    ys, xs = np.nonzero(m)
+    return abs(xs.mean() / 160 - 0.5) < 0.2 and abs(ys.mean() / 90 - 0.5) < 0.25 and (xs.max() - xs.min()) < 0.6 * 160
+
+
+def _card_class(fr, i, keys, memo, head=False):
+    """frame i: 'black' / 'dark' / 'card' (credit text shown as a card) / 'still' (no motion) / None, + OCR evidence.
+    Lazy (memo): the walk OCRs only the frames it visits, so a clean ending costs 2-3 OCR calls."""
+    if i in memo:
+        return memo[i]
+    t, f, g = fr[i]
+    d = [float(np.abs(g - fr[j][2]).mean()) for j in (i - 1, i + 1) if 0 <= j < len(fr)]
+    still = bool(d) and min(d) < END_CARD_STILL
+    if _is_black(g):
+        memo[i] = ('black', None)
+        return memo[i]
+    hits, other = _card_text(f, keys)
+    dark = _is_dark(g)
+    # 2026-12-03 audit: the name over the edit's own footage (Kimyo's opening title, Xyuno's copyright line) is the edit;
+    # a CARD is the credit on black / on a plain background
+    plain = dark or _flat(f) >= 0.5
+    dim = dark or (g.mean() < 24 and _flat(f) >= 0.7)
+    # the credit must be the card's subject: big text on a plain picture, or centred text on black (a small corner
+    # 'Purgify' over a shot fading out is the watermark)
+    cen = [h for h in hits if 0.25 <= 0.5 * (h[1][0] + h[1][2]) <= 0.75]
+    if (plain and not head and any(h[2] for h in hits)) or (dark and cen):   # head: on black only (titles over shots stay)
+        memo[i] = ('card', (cen or hits)[0][0])
+    elif not hits and not other and (card_frame(f) or _logo_on_black(f)):   # a logo on black (no text); a dim fade-out of a shot is not one
+        memo[i] = ('dark', None)
+    elif dim:
+        # near-black with faint / mis-read text (a credit OCR missed in this frame, or the edit's own lyrics on black):
+        # part of a run, never the evidence for one
+        memo[i] = ('lyric' if other else 'dim', None)
+    elif still:
+        memo[i] = ('still', None)
+    else:
+        memo[i] = (None, None)
+    return memo[i]
+
+
+def end_card(path, dur, keys=(), tail=END_CARD_TAIL_S, head=END_CARD_HEAD_S):
+    """Generic end credit / tag card of ANY edit -> {'start': cut time (= dur when the end is clean), 'how', 'text',
+    'lead_in': first frame after an intro name card / black (0.0 when clean), 'intro'}. See END_CARD_* above."""
+    keys = set(keys or ())
+    res = {'start': round(float(dur), 2), 'how': None, 'text': None, 'lead_in': 0.0, 'intro': None}
+    fr = _end_card_frames(path, max(0.0, dur - tail), dur)
+    memo = {}
+    i, miss, first, card, dark_n = len(fr) - 1, 0, None, None, 0
+    while i >= 0:
+        k, ev = _card_class(fr, i, keys, memo)
+        # a still frame belongs to the card only when it is the same picture as the card frame next to it in the run
+        same = k == 'still' and first is not None and float(np.abs(fr[i][2] - fr[first][2]).mean()) < 2 * END_CARD_STILL
+        if k in ('black', 'dark', 'card', 'dim', 'lyric') or same:
+            first, miss = i, 0
+            if k == 'card':
+                card = card or ev
+            dark_n += k == 'dark'
+        else:
+            miss += 1
+            if miss > 1:
+                break
+        i -= 1
+    while first is not None and first < len(fr) and _card_class(fr, first, keys, memo)[0] in ('dim', 'lyric') and card:
+        first += 1                     # the run starts at its first black / logo / credit frame, not a dim lead-in
+    # the card before its text is readable (Minatox's avatar pops in 0.4 s before 'minatox' shows): the same picture
+    while card and first is not None and first > 0 and float(np.abs(fr[first - 1][2] - fr[first][2]).mean()) < 4 * END_CARD_STILL:
+        first -= 1
+    if first is not None:
+        if card or dark_n / END_CARD_FPS >= 0.4:
+            res['start'] = round(max(0.0, fr[first][0] - 1.0 / END_CARD_FPS), 2)   # a card fades / pops in: one frame of slack
+            res['how'] = 'card' if card else 'dark'
+            res['text'] = card
+    if res['how'] is None:
+        # no credit read: the edit ends where the picture drops to black / near-black without text (a logo too faint to
+        # read, the black after the edit); lyrics on black stop the walk (Purgify ends on them: the edit's own)
+        k = len(fr) - 1
+        while k >= 0 and _card_class(fr, k, keys, memo)[0] in ('black', 'dim', 'dark'):
+            k -= 1
+        if k < len(fr) - 1 and dur - fr[k + 1][0] >= 0.1:
+            res['start'] = round(max(0.0, fr[k + 1][0] - 0.5 / END_CARD_FPS), 2)
+            res['how'] = 'black'
+    # the head: black, then a name card (the editor's name / handle on a still or dark picture) before the edit begins
+    hf = _end_card_frames(path, 0.0, min(head, dur * 0.25))
+    hm = {}
+    hc = lambda x: _card_class(hf, x, keys, hm, head=True)   # noqa: E731
+    j, last, hcard = 0, None, None
+    # after a credit is read, its fade-out (dim / unreadable text on black) belongs to the card too (Minatox 'edited by')
+    while j < len(hf) and (hc(j)[0] in ('black', 'dark', 'card') or (hc(j)[0] == 'still' and last is not None)
+                           or (hc(j)[0] in ('dim', 'lyric') and hcard)):
+        if hc(j)[0] == 'card':                  # a lyric word on black ('TONIGHT') opens many edits: only a credit counts
+            hcard = hcard or hc(j)[1]
+        last = j
+        j += 1
+    if last is not None and hcard:            # leading black alone is the edit's own (owner: everything else untouched)
+        res['lead_in'] = round(hf[last][0] + 1.0 / END_CARD_FPS, 2)
+        res['intro'] = hcard
+    return res
+
+
 def evaluate(res, entry, others, judge, seg_len, pace_kind='action', max_pass=3, all_infos=(), theme=None, distinct=False,
              cast=None, approved=False, named=False):
     """Phrase-aligned 18-24 s windows (ranking_score.phrase_windows) -> text / subtitle / eventful / song
@@ -1892,10 +2083,24 @@ def evaluate(res, entry, others, judge, seg_len, pace_kind='action', max_pass=3,
         # in": the span is the edit's first frame .. the editor's tag (trusted_tag: card template / black / 'End' chapter).
         # Names and watermarks inside stay (never blurred).
         tg = trusted_tag(path, dur, (res.get('_info') or {}).get('channel_id'), min(tag_t) if tag_t else None)
+        # owner 2026-12-03: the generic end credit check too (Xyuno's 'XYUNO' card passed a profile that said 'black')
+        ec = end_card(path, dur, _handle_keys(res))
+        res['end_card'] = ec
+        if ec['start'] < tg['start'] - 0.05:
+            tg.update(start=ec['start'], how=f'{tg.get("how")}+endcard', end_card=ec.get('text') or ec.get('how'))
+        if ec['lead_in'] > tg['lead_in']:
+            tg['lead_in'] = ec['lead_in']
         res['tag'] = tg
         lo, hi = tg['lead_in'], tg['start']
         if hi - lo < 6.0:
             lo, hi = 0.0, tg['start']
+    else:
+        # owner 2026-12-03 "every ranking clip must have the editor's END credit removed", for EVERY editor: no window
+        # (nor its stored margin, see stage_item) reaches the end card; an intro name card is skipped the same way
+        ec = end_card(path, dur, _handle_keys(res))
+        res['end_card'] = ec
+        hi = min(hi, ec['start'] - 0.05)
+        lo = max(lo, ec['lead_in'])
     if hi <= lo:
         res.update(verdict='reject', why='editor_tag', windows=[], quality=0, conf=0, match=None)
         res.pop('_ana', None)

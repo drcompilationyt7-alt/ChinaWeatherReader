@@ -19,6 +19,12 @@
  *                                  pool-<preset>-<vibe>.add-<stamp>.tar with every json; nothing is deleted on the release;
  *                                  --prune-local then deletes ALL local media of the vibe (no sample). A plain (full) push
  *                                  refuses when media the release has are missing locally, and consolidates the add-ons.
+ *   node scripts/edit-pools-store.js push --add --preset ranking --replace clips/a.mp4,clips/b.mp4 [--prune-local]
+ *                                  (2026-12-03) also re-upload these media although the release has them (a trimmed clip:
+ *                                  the end credit cut away); pull extracts the add-ons after the base tar, oldest first, so
+ *                                  the newer copy wins. Nothing is deleted on the release; the old bytes stay in the old tar.
+ *   Ranking (2026-12-03, owner: "cut those out already when you upload the clips"): before any ranking --add push,
+ *   core/edit/ranking_pool.py tail-check refuses the push when a new clip still ends on the editor's end credit / tag card.
  *   node scripts/edit-pools-store.js list
  *
  * DIR = $EDIT_POOL_DIR (default output/edit-pools). Release tag = $EDIT_POOLS_TAG (default "edit-pools").
@@ -97,6 +103,25 @@ function parseAsset(name) {
 // in each vibe dir: the vibe-relative media paths that are on the release (base tar + add-ons), written by every push
 const STORE_FILES = 'store-files.json';
 const addMode = args.includes('--add');
+const replaceList = (opt('--replace') || '').split(',').map(x => x.trim().replace(/\\/g, '/')).filter(Boolean);
+// ranking pre-push check (owner 2026-12-03): no new clip may still end on the editor's end credit / tag card
+function rankingTailCheck() {
+  const venv = 'C:/Users/Home/AppData/Local/Temp/acapvenv/Scripts/python.exe';
+  const py = process.env.RANKING_PY || (process.platform === 'win32' ? (fs.existsSync(venv) ? venv : 'python') : 'python3');
+  const ids = replaceList.map(f => path.basename(f).replace(/\.[^.]+$/, '')).join(',');
+  try {
+    const out = execFileSync(py, [path.join(ROOT, 'core', 'edit', 'ranking_pool.py'), 'tail-check', ...(ids ? ['--ids', ids] : [])],
+      { cwd: ROOT, env: { ...process.env, EDIT_POOL_DIR: dir, PYTHONIOENCODING: 'utf-8' }, encoding: 'utf8', maxBuffer: 16 * 1048576,
+        stdio: ['ignore', 'pipe', 'pipe'], timeout: 3600 * 1000 });
+    console.log(out.trim());
+  } catch (e) {
+    const o = String(e.stdout || '');
+    if (e.status === 1 && /REFUSE/.test(o)) {
+      throw new Error(`ranking tail-check: a new clip still ends on the editor's tag card; nothing pushed\n${o.trim()}`);
+    }
+    console.warn(`::warning::ranking tail-check could not run (${String(e.stderr || e.message).trim().split('\n').pop()}): pushing without it`);
+  }
+}
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 
 const sleepS = s => execFileSync(process.execPath, ['-e', `setTimeout(() => {}, ${s * 1000})`]);
@@ -326,6 +351,7 @@ function verifyUploaded(files) {
 
 function push() {
   const vs = vibes();
+  if (addMode && vs.some(v => v.preset === 'ranking')) rankingTailCheck();
   if (!vs.length) throw new Error(`no pools in ${dir}${onlyPreset ? ` for preset ${onlyPreset}` : ''}`);
   try { gh(['release', 'view', TAG, ...repo]); } catch {
     gh(['release', 'create', TAG, ...repo, '--prerelease', '--title', 'Sound / slow-mo vibe pools (media, not in git)',
@@ -355,7 +381,9 @@ function push() {
         throw new Error(`--add: no base tar of ${preset}/${vibe} on the release: push it once without --add`);
       }
       if (!sfOld) throw new Error(`--add: ${prefix}${STORE_FILES} missing (which media the release already has): pull the vibe, then push once without --add`);
-      const neu = media.filter(f => !known.has(f));
+      const missingRep = replaceList.filter(f => !media.includes(f));
+      if (missingRep.length) throw new Error(`--replace: not in the manifests / not local: ${missingRep.slice(0, 4).join(', ')}`);
+      const neu = media.filter(f => !known.has(f) || replaceList.includes(f));
       name = `pool-${preset}-${vibe}.add-${ts}.tar`;
       fs.writeFileSync(sfPath, JSON.stringify({ updated: now.toISOString(), files: [...new Set([...known, ...neu])].sort() }, null, 1));
       up = [...new Set([...files.filter(f => f.endsWith('.json')), prefix + STORE_FILES, ...neu.map(f => prefix + f)])].sort();

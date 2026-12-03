@@ -1346,6 +1346,10 @@ def stage_item(res, e, key, sd, RC, w=None, extra=None, keep_marks=False):
     dur = res.get('dur') or w['e'] + MARGIN
     # a named editor's whole edit ends where the tag starts: no margin after it (the stored clip never holds the tag)
     s0, e0 = max(0.0, w['s'] - MARGIN), min(float(dur), w['e'] + (0.0 if w.get('whole_edit') else MARGIN))
+    # owner 2026-12-03: the stored file never holds the editor's end credit / tag card, not even in the margin
+    ec = res.get('end_card') or {}
+    if ec.get('start') is not None:
+        e0 = max(w['e'], min(e0, float(ec['start'])))
     iid = f'r_{res["id"]}_{int(w["s"] * 1000)}'
     clip = os.path.join(sd, 'clips', iid + '.mp4')
     RC.cut_clip(res['path'], s0, e0, clip)
@@ -1729,6 +1733,104 @@ def pull_staged(release='edit-pools-staging'):
     return n
 
 
+def _clip_dur(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+TAG_CUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'ranking-tag-cuts.json')
+
+
+def card_bounds(it, clip, dur=None, known=True):
+    """Where the clean edit of a stored clip lies -> RC.end_card() dict ('start' = first frame of the end credit / tag /
+    logo card, 'lead_in' = end of a name card before the edit): the generic detector (OCR'd credit text, logos / flat
+    cards on black, the still frames of the card) plus a named editor's own card templates (Purgify's spade TV outro,
+    Xyuno's / xParagon's avatar cards carry no readable text). Used at import (tail_guard) and at render (assemble)."""
+    import ranking_compilation as RC
+    dur = dur if dur is not None else _clip_dur(clip)
+    keys = RC._handle_keys({'channel': it.get('source_channel'), 'handle': it.get('editor_handle')})
+    ec = RC.end_card(clip, dur, keys)
+    h = (it.get('editor_handle') or '').lower()
+    tr = (rj(RC.STYLE_REFS, {}) or {}).get('trusted') or {}
+    cid = next((c for c, v in tr.items() if c == it.get('source_channel') or (v.get('handle') or '').lower() == h), None)
+    if cid and (tr[cid].get('tag') or {}).get('kind') == 'card':
+        tg = RC.trusted_tag(clip, dur, cid)
+        if tg.get('card') is not None and tg['start'] < ec['start'] - 0.05:
+            ec = dict(ec, start=tg['start'], how=f"template {tg.get('how')}", text=ec.get('text'))
+    if cid:
+        li = RC.intro_tag(clip, dur, cid)            # his intro card (template), when he has one
+        if li > ec['lead_in'] + 0.05:
+            ec = dict(ec, lead_in=li, intro=f"template {ec.get('intro') or ''}".strip())
+    # cuts confirmed by eye (the 12-03 audit, refs/ranking-tag-cuts.json): used as they are while the stored file is the
+    # one they were measured on (same duration; a re-trimmed upload makes them stale)
+    k = (rj(TAG_CUTS, {}).get('clips') or {}).get(it.get('id')) if known else None
+    if k and abs(float(k.get('dur') or 0) - dur) < 0.15:
+        if k.get('end') is not None and float(k['end']) < ec['start'] - 0.05:
+            ec = dict(ec, start=float(k['end']), how=f"known ({k.get('what') or ''})")
+        if k.get('intro') and float(k['intro']) > ec['lead_in']:
+            ec = dict(ec, lead_in=float(k['intro']))
+    return ec
+
+
+TAIL_MIN_S = 6.0             # a section shorter than this after the end-card cut is refused
+
+
+def tail_guard(it, clip, fix=True):
+    """Owner 2026-12-03: no ranking clip ever holds the editor's end credit / tag card (nor a name card before the edit).
+    RC.end_card() on the stored clip; fix=True trims the FILE to the clean part (no margin past a card) and moves
+    start / end / clip_in / clip_out / hints with it (it['tag_cut'] records it). -> (ok, note): ok False = refuse the clip
+    (still a card in the window after the trim, or less than TAIL_MIN_S left); note = what was found / done."""
+    import ranking_compilation as RC
+    dur = _clip_dur(clip)
+    if dur <= 0:
+        return False, 'unreadable clip'
+    keys = RC._handle_keys({'channel': it.get('source_channel'), 'handle': it.get('editor_handle')})
+    ec = card_bounds(it, clip, dur)
+    ci, co = float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur)
+    a = ec['lead_in'] if ec['lead_in'] > 0.05 else 0.0
+    b = ec['start'] if ec['start'] < dur - 0.05 else dur
+    if a == 0.0 and b == dur:
+        return True, None
+    what = f"end {ec.get('how')} '{ec.get('text') or ''}' @ {b:.2f}/{dur:.2f}" + (f", intro '{ec.get('intro') or 'black'}' to {a:.2f}" if a else '')
+    nci, nco = max(ci, a), min(co, b)
+    if nco - nci < TAIL_MIN_S:
+        return False, f'{what}: only {nco - nci:.1f} s left'
+    if not fix:
+        return not (b < co - 0.15 or a > ci + 0.15), what
+    tmp = clip[:-4] + '.pretrim.mp4'
+    os.replace(clip, tmp)
+    try:
+        RC.cut_clip(tmp, a, b, clip)
+    except Exception:
+        os.replace(tmp, clip)
+        raise
+    os.remove(tmp)
+    st0 = float(it.get('start') or 0.0)
+    hs = []
+    for h in it.get('hints') or []:
+        h0, h1 = max(float(h['in']), nci) - a, min(float(h['out']), nco) - a
+        if h1 - h0 >= 6.0:
+            hs.append(dict(h, **{'in': round(h0, 2), 'out': round(h1, 2)}))
+    if it.get('hints') is not None:
+        it['hints'] = hs
+    it.update(start=round(st0 + a, 3), end=round(st0 + b, 3), clip_in=round(nci - a, 3), clip_out=round(nco - a, 3),
+              win_len=round(nco - nci, 2))
+    it['tag_cut'] = {'start': round(st0 + b, 2), 'how': f"endcard {ec.get('how')}", 'text': ec.get('text'),
+                     'intro_end': round(st0 + a, 2) if a else None, 'at': time.strftime('%Y-%m-%d')}
+    if it.get('whole_edit'):
+        it['tag'] = dict(it.get('tag') or {}, start=round(st0 + b, 2), how=f"endcard ({(it.get('tag') or {}).get('how')})")
+    # the trimmed file must be clean now
+    d2 = _clip_dur(clip)
+    ec2 = RC.end_card(clip, d2, keys)
+    if ec2['start'] < float(it['clip_out']) - 0.15:
+        return False, f"{what}: trimmed, but still a card at {ec2['start']:.2f} ({ec2.get('how')} '{ec2.get('text') or ''}')"
+    return True, f'{what}: trimmed to {a:.2f}-{b:.2f}'
+
+
 def import_items(ids, reject=(), by='owner'):
     """Reviewed staged items -> the live pool (status reviewed); rejected ones stay in staging as rejected."""
     sd, ld = staged_dir(), live_dir()
@@ -1744,6 +1846,17 @@ def import_items(ids, reject=(), by='owner'):
             if not (keep_src & {it['source_id']}) and (st['sources'].get(it['source_id']) or {}).get('status') != 'reviewed':
                 st['sources'][it['source_id']] = {'status': 'rejected', 'entry': it['entry_key'], 'by': by, 'at': time.strftime('%Y-%m-%d')}
         elif it['id'] in ids and it['status'] == 'staged':
+            # owner 2026-12-03: the end credit / tag card is cut BEFORE a clip enters the pool (every editor)
+            try:
+                ok, note = tail_guard(it, os.path.join(sd, it['file']))
+            except Exception as ex:  # noqa: BLE001
+                ok, note = False, f'tail check failed: {type(ex).__name__}: {ex}'
+            if note:
+                log(f"{it['id']}: {note}")
+            if not ok:
+                it['tail_card'] = note           # stays staged: the review sees why (cut it by hand or reject)
+                continue
+            it.pop('tail_card', None)
             os.makedirs(os.path.join(ld, 'clips'), exist_ok=True)
             shutil.copy2(os.path.join(sd, it['file']), os.path.join(ld, it['file']))
             it['status'] = 'reviewed'
@@ -1954,7 +2067,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
     for r in pl['rows']:
         names[r['slot'] - 1] = r['entry']['name']
-    parts, shown, entries, checks = [], set(), [], []
+    parts, shown, entries, checks, guards = [], set(), [], [], []
     for r in pl['rows']:
         it, e, rank = r['item'], r['entry'], r['slot']
         shown.add(rank - 1)
@@ -1971,6 +2084,27 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
             # a longer list: the section keeps its start (the character's entrance) and ends on the scene cut nearest the
             # budget (owner rule: a section starts where the character starts)
             e_ = min(e_, max(s_ + LIST_SEC_MIN_S, _snap(clip, s_ + sec_s, 0.6)))
+        # render-time guard (owner 2026-12-03, 39E9PnqJai0 ended on Xyuno's name card): the part never runs into an end
+        # credit / tag card, nor starts on a name card, whatever the stored clip holds
+        try:
+            t0 = time.time()
+            ec = card_bounds(it, clip)
+            if ec['start'] < e_ - 0.05 or ec['lead_in'] > s_ + 0.05:
+                s0, e0 = s_, e_
+                e_ = min(e_, ec['start'] - 0.05)
+                s_ = max(s_, ec['lead_in'])
+                if e_ - s_ < LIST_SEC_MIN_S:          # keep the length: start earlier (never before the intro card)
+                    s_ = max(0.0, float(ec['lead_in']), e_ - LIST_SEC_MIN_S)
+                if e_ - s_ < 3.0:                     # nothing sensible left: the old window (never fail the day)
+                    s_, e_ = s0, e0
+                    log(f"{it['id']}: render guard: card @ {ec['start']} leaves < 3 s: window kept {s_:.2f}-{e_:.2f}")
+                else:
+                    guards.append({'item': it['id'], 'how': ec.get('how'), 'text': ec.get('text'), 'card': ec['start'],
+                                   'intro': ec['lead_in'], 'was': [round(s0, 2), round(e0, 2)], 'now': [round(s_, 2), round(e_, 2)]})
+                    log(f"{it['id']}: render guard: {ec.get('how')} card '{ec.get('text') or ''}' @ {ec['start']}, intro to "
+                        f"{ec['lead_in']}: part {s0:.2f}-{e0:.2f} -> {s_:.2f}-{e_:.2f} ({time.time() - t0:.1f} s)")
+        except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
+            log(f"{it['id']}: render guard failed: {type(ex).__name__}: {ex}")
         win = {'s': s_, 'e': e_}
         png = os.path.join(work, f'ov_{rank}.png')
         RC.overlay_png(png, T['title'], names, shown, '')
@@ -1991,7 +2125,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     res = {'ok': True, 'topic': topic, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
            'checks': checks, 'revealed': [r['slot'] for r in pl['rows']], 'reveal': pl['format'], 'slots': pl['slots'],
            'open_slots': open_slots, 'keyword': T.get('keyword'), 'hashtag': T.get('hashtag'),
-           'duration_expected': round(sum(x['len'] for x in entries), 2)}
+           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards}
     if mark_used:
         mark(res)
     wj(os.path.splitext(out)[0] + '.result.json', res)
@@ -2060,7 +2194,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['approved-backlog', 'mine-trusted', 'trusted-backlog', 'tag-template', 'tag-test', 'plan', 'plan-shows', 'mine', 'publish', 'pull-staged', 'review', 'import', 'push-state', 'eligible',
                                     'assemble', 'status', 'mark', 'remove', 'rescreen', 'recast', 'recut', 'add-section',
-                                    'timeline', 'clean-sources'])
+                                    'timeline', 'clean-sources', 'tail-check', 'tag-selftest'])
     ap.add_argument('--result')
     ap.add_argument('--budget-min', type=float, default=60)
     ap.add_argument('--work')
@@ -2085,6 +2219,7 @@ def main():
     ap.add_argument('--dest')
     ap.add_argument('--label', default='ci')
     ap.add_argument('--ids', default='')
+    ap.add_argument('--media', default='', help='tag-selftest: folder with <clip id>.mp4 (default: the live pool clips/)')
     ap.add_argument('--reject', default='')
     ap.add_argument('--by', default='owner')
     ap.add_argument('--topic', default='auto')
@@ -2106,6 +2241,62 @@ def main():
     ap.add_argument('--video', default='', help='tag-template / tag-test: a local edit of a named editor')
     ap.add_argument('--channel', default='', help='tag-template / tag-test: the editor\'s channel id (refs trusted)')
     a = ap.parse_args()
+    if a.cmd == 'tail-check':
+        # owner 2026-12-03 pre-push check (edit-pools-store.js push --preset ranking runs it): every live clip whose media is
+        # here and not on the release yet (store-files.json) must have no end credit / tag card in its window -> exit 1
+        ld = live_dir()
+        known = set((rj(os.path.join(ld, 'store-files.json'), {}) or {}).get('files') or [])
+        bad, n = [], 0
+        force = {x for x in (a.ids or '').split(',') if x}   # --ids: re-uploads (store --replace) are checked too
+        for it in manifest(ld)['items']:
+            f = it['file'].replace('\\', '/')
+            if (f in known and it['id'] not in force) or not os.path.exists(os.path.join(ld, f)):
+                continue
+            n += 1
+            ok, note = tail_guard(it, os.path.join(ld, f), fix=False)
+            if not ok:
+                bad.append(f"{it['id']} ({it.get('editor_handle')}): {note}")
+        print(f'tail-check: {n} new clip(s), {len(bad)} with an end card in the window')
+        for x in bad:
+            print('  REFUSE', x)
+        sys.exit(1 if bad else 0)
+    if a.cmd == 'tag-selftest':
+        # owner 2026-12-03: the end / intro card detector against the cards confirmed by eye (refs/ranking-tag-cuts.json):
+        # every confirmed card is cut at most 1.5 s early and never later than 0.3 s after it starts, every intro card is
+        # skipped, every clean clip keeps its whole span (trailing black aside). Clips not local (--media DIR, default the
+        # live pool's clips/) are skipped. The known cuts themselves are NOT used here (known=False).
+        cases = rj(TAG_CUTS, {})
+        md = a.media or os.path.join(live_dir(), 'clips')
+        items = {it['id']: it for it in manifest(live_dir())['items']}
+        fails, n = [], 0
+        for cid, c in list((cases.get('clips') or {}).items()) + [(k, dict(v, clean=True)) for k, v in (cases.get('clean') or {}).items()]:
+            p = os.path.join(md, cid + '.mp4')
+            if not os.path.exists(p):
+                continue
+            it = items.get(cid) or {'id': cid, 'editor_handle': c.get('editor')}
+            dur = _clip_dur(p)
+            t0 = time.time()
+            ec = card_bounds(it, p, dur, known=False)
+            n += 1
+            st, li = float(ec['start']), float(ec['lead_in'])
+            why = []
+            if c.get('clean'):
+                if st < dur - 0.5 and ec.get('how') != 'black':
+                    why.append(f"clean clip cut at {st} ({ec.get('how')} '{ec.get('text') or ''}')")
+                if li > 0.3:
+                    why.append(f'clean clip intro cut to {li}')
+            else:
+                if c.get('end') is not None and not (c['end'] - 1.5 <= st <= c['end'] + 0.3):
+                    why.append(f"end card at {c['end']}: detector {st} ({ec.get('how')})")
+                if c.get('intro') and not (c['intro'] - 0.3 <= li <= c['intro'] + 1.0):
+                    why.append(f"intro card to {c['intro']}: detector {li}")
+            ko = bool(why and c.get('known_only'))      # a card the detector cannot see: the known cut covers it
+            print(f"{'KNOWN' if ko else 'FAIL' if why else 'ok  '} {cid} {c.get('editor')}: end {st} {ec.get('how')}, "
+                  f"intro {li} ({time.time() - t0:.1f} s) {'; '.join(why)}", flush=True)
+            if why and not ko:
+                fails.append(cid)
+        print(f'tag-selftest: {n} clip(s) checked, {len(fails)} failed')
+        sys.exit(1 if fails else 0)
     if a.cmd in ('tag-template', 'tag-test'):   # owner 2026-11-17: the named editors' end tag (card templates, see RC.trusted_tag)
         import ranking_compilation as RC
         if a.cmd == 'tag-template':          # --video --channel --s <where the card starts, from a contact sheet>

@@ -1,0 +1,365 @@
+{
+ "note": "Owner 2026-12-03: editor end / intro tag cards confirmed by eye in the 12-03 pool audit (stored-file seconds; 'end' = first card frame, the part ends before it; 'intro' = first edit frame after a name / non-edit card). ranking_pool.card_bounds() uses them directly while the stored file has 'dur' (a re-trimmed upload makes them stale). 'clean' = checked by eye: nothing may be cut. ranking_pool.py tag-selftest runs the detector (without these overrides) on every listed clip that is local. See refs/tag-detection.md.",
+ "clips": {
+  "r_lkQJ55asXtE_0": {
+   "end": 18.15,
+   "intro": null,
+   "dur": 22.67,
+   "editor": "@xyunovfx",
+   "what": "blue round-avatar 'XYUNO' card, ~4.5 s, then black (posted in 39E9PnqJai0)"
+  },
+  "r_BIBTJcQgLao_0": {
+   "end": 13.6,
+   "intro": null,
+   "dur": 13.97,
+   "editor": "@purgify.mp4",
+   "what": "white Purgify helmet/spade logo forming over the last shot",
+   "known_only": true
+  },
+  "r_bgNMUct7xxA_0": {
+   "end": 17.6,
+   "intro": null,
+   "dur": 21.23,
+   "editor": "@purgify.mp4",
+   "what": "Purgify TV / spade outro card"
+  },
+  "r_byviUXN_o9M_0": {
+   "end": 28.6,
+   "intro": null,
+   "dur": 31.93,
+   "editor": "@xyunovfx",
+   "what": "Xyuno logo row card"
+  },
+  "r_L8dBITTrlH0_0": {
+   "end": 25.45,
+   "intro": null,
+   "dur": 27.77,
+   "editor": "@xyunovfx",
+   "what": "Xyuno logo row card"
+  },
+  "r_qsqu--UEInc_0": {
+   "end": 18.55,
+   "intro": null,
+   "dur": 20.67,
+   "editor": "@purgify.mp4",
+   "what": "Purgify logo card on dark"
+  },
+  "r_-w5H9ZyckQQ_0": {
+   "end": 26.2,
+   "intro": null,
+   "dur": 31.9,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_JA4uuqE3C40_0": {
+   "end": 24.45,
+   "intro": null,
+   "dur": 27.17,
+   "editor": "@purgify.mp4",
+   "what": "Purgify helmet logo card"
+  },
+  "r_KyGyXXtu1gw_0": {
+   "end": 19.95,
+   "intro": null,
+   "dur": 22.63,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card"
+  },
+  "r_LGbr149cPLA_0": {
+   "end": 13.7,
+   "intro": null,
+   "dur": 15.07,
+   "editor": "@purgify.mp4",
+   "what": "Purgify TV outro"
+  },
+  "r_QJMoERMKBJM_0": {
+   "end": 17.7,
+   "intro": null,
+   "dur": 19.67,
+   "editor": "@purgify.mp4",
+   "what": "Purgify helmet logo over a grey recap of the edit",
+   "known_only": true
+  },
+  "r_S665wHH7NSQ_0": {
+   "end": 28.8,
+   "intro": null,
+   "dur": 31.6,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card 'Thanks for 2k<3'"
+  },
+  "r_RNWO4T70sQE_0": {
+   "end": 22.05,
+   "intro": null,
+   "dur": 24.73,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card"
+  },
+  "r_hhgDX-Es--M_0": {
+   "end": 18.7,
+   "intro": null,
+   "dur": 22.33,
+   "editor": "@purgify.mp4",
+   "what": "Purgify card: two round avatars + helmet on dark grey"
+  },
+  "r_nBpOgG6zDI8_0": {
+   "end": 37.7,
+   "intro": null,
+   "dur": 43.34,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_siAOyvkqR6s_0": {
+   "end": 24.0,
+   "intro": null,
+   "dur": 27.3,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card"
+  },
+  "r_8i6EWAe3vSU_250": {
+   "end": 22.6,
+   "intro": null,
+   "dur": 25.07,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card"
+  },
+  "r_anfcvvqIUDw_0": {
+   "end": 19.45,
+   "intro": null,
+   "dur": 19.8,
+   "editor": "@MinatoxVFX",
+   "what": "Minatox 'thanks for watching' card"
+  },
+  "r_C3G8NdmwD7I_0": {
+   "end": 16.6,
+   "intro": null,
+   "dur": 16.8,
+   "editor": "@MinatoxVFX",
+   "what": "Minatox avatar card + black"
+  },
+  "r_NjoG0jtEgCQ_250": {
+   "end": 28.99,
+   "intro": null,
+   "dur": 29.3,
+   "editor": "@xParagonEditz",
+   "what": "xParagon dark logo end"
+  },
+  "r_XRFsFVLAHnM_0": {
+   "end": 81.05,
+   "intro": null,
+   "dur": 82.05,
+   "editor": "@xParagonEditz",
+   "what": "xParagon 'THANKS FOR WATCHING' card"
+  },
+  "r_RUmbKz26g58_0": {
+   "end": 21.7,
+   "intro": null,
+   "dur": 24.1,
+   "editor": "@xyunovfx",
+   "what": "Xyuno 'EID MUBARAK EVERYONE!' text card on a starfield",
+   "known_only": true
+  },
+  "r_q_dWoDhEvUc_250": {
+   "end": 27.2,
+   "intro": null,
+   "dur": 28.1,
+   "editor": "@MinatoxVFX",
+   "what": "Minatox 5 round avatar logos on black"
+  },
+  "r_SK9u1H6bOLM_0": {
+   "end": 22.6,
+   "intro": null,
+   "dur": 25.37,
+   "editor": "@xyunovfx",
+   "what": "Xyuno teal avatar card"
+  },
+  "r_9IIGadoAf8E_0": {
+   "end": 29.3,
+   "intro": null,
+   "dur": 32.9,
+   "editor": "@xyunovfx",
+   "what": "Xyuno blue avatar card"
+  },
+  "r_wZMU9KdXD50_0": {
+   "end": 23.6,
+   "intro": null,
+   "dur": 28.97,
+   "editor": "@xyunovfx",
+   "what": "Xyuno blue avatar card"
+  },
+  "r_KGPKu-NnNgM_0": {
+   "end": 33.5,
+   "intro": null,
+   "dur": 35.07,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_IIL61dqZgaQ_250": {
+   "end": 22.15,
+   "intro": null,
+   "dur": 23.72,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_zhfnrzMKzQ0_0": {
+   "end": 20.35,
+   "intro": null,
+   "dur": 21.42,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_UcGZ31btm_0_250": {
+   "end": 27.4,
+   "intro": null,
+   "dur": 28.96,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_r2hpHGKI-OM_750": {
+   "end": 47.2,
+   "intro": null,
+   "dur": 48.28,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_F5FwME1l4K4_0": {
+   "end": 26.6,
+   "intro": null,
+   "dur": 29.16,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_NNDS_6ah-KY_0": {
+   "end": 28.95,
+   "intro": null,
+   "dur": 31.07,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_gMWxJJucoJc_0": {
+   "end": 31.2,
+   "intro": null,
+   "dur": 32.27,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_uahzrFVsf2Q_750": {
+   "end": 39.1,
+   "intro": null,
+   "dur": 40.94,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_J1V2oXUWxTE_0": {
+   "end": 41.8,
+   "intro": null,
+   "dur": 44.1,
+   "editor": "@xParagonEditz",
+   "what": "xParagon planet card"
+  },
+  "r_KgtZRPdKeSY_0": {
+   "end": null,
+   "intro": 3.0,
+   "dur": 33.93,
+   "editor": "@MinatoxVFX",
+   "what": "'edited by minatox' on black, fading out"
+  },
+  "r_rPksPfNcD8E_0": {
+   "end": null,
+   "intro": 5.45,
+   "dur": 16.97,
+   "editor": "@purgify.mp4",
+   "what": "live-action song promo (COWBOY cover + face cam) before the edit",
+   "known_only": true
+  }
+ },
+ "clean": {
+  "r_Z6vmtGbdqNs_250": {
+   "dur": 28.16,
+   "editor": "@Mila.edit243"
+  },
+  "r_-ptfNP1U1X4_0": {
+   "dur": 20.99,
+   "editor": "@Mila.edit243"
+  },
+  "r_FnL-ppFpNGg_0": {
+   "dur": 21.86,
+   "editor": "@Mila.edit243"
+  },
+  "r_KcRyhF4PC04_250": {
+   "dur": 27.83,
+   "editor": "@Mila.edit243"
+  },
+  "r_miQrvqp4npI_0": {
+   "dur": 24.79,
+   "editor": "@Mila.edit243"
+  },
+  "r_ehcrOikaiic_0": {
+   "dur": 21.1,
+   "editor": "@purgify.mp4"
+  },
+  "r_2HkGNWoxeBk_0": {
+   "dur": 15.67,
+   "editor": "@purgify.mp4"
+  },
+  "r_VrDQeWYduFU_0": {
+   "dur": 14.67,
+   "editor": "@purgify.mp4"
+  },
+  "r_oiFK7uWh5UU_0": {
+   "dur": 21.43,
+   "editor": "@purgify.mp4"
+  },
+  "r_5wylt0TPtdU_0": {
+   "dur": 19.93,
+   "editor": "@purgify.mp4"
+  },
+  "r__t1OKMwPXns_0": {
+   "dur": 28.8,
+   "editor": "@MinatoxVFX"
+  },
+  "r_bPTIEPcH4O8_250": {
+   "dur": 21.8,
+   "editor": "@MinatoxVFX"
+  },
+  "r_LZI0VIO6qlA_250": {
+   "dur": 20.8,
+   "editor": "@MinatoxVFX"
+  },
+  "r_tkkcxd0wmRI_750": {
+   "dur": 17.8,
+   "editor": "@MinatoxVFX"
+  },
+  "r_ISGo6FYMbvc_0": {
+   "dur": 47.6,
+   "editor": "@xyunovfx"
+  },
+  "r_E6AwpZPaoZk_0": {
+   "dur": 26.8,
+   "editor": "@xyunovfx"
+  },
+  "r_LOyUBGEFHjU_0": {
+   "dur": 17.3,
+   "editor": "@xyunovfx"
+  },
+  "r_dDxjT4cjdHU_0": {
+   "dur": 22.45,
+   "editor": "@Mila.edit243"
+  },
+  "r__pqI3YvTxqc_0": {
+   "dur": 26.53,
+   "editor": "@Mila.edit243"
+  },
+  "r_reKf2DrVjXg_0": {
+   "dur": 16.27,
+   "editor": "@purgify.mp4"
+  },
+  "r_leI8By-hx3k_0": {
+   "dur": 17.73,
+   "editor": "@purgify.mp4"
+  },
+  "r_N2pQcLW11js_0": {
+   "dur": 21.2,
+   "editor": "@MinatoxVFX"
+  }
+ }
+}
