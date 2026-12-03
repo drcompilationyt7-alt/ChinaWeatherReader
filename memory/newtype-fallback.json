@@ -1,19 +1,82 @@
 {
- "at": "2026-12-02T23:53:27.295Z",
- "type": "sound",
+ "at": "2026-12-03T02:51:07.911Z",
+ "type": "slowmo",
  "ok": false,
- "posted": false,
- "reason": "pool too small (reuse)",
+ "posted": true,
+ "reason": "attempts used up; MUST PUBLISH: attempt 1 (score 8.7)",
  "dryRun": true,
  "attempts": [
   {
    "n": 1,
-   "song": "imagine_dragons_believer",
-   "seed": 54189,
+   "song": "ruth_b_dandelions@v0.9",
+   "seed": 60849,
    "input": "first",
-   "work": "work-sound-1796254189386",
-   "min": 23.6,
-   "result": "pool too small: reuse 100 % > 30 %"
+   "work": "work-slowmo-1796260849273",
+   "min": 21.7,
+   "overall": 8.7,
+   "failed": {
+    "11_waves": 6,
+    "12_sync": 0
+   },
+   "result": "NOT PASS",
+   "next": "recut"
+  },
+  {
+   "n": 2,
+   "song": "ruth_b_dandelions@v0.9",
+   "seed": 60849,
+   "input": "recut",
+   "work": "work-slowmo-1796262151021",
+   "min": 21.2,
+   "overall": 8.39,
+   "failed": {
+    "11_waves": 6,
+    "12_sync": 0,
+    "14_groove": 5
+   },
+   "result": "NOT PASS",
+   "next": "recut"
+  },
+  {
+   "n": 3,
+   "song": "ruth_b_dandelions@v0.9",
+   "seed": 60849,
+   "input": "recut",
+   "work": "work-slowmo-1796263423882",
+   "min": 21.3,
+   "overall": 8.39,
+   "failed": {
+    "11_waves": 6,
+    "12_sync": 0,
+    "14_groove": 5
+   },
+   "result": "NOT PASS",
+   "next": "new_song"
+  },
+  {
+   "n": 4,
+   "song": "keane_somewhere_only_we_know@v0.95",
+   "seed": 61060,
+   "input": "new_song",
+   "work": "work-slowmo-1796264703134",
+   "min": 20.2,
+   "overall": 8.52,
+   "failed": {
+    "3_lyrics": 0,
+    "12_sync": 0
+   },
+   "result": "NOT PASS (HARD: lyrics_wrong)",
+   "next": "new_song"
+  },
+  {
+   "n": 5,
+   "song": "new_west_those_eyes@v0.9",
+   "seed": 61271,
+   "input": "new_song",
+   "work": "work-slowmo-1796265912675",
+   "min": 5.9,
+   "result": "render failed: no_lyrics: no sung words placed in the chosen window (no lyric-less slow-mo)",
+   "next": "new_song"
   }
  ]
 }
