@@ -3882,6 +3882,48 @@
     "titleStyle": "keyword",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "9MjBkgWFBdE",
+   "url": "https://www.youtube.com/watch?v=9MjBkgWFBdE",
+   "postedAt": "2026-12-03T00:50:17.939Z",
+   "publishAt": "2026-12-03T13:00:00.000Z",
+   "format": "emoji",
+   "theme": "kpop song",
+   "seed": 782646169,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's Miracles in December!",
+     "template": null,
+     "sec": 1.46
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "I Am The Best. Did you get it?",
+     "template": null,
+     "sec": 1.74
+    }
+   ],
+   "followUpOf": "wFJ2vtC9ie0",
+   "titleTemplate": "emoji-kpop-casual",
+   "title": "guess the kpop song from emojis 🤯 #kpop",
+   "answers": [
+    "emoji:miracles in december (exo)",
+    "emoji:christmas tree (v)",
+    "emoji:i am the best (2ne1)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }

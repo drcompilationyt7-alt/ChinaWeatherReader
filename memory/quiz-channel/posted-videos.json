@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=FhtfLQot5QQ",
-      "title": "guess the city photo quiz asia #asia",
-      "country": "Global",
-      "postedAt": "2026-11-02T09:42:59.214Z",
-      "videoId": "FhtfLQot5QQ",
-      "category": "quiz-cityphoto",
-      "titleSource": "cityphoto-llm",
-      "quizFormat": "cityphoto",
-      "quizTheme": "asia"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=cJXqFgIs5qQ",
-      "title": "Name the Country From Its Outline 🤯 #geography",
-      "country": "Global",
-      "postedAt": "2026-11-02T09:44:50.540Z",
-      "videoId": "cJXqFgIs5qQ",
-      "category": "quiz-shape",
-      "titleSource": "shape-outline",
-      "quizFormat": "shape",
-      "quizTheme": "asia"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=ODjszPYcAbU",
       "title": "who would you pick anime duel 🧠 #anime",
       "country": "Global",
@@ -483,6 +461,17 @@
       "titleSource": "sil-guess",
       "quizFormat": "silhouette",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=9MjBkgWFBdE",
+      "title": "guess the kpop song from emojis 🤯 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-03T00:50:18.122Z",
+      "videoId": "9MjBkgWFBdE",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-kpop-casual",
+      "quizFormat": "emoji",
+      "quizTheme": "kpop song"
     }
   ]
 }
