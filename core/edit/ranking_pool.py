@@ -56,6 +56,7 @@ SEG = (12.0, 20.0)           # phrase-aligned window per entry; owner 2026-11-10
 SECTIONS = 4                 # good non-overlapping sections staged per edit (owner 2026-10-28)
 LIB_SECTIONS = 6             # library mining: every good section of a whole edit (owner 2026-10-31)
 REUSE_GAP = 8                # an edit (source) is not reused within the next 8 ranking uploads
+RANK_JITTER = float(os.environ.get('RANKING_RANK_JITTER', '1.6'))  # consensus order +- this (places, max 2 moved); 0 = off
 TOPIC_GAP = 4                # a topic is not repeated within the next 4 ranking uploads (when another is eligible)
 PER_ENTRY_TARGET = 2         # reviewed + staged items wanted per entry (variety under the reuse gap)
 CHAR_MIN = 0.6
@@ -379,6 +380,15 @@ def plan_list(T, items, led, seed=None):
                 yield 'top3', list(combo)
     for f, chosen in tries():
         chosen = sorted(chosen, key=lambda x: x[0])           # consensus order: strongest / best first
+        if rng and RANK_JITTER > 0:
+            # owner 2026-12-02: the rank is the consensus order shaken by +-1..2 places, so every list is a bit different
+            # (debatable = comments) but still makes sense; a pinned #1 stays #1 (the check below)
+            key = [j + rng.uniform(-RANK_JITTER, RANK_JITTER) for j in range(len(chosen))]
+            order = sorted(range(len(chosen)), key=lambda j: key[j])
+            if all(abs(p - j) <= 2 for p, j in enumerate(order)):
+                chosen = [chosen[j] for j in order]
+            pins = [x for x in chosen if x[1].get('pin') == 1]
+            chosen = pins + [x for x in chosen if x not in pins]
         names = [e['name'] for _, e, _ in chosen]
         filled = sorted(LIST_FORMATS[f][1])                   # #1 (or the best filled slot) first
         if pin1 & set(names) and (names[0] not in pin1 or filled[0] != 1):
