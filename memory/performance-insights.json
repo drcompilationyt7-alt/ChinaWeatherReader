@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T23:29:48.435Z",
+  "updatedAt": "2026-12-03T00:11:59.416Z",
   "channel": {
     "title": "Zero Yen Otaku",
     "subscribers": 43,
@@ -8,14 +8,14 @@
   },
   "sampleSize": 73,
   "reliable": true,
-  "globalMeanScore": 51.8,
+  "globalMeanScore": 51.7,
   "typicalScore": 19.7,
   "topTitles": [
     {
       "videoId": "ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
       "views": 2344,
-      "score": 282.8,
+      "score": 281.9,
       "country": "Global",
       "ageDays": 9.5
     },
@@ -23,15 +23,15 @@
       "videoId": "E2sRguiaJao",
       "title": "best anime waifu ranked by fans 🔥 #waifu",
       "views": 1059,
-      "score": 275.8,
+      "score": 272.5,
       "country": "Global",
-      "ageDays": 2.4
+      "ageDays": 2.5
     },
     {
       "videoId": "a4tf-_dgxvk",
       "title": "golden hour anime edit 💿",
       "views": 990,
-      "score": 236.9,
+      "score": 235,
       "country": "Global",
       "ageDays": 3.5
     },
@@ -39,7 +39,7 @@
       "videoId": "j8C8-qXQln0",
       "title": "bling bang bang born (mashle opening) acapella 🎧",
       "views": 1655,
-      "score": 204.2,
+      "score": 203.3,
       "country": "Global",
       "ageDays": 6.5
     },
@@ -47,7 +47,7 @@
       "videoId": "8dyjN3AcRAY",
       "title": "strongest naruto characters 🔥 #naruto",
       "views": 1133,
-      "score": 164.7,
+      "score": 163.6,
       "country": "Global",
       "ageDays": 4.5
     },
@@ -55,15 +55,15 @@
       "videoId": "Q2sHEUBLuOE",
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
       "views": 2913,
-      "score": 153.9,
+      "score": 153.6,
       "country": "Global",
       "ageDays": 12.5
     },
     {
       "videoId": "Bw95121fb80",
       "title": "montero anime edit sound design 🗿",
-      "views": 1139,
-      "score": 126,
+      "views": 1141,
+      "score": 126.2,
       "country": "Global",
       "ageDays": 27.5
     },
@@ -71,7 +71,7 @@
       "videoId": "8bZT3PReCyM",
       "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
       "views": 1200,
-      "score": 125.3,
+      "score": 124.9,
       "country": "Global",
       "ageDays": 10.5
     },
@@ -81,7 +81,7 @@
       "views": 1585,
       "score": 119.2,
       "country": "Global",
-      "ageDays": 28.4
+      "ageDays": 28.5
     },
     {
       "videoId": "OP4oWjr6juI",
@@ -144,7 +144,7 @@
   "countries": {
     "Global": {
       "n": 29,
-      "meanScore": 88.3,
+      "meanScore": 88,
       "weight": 1.6
     }
   },
@@ -152,22 +152,22 @@
   "categories": {
     "edit-sound": {
       "n": 7,
-      "meanScore": 103.4,
+      "meanScore": 103.3,
       "weight": 1.6
     },
     "edit-ranking": {
       "n": 4,
-      "meanScore": 163.7,
+      "meanScore": 162.4,
       "weight": 1.6
     },
     "edit-slowmo": {
       "n": 7,
-      "meanScore": 57.4,
+      "meanScore": 57.1,
       "weight": 1.41
     },
     "meme-anime": {
       "n": 8,
-      "meanScore": 84.7,
+      "meanScore": 84.5,
       "weight": 1.6
     },
     "meme-japanese": {
@@ -185,35 +185,35 @@
   "history": [
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "score": 5.648
+      "score": 5.645
     },
     {
       "title": "best anime waifu ranked by fans 🔥 #waifu",
-      "score": 5.623
+      "score": 5.611
     },
     {
       "title": "golden hour anime edit 💿",
-      "score": 5.472
+      "score": 5.464
     },
     {
       "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "score": 5.324
+      "score": 5.319
     },
     {
       "title": "strongest naruto characters 🔥 #naruto",
-      "score": 5.11
+      "score": 5.104
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
-      "score": 5.043
+      "score": 5.041
     },
     {
       "title": "montero anime edit sound design 🗿",
-      "score": 4.844
+      "score": 4.846
     },
     {
       "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
-      "score": 4.838
+      "score": 4.836
     },
     {
       "title": "bling bang bang born acapella 🎧",
@@ -253,7 +253,7 @@
     },
     {
       "title": "strongest anime characters 🔥 #anime",
-      "score": 4.114
+      "score": 4.111
     },
     {
       "title": "odoriko acapella but the drums kick in 🗿🔥",
@@ -265,7 +265,7 @@
     },
     {
       "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "score": 4.067
+      "score": 4.061
     },
     {
       "title": "pink venom acapella but the beat drops 🗿",
@@ -293,7 +293,7 @@
     },
     {
       "title": "Tones and I - Dance Monkey (Anime Remix)",
-      "score": 3.934
+      "score": 3.932
     },
     {
       "title": "dandelions but it's anime ✨",
@@ -309,7 +309,7 @@
     },
     {
       "title": "blue but it's anime ✨",
-      "score": 3.825
+      "score": 3.822
     },
     {
       "title": "idol acapella yoasobi 🔥🗿 #oshinoko",
@@ -373,7 +373,7 @@
     },
     {
       "title": "ditto but it's anime ✨ #anime",
-      "score": 2.806
+      "score": 2.804
     },
     {
       "title": "don't start now anime edit sfx 🗿 #anime",
@@ -477,5 +477,5 @@
     }
   ],
   "promptSummary": "Based on 73 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 19.7/day):\nTitles that performed BEST for us:\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,344 views, Global)\n  - \"best anime waifu ranked by fans 🔥 #waifu\" (1,059 views, Global)\n  - \"golden hour anime edit 💿\" (990 views, Global)\n  - \"bling bang bang born (mashle opening) acapella 🎧\" (1,655 views, Global)\n  - \"strongest naruto characters 🔥 #naruto\" (1,133 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,913 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.3)",
-  "summaryLine": "Best recent: \"Ed Sheeran - Shape of You (Anime Remix)\" (2,344 views, 282.8/day) — typical short 19.7/day over 73 shorts"
+  "summaryLine": "Best recent: \"Ed Sheeran - Shape of You (Anime Remix)\" (2,344 views, 281.9/day) — typical short 19.7/day over 73 shorts"
 }
