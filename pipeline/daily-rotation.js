@@ -53,9 +53,13 @@ function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolS
   if (process.env.DAILY_ROTATION_BALANCE !== '0' && cand.length > 1) {
     const ups = ((history && history.uploads) || []).filter(u => !u.long);
     const age = t => { for (let i = ups.length - 1; i >= 0; i--) if (typeOf(ups[i]) === t) return ups.length - 1 - i; return Infinity; };
-    const oldest = Math.max(...cand.map(age));
-    const first = cand.filter(t => age(t) === oldest);
-    cand = [...first, ...cand.filter(t => !first.includes(t)).sort((a, b) => age(b) - age(a))];
+    // owner 2026-12-02 "ranking has to be shown more ... the others still show a bit, not split the same": weighted
+    // round robin, a type is due by (posts since it last ran + 1) x its weight, so the shares follow DAILY_TYPE_WEIGHTS
+    // (never the same type twice in a row; never-posted types count as long-unposted)
+    const due = t => (Math.min(age(t), 50) + 1) * weights[t];
+    const oldest = Math.max(...cand.map(due));
+    const first = cand.filter(t => Math.abs(due(t) - oldest) < 1e-9);
+    cand = [...first, ...cand.filter(t => !first.includes(t)).sort((a, b) => due(b) - due(a))];
     if (first.length === 1) cand = [first[0], ...cand.slice(1)];
     else {
       // weighted draw among the tied ones, the rest keep their oldest-first order
