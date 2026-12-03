@@ -65,14 +65,14 @@ const FALLBACK_WEIGHTS = FORMATS.some(isPop)
   // 2026-11-28 analytics (engaged views / views = viewers who did not swipe): idol 54 %, character 52 %, shape 50 %, scene 49 %,
   // outfit 49 %, emoji 48 %, vtuber 46 %, cuisine 44 %, trivia 41 %, silhouette 41 %, cityphoto 40 %, eyes 40 %, wyr 34 %; the
   // weights lean toward the winners (city / opening / duel / voice are paused in QUIZ_FORMATS, their weights kept)
-  ? { emoji: 0.35, trivia: 0.08, wyr: 0.06, city: 0.02, character: 0.42, idol: 0.5, opening: 0.04, flag: 0.05, shape: 0.45,
+  ? { emoji: 0.35, trivia: 0.08, wyr: 0.06, city: 0.02, character: 0.42, idol: 0.5, opening: 0.04, flag: 0.05, shape: 0.6,
     cityphoto: 0.2, nightcity: 0.2, cuisine: 0.28, vtuber: 0.18, duel: 0.08, scene: 0.38, voice: 0.05, song: 0.08, silhouette: 0.2, eyes: 0.2, outfit: 0.38 }
   : { flag: 0.3, shape: 0.2, capital: 0.15, bigger: 0.2, crowd: 0.15 };
 const ROTATE_RECENT = 3;  // formats of the last 3 uploads are drawn less (and the last one never), so days rotate
 // owner 2026-10-15: no format repeats within NO_REPEAT_DAYS uploads, geography at most 1 in GEO_EVERY uploads,
 // and the view data only steers half of the picks (EXPLORE_SHARE)
 const NO_REPEAT_DAYS = Number(process.env.QUIZ_NO_REPEAT || 3);
-const GEO_EVERY = Number(process.env.QUIZ_GEO_EVERY || 7);
+const GEO_EVERY = Number(process.env.QUIZ_GEO_EVERY || 4);   // owner 12-02 'the country things do good' (shape 1996 / 1425 views): 1 in 7 -> 1 in 4
 const EXPLORE_SHARE = Number(process.env.QUIZ_EXPLORE_SHARE || 0.5);
 const GEO_SET = new Set([...GEO_FORMATS, 'city']);
 function blockedFormats(history) {

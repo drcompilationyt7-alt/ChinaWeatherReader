@@ -20,7 +20,7 @@ const FAMILY_TARGET = { quiz: 0.90, wyr: 0.06, duel: 0.04 };
 // media.fetch_image), so VTuber is back at 14 % (owner: "vtuber have a lot of fans"). QUIZ_VTUBER_TARGET=0 turns it off.
 const VTUBER_TARGET = Number(process.env.QUIZ_VTUBER_TARGET || 0.14);
 // 2026-11-12: culture 0.18 -> 0.12 (its fallback is text trivia, median 298 views) to anime, the strongest topic
-const TOPIC_TARGET = { anime: 0.43 - VTUBER_TARGET / 2, kpop: 0.29 - VTUBER_TARGET / 2, vtuber: VTUBER_TARGET, geo: 0.16, culture: 0.12 };
+const TOPIC_TARGET = { anime: 0.39 - VTUBER_TARGET / 2, kpop: 0.29 - VTUBER_TARGET / 2, vtuber: VTUBER_TARGET, geo: 0.22, culture: 0.10 };
 const WINDOW = 14;
 const CAP = 0.4;
 
