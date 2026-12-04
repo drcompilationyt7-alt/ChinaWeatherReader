@@ -90,12 +90,14 @@ env:
   # would you rather: a picture fills each half, the pick's real clip plays at the reveal (owner 2026-10-31); repo variable
   # POP_WYR_CLIPS = 1 on, unset / 0 the classic emoji split (render_pop.py WYR_*, pop-quiz-content.js WYR_CLIP_SPEC)
   POP_WYR_CLIPS: ${{ vars.POP_WYR_CLIPS || '0' }}
-  # narrator: Chatterbox, calm and cool (falls back to Kokoro am_onyx, then edge-tts)
-  TTS_ENGINE: chatterbox
+  # narrator: owner 12-04 'no glitchy deep slow voice like the christmas one' -> Kokoro am_onyx on every line, natural (owner picked sample B)
+  # (Chatterbox glitched on some lines). Repo variable QUIZ_TTS_ENGINE=chatterbox switches back.
+  TTS_ENGINE: ${{ vars.QUIZ_TTS_ENGINE || 'kokoro' }}
   CHATTERBOX_EXAGGERATION: "0.3"
   CHATTERBOX_CFG: "0.6"
   KOKORO_VOICE: am_onyx
-  KOKORO_PITCH: "-2"
+  KOKORO_PITCH: "0"     # owner 12-04: no pitch shift / time stretch (they made it glitchy)
+  KOKORO_SPEED: "0.94"  # slowed inside the model (clean), not after
   KOKORO_DIR: /home/runner/.cache/kokoro
   QUIZ_FORMAT: ${{ github.event.inputs.format }}
   POP_EDITION: ${{ github.event.inputs.edition }}

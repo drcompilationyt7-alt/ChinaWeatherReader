@@ -826,15 +826,15 @@ class QuizRenderer:
 
 
 # narrator settings of the quiz channel's CI run (.github/workflows/quiz-channel.yml env); --ci-voice applies them locally
-CI_VOICE_ENV = {'TTS_ENGINE': 'chatterbox', 'CHATTERBOX_EXAGGERATION': '0.3', 'CHATTERBOX_CFG': '0.6',
-                'KOKORO_VOICE': 'am_onyx', 'KOKORO_PITCH': '-2'}
+CI_VOICE_ENV = {'TTS_ENGINE': 'kokoro', 'CHATTERBOX_EXAGGERATION': '0.3', 'CHATTERBOX_CFG': '0.6',
+                'KOKORO_VOICE': 'am_onyx', 'KOKORO_PITCH': '0', 'KOKORO_SPEED': '0.94'}
 
 
 def _check_voice(args, info):
     """--ci-voice: every narrator line must be voiced, by the channel's engine."""
     info['ttsEngine'] = sound.LAST_ENGINE
     if args.ci_voice and not args.no_voice:
-        if info.get('voice', 0) < info.get('voiceLines', 0) or not str(sound.LAST_ENGINE or '').startswith('chatterbox'):
+        if info.get('voice', 0) < info.get('voiceLines', 0) or not str(sound.LAST_ENGINE or '').startswith(os.environ.get('TTS_ENGINE', 'kokoro')):
             print(json.dumps({'ok': False, 'reason': f"narrator incomplete: {info.get('voice')}/{info.get('voiceLines')} lines, "
                                                      f"engine {sound.LAST_ENGINE}"}), flush=True)
             sys.exit(2)
