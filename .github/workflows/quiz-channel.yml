@@ -97,7 +97,7 @@ env:
   CHATTERBOX_CFG: "0.6"
   KOKORO_VOICE: am_onyx
   KOKORO_PITCH: "0"     # owner 12-04: no pitch shift / time stretch (they made it glitchy)
-  KOKORO_SPEED: "0.94"  # slowed inside the model (clean), not after
+  KOKORO_SPEED: "1.0"   # owner 12-04: 100 % speed
   KOKORO_DIR: /home/runner/.cache/kokoro
   QUIZ_FORMAT: ${{ github.event.inputs.format }}
   POP_EDITION: ${{ github.event.inputs.edition }}
@@ -164,7 +164,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           python3 -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu --break-system-packages
           python3 -m pip install chatterbox-tts --break-system-packages
-          python3 -m pip install pillow edge-tts yt-dlp yt-dlp-ejs kokoro-onnx soundfile scipy --break-system-packages
+          python3 -m pip install pillow edge-tts yt-dlp yt-dlp-ejs kokoro-onnx soundfile scipy unidecode --break-system-packages
           # speech check for the voice quiz (Whisper tiny on CPU; the model is cached with the voice models)
           python3 -m pip install faster-whisper --break-system-packages
           # would-you-rather reveal clips: the SigLIP relevance gate (core/quiz/render_pop.py wyr_clip_window) needs sentencepiece

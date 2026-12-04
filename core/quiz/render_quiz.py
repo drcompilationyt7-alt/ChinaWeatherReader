@@ -827,7 +827,7 @@ class QuizRenderer:
 
 # narrator settings of the quiz channel's CI run (.github/workflows/quiz-channel.yml env); --ci-voice applies them locally
 CI_VOICE_ENV = {'TTS_ENGINE': 'kokoro', 'CHATTERBOX_EXAGGERATION': '0.3', 'CHATTERBOX_CFG': '0.6',
-                'KOKORO_VOICE': 'am_onyx', 'KOKORO_PITCH': '0', 'KOKORO_SPEED': '0.94'}
+                'KOKORO_VOICE': 'am_onyx', 'KOKORO_PITCH': '0', 'KOKORO_SPEED': '1.0'}
 
 
 def _check_voice(args, info):

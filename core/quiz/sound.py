@@ -211,7 +211,7 @@ def kokoro_lines(lines, voice=None, speed=None, pitch=None):
     voice = voice or os.environ.get('KOKORO_VOICE', 'am_onyx')
     speed = float(speed or os.environ.get('KOKORO_SPEED', '1.0'))
     semis = float(pitch if pitch is not None else os.environ.get('KOKORO_PITCH', '0'))
-    lang = 'en-gb' if voice.startswith('b') else 'en-us'
+    lang = 'en-gb' if voice.startswith('b') else 'en-us'   # English phonemes only (owner 12-04)
     out = []
     for text in lines:
         try:
@@ -403,12 +403,33 @@ def _stretch(a, rate):
 LAST_ENGINE = None  # which engine voiced the last tts_lines() call (logged by the renderers)
 
 
+def english_only(text):
+    """owner 12-04 'make sure it is all english': the narrator speaks English only. Non-Latin script (Hangul, kana, CJK)
+    is romanised (unidecode, e.g. Korean names -> Latin) or dropped; accents are kept (Kokoro reads them in English)."""
+    import unicodedata
+    if all(ord(c) < 0x250 or not unicodedata.category(c).startswith('L') for c in text):
+        return text
+    try:
+        from unidecode import unidecode
+        # Hangul romanises well (Korean names); kanji / kana would come out as Chinese pinyin, so those are dropped
+        out = ''.join(c if ord(c) < 0x250 else unidecode(c) if 0xAC00 <= ord(c) <= 0xD7A3 or 0x1100 <= ord(c) <= 0x11FF
+                      else ' ' if unicodedata.category(c).startswith('L') else c for c in text)
+    except Exception:
+        out = ''.join(c for c in text if ord(c) < 0x250 or not unicodedata.category(c).startswith('L'))
+    out = re.sub(r'\s+([!?.,])', lambda m: m.group(1), re.sub(r'\s+', ' ', out)).strip()
+    if not re.search(r'[A-Za-z]{2}', out):
+        out = ''
+    print(f'english_only: {text!r} -> {out!r}', file=sys.stderr)
+    return out or None
+
+
 def tts_lines(lines, voices=None, rate='+8%', workdir=None):
     """Synthesise each line: TTS_ENGINE=chatterbox | kokoro | edge (default), falling back in that order."""
     global LAST_ENGINE
     if os.environ.get('POP_PRONOUNCE') == '1':   # phonetic respelling of names for the narrator only (pronounce.py); screen text is untouched
         import pronounce
         lines = [pronounce.respell(l) if isinstance(l, str) else l for l in lines]
+    lines = [english_only(l) if isinstance(l, str) else l for l in lines]
     engine = os.environ.get('TTS_ENGINE', 'edge').lower()
     if engine == 'chatterbox':
         try:
