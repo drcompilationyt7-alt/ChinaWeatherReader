@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=6GEiZwO9BQw",
-      "title": "soda pop acapella but the beat drops ⚡",
-      "country": "Global",
-      "postedAt": "2026-11-03T11:47:45.869Z",
-      "videoId": "6GEiZwO9BQw",
-      "category": "meme-anime",
-      "titleSource": "soda pop"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=bX7DiNYiQxQ",
       "title": "bling bang bang born acapella 🎧",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "39E9PnqJai0",
       "category": "edit-ranking",
       "titleSource": "romance_peak"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JXQbkWw8AUQ",
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "country": "Global",
+      "postedAt": "2026-12-04T03:47:33.664Z",
+      "videoId": "JXQbkWw8AUQ",
+      "category": "meme-anime",
+      "titleSource": "gangnam style"
     }
   ]
 }
