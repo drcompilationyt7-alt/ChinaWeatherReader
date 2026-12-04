@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=ODjszPYcAbU",
-      "title": "who would you pick anime duel 🧠 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-03T09:49:23.829Z",
-      "videoId": "ODjszPYcAbU",
-      "category": "quiz-duel",
-      "titleSource": "duel-llm",
-      "quizFormat": "duel",
-      "quizTheme": "anime"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=G8uG86JKTQM",
-      "title": "asian food quiz: can you get 3/3 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-03T09:54:01.626Z",
-      "videoId": "G8uG86JKTQM",
-      "category": "quiz-trivia",
-      "titleSource": "trivia-llm",
-      "quizFormat": "trivia",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=MMX4ObXm_YQ",
       "title": "guess the kpop idol without pausing 💜 #kpop",
       "country": "Global",
@@ -472,6 +450,17 @@
       "titleSource": "emoji-kpop-casual",
       "quizFormat": "emoji",
       "quizTheme": "kpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=M8g1SPwCmZs",
+      "title": "guess the kpop idol (christmas edition) 🎄 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-04T03:32:37.573Z",
+      "videoId": "M8g1SPwCmZs",
+      "category": "quiz-idol",
+      "titleSource": "idol-kxmas-casual",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }

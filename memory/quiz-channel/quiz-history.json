@@ -3924,6 +3924,78 @@
     "titleStyle": "casual",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "M8g1SPwCmZs",
+   "url": "https://www.youtube.com/watch?v=M8g1SPwCmZs",
+   "postedAt": "2026-12-04T03:32:37.386Z",
+   "publishAt": "2026-12-04T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 791856825,
+   "length": "standard",
+   "edition": "kpop_xmas",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Guess the festive K-pop idol!",
+     "template": "Guess the festive K-pop idol!",
+     "sec": 2.08
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's Changbin!",
+     "template": null,
+     "sec": 1.03
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "That was Jihyo.",
+     "template": null,
+     "sec": 1.19
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "That was Taeyong.",
+     "template": null,
+     "sec": 1.16
+    },
+    {
+     "slot": "reveal 4",
+     "used": "pool",
+     "line": "Chen. Did you get it?",
+     "template": null,
+     "sec": 1.36
+    },
+    {
+     "slot": "reveal 5",
+     "used": "ai-short",
+     "line": "Spotlight on Seungmin!",
+     "template": "Spotlight on {a}!",
+     "sec": 1.54
+    }
+   ],
+   "titleTemplate": "idol-kxmas-casual",
+   "title": "guess the kpop idol (christmas edition) 🎄 #kpop",
+   "answers": [
+    "idol:changbin#hsznm1",
+    "idol:jihyo#gbeo5z",
+    "idol:taeyong#gs8nky",
+    "idol:chen#1hq5acj",
+    "idol:seungmin#1qegfgr"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-score-challenge"
+   }
   }
  ]
 }
