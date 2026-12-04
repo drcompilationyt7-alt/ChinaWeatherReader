@@ -1,0 +1,139 @@
+{
+ "at": "2026-12-04T06:50:52Z",
+ "added": 0,
+ "verdicts": [
+  {
+   "song": "Paper Rings",
+   "artist": "Taylor Swift",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Sanctuary",
+   "artist": "Joji",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Telepathy",
+   "artist": "BTS",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Fly Me to the Moon",
+   "artist": "Frank Sinatra",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Sunday Best",
+   "artist": "Surfaces",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Beyond",
+   "artist": "Leon Bridges",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Glue Song",
+   "artist": "beabadoobee",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Magnetic",
+   "artist": "ILLIT",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Stuck with U",
+   "artist": "Ariana Grande & Justin Bieber",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "You Are in Love",
+   "artist": "Taylor Swift",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Fancy",
+   "artist": "TWICE",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Dynamite",
+   "artist": "BTS",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Blue Hour",
+   "artist": "TXT",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "How Sweet",
+   "artist": "NewJeans",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "POP!",
+   "artist": "NAYEON",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Obsessed",
+   "artist": "Ayra Starr",
+   "source": "llm",
+   "status": "rejected",
+   "why": "views 5829"
+  },
+  {
+   "song": "Watermelon Sugar",
+   "artist": "Harry Styles",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Cruel Summer",
+   "artist": "Taylor Swift",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  },
+  {
+   "song": "Water",
+   "artist": "Tyla",
+   "source": "llm",
+   "status": "error",
+   "why": "audio download failed"
+  }
+ ]
+}
