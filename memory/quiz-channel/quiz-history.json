@@ -3996,6 +3996,48 @@
     "titleStyle": "casual",
     "descHook": "op-score-challenge"
    }
+  },
+  {
+   "videoId": "vA5AChPCfAg",
+   "url": "https://www.youtube.com/watch?v=vA5AChPCfAg",
+   "postedAt": "2026-12-05T10:56:30.960Z",
+   "publishAt": "2026-12-05T13:00:00.000Z",
+   "format": "silhouette",
+   "theme": "anime",
+   "seed": 906339271,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Winter edition! Guess who's bundled up for the holidays!",
+     "template": null,
+     "sec": 3.05
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Itachi Uchiha. Did you get it?",
+     "template": null,
+     "sec": 1.85
+    }
+   ],
+   "titleTemplate": "sil-shadow",
+   "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+   "answers": [
+    "silhouette:frieren#95uxlh",
+    "silhouette:itachi uchiha#11fa64m",
+    "silhouette:taiga aisaka#nkg970"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "none",
+    "hashtagSet": "format3",
+    "titleStyle": "speed",
+    "descHook": "op-score-challenge"
+   }
   }
  ]
 }

@@ -1,50 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=MMX4ObXm_YQ",
-      "title": "guess the kpop idol without pausing 💜 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-04T15:40:35.635Z",
-      "videoId": "MMX4ObXm_YQ",
-      "category": "quiz-idol",
-      "titleSource": "idol-llm",
-      "quizFormat": "idol",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=qwFjiYupFgk",
-      "title": "guess the anime character quiz 🤯 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-04T15:50:14.876Z",
-      "videoId": "qwFjiYupFgk",
-      "category": "quiz-character",
-      "titleSource": "character-llm",
-      "quizFormat": "character",
-      "quizTheme": "anime"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=djmmFZkC-0E",
-      "title": "guess the kpop song from emojis ⚡ #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-05T09:44:53.577Z",
-      "videoId": "djmmFZkC-0E",
-      "category": "quiz-emoji",
-      "titleSource": "emoji-kpop-casual",
-      "quizFormat": "emoji",
-      "quizTheme": "kpop song"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=W5tL1nR15Es",
-      "title": "guess the kpop song 3 tracks no skips 👀 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-05T09:52:19.537Z",
-      "videoId": "W5tL1nR15Es",
-      "category": "quiz-song",
-      "titleSource": "song-llm",
-      "quizFormat": "song",
-      "quizTheme": "kpop"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=nYaMctfbvGM",
       "title": "The Hardest Would You Rather #asianfood",
       "country": "Global",
@@ -461,6 +417,17 @@
       "titleSource": "idol-kxmas-casual",
       "quizFormat": "idol",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vA5AChPCfAg",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-05T10:56:31.234Z",
+      "videoId": "vA5AChPCfAg",
+      "category": "quiz-silhouette",
+      "titleSource": "sil-shadow",
+      "quizFormat": "silhouette",
+      "quizTheme": "anime"
     }
   ]
 }

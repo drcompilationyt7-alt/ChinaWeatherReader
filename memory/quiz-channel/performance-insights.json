@@ -1,47 +1,31 @@
 {
-  "updatedAt": "2026-12-04T03:20:22.768Z",
+  "updatedAt": "2026-12-05T10:54:07.594Z",
   "channel": {
     "title": "ASIAN POP QUIZ",
     "subscribers": 37,
-    "totalViews": 81498,
-    "totalVideos": 101
+    "totalViews": 84352,
+    "totalVideos": 102
   },
-  "sampleSize": 100,
+  "sampleSize": 101,
   "reliable": true,
-  "globalMeanScore": 70.2,
-  "typicalScore": 35.1,
+  "globalMeanScore": 65.6,
+  "typicalScore": 34.8,
   "topTitles": [
     {
       "videoId": "67gIasGaKFk",
       "title": "Guess the K-Pop Idol 🤯 #kpop",
-      "views": 2211,
-      "score": 864.2,
+      "views": 2321,
+      "score": 628.7,
       "country": "Global",
-      "ageDays": 2.5
+      "ageDays": 3.8
     },
     {
-      "videoId": "aEFCIVT9rQw",
-      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
-      "views": 1002,
-      "score": 638,
+      "videoId": "9MjBkgWFBdE",
+      "title": "guess the kpop song from emojis 🤯 #kpop",
+      "views": 930,
+      "score": 501.5,
       "country": "Global",
-      "ageDays": 1.6
-    },
-    {
-      "videoId": "t1MIempRTN4",
-      "title": "guess the country by its shape 🔥 #geography",
-      "views": 1998,
-      "score": 256.5,
-      "country": "Global",
-      "ageDays": 8.6
-    },
-    {
-      "videoId": "wFJ2vtC9ie0",
-      "title": "guess the kpop song from emojis quiz 🔥 #kpop",
-      "views": 1579,
-      "score": 241.6,
-      "country": "Global",
-      "ageDays": 5.6
+      "ageDays": 1.9
     },
     {
       "videoId": "cweN0o4RoXg",
@@ -49,15 +33,39 @@
       "views": 3032,
       "score": 226,
       "country": "Global",
-      "ageDays": 19.6
+      "ageDays": 20.9
+    },
+    {
+      "videoId": "t1MIempRTN4",
+      "title": "guess the country by its shape 🔥 #geography",
+      "views": 1998,
+      "score": 222.5,
+      "country": "Global",
+      "ageDays": 9.9
+    },
+    {
+      "videoId": "wFJ2vtC9ie0",
+      "title": "guess the kpop song from emojis quiz 🔥 #kpop",
+      "views": 1579,
+      "score": 195.8,
+      "country": "Global",
+      "ageDays": 6.9
     },
     {
       "videoId": "zl0Rdfc2eDo",
       "title": "guess the anime character by outfit ⚡ #anime",
-      "views": 1106,
-      "score": 213.4,
+      "views": 1111,
+      "score": 166.8,
       "country": "Global",
-      "ageDays": 4.6
+      "ageDays": 5.9
+    },
+    {
+      "videoId": "aEFCIVT9rQw",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "views": 1002,
+      "score": 162.3,
+      "country": "Global",
+      "ageDays": 2.9
     },
     {
       "videoId": "QKjJqfS91jE",
@@ -65,15 +73,7 @@
       "views": 1839,
       "score": 127.1,
       "country": null,
-      "ageDays": 41.6
-    },
-    {
-      "videoId": "b4LsgIPIwwI",
-      "title": "guess the anime opening or scene quiz 🎬 #anime",
-      "views": 1173,
-      "score": 119.8,
-      "country": "Global",
-      "ageDays": 7.6
+      "ageDays": 43
     },
     {
       "videoId": "rIwslaMsFiI",
@@ -81,7 +81,7 @@
       "views": 1426,
       "score": 112.2,
       "country": "Global",
-      "ageDays": 18.6
+      "ageDays": 19.9
     },
     {
       "videoId": "rOEfsxryjLU",
@@ -89,7 +89,7 @@
       "views": 1589,
       "score": 112.1,
       "country": "Global",
-      "ageDays": 20.6
+      "ageDays": 21.9
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,15 @@
       "views": 9,
       "score": 0.4,
       "country": "Global",
-      "ageDays": 23.3
+      "ageDays": 24.6
+    },
+    {
+      "videoId": "rx_Ww50Zb3c",
+      "title": "Two Go Home on Day One | An Exciting Offer S7 EP2",
+      "views": 22,
+      "score": 0.4,
+      "country": null,
+      "ageDays": 12.7
     },
     {
       "videoId": "uawQKrDvzuI",
@@ -107,15 +115,7 @@
       "views": 60,
       "score": 0.6,
       "country": null,
-      "ageDays": 18.4
-    },
-    {
-      "videoId": "rx_Ww50Zb3c",
-      "title": "Two Go Home on Day One | An Exciting Offer S7 EP2",
-      "views": 22,
-      "score": 0.6,
-      "country": null,
-      "ageDays": 11.4
+      "ageDays": 19.7
     },
     {
       "videoId": "vkEIwQ8ojLg",
@@ -123,7 +123,7 @@
       "views": 22,
       "score": 0.7,
       "country": null,
-      "ageDays": 38.6
+      "ageDays": 40
     },
     {
       "videoId": "aqIJfCd0aIk",
@@ -131,24 +131,24 @@
       "views": 15,
       "score": 0.9,
       "country": null,
-      "ageDays": 67.6
+      "ageDays": 69
     }
   ],
   "titlePatterns": [
     {
       "name": "has emoji",
-      "n": 89,
+      "n": 90,
       "lift": 1.8
     },
     {
       "name": "ALL CAPS word",
       "n": 9,
-      "lift": 1.43
+      "lift": 1.44
     },
     {
       "name": "short (<= 40 chars)",
-      "n": 35,
-      "lift": 0.92
+      "n": 36,
+      "lift": 1.02
     },
     {
       "name": "question",
@@ -168,8 +168,8 @@
   ],
   "countries": {
     "Global": {
-      "n": 41,
-      "meanScore": 107.3,
+      "n": 40,
+      "meanScore": 98.5,
       "weight": 1.41
     }
   },
@@ -177,38 +177,38 @@
   "categories": {
     "quiz-idol": {
       "n": 4,
-      "meanScore": 312,
+      "meanScore": 253.2,
       "weight": 1.6
     },
-    "quiz-silhouette": {
-      "n": 2,
-      "meanScore": 350.2,
-      "weight": 1
+    "quiz-emoji": {
+      "n": 6,
+      "meanScore": 165.7,
+      "weight": 1.6
     },
     "quiz-shape": {
       "n": 2,
-      "meanScore": 184.4,
+      "meanScore": 167.4,
       "weight": 1
-    },
-    "quiz-emoji": {
-      "n": 5,
-      "meanScore": 107.8,
-      "weight": 1.56
     },
     "quiz-outfit": {
       "n": 4,
-      "meanScore": 94.1,
-      "weight": 1.37
+      "meanScore": 80.6,
+      "weight": 1.31
+    },
+    "quiz-silhouette": {
+      "n": 2,
+      "meanScore": 112.4,
+      "weight": 1
     },
     "quiz-scene": {
       "n": 2,
-      "meanScore": 108.2,
+      "meanScore": 99.3,
       "weight": 1
     },
     "quiz-character": {
       "n": 3,
-      "meanScore": 89.7,
-      "weight": 1.58
+      "meanScore": 81.4,
+      "weight": 1.51
     },
     "quiz-cuisine": {
       "n": 1,
@@ -221,28 +221,28 @@
       "weight": 1
     },
     "quiz-trivia": {
-      "n": 3,
-      "meanScore": 51.8,
-      "weight": 1.18
+      "n": 2,
+      "meanScore": 62.8,
+      "weight": 1
     },
     "quiz-cityphoto": {
       "n": 2,
-      "meanScore": 30.2,
+      "meanScore": 29.4,
       "weight": 1
     },
     "quiz-eyes": {
       "n": 2,
-      "meanScore": 52.6,
+      "meanScore": 52.7,
       "weight": 1
     },
     "quiz-wyr": {
       "n": 4,
-      "meanScore": 34.1,
-      "weight": 0.93
+      "meanScore": 31.9,
+      "weight": 0.88
     },
     "quiz-duel": {
-      "n": 2,
-      "meanScore": 30.7,
+      "n": 1,
+      "meanScore": 30.8,
       "weight": 1
     },
     "quiz-song": {
@@ -265,35 +265,35 @@
   "history": [
     {
       "title": "Guess the K-Pop Idol 🤯 #kpop",
-      "score": 6.763
+      "score": 6.445
     },
     {
-      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
-      "score": 6.46
-    },
-    {
-      "title": "guess the country by its shape 🔥 #geography",
-      "score": 5.551
-    },
-    {
-      "title": "guess the kpop song from emojis quiz 🔥 #kpop",
-      "score": 5.491
+      "title": "guess the kpop song from emojis 🤯 #kpop",
+      "score": 6.22
     },
     {
       "title": "Name the K-Pop Idol Before It Unblurs 🔥 #kpop",
       "score": 5.425
     },
     {
+      "title": "guess the country by its shape 🔥 #geography",
+      "score": 5.409
+    },
+    {
+      "title": "guess the kpop song from emojis quiz 🔥 #kpop",
+      "score": 5.282
+    },
+    {
       "title": "guess the anime character by outfit ⚡ #anime",
-      "score": 5.368
+      "score": 5.123
+    },
+    {
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "score": 5.096
     },
     {
       "title": "Guess the Song in 3 Seconds 🔥 #kpop",
       "score": 4.853
-    },
-    {
-      "title": "guess the anime opening or scene quiz 🎬 #anime",
-      "score": 4.794
     },
     {
       "title": "Can You Recognize These 3 Countries? 🔥 #geography",
@@ -312,16 +312,16 @@
       "score": 4.698
     },
     {
-      "title": "Guess the Anime Character (Maid Cafe Edition) ☕",
-      "score": 4.677
-    },
-    {
       "title": "Name the Country From Its Outline 🤯 #geography",
       "score": 4.651
     },
     {
+      "title": "guess the anime opening or scene quiz 🎬 #anime",
+      "score": 4.635
+    },
+    {
       "title": "guess the kpop idol quiz #kpop",
-      "score": 4.623
+      "score": 4.622
     },
     {
       "title": "guess the kpop idol 🔥 #kpop",
@@ -336,24 +336,20 @@
       "score": 4.58
     },
     {
+      "title": "Guess the Anime Character (Maid Cafe Edition) ☕",
+      "score": 4.571
+    },
+    {
       "title": "guess the country by its shape asia quiz 👀 #geography",
-      "score": 4.567
+      "score": 4.568
     },
     {
       "title": "Country Shape Quiz: Easy to IMPOSSIBLE 🔥 #geography",
       "score": 4.556
     },
     {
-      "title": "Anime Character Quiz: Summer Festival Edition 🎆",
-      "score": 4.454
-    },
-    {
       "title": "guess the kpop idol without pausing 💜 #kpop",
       "score": 4.414
-    },
-    {
-      "title": "Can You Name These Anime Outfits? 🔥 #anime",
-      "score": 4.41
     },
     {
       "title": "Guess the Country by Its Shape #geography",
@@ -361,7 +357,7 @@
     },
     {
       "title": "Guess the K-Pop Song in 3 Seconds 👀 #kpop",
-      "score": 4.379
+      "score": 4.38
     },
     {
       "title": "guess the anime character quiz 🤯 #anime",
@@ -369,7 +365,7 @@
     },
     {
       "title": "Guess the Chinese City From the Map 🔥 #china",
-      "score": 4.356
+      "score": 4.357
     },
     {
       "title": "guess the kpop idol quiz 🧠 #kpop",
@@ -385,11 +381,15 @@
     },
     {
       "title": "VTuber Quiz: Easy to IMPOSSIBLE 🦊 #vtuber",
-      "score": 4.318
+      "score": 4.319
     },
     {
       "title": "Country Shape Quiz: Easy to IMPOSSIBLE 🔥 #geography",
       "score": 4.313
+    },
+    {
+      "title": "Can You Name These Anime Outfits? 🔥 #anime",
+      "score": 4.312
     },
     {
       "title": "Guess the Anime From One Scene 🔥 #anime",
@@ -402,6 +402,10 @@
     {
       "title": "Guess the Country by Its Shape 🗺️ #geography",
       "score": 4.28
+    },
+    {
+      "title": "Anime Character Quiz: Summer Festival Edition 🎆",
+      "score": 4.273
     },
     {
       "title": "Guess the Anime Character by Their Outfit #anime",
@@ -445,19 +449,19 @@
     },
     {
       "title": "guess the city photo quiz asia #asia",
-      "score": 4.091
-    },
-    {
-      "title": "guess the city name: asia photo quiz 🧠 #asia",
-      "score": 4.072
+      "score": 4.093
     },
     {
       "title": "guess the dish name asian food 🍜 #asianfood",
       "score": 4.072
     },
     {
+      "title": "guess the city name: asia photo quiz 🧠 #asia",
+      "score": 4.044
+    },
+    {
       "title": "Anime Eyes Quiz: Glasses Edition 👓",
-      "score": 4.015
+      "score": 4.016
     },
     {
       "title": "How Well Do You Know Chinese Movies?",
@@ -489,7 +493,7 @@
     },
     {
       "title": "VTuber Quiz: Easy to IMPOSSIBLE 🔥 #vtuber",
-      "score": 3.776
+      "score": 3.778
     },
     {
       "title": "guess the anime from emojis 🎬 #anime",
@@ -524,10 +528,6 @@
       "score": 3.434
     },
     {
-      "title": "Would You Rather: Asian Cities Edition 🔥 #asia",
-      "score": 3.343
-    },
-    {
       "title": "Guess the Anime Character by Voice: Can You Get 3/3 #anime",
       "score": 3.329
     },
@@ -556,6 +556,10 @@
       "score": 3.096
     },
     {
+      "title": "Would You Rather: Asian Cities Edition 🔥 #asia",
+      "score": 3.051
+    },
+    {
       "title": "GLASSES EDITION 👓 Anime Eyes Quiz: Easy to IMPOSSIBLE 🎧",
       "score": 2.961
     },
@@ -577,7 +581,7 @@
     },
     {
       "title": "Would You Rather: K-Pop Edition 🎶 #kpop",
-      "score": 2.749
+      "score": 2.64
     },
     {
       "title": "How Well Do You Know Asian Food? 👀 #asianfood",
@@ -597,7 +601,7 @@
     },
     {
       "title": "guess the kpop song from emojis 3/3 🎶 #kpop",
-      "score": 2.342
+      "score": 2.239
     },
     {
       "title": "guess the kpop song quiz: 3/3 challenge 🎶 #kpop",
@@ -652,18 +656,18 @@
       "score": 0.545
     },
     {
-      "title": "Two Go Home on Day One | An Exciting Offer S7 EP2",
-      "score": 0.452
-    },
-    {
       "title": "She Quit Her TV Job Before the Internship Began | An Exciting Offer S7 EP1",
       "score": 0.49
+    },
+    {
+      "title": "Two Go Home on Day One | An Exciting Offer S7 EP2",
+      "score": 0.342
     },
     {
       "title": "chinese map quiz: can you name 3/3? 🎧 #china",
       "score": 0.313
     }
   ],
-  "promptSummary": "Based on 100 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 35.1/day):\nTitles that performed BEST for us:\n  - \"Guess the K-Pop Idol 🤯 #kpop\" (2,211 views, Global)\n  - \"Anime Silhouette Quiz: Christmas Edition 🎄\" (1,002 views, Global)\n  - \"guess the country by its shape 🔥 #geography\" (1,998 views, Global)\n  - \"guess the kpop song from emojis quiz 🔥 #kpop\" (1,579 views, Global)\n  - \"Name the K-Pop Idol Before It Unblurs 🔥 #kpop\" (3,032 views, Global)\n  - \"guess the anime character by outfit ⚡ #anime\" (1,106 views, Global)\nTitles that performed WORST for us:\n  - \"chinese map quiz: can you name 3/3? 🎧 #china\" (9 views)\n  - \"She Quit Her TV Job Before the Internship Began | An Exciting Offer S7 EP1\" (60 views)\n  - \"Two Go Home on Day One | An Exciting Offer S7 EP2\" (22 views)\nPatterns that WORK for this channel: has emoji (x1.8), ALL CAPS word (x1.43)\nPatterns that UNDER-perform: question (x0.68), mentions place (x0.62), has number (x0.33)",
-  "summaryLine": "Best recent: \"Guess the K-Pop Idol 🤯 #kpop\" (2,211 views, 864.2/day) — typical short 35.1/day over 100 shorts"
+  "promptSummary": "Based on 101 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 34.8/day):\nTitles that performed BEST for us:\n  - \"Guess the K-Pop Idol 🤯 #kpop\" (2,321 views, Global)\n  - \"guess the kpop song from emojis 🤯 #kpop\" (930 views, Global)\n  - \"Name the K-Pop Idol Before It Unblurs 🔥 #kpop\" (3,032 views, Global)\n  - \"guess the country by its shape 🔥 #geography\" (1,998 views, Global)\n  - \"guess the kpop song from emojis quiz 🔥 #kpop\" (1,579 views, Global)\n  - \"guess the anime character by outfit ⚡ #anime\" (1,111 views, Global)\nTitles that performed WORST for us:\n  - \"chinese map quiz: can you name 3/3? 🎧 #china\" (9 views)\n  - \"Two Go Home on Day One | An Exciting Offer S7 EP2\" (22 views)\n  - \"She Quit Her TV Job Before the Internship Began | An Exciting Offer S7 EP1\" (60 views)\nPatterns that WORK for this channel: has emoji (x1.8), ALL CAPS word (x1.44)\nPatterns that UNDER-perform: question (x0.68), mentions place (x0.62), has number (x0.33)",
+  "summaryLine": "Best recent: \"Guess the K-Pop Idol 🤯 #kpop\" (2,321 views, 628.7/day) — typical short 34.8/day over 101 shorts"
 }
