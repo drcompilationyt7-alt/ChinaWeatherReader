@@ -2106,6 +2106,294 @@
     ]
    ],
    "season_only": true
+  },
+  {
+   "title": "The First Snow",
+   "artist": "EXO",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2013,
+   "season": "christmas",
+   "season_only": true,
+   "query": "EXO The First Snow",
+   "match": [
+    [
+     "the first snow",
+     "first snow",
+     "첫 눈",
+     "첫눈"
+    ],
+    [
+     "exo",
+     "엑소"
+    ]
+   ]
+  },
+  {
+   "title": "Universe",
+   "artist": "EXO",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2017,
+   "season": "christmas",
+   "season_only": true,
+   "query": "EXO Universe MV",
+   "match": [
+    [
+     "universe"
+    ],
+    [
+     "exo",
+     "엑소"
+    ]
+   ]
+  },
+  {
+   "title": "Heart Shaker",
+   "artist": "TWICE",
+   "type": "kpop",
+   "difficulty": 1,
+   "year": 2017,
+   "season": "christmas",
+   "season_only": true,
+   "query": "TWICE Heart Shaker M/V",
+   "match": [
+    [
+     "heart shaker"
+    ],
+    [
+     "twice",
+     "트와이스"
+    ]
+   ]
+  },
+  {
+   "title": "Wish Tree",
+   "artist": "Red Velvet",
+   "type": "kpop",
+   "difficulty": 3,
+   "year": 2015,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Red Velvet Wish Tree",
+   "match": [
+    [
+     "wish tree"
+    ],
+    [
+     "red velvet",
+     "레드벨벳"
+    ]
+   ]
+  },
+  {
+   "title": "Winter Bear",
+   "artist": "V",
+   "type": "kpop",
+   "difficulty": 2,
+   "year": 2019,
+   "season": "christmas",
+   "season_only": true,
+   "query": "V Winter Bear",
+   "match": [
+    [
+     "winter bear"
+    ],
+    [
+     "v",
+     "뷔",
+     "bts",
+     "방탄소년단"
+    ]
+   ]
+  },
+  {
+   "title": "Snow",
+   "artist": "Zion.T",
+   "type": "kpop",
+   "difficulty": 3,
+   "year": 2017,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Zion.T Snow feat. Lee Moon Sae MV",
+   "match": [
+    [
+     "snow",
+     "눈"
+    ],
+    [
+     "zion.t",
+     "zion t",
+     "자이언티"
+    ]
+   ]
+  },
+  {
+   "title": "Christmas Eve",
+   "artist": "Tatsuro Yamashita",
+   "type": "jpop",
+   "difficulty": 1,
+   "year": 1983,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Tatsuro Yamashita Christmas Eve",
+   "match": [
+    [
+     "christmas eve",
+     "クリスマス・イブ",
+     "クリスマスイブ"
+    ],
+    [
+     "tatsuro yamashita",
+     "yamashita tatsuro",
+     "山下達郎"
+    ]
+   ]
+  },
+  {
+   "title": "Itsuka no Merry Christmas",
+   "artist": "B'z",
+   "type": "jpop",
+   "difficulty": 2,
+   "year": 1992,
+   "season": "christmas",
+   "season_only": true,
+   "query": "B'z Itsuka no Merry Christmas",
+   "match": [
+    [
+     "itsuka no merry christmas",
+     "いつかのメリークリスマス"
+    ],
+    [
+     "b'z",
+     "bz"
+    ]
+   ]
+  },
+  {
+   "title": "Christmas Song",
+   "artist": "back number",
+   "type": "jpop",
+   "difficulty": 1,
+   "year": 2015,
+   "season": "christmas",
+   "season_only": true,
+   "query": "back number Christmas Song MV",
+   "match": [
+    [
+     "christmas song",
+     "クリスマスソング"
+    ],
+    [
+     "back number",
+     "バックナンバー"
+    ]
+   ]
+  },
+  {
+   "title": "Koibito ga Santa Claus",
+   "artist": "Yumi Matsutoya",
+   "type": "jpop",
+   "difficulty": 2,
+   "year": 1980,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Yumi Matsutoya Koibito ga Santa Claus",
+   "match": [
+    [
+     "koibito ga santa claus",
+     "恋人がサンタクロース"
+    ],
+    [
+     "yumi matsutoya",
+     "matsutoya yumi",
+     "松任谷由実",
+     "yuming",
+     "ユーミン"
+    ]
+   ]
+  },
+  {
+   "title": "Winter, again",
+   "artist": "GLAY",
+   "type": "jpop",
+   "difficulty": 2,
+   "year": 1999,
+   "season": "christmas",
+   "season_only": true,
+   "query": "GLAY Winter again",
+   "match": [
+    [
+     "winter, again",
+     "winter again"
+    ],
+    [
+     "glay"
+    ]
+   ]
+  },
+  {
+   "title": "Winter Fall",
+   "artist": "L'Arc~en~Ciel",
+   "type": "jpop",
+   "difficulty": 3,
+   "year": 1998,
+   "season": "christmas",
+   "season_only": true,
+   "query": "L'Arc~en~Ciel Winter Fall",
+   "match": [
+    [
+     "winter fall"
+    ],
+    [
+     "l'arc~en~ciel",
+     "larc en ciel",
+     "l'arc en ciel",
+     "ラルク"
+    ]
+   ]
+  },
+  {
+   "title": "Winter Song",
+   "artist": "DREAMS COME TRUE",
+   "type": "jpop",
+   "difficulty": 3,
+   "year": 1994,
+   "season": "christmas",
+   "season_only": true,
+   "query": "DREAMS COME TRUE Winter Song",
+   "match": [
+    [
+     "winter song"
+    ],
+    [
+     "dreams come true",
+     "ドリカム",
+     "dct"
+    ]
+   ]
+  },
+  {
+   "title": "Snow halation",
+   "artist": "μ's",
+   "type": "anime",
+   "difficulty": 1,
+   "year": 2010,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Love Live Snow halation",
+   "match": [
+    [
+     "snow halation"
+    ],
+    [
+     "μ's",
+     "mu's",
+     "muse",
+     "love live"
+    ]
+   ],
+   "anime": "Love Live! School Idol Project"
   }
  ]
 }
