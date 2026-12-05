@@ -621,6 +621,186 @@
    "mined": "2026-12-02",
    "review": "ok",
    "reviewed": "2026-12-02"
+  },
+  {
+   "name": "Bae",
+   "group": "NMIXX",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/09/NMIXX_Bae_Funky_Glitter_Christmas_concept_photo_3.png/revision/latest",
+   "id": "kx-0183a5923a",
+   "page": "https://kpop.fandom.com/wiki/File:NMIXX_Bae_Funky_Glitter_Christmas_concept_photo_3.png",
+   "release": "Funky Glitter Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 3,
+   "dhash": "c4c686a496955810",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.412,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Haewon",
+   "group": "NMIXX",
+   "image": "https://static.wikia.nocookie.net/kpop/images/3/3c/NMIXX_Haewon_Funky_Glitter_Christmas_concept_photo_6.png/revision/latest",
+   "id": "kx-708ed4607d",
+   "page": "https://kpop.fandom.com/wiki/File:NMIXX_Haewon_Funky_Glitter_Christmas_concept_photo_6.png",
+   "release": "Funky Glitter Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 3,
+   "dhash": "f059490b222a6b6c",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.429,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Irene",
+   "group": "Red Velvet",
+   "image": "https://static.wikia.nocookie.net/kpop/images/3/3f/Red_Velvet_Irene_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-12047b29cb",
+   "page": "https://kpop.fandom.com/wiki/File:Red_Velvet_Irene_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "f0f43339193973e7",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.538,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Irene",
+   "group": "Red Velvet",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/2d/Red_Velvet_Irene_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "id": "kx-cc950cfa49",
+   "page": "https://kpop.fandom.com/wiki/File:Red_Velvet_Irene_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "1d1d0d4d0b93ce4e",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.479,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Seulgi",
+   "group": "Red Velvet",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/cb/Red_Velvet_Seulgi_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-f64a8e3604",
+   "page": "https://kpop.fandom.com/wiki/File:Red_Velvet_Seulgi_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "8e32333333337373",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.487,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Seulgi",
+   "group": "Red Velvet",
+   "image": "https://static.wikia.nocookie.net/kpop/images/9/94/Red_Velvet_Seulgi_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "id": "kx-56714e7c1a",
+   "page": "https://kpop.fandom.com/wiki/File:Red_Velvet_Seulgi_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "e48a4a5ada6e3f73",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.436,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Baekhyun",
+   "group": "EXO",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/58/EXO_Baekhyun_Universe_concept_photo_2.png/revision/latest",
+   "id": "kx-3f92234487",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Baekhyun_Universe_concept_photo_2.png",
+   "release": "Universe",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "5b8723888e797393",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.412,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Chanyeol",
+   "group": "EXO",
+   "image": "https://static.wikia.nocookie.net/kpop/images/1/1d/EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "id": "kx-5706ec5d48",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "e4d0f3d6968b9b9b",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.661,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Chanyeol",
+   "group": "EXO",
+   "image": "https://static.wikia.nocookie.net/kpop/images/b/b4/EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "id": "kx-2ed62df029",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Chanyeol_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "d5323060f09abbe0",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.686,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Chen",
+   "group": "EXO",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/7e/EXO_Chen_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-9164452b77",
+   "page": "https://kpop.fandom.com/wiki/File:EXO_Chen_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "9c26261697045859",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.719,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
   }
  ]
 }
