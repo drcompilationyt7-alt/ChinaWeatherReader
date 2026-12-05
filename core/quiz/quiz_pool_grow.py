@@ -902,6 +902,10 @@ def llm_spec(cats, st, seen):
             jobs.append({'fmt': 'wyr', 'topic': WYR_TOPIC[c], 'n': QUOTA[c] + 3})
     if 'kpop_song' in cats:
         songs = {'n': QUOTA['kpop_song'] + 4}
+        # the season loop: Christmas K-pop + J-pop songs (songs.json season 'christmas', season_only) for the song-season editions
+        sea = sorted({(themes.get(t) or {}).get('song_season') for t in season_editions()} - {None})
+        if season_only and sea:
+            songs['season'] = sea[0]
     avoid = {'emoji': [], 'trivia': [], 'wyr': [], 'song': []}
     for k in seen:
         cat, _, rest = k.partition(':')

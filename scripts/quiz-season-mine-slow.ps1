@@ -11,7 +11,7 @@
 param(
   [int]$EveryMin = 180,
   [int]$BudgetMin = 25,
-  [string]$Cats = 'emoji,trivia,kpop_xmas_idol'
+  [string]$Cats = 'emoji,trivia,kpop_xmas_idol,kpop_song'
 )
 (Get-Process -Id $PID).PriorityClass = 'Idle'
 $Root = Split-Path -Parent $PSScriptRoot
