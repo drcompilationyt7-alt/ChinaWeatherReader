@@ -801,6 +801,150 @@
    },
    "reviewed": "2026-12-05",
    "review": "ok"
+  },
+  {
+   "name": "Bang Chan",
+   "group": "Stray Kids",
+   "image": "https://static.wikia.nocookie.net/kpop/images/8/8a/Stray_Kids_Bang_Chan_Christmas_EveL_teaser_photo_%281%29.png/revision/latest",
+   "id": "kx-d6cc243071",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Bang_Chan_Christmas_EveL_teaser_photo_(1).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "a1c65e2c3c3c341a",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.574,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Bang Chan",
+   "group": "Stray Kids",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/51/Stray_Kids_Bang_Chan_Christmas_EveL_teaser_photo_%282%29.png/revision/latest",
+   "id": "kx-05cac58e1a",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Bang_Chan_Christmas_EveL_teaser_photo_(2).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "3161216168612313",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.529,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Changbin",
+   "group": "Stray Kids",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/08/Stray_Kids_Changbin_Christmas_EveL_teaser_photo_%281%29.png/revision/latest",
+   "id": "kx-b62d0e206f",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Changbin_Christmas_EveL_teaser_photo_(1).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "9c9b1971922652da",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.64,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Felix",
+   "group": "Stray Kids",
+   "image": "https://static.wikia.nocookie.net/kpop/images/1/19/Stray_Kids_Felix_Christmas_EveL_teaser_photo_%281%29.png/revision/latest",
+   "id": "kx-89a5ff67b9",
+   "page": "https://kpop.fandom.com/wiki/File:Stray_Kids_Felix_Christmas_EveL_teaser_photo_(1).png",
+   "release": "Christmas EveL",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "bbcb92935bd2d692",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.538,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Chenle",
+   "group": "NCT",
+   "image": "https://static.wikia.nocookie.net/kpop/images/f/f8/NCT_Chenle_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "id": "kx-59d933ba74",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_Chenle_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "679692d39292908f",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.411,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Chenle",
+   "group": "NCT",
+   "image": "https://static.wikia.nocookie.net/kpop/images/1/17/NCT_Chenle_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "id": "kx-49aba3a7fe",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_Chenle_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "dccbdecc8c0c1818",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.427,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Haechan",
+   "group": "NCT",
+   "image": "https://static.wikia.nocookie.net/kpop/images/8/88/NCT_DREAM_Haechan_Candy_concept_photo_3.png/revision/latest",
+   "id": "kx-adc3cc6a41",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_DREAM_Haechan_Candy_concept_photo_3.png",
+   "release": "Candy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "059b1d70f96869f2",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.407,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Haechan",
+   "group": "NCT",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/7a/NCT_DREAM_Haechan_Candy_concept_photo_6.png/revision/latest",
+   "id": "kx-70c4210f00",
+   "page": "https://kpop.fandom.com/wiki/File:NCT_DREAM_Haechan_Candy_concept_photo_6.png",
+   "release": "Candy",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "0f234b090d4db1a1",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.454,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
   }
  ]
 }

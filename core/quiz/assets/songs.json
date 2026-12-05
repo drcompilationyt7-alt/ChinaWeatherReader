@@ -2455,6 +2455,139 @@
      "boa"
     ]
    ]
+  },
+  {
+   "title": "Beautiful Christmas",
+   "artist": "Red Velvet x aespa",
+   "type": "kpop",
+   "year": 2022,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 1,
+   "query": "Red Velvet x aespa Beautiful Christmas",
+   "match": [
+    [
+     "beautiful christmas"
+    ],
+    [
+     "red velvet x aespa"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "The Best Thing I Ever Did",
+   "artist": "TWICE",
+   "type": "kpop",
+   "year": 2018,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 1,
+   "query": "TWICE The Best Thing I Ever Did",
+   "match": [
+    [
+     "the best thing i ever did"
+    ],
+    [
+     "twice"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "For Life",
+   "artist": "EXO",
+   "type": "kpop",
+   "year": 2016,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 1,
+   "query": "EXO For Life",
+   "match": [
+    [
+     "for life"
+    ],
+    [
+     "exo"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "Winter Falls",
+   "artist": "Stray Kids",
+   "type": "kpop",
+   "year": 2021,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 1,
+   "query": "Stray Kids Winter Falls",
+   "match": [
+    [
+     "winter falls"
+    ],
+    [
+     "stray kids"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "Be There For Me",
+   "artist": "NCT 127",
+   "type": "kpop",
+   "year": 2023,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 2,
+   "query": "NCT 127 Be There For Me",
+   "match": [
+    [
+     "be there for me"
+    ],
+    [
+     "nct 127"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "Miracle",
+   "artist": "GOT7",
+   "type": "kpop",
+   "year": 2018,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 2,
+   "query": "GOT7 Miracle",
+   "match": [
+    [
+     "miracle"
+    ],
+    [
+     "got7"
+    ]
+   ],
+   "reviewed": "2026-12-05"
+  },
+  {
+   "title": "Snow Magic Fantasy",
+   "artist": "SEKAI NO OWARI",
+   "type": "jpop",
+   "year": 2014,
+   "season": "christmas",
+   "season_only": true,
+   "difficulty": 2,
+   "query": "SEKAI NO OWARI Snow Magic Fantasy",
+   "match": [
+    [
+     "snow magic fantasy"
+    ],
+    [
+     "sekai no owari"
+    ]
+   ],
+   "reviewed": "2026-12-05"
   }
  ]
 }
