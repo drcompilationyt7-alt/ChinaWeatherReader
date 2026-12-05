@@ -945,6 +945,186 @@
    },
    "reviewed": "2026-12-05",
    "review": "ok"
+  },
+  {
+   "name": "Hyoyeon",
+   "group": "Girls' Generation",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/56/Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "id": "kx-df79468fee",
+   "page": "https://kpop.fandom.com/wiki/File:Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "27c3c96f460e27af",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.628,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Hyoyeon",
+   "group": "Girls' Generation",
+   "image": "https://static.wikia.nocookie.net/kpop/images/a/a4/Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_4.png/revision/latest",
+   "id": "kx-a8c4246970",
+   "page": "https://kpop.fandom.com/wiki/File:Girls%27_Generation_Hyoyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_4.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "7bf171e1d0de771b",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.773,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Taeyeon",
+   "group": "Girls' Generation",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/21/Girls%27_Generation_Taeyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png/revision/latest",
+   "id": "kx-1c018169ad",
+   "page": "https://kpop.fandom.com/wiki/File:Girls%27_Generation_Taeyeon_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_3.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "7c3a32746c6c7c5c",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.445,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Taeyeon",
+   "group": "Girls' Generation",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/c0/Girls%27_Generation-TTS_Taeyeon_Dear_Santa_concept_photo_%282%29.png/revision/latest",
+   "id": "kx-6ec2923fba",
+   "page": "https://kpop.fandom.com/wiki/File:Girls%27_Generation-TTS_Taeyeon_Dear_Santa_concept_photo_(2).png",
+   "release": "Dear Santa",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "0f373313616d7474",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.475,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Liz",
+   "group": "IVE",
+   "image": "https://static.wikia.nocookie.net/kpop/images/0/09/IVE_Liz_2023_Christmas_message.png/revision/latest",
+   "id": "kx-15b223cefc",
+   "page": "https://kpop.fandom.com/wiki/File:IVE_Liz_2023_Christmas_message.png",
+   "release": "2023 Christmas message.png",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "4e969607676f6b33",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.48,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Giselle",
+   "group": "aespa",
+   "image": "https://static.wikia.nocookie.net/kpop/images/5/5e/Aespa_Giselle_Beautiful_Christmas_concept_photo_1.png/revision/latest",
+   "id": "kx-916d4000c9",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Giselle_Beautiful_Christmas_concept_photo_1.png",
+   "release": "Beautiful Christmas",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "284d4d0f0e6d2d8f",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.477,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Karina",
+   "group": "aespa",
+   "image": "https://static.wikia.nocookie.net/kpop/images/2/20/Aespa_Karina_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-b3a0335d39",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Karina_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "8e3633b323e5c396",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.57,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Karina",
+   "group": "aespa",
+   "image": "https://static.wikia.nocookie.net/kpop/images/7/7a/Aespa_Karina_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png/revision/latest",
+   "id": "kx-0c9d791c80",
+   "page": "https://kpop.fandom.com/wiki/File:Aespa_Karina_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_2.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 1,
+   "dhash": "3b25060749091b11",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.659,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Key",
+   "group": "SHINee",
+   "image": "https://static.wikia.nocookie.net/kpop/images/c/c6/SHINee_Key_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-cc1563c5b0",
+   "page": "https://kpop.fandom.com/wiki/File:SHINee_Key_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "4e073b3b134d6327",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.486,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
+  },
+  {
+   "name": "Minho",
+   "group": "SHINee",
+   "image": "https://static.wikia.nocookie.net/kpop/images/e/e3/SHINee_Minho_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png/revision/latest",
+   "id": "kx-068c893cc7",
+   "page": "https://kpop.fandom.com/wiki/File:SHINee_Minho_2022_Winter_SMTOWN_SMCU_Palace_concept_photo_1.png",
+   "release": "2022 Winter SMTOWN SMCU Palace",
+   "source": "Kpop Wiki (Fandom), official promo photo",
+   "difficulty": 2,
+   "dhash": "8e37339a39e9f8b1",
+   "mined": "2026-12-05",
+   "face": {
+    "score": 0.64,
+    "faces": 1
+   },
+   "reviewed": "2026-12-05",
+   "review": "ok"
   }
  ]
 }
