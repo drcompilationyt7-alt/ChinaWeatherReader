@@ -875,22 +875,27 @@ def llm_spec(cats, st, seen):
     themes = rj(os.path.join(HERE, 'themes.json'), {}).get('themes') or {}
     # 2026-12-01 (kpop_xmas): an edition's items are built with its own topic (themes.json `topics`, default anime)
     ed_topic = lambda ed, fmt: ((themes.get(ed) or {}).get('topics') or {}).get(fmt) or 'anime'  # noqa: E731
+    # QUIZ_MINE_SEASON_ONLY=1 (owner 2026-12-05, the slow local Christmas loop scripts/quiz-season-mine-slow.ps1): only the
+    # in-season editions' emoji / trivia, no plain or year-round jobs
+    season_only = os.environ.get('QUIZ_MINE_SEASON_ONLY') == '1'
     if 'emoji' in cats:
-        jobs += [{'fmt': 'emoji', 'topic': 'anime', 'n': 6}, {'fmt': 'emoji', 'topic': 'kpop song', 'n': 6}]
-        eds = [t for t in season_editions() if 'emoji' in ((themes.get(t) or {}).get('formats') or [])][:3]
+        if not season_only:
+            jobs += [{'fmt': 'emoji', 'topic': 'anime', 'n': 6}, {'fmt': 'emoji', 'topic': 'kpop song', 'n': 6}]
+        eds = [t for t in season_editions() if 'emoji' in ((themes.get(t) or {}).get('formats') or [])][:4]
         # 2026-11-13: the year-round themes (maid, festival, beach, glasses, villains ...) had no emoji items, so their
         # editions never ran; one of them per night, in rotation (day of the year)
         year_round = [t for t, th in (rj(os.path.join(HERE, 'themes.json'), {}).get('themes') or {}).items()
                       if not th.get('window') and 'emoji' in (th.get('formats') or [])]
-        if year_round:
+        if year_round and not season_only:
             eds.append(year_round[datetime.date.fromisoformat(today()).timetuple().tm_yday % len(year_round)])
         for ed in eds:
             jobs.append({'fmt': 'emoji', 'topic': ed_topic(ed, 'emoji'), 'n': 6, 'edition': ed})
     if 'trivia' in cats:
-        jobs += [{'fmt': 'trivia', 'topic': t, 'n': n + 2} for t, n in TRIVIA_TOPICS.items()]
+        if not season_only:
+            jobs += [{'fmt': 'trivia', 'topic': t, 'n': n + 2} for t, n in TRIVIA_TOPICS.items()]
         # themed trivia is pre-generated only (never written at render time), and no job wrote any: the seasonal editions with
         # a trivia format get theirs here (2026-12-01: K-pop Christmas trivia; anime winter trivia too)
-        for ed in [t for t in season_editions() if 'trivia' in ((themes.get(t) or {}).get('formats') or [])][:3]:
+        for ed in [t for t in season_editions() if 'trivia' in ((themes.get(t) or {}).get('formats') or [])][:4]:
             jobs.append({'fmt': 'trivia', 'topic': ed_topic(ed, 'trivia'), 'n': 6, 'edition': ed})
     for c in ('wyr_food', 'wyr_travel'):
         if c in cats:

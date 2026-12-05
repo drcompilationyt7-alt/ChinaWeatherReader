@@ -23,6 +23,7 @@ const is = (...topics) => p => topics.includes(p.topic);
 // owner 2026-12-01: the K-pop Christmas edition (themes.json kpop_xmas) has its own written titles; a template with `edition`
 // is only used for that edition, and an edition with templates uses only those (world-quiz-pipeline.js titleOptions)
 const XMAS = 'kpop_xmas';
+const JXMAS = 'jpop_xmas';   // owner 2026-12-05: J-pop Christmas edition (emoji only)
 
 const POP_TITLE_TEMPLATES = {
   emoji: [
@@ -36,6 +37,9 @@ const POP_TITLE_TEMPLATES = {
     { id: 'emoji-kxmas-guess', style: 'keyword', edition: XMAS, text: () => 'Guess the K-Pop Christmas Song From Emojis 🎄 #kpop' },
     { id: 'emoji-kxmas-casual', style: 'casual', edition: XMAS, text: () => 'guess the kpop christmas song from emojis 🎄' },
     { id: 'emoji-kxmas-name', style: 'speed', edition: XMAS, text: () => 'Name the K-Pop Christmas Song From Emojis 🎄' },
+    { id: 'emoji-jxmas-guess', style: 'keyword', edition: JXMAS, text: () => 'Guess the J-Pop Christmas Song From Emojis 🎄 #jpop' },
+    { id: 'emoji-jxmas-casual', style: 'casual', edition: JXMAS, text: () => 'guess the jpop christmas song from emojis 🎄' },
+    { id: 'emoji-jxmas-name', style: 'speed', edition: JXMAS, text: () => 'Name the J-Pop Christmas Song From Emojis 🎄' },
   ],
   trivia: [
     { id: 'trivia-fans', style: 'fans', text: p => `${TOPIC_LABEL[p.topic]} Quiz: Only Real Fans Get ${n(p)}/${n(p)} 🔥`, when: is('kpop', 'anime', 'vtubers') },

@@ -98,6 +98,7 @@ const TOPIC_WEIGHTS = {
 const TOPIC_DESC_BASE = {
   anime: 'anime (hugely popular series from the last 30 years)',
   'kpop song': 'K-pop songs (answer as "Title (Artist)")',
+  'jpop song': 'J-pop and anime songs (answer as "Title (Artist)")',
   kpop: 'K-pop groups, idols, fandom names and hit songs',
   vtubers: 'VTubers (Hololive, Nijisanji, indie VTubers)',
   cdrama: 'Chinese dramas, Chinese movie stars and Hong Kong action films',
@@ -299,7 +300,7 @@ function seasonSongs(th) {
   if (!th || !th.song_season) return [];
   try {
     return (JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'quiz', 'assets', 'songs.json'), 'utf8')).songs || [])
-      .filter(x => x.season === th.song_season);
+      .filter(x => x.season === th.song_season && (!th.song_types || th.song_types.includes(x.type)));
   } catch { return []; }
 }
 const foldName = x => String(x || '').toLowerCase().replace(/[^a-z0-9ㄱ-힣]+/g, ' ').trim();
@@ -583,7 +584,7 @@ function genPrompt(fmt, topic, n, avoid, edition = null) {
   if (fmt === 'emoji') {
     // the reveal plays the real song: K-pop answers name it; anime series play their first opening,
     // anime films need their theme song named
-    const songSpec = topic === 'kpop song'
+    const songSpec = (topic === 'kpop song' || topic === 'jpop song')
       ? '"song" (the official song title), "artist" (the group or singer as credited), "query" (a YouTube search that finds '
         + 'the official music video, e.g. "BLACKPINK How You Like That M/V"). '
       : 'For an anime FILM only (no TV series), "song" (its best-known theme song title) and "artist" (the singer); '
@@ -670,7 +671,7 @@ function validItem(fmt, it) {
   const opt = (v, max) => v == null || (typeof v === 'string' && v.length <= max && !/[<>]/.test(v));
   if (fmt === 'emoji') return s(it.answer) && Array.isArray(it.emojis) && it.emojis.length >= 3 && it.emojis.every(s)
     && !it.emojis.some(e => /[a-z0-9]/i.test(e)) && it.answer.length <= 40
-    && opt(it.song, 50) && opt(it.artist, 50) && opt(it.query, 80) && (it.topic !== 'kpop song' || (s(it.song) && s(it.artist)));
+    && opt(it.song, 50) && opt(it.artist, 50) && opt(it.query, 80) && (!['kpop song', 'jpop song'].includes(it.topic) || (s(it.song) && s(it.artist)));
   if (fmt === 'trivia') return s(it.question) && it.question.length <= 80 && Array.isArray(it.options) && it.options.length === 4
     && it.options.every(o => s(o) && o.length <= 26) && Number.isInteger(it.answer) && it.answer >= 0 && it.answer < 4
     && new Set(it.options.map(o => o.toLowerCase())).size === 4 && hasRevealImage(it);

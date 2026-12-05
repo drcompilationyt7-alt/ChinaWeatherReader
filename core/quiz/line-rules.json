@@ -43,6 +43,7 @@
     "anime": ["anime"],
     "anime character": ["anime", "character"],
     "kpop song": ["kpop", "song"],
+    "jpop song": ["jpop", "song", "anime"],
     "kpop": ["kpop", "song"],
     "kdrama": ["drama"],
     "cdrama": ["drama"],
@@ -69,7 +70,8 @@
   },
   "edition_alias": {
     "_about": "An edition that shares another edition's words (2026-12-01: the K-pop Christmas edition says Christmas like the anime winter one)",
-    "kpop_xmas": "winter"
+    "kpop_xmas": "winter",
+    "jpop_xmas": "winter"
   },
   "count_nouns": "questions?|rounds?|levels?|characters?|songs?|idols?|cities|dish(es)?|flags?|anime|emojis?|pairs?|duels?|picks?|countries|vtubers?",
   "capital_ok": "^(K-?pop|J-?pop|C-?pop|VTubers?|K-?drama|C-?drama|Asian?|Chinese|Japanese|Korean|China|Japan|Korea|Halloween|Christmas|Valentine's|Valentine)[.,!?']*$"

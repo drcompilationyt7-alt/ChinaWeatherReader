@@ -332,7 +332,9 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
     // the two take turns (~half each), and the balancer is re-drawn (up to 12 times) until its candidates fit that theme
     const opts = seasonalOptions(due).filter(o => FORMATS.includes(o.format));
     const order = leastRecent([...new Set(opts.map(o => o.edition))], recentEds, rng);
-    const fitOf = (c, ed) => opts.find(o => o.edition === ed && o.format === c.format && (!c.topic || c.topic === o.topic || c.format === 'duel'));
+    // jpop_xmas (2026-12-05): its 'jpop song' emoji takes the balancer's music emoji slot ('kpop song')
+    const sameTopic = (a, b) => a === b || (a === 'kpop song' && b === 'jpop song');
+    const fitOf = (c, ed) => opts.find(o => o.edition === ed && o.format === c.format && (!c.topic || sameTopic(c.topic, o.topic) || c.format === 'duel'));
     let found = false;
     for (const ed of order) {
       for (let i = 0; i < 12 && !found; i++) {

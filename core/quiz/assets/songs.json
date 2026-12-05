@@ -2394,6 +2394,67 @@
     ]
    ],
    "anime": "Love Live! School Idol Project"
+  },
+  {
+   "title": "Yuki no Hana",
+   "artist": "Mika Nakashima",
+   "type": "jpop",
+   "difficulty": 1,
+   "year": 2003,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Mika Nakashima Yuki no Hana",
+   "match": [
+    [
+     "yuki no hana",
+     "雪の華"
+    ],
+    [
+     "mika nakashima",
+     "nakashima mika",
+     "中島美嘉"
+    ]
+   ]
+  },
+  {
+   "title": "Konayuki",
+   "artist": "Remioromen",
+   "type": "jpop",
+   "difficulty": 1,
+   "year": 2005,
+   "season": "christmas",
+   "season_only": true,
+   "query": "Remioromen Konayuki",
+   "match": [
+    [
+     "konayuki",
+     "粉雪"
+    ],
+    [
+     "remioromen",
+     "レミオロメン"
+    ]
+   ]
+  },
+  {
+   "title": "Meri Kuri",
+   "artist": "BoA",
+   "type": "jpop",
+   "difficulty": 2,
+   "year": 2004,
+   "season": "christmas",
+   "season_only": true,
+   "query": "BoA Meri Kuri",
+   "match": [
+    [
+     "meri kuri",
+     "merikuri",
+     "メリクリ"
+    ],
+    [
+     "boa"
+    ]
+   ]
   }
  ]
 }

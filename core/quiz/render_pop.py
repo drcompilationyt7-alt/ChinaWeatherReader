@@ -99,6 +99,7 @@ SCENE_W, SCENE_H = 960, 540
 
 TOPIC_TITLE = {
     'emoji': {'anime': ('GUESS THE ANIME', 'FROM THE EMOJIS'), 'kpop song': ('GUESS THE K-POP SONG', 'FROM THE EMOJIS'),
+              'jpop song': ('GUESS THE J-POP SONG', 'FROM THE EMOJIS'),
               'kdrama': ('GUESS THE K-DRAMA', 'FROM THE EMOJIS'), 'anime character': ('GUESS THE CHARACTER', 'FROM THE EMOJIS')},
     'trivia': {'kpop': ('K-POP QUIZ', 'ONLY REAL FANS GET 5/5'), 'anime': ('ANIME QUIZ', 'EASY TO IMPOSSIBLE'),
                'vtubers': ('VTUBER QUIZ', 'HOW MANY CAN YOU GET?'), 'cdrama': ('C-DRAMA & MOVIE QUIZ', 'EASY TO IMPOSSIBLE'),
@@ -123,6 +124,7 @@ TOPIC_TITLE = {
             'mixed': ('WOULD YOU RATHER', 'ASIA EDITION')},
 }
 INTRO = {'emoji': {'anime': 'Guess the anime from the emojis!', 'kpop song': 'Guess the K-pop song from the emojis!',
+                   'jpop song': 'Guess the J-pop song from the emojis!',
                    'kdrama': 'Guess the K-drama from the emojis!', 'anime character': 'Guess the character from the emojis!'},
          'trivia': 'How many can you get right?', 'wyr': None, 'city': 'Guess the city from the map!',
          'character': 'Guess the anime character!', 'idol': 'Guess the K-pop idol!', 'opening': 'Guess the anime from its opening!',
@@ -2652,7 +2654,7 @@ def song_spec(r, topic=None):
     """What to search for an emoji answer's song: its songs.json entry, else one built from the item
     (song, artist, query, match). 'Dynamite (BTS)' answers give title and artist themselves."""
     title, artist = r.get('song'), r.get('artist')
-    if not title and (topic == 'kpop song' or r.get('topic') == 'kpop song'):
+    if not title and (topic in ('kpop song', 'jpop song') or r.get('topic') in ('kpop song', 'jpop song')):
         m = re.match(r'^(.*?)\s*\((.*)\)\s*$', str(r.get('answer') or ''))
         if m:
             title, artist = m.group(1), m.group(2)
