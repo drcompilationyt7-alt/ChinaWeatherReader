@@ -373,6 +373,11 @@
   "ranking/clip/r_lkQJ55asXtE_0": {
    "used_at": "2026-12-03T01:14:57Z",
    "video": "ranking_romance_peak.mp4"
+  },
+  "slowmo/summer_glow/sound/ruth_b_dandelions@v0.9": {
+   "used_at": "2026-12-05T12:53:55Z",
+   "video": "slowmo-summer_glow-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -968,6 +973,40 @@
      "c_ZK9RxMzGgQk_166500",
      "c_Sgk1qFYrd0I_10000",
      "c_W1uBeTXPcZA_38100"
+    ]
+   },
+   {
+    "at": "2026-12-05T12:53:55Z",
+    "video": "slowmo-summer_glow-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_EJM5UTY_qjE_119300",
+     "c_p7gOOAop8gY_43900",
+     "c_i1pJFCpSXV0_86100",
+     "c_I7Mr9br2dRU_28100",
+     "c_pWVnaH2a6HI_33000",
+     "c_x1_t1_5fTwk_116000",
+     "c_ZPyt5_6dzUU_33900",
+     "c__v12N8Gw5Sg_51900",
+     "c_Hw3j0cStHmk_120100",
+     "c_tFaZymQbp84_25700",
+     "c_d0ikyQsUX8E_14800",
+     "c_DmY-7RD8wKw_1000",
+     "c_hoswnzkvhdI_208800",
+     "c_rPVnnMhoF1Y_87700",
+     "c_kHDNcNTg6Ac_77600",
+     "c_3K7w-o3Sm28_112300",
+     "c_zec5TRzrHyA_49300",
+     "c_lvQvbDJC4PU_13800",
+     "c_z-sGoBx0XMY_71100",
+     "c_k6iLTkCGI8k_5200",
+     "c_frJCjpnpBAk_120400",
+     "c_K13a4zpcd8w_13700",
+     "c_P5T4BvAopWk_17900",
+     "c_PJr33DO3Dz4_42200",
+     "c_jyRu-7DgXLE_61800",
+     "c_pcsff8mKn7M_47900",
+     "c_UmEgtnzjRts_78600"
     ]
    }
   ]

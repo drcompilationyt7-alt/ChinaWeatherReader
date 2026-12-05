@@ -1,24 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=bX7DiNYiQxQ",
-      "title": "bling bang bang born acapella 🎧",
-      "country": "Global",
-      "postedAt": "2026-11-04T12:41:43.480Z",
-      "videoId": "bX7DiNYiQxQ",
-      "category": "meme-anime",
-      "titleSource": "bling bang bang born"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=Bw95121fb80",
-      "title": "montero anime edit sound design 🗿",
-      "country": "Global",
-      "postedAt": "2026-11-05T10:27:11.735Z",
-      "videoId": "Bw95121fb80",
-      "category": "edit-sound",
-      "titleSource": "Montero"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=JjEsAsCTu38",
       "title": "those eyes anime edit hits different 🔥",
       "country": "Global",
@@ -278,6 +260,15 @@
       "videoId": "JXQbkWw8AUQ",
       "category": "meme-anime",
       "titleSource": "gangnam style"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gNlGp6oe9b8",
+      "title": "dandelions (slowed) but every frame is anime ✨",
+      "country": "Global",
+      "postedAt": "2026-12-05T12:53:55.630Z",
+      "videoId": "gNlGp6oe9b8",
+      "category": "edit-slowmo",
+      "titleSource": "Dandelions"
     }
   ]
 }
