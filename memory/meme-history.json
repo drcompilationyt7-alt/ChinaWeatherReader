@@ -3985,6 +3985,45 @@
     167.76,
     208.71
    ]
+  },
+  {
+   "videoId": "FZ1eqT4aezI",
+   "url": "https://www.youtube.com/watch?v=FZ1eqT4aezI",
+   "postedAt": "2026-12-06T11:07:37.431Z",
+   "publishAt": "2026-12-06T19:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "action_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "best action anime 🔥 #anime",
+   "clipIds": [
+    "j5Yo6vtbaDg",
+    "_NStkus7b5E",
+    "RUmbKz26g58",
+    "_vbopT2iFFQ",
+    "pT7ZJ_iYVzQ"
+   ],
+   "clipChannels": [
+    "@Mila.edit243",
+    "@xParagonEditz",
+    "@xyunovfx",
+    "@purgify.mp4",
+    "@SKORH"
+   ],
+   "settings": {
+    "topic": "action_peak",
+    "entries": [
+     "#5 SOLO LEVELING",
+     "#4 DEMON SLAYER",
+     "#3 JUJUTSU KAISEN",
+     "#2 VINLAND SAGA",
+     "#1 ATTACK ON TITAN"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

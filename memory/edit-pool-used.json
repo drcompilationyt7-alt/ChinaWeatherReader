@@ -378,6 +378,26 @@
    "used_at": "2026-12-05T12:53:55Z",
    "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_j5Yo6vtbaDg_0": {
+   "used_at": "2026-12-06T11:07:37Z",
+   "video": "ranking_action_peak.mp4"
+  },
+  "ranking/clip/r__NStkus7b5E_250": {
+   "used_at": "2026-12-06T11:07:37Z",
+   "video": "ranking_action_peak.mp4"
+  },
+  "ranking/clip/r_RUmbKz26g58_0": {
+   "used_at": "2026-12-06T11:07:37Z",
+   "video": "ranking_action_peak.mp4"
+  },
+  "ranking/clip/r__vbopT2iFFQ_0": {
+   "used_at": "2026-12-06T11:07:37Z",
+   "video": "ranking_action_peak.mp4"
+  },
+  "ranking/clip/r_pT7ZJ_iYVzQ_6570": {
+   "used_at": "2026-12-06T11:07:37Z",
+   "video": "ranking_action_peak.mp4"
   }
  },
  "moments": {},
@@ -1028,14 +1048,20 @@
   "doP32YsApms",
   "9vQ2eD3F33s",
   "HO-RzJ45FRM",
-  "lkQJ55asXtE"
+  "lkQJ55asXtE",
+  "j5Yo6vtbaDg",
+  "_NStkus7b5E",
+  "RUmbKz26g58",
+  "_vbopT2iFFQ",
+  "pT7ZJ_iYVzQ"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
   "strongest_overall",
   "naruto_strongest",
   "best_waifu",
-  "romance_peak"
+  "romance_peak",
+  "action_peak"
  ],
  "ranking_lists": [
   {
@@ -1084,6 +1110,17 @@
     "HORIMIYA"
    ],
    "format": "open2"
+  },
+  {
+   "topic": "action_peak",
+   "entries": [
+    "SOLO LEVELING",
+    "DEMON SLAYER",
+    "JUJUTSU KAISEN",
+    "VINLAND SAGA",
+    "ATTACK ON TITAN"
+   ],
+   "format": "full5"
   }
  ]
 }
