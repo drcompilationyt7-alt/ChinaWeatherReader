@@ -1,0 +1,59 @@
+{
+ "about": "Artist clip packs for stem edits (scripts/stem_artist_pack.py; release stem-artist-clips). Keyed by the song source in lower case.",
+ "packs": {
+  "fujii kaze": {
+   "asset": "fujii-kaze.tar",
+   "source": "Fujii Kaze",
+   "tiles": 10,
+   "edit": 7
+  },
+  "vaundy": {
+   "asset": "vaundy.tar",
+   "source": "Vaundy",
+   "tiles": 7,
+   "edit": 0
+  },
+  "rosé": {
+   "asset": "ros.tar",
+   "source": "ROSÉ",
+   "tiles": 14,
+   "edit": 8
+  },
+  "psy": {
+   "asset": "psy.tar",
+   "source": "PSY",
+   "tiles": 7,
+   "edit": 4
+  },
+  "newjeans": {
+   "asset": "newjeans.tar",
+   "source": "NewJeans",
+   "tiles": 10,
+   "edit": 6
+  },
+  "illit": {
+   "asset": "illit.tar",
+   "source": "ILLIT",
+   "tiles": 10,
+   "edit": 2
+  },
+  "aespa": {
+   "asset": "aespa.tar",
+   "source": "aespa",
+   "tiles": 11,
+   "edit": 9
+  },
+  "blackpink": {
+   "asset": "blackpink.tar",
+   "source": "BLACKPINK",
+   "tiles": 10,
+   "edit": 10
+  },
+  "bts": {
+   "asset": "bts.tar",
+   "source": "BTS",
+   "tiles": 14,
+   "edit": 8
+  }
+ }
+}

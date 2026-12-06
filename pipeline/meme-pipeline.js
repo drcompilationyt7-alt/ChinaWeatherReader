@@ -216,7 +216,7 @@ function artistPackClips(song, work) {
     const repo = process.env.GITHUB_REPOSITORY ? ['--repo', process.env.GITHUB_REPOSITORY] : [];
     require('child_process').execFileSync('gh', ['release', 'download', 'stem-artist-clips', ...repo, '--pattern', pack.asset, '--dir', dir, '--clobber'],
       { stdio: 'pipe', timeout: 300000 });
-    require('child_process').execFileSync('tar', ['-xf', path.join(dir, pack.asset), '-C', dir], { stdio: 'pipe', timeout: 300000 });
+    require('child_process').execFileSync('tar', ['-xf', pack.asset], { cwd: dir, stdio: 'pipe', timeout: 300000 });
     const mf = path.join(dir, 'clips.json');
     const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
     const abs = c => ({ ...c, path: path.join(dir, path.basename(c.path)) });

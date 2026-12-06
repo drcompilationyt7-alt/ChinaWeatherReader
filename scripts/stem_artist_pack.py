@@ -29,7 +29,7 @@ COOKIES = os.environ.get('YT_COOKIES', os.path.expanduser('~/yt-cookies.txt'))
 
 # clips that do not show the artist: dance classes / covers / practice of other dancers, fan edits, flash mobs, parodies
 NOT_ARTIST = re.compile(r'practice|choreograph|안무|cover|mirror|거울|flash ?mob|multifandom|fmv|fan ?edit|humor|parody|'
-                        r'transformers|class|tutorial|reaction|시안|lesson|kids|challenge|tiktok|edit audio|lyrics', re.I)
+                        r'transformers|class|tutorial|reaction|시안|lesson|kids|challenge|tiktok|edit audio|lyrics|workout|fitness|diet|zumba', re.I)
 
 
 def artist_clip(c, names):
@@ -121,7 +121,7 @@ def build(source, aliases, song_name, dry=False):
             print(f'[{source}] dropped (not the artist): {c.get("source_channel")} | {(c.get("source_title") or "")[:70]}')
     m['clips'], m['edit'] = clips, edit
     if len(clips) < 4:
-        print(f'[{source}] only {len(clips)} tiles, no pack')
+        print(f'[{source}] only {len(clips)} tiles, no pack (clip_finder: {(r.stderr or "").strip()[-400:]})')
         return None
     for c in clips + edit:
         c['path'] = os.path.basename(c['path'])
@@ -131,6 +131,24 @@ def build(source, aliases, song_name, dry=False):
     print(f'[{source}] {len(clips)} tiles, {len(edit)} edit shots; sheet {os.path.join(out, "sheet.png")}')
     if dry:
         return {'dir': out}
+    return publish(source, out)
+
+
+def publish(source, out, drop=()):
+    """tar a reviewed pack dir (minus the dropped clip files) -> release + config, delete the local copy"""
+    sl = os.path.basename(os.path.normpath(out))
+    mf = os.path.join(out, 'clips.json')
+    with open(mf, encoding='utf-8') as f:
+        m = json.load(f)
+    drop = set(drop)
+    m['clips'] = [c for c in m.get('clips') or [] if c['path'] not in drop]
+    m['edit'] = [c for c in m.get('edit') or [] if c['path'] not in drop]
+    clips, edit = m['clips'], m['edit']
+    if len(clips) < 4:
+        print(f'[{source}] only {len(clips)} tiles after review, not published')
+        return None
+    with open(mf, 'w', encoding='utf-8') as f:
+        json.dump(m, f, ensure_ascii=False, indent=1)
     tar = os.path.join(ROOT, 'output', 'stem-artist', f'{sl}.tar')
     with tarfile.open(tar, 'w') as t:
         t.add(mf, arcname='clips.json')
@@ -159,8 +177,12 @@ def main():
     ap.add_argument('--song-name', default='')
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--dry', action='store_true', help='build + contact sheet only, no upload')
+    ap.add_argument('--publish', help='upload a reviewed --dry pack dir (output/stem-artist/<slug>) for --source')
+    ap.add_argument('--drop', default='', help='with --publish: clip files to leave out, e.g. clip_003.mp4,edit_004.mp4')
     a = ap.parse_args()
-    if a.all:
+    if a.publish:
+        publish(a.source, a.publish, [x.strip() for x in a.drop.split(',') if x.strip()])
+    elif a.all:
         have = load_cfg()['packs']
         for src, info in artist_songs().items():
             if src.lower() in have:
