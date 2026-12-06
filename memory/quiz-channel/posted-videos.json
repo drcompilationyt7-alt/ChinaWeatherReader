@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=nYaMctfbvGM",
-      "title": "The Hardest Would You Rather #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-06T09:39:46.275Z",
-      "videoId": "nYaMctfbvGM",
-      "category": "quiz-wyr",
-      "titleSource": "wyr-hard",
-      "quizFormat": "wyr",
-      "quizTheme": "food"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=5MDmLKcyyto",
-      "title": "Guess the Anime Character by Their Outfit #anime",
-      "country": "Global",
-      "postedAt": "2026-11-06T09:44:22.361Z",
-      "videoId": "5MDmLKcyyto",
-      "category": "quiz-outfit",
-      "titleSource": "outfit-guess",
-      "quizFormat": "outfit",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=yyi_aMJfurI",
       "title": "who would you pick anime quiz ⚔️ #anime",
       "country": "Global",
@@ -428,6 +406,17 @@
       "titleSource": "sil-shadow",
       "quizFormat": "silhouette",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=NFafnSj72WA",
+      "title": "guess the kpop song from emojis winter 🎶 #quiz",
+      "country": "Global",
+      "postedAt": "2026-12-06T10:40:41.558Z",
+      "videoId": "NFafnSj72WA",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-llm",
+      "quizFormat": "emoji",
+      "quizTheme": "jpop song"
     }
   ]
 }

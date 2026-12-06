@@ -4038,6 +4038,34 @@
     "titleStyle": "speed",
     "descHook": "op-score-challenge"
    }
+  },
+  {
+   "videoId": "NFafnSj72WA",
+   "url": "https://www.youtube.com/watch?v=NFafnSj72WA",
+   "postedAt": "2026-12-06T10:40:41.278Z",
+   "publishAt": "2026-12-06T13:00:00.000Z",
+   "format": "emoji",
+   "theme": "jpop song",
+   "seed": 423283463,
+   "length": "standard",
+   "edition": "jpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-llm",
+   "title": "guess the kpop song from emojis winter 🎶 #quiz",
+   "answers": [
+    "emoji:christmas song (back number)",
+    "emoji:konayuki (remioromen)",
+    "emoji:winter, again (glay)",
+    "emoji:koibito ga santa claus (yumi matsutoya)",
+    "emoji:winter fall (l'arc~en~ciel)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "op-exact-search",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
