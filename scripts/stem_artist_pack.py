@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(ROOT, 'config', 'stem-artist-packs.json')
@@ -35,7 +36,10 @@ NOT_ARTIST = re.compile(r'practice|choreograph|안무|cover|mirror|거울|flash 
 def artist_clip(c, names):
     t = (c.get('source_title') or '')
     ch = (c.get('source_channel') or '').lower()
-    if NOT_ARTIST.search(t):
+    bare = t.lower()
+    for n in names:   # 'Stray Kids' is not a kids video
+        bare = bare.replace(n, ' ')
+    if NOT_ARTIST.search(bare):
         return False
     hay = f'{t.lower()} | {ch}'
     return any(re.search(r'(?<![a-z0-9])' + re.escape(n) + r'(?![a-z0-9])', hay) for n in names)
@@ -177,6 +181,8 @@ def main():
     ap.add_argument('--song-name', default='')
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--dry', action='store_true', help='build + contact sheet only, no upload')
+    ap.add_argument('--pause', type=int, default=0, help='with --all: minutes to wait between artists')
+    ap.add_argument('--only', default='', help='with --all: comma list of sources to build')
     ap.add_argument('--publish', help='upload a reviewed --dry pack dir (output/stem-artist/<slug>) for --source')
     ap.add_argument('--drop', default='', help='with --publish: clip files to leave out, e.g. clip_003.mp4,edit_004.mp4')
     a = ap.parse_args()
@@ -185,9 +191,12 @@ def main():
     elif a.all:
         have = load_cfg()['packs']
         for src, info in artist_songs().items():
-            if src.lower() in have:
+            if src.lower() in have or (a.only and src.lower() not in [x.strip().lower() for x in a.only.split(',')]):
                 continue
             build(src, sorted(info['aliases']), info['songs'][0], a.dry)
+            if a.pause:   # YouTube rate-limits the PC after ~3 artists in a row
+                print(f'pausing {a.pause} min', flush=True)
+                time.sleep(a.pause * 60)
     elif a.source:
         build(a.source, [x.strip() for x in a.aliases.split(',') if x.strip()], a.song_name, a.dry)
     else:

@@ -54,6 +54,24 @@
    "source": "BTS",
    "tiles": 14,
    "edit": 8
+  },
+  "ive": {
+   "asset": "ive.tar",
+   "source": "IVE",
+   "tiles": 13,
+   "edit": 11
+  },
+  "le sserafim": {
+   "asset": "le-sserafim.tar",
+   "source": "LE SSERAFIM",
+   "tiles": 15,
+   "edit": 8
+  },
+  "fifty fifty": {
+   "asset": "fifty-fifty.tar",
+   "source": "FIFTY FIFTY",
+   "tiles": 13,
+   "edit": 6
   }
  }
 }
