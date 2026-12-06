@@ -658,12 +658,12 @@ async function runWorldQuizPipeline(opts = {}) {
   let format, why, theme, length, balancedTopic = null, balancedEdition = null;
   if (hit && FORMATS.includes(hit.format)) {
     ({ format, theme } = hit);
-    length = hit.length || 'standard';
+    length = process.env.QUIZ_LENGTH || 'quick';   // owner 2026-12-06: every quiz is 3 rounds (was: the hit's length)
     why = `follow-up to hit "${hit.title}" (${hit.stat.views} views)`;
   } else {
     ({ format, why, topic: balancedTopic = null, edition: balancedEdition = null } = pickFormat(stats, history, forcedFormat));
     theme = pickTheme(format, opts.theme || process.env.QUIZ_THEME);
-    length = opts.length || process.env.QUIZ_LENGTH || pickLength(stats, history);
+    length = opts.length || process.env.QUIZ_LENGTH || 'quick';   // owner 2026-12-06 'reduce to 3': always 3 rounds (pickLength sampled 3 vs 5)
   }
   logger.info(`Format: ${format} (${why}), theme: ${theme}, length: ${length}`);
 
