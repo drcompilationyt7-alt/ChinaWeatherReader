@@ -191,6 +191,49 @@ try {
     }
   }
 } catch {}
+// owner 2026-12-06: "every stem edit must be images of the actual band, group or singer, except when it is an anime opening
+// (anime is fine), or the artist is a VTuber, or the music video is animated". Anime footage only for those songs; every
+// other song shows its artist: YouTube source clips on the PC, or an artist clip pack on GitHub (runners cannot download
+// YouTube: scripts/stem-artist-pack.js builds the packs on the PC -> release stem-artist-clips, list in
+// config/stem-artist-packs.json). A song with neither is not picked.
+const ANIMATED_ARTISTS = ['yoasobi', 'ado'];   // faceless artists whose official music videos are animated
+function animeVisualsOk(s) {
+  return !!s && (s.kind === 'anime' || ['animated', 'vtuber'].includes(s.visual) || ANIMATED_ARTISTS.includes(String(s.source || '').toLowerCase()));
+}
+let ARTIST_PACKS = {};
+try { ARTIST_PACKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'stem-artist-packs.json'), 'utf8')).packs || {}; } catch {}
+const packFor = s => (s && s.source ? ARTIST_PACKS[String(s.source).toLowerCase()] || null : null);
+const canFetchYoutube = () => process.env.GITHUB_ACTIONS !== 'true' && process.env.MEME_POOL_CLIPS !== '1';
+function stemEligible(s) { return !!s && (animeVisualsOk(s) || !!packFor(s) || canFetchYoutube()); }
+
+/** the artist's own clips from its pack (release stem-artist-clips): a clip_finder-style manifest, or null */
+function artistPackClips(song, work) {
+  const pack = packFor(song);
+  if (!pack) return null;
+  try {
+    const dir = path.join(work, 'artist-pack');
+    fs.mkdirSync(dir, { recursive: true });
+    const repo = process.env.GITHUB_REPOSITORY ? ['--repo', process.env.GITHUB_REPOSITORY] : [];
+    require('child_process').execFileSync('gh', ['release', 'download', 'stem-artist-clips', ...repo, '--pattern', pack.asset, '--dir', dir, '--clobber'],
+      { stdio: 'pipe', timeout: 300000 });
+    require('child_process').execFileSync('tar', ['-xf', path.join(dir, pack.asset), '-C', dir], { stdio: 'pipe', timeout: 300000 });
+    const mf = path.join(dir, 'clips.json');
+    const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
+    const abs = c => ({ ...c, path: path.join(dir, path.basename(c.path)) });
+    m.clips = (m.clips || []).map(abs).filter(c => fs.existsSync(c.path));
+    m.edit = (m.edit || []).map(abs).filter(c => fs.existsSync(c.path));
+    m.song = null;   // the pack's edit shots are not aligned to today's drop
+    fs.writeFileSync(mf, JSON.stringify(m, null, 1));
+    if (m.clips.length < 4) throw new Error(`only ${m.clips.length} tiles in ${pack.asset}`);
+    const per = {};
+    for (const c of m.clips) per[c.vibe] = (per[c.vibe] || 0) + 1;
+    return { ok: true, count: m.clips.length, manifest: mf, vibes: per, source: song.source, edit_count: m.edit.length, artistPack: true };
+  } catch (e) {
+    logger.warn(`Artist pack for ${song.source} failed: ${String(e.message || e).slice(0, 160)}`);
+    return null;
+  }
+}
+
 // one theme per short, chosen from the song: every clip in it follows that theme
 const CLIP_THEMES = {
   anime: ['anime'], jpop: ['anime', 'japanese'], kpop: ['kpop'], chinese: ['chinese'], asian: ['funny', 'cute'],
@@ -320,7 +363,7 @@ function pickSong(stats, history, trends, opts = {}) {
     const last7 = history.uploads.slice(-7);
     const last30 = history.uploads.slice(-30);
     const hits = done.filter(u => u.stat.views >= 500 && ((resid.get(u.videoId) || 0) >= 0.3 || Math.expm1(u.stat.lscore) >= 3 * Math.max(0.5, Math.expm1(med))))
-      .filter(u => SONGS.some(x => x.name === u.song) && !last7.some(x => x.song === u.song) && last30.filter(x => x.song === u.song).length < 3);
+      .filter(u => stemEligible(SONGS.find(x => x.name === u.song)) && !last7.some(x => x.song === u.song) && last30.filter(x => x.song === u.song).length < 3);
     const bySong = new Map();
     for (const u of hits) if (!bySong.has(u.song) || (resid.get(u.videoId) || 0) > (resid.get(bySong.get(u.song).videoId) || 0)) bySong.set(u.song, u);
     const pool = [...bySong.values()];
@@ -342,6 +385,7 @@ function pickSong(stats, history, trends, opts = {}) {
   const seen = new Set();
   for (const s of [...trends, ...SONGS]) {
     if (recent.has(s.name) || seen.has(s.name) || (s.source && recentSources.has(s.source))) continue;
+    if (!stemEligible(s)) continue;   // a real artist's song needs its own footage (owner 12-06)
     seen.add(s.name);
     // pooled prior: a new song starts from how its anime / group did, else the channel
     const srcObs = s.source ? done.filter(u => (u.clipSource || bySong.get(u.song)) === s.source) : [];
@@ -529,7 +573,13 @@ async function runMemePipeline(opts = {}) {
       return null;
     }
   };
-  if (poolMode === '1') clips = await poolClips();
+  // a real artist's song: the artist's own clips only, never the anime pool or generic theme clips (owner 12-06)
+  const artistOnly = !!song.source && !animeVisualsOk(song);
+  if (artistOnly) {
+    clips = artistPackClips(song, work);
+    if (clips) logger.success(`Clips from the ${song.source} artist pack: ${clips.count} tiles, ${clips.edit_count} edit shots`);
+  }
+  if (poolMode === '1' && !artistOnly) clips = await poolClips();
   if (!clips && song.source) {
     logger.info(`Clip source: ${song.source} (${song.kind})`);
     const srcArgs = [...baseArgs, '--source', song.source, '--source-kind', song.kind || 'anime',
@@ -545,6 +595,7 @@ async function runMemePipeline(opts = {}) {
       logger.warn(`Not enough ${song.source} clips (${(e.message || '').slice(0, 100)}), using ${theme} clips`);
     }
   }
+  if (!clips && artistOnly) throw new Error(`no ${song.source} footage (artist pack or YouTube source clips): a ${song.source} stem never uses other clips`);
   if (!clips) {
     logger.info(`Clip theme: ${theme}`);
     try {
