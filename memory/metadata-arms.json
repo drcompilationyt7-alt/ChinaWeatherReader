@@ -427,6 +427,83 @@
      "why": "fails on 1/6 recent videos: no keyword"
     }
    ]
+  },
+  {
+   "week": "2026-W49",
+   "pool": "meme/stem-edit",
+   "at": "2026-12-06T09:40:00.614Z",
+   "n": 50,
+   "retired": [],
+   "added": [
+    {
+     "dim": "hashtagSet",
+     "id": "op-hash-source-edit",
+     "mu0": 0.43
+    }
+   ],
+   "rejected": [
+    {
+     "dim": "ovStyle",
+     "id": "op-ov-stem-build-step",
+     "why": "ovStyle already has 8 active arms"
+    },
+    {
+     "dim": "titleStyle",
+     "id": "op-title-drop-hook",
+     "why": "fails on 3/12 recent videos: no keyword"
+    }
+   ]
+  },
+  {
+   "week": "2026-W49",
+   "pool": "meme/sound-edit",
+   "at": "2026-12-06T09:40:15.030Z",
+   "n": 11,
+   "retired": [],
+   "added": [
+    {
+     "dim": "ovStyle",
+     "id": "op-ov-song-sfx-short",
+     "mu0": 0.47
+    },
+    {
+     "dim": "descHook",
+     "id": "op-kw-headphones-rate",
+     "mu0": 0.43
+    }
+   ],
+   "rejected": [
+    {
+     "dim": "titleStyle",
+     "id": "song-sfx-clean",
+     "why": "titleStyle already has 8 active arms"
+    }
+   ]
+  },
+  {
+   "week": "2026-W49",
+   "pool": "meme/slowmo-edit",
+   "at": "2026-12-06T09:40:22.482Z",
+   "n": 7,
+   "retired": [],
+   "added": [
+    {
+     "dim": "ovStyle",
+     "id": "op-ov-cinematic-slowmo",
+     "mu0": 0.43
+    },
+    {
+     "dim": "titleStyle",
+     "id": "op-kw-slowmo",
+     "mu0": 0.43
+    },
+    {
+     "dim": "descHook",
+     "id": "op-kw-cinematic-line",
+     "mu0": 0.4
+    }
+   ],
+   "rejected": []
   }
  ],
  "pools": {
@@ -646,171 +723,191 @@
        ]
       },
       "why": "Minimal tag sets (+0.56) outperform 3+ tag sets (-0.89). Pairing only the main source tag with #acapella maximizes search focus without triggering spam filters."
+     },
+     "op-hash-source-edit": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.43,
+      "n0": 1,
+      "def": {
+       "title": [],
+       "desc": [
+        "{sourceTag}",
+        "{editTag}"
+       ]
+      },
+      "why": "Clean hashtag sets (op-source-acapella +0.76, minimal +0.55) strongly outperform bloated tag sets; adding editTag captures anime edit search traffic cleanly in the description."
      }
     }
    },
    "posterior": {
-    "week": "2026-W48",
-    "n": 49,
+    "week": "2026-W49",
+    "n": 50,
     "dims": {
      "titleStyle": {
       "op-stem-action": {
        "uses": 3,
-       "mean": 0.68,
+       "mean": 0.69,
        "sd": 0.59
       },
       "op-stem-stack": {
        "uses": 1,
-       "mean": 0.56,
-       "sd": 0.75
+       "mean": 0.54,
+       "sd": 0.77
       },
       "kw-suggest": {
        "uses": 6,
        "mean": 0.34,
-       "sd": 0.49
+       "sd": 0.51
+      },
+      "kw-source": {
+       "uses": 4,
+       "mean": -0.14,
+       "sd": 0.58
       },
       "llm-hook": {
        "uses": 5,
-       "mean": -0.18,
-       "sd": 0.56
+       "mean": -0.19,
+       "sd": 0.58
       },
       "llm-free": {
        "uses": 9,
-       "mean": -0.25,
-       "sd": 0.45
-      },
-      "kw-source": {
-       "uses": 3,
-       "mean": -0.41,
-       "sd": 0.64
+       "mean": -0.23,
+       "sd": 0.47
       },
       "kw-emoji": {
        "uses": 7,
        "mean": -0.88,
-       "sd": 0.51
+       "sd": 0.53
       }
      },
      "ovStyle": {
       "op-ov-stem-event": {
        "uses": 10,
-       "mean": 0.74,
-       "sd": 0.38
+       "mean": 0.76,
+       "sd": 0.4
       },
       "op-vocals-start": {
        "uses": 2,
-       "mean": 0.67,
+       "mean": 0.68,
        "sd": 0.63
       },
       "op-ov-milestone": {
        "uses": 5,
        "mean": 0.59,
-       "sd": 0.48
+       "sd": 0.5
       },
       "op-ov-layer-stage": {
        "uses": 2,
-       "mean": 0.53,
-       "sd": 0.65
+       "mean": 0.52,
+       "sd": 0.67
       },
       "ov-kw": {
-       "uses": 8,
-       "mean": 0.14,
-       "sd": 0.41
+       "uses": 9,
+       "mean": 0.16,
+       "sd": 0.4
       },
       "ov-drop": {
        "uses": 10,
-       "mean": -0.13,
-       "sd": 0.42
+       "mean": -0.11,
+       "sd": 0.44
       },
       "ov-llm": {
        "uses": 5,
-       "mean": -0.29,
-       "sd": 0.56
+       "mean": -0.3,
+       "sd": 0.59
       },
       "ov-layers": {
        "uses": 3,
-       "mean": -0.74,
-       "sd": 0.67
+       "mean": -0.72,
+       "sd": 0.69
       },
       "ov-question": {
        "uses": 4,
-       "mean": -0.77,
-       "sd": 0.61
+       "mean": -0.76,
+       "sd": 0.63
       }
      },
      "hashtagSet": {
       "op-source-acapella": {
-       "uses": 1,
-       "mean": 1.03,
-       "sd": 0.76
+       "uses": 2,
+       "mean": 0.76,
+       "sd": 0.62
       },
       "minimal": {
        "uses": 17,
        "mean": 0.55,
-       "sd": 0.3
+       "sd": 0.31
+      },
+      "op-hash-source-edit": {
+       "uses": 0,
+       "mean": 0.43,
+       "sd": 1
       },
       "edit-community": {
        "uses": 8,
        "mean": 0.32,
-       "sd": 0.39
+       "sd": 0.41
       },
       "title-source": {
        "uses": 13,
-       "mean": -0.06,
-       "sd": 0.37
+       "mean": -0.04,
+       "sd": 0.38
       },
       "niche3": {
        "uses": 10,
        "mean": -0.92,
-       "sd": 0.44
+       "sd": 0.46
       }
      },
      "emojiSet": {
       "op-fire-moai": {
-       "uses": 19,
-       "mean": 0.65,
+       "uses": 20,
+       "mean": 0.64,
        "sd": 0.27
-      },
-      "music": {
-       "uses": 6,
-       "mean": 0.14,
-       "sd": 0.49
       },
       "fire": {
        "uses": 11,
+       "mean": 0.14,
+       "sd": 0.4
+      },
+      "music": {
+       "uses": 6,
        "mean": 0.12,
-       "sd": 0.38
+       "sd": 0.51
       },
       "moai": {
        "uses": 8,
        "mean": -0.7,
-       "sd": 0.49
+       "sd": 0.51
       },
       "spark": {
        "uses": 5,
        "mean": -0.77,
-       "sd": 0.56
+       "sd": 0.58
       }
      },
      "descHook": {
-      "layers": {
-       "uses": 12,
-       "mean": 0.66,
-       "sd": 0.34
-      },
       "op-desc-layer-build": {
        "uses": 3,
-       "mean": 0.65,
-       "sd": 0.57
+       "mean": 0.64,
+       "sd": 0.59
+      },
+      "layers": {
+       "uses": 13,
+       "mean": 0.62,
+       "sd": 0.34
       },
       "op-desc-beat-drop": {
        "uses": 2,
-       "mean": 0.61,
-       "sd": 0.64
+       "mean": 0.59,
+       "sd": 0.66
       },
       "op-desc-stack-drop": {
        "uses": 6,
-       "mean": 0.48,
-       "sd": 0.46
+       "mean": 0.49,
+       "sd": 0.48
       },
       "op-desc-vocals-to-drop": {
        "uses": 0,
@@ -819,23 +916,23 @@
       },
       "llm-line": {
        "uses": 5,
-       "mean": 0.23,
-       "sd": 0.5
+       "mean": 0.27,
+       "sd": 0.51
       },
       "drop": {
        "uses": 11,
-       "mean": -0.31,
-       "sd": 0.41
+       "mean": -0.3,
+       "sd": 0.43
       },
       "question": {
        "uses": 5,
        "mean": -0.77,
-       "sd": 0.56
+       "sd": 0.58
       },
       "stems": {
        "uses": 5,
-       "mean": -0.81,
-       "sd": 0.58
+       "mean": -0.8,
+       "sd": 0.6
       }
      }
     }
@@ -887,6 +984,20 @@
        "fallback": "ov-kw"
       },
       "why": "ov-song (+0.13) led the best uploads, while ov-kw (-0.31) underperformed. Adding 'sound design' on screen sets immediate high-audio expectations to stop swipes in the first second."
+     },
+     "op-ov-song-sfx-short": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.47,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "short on-screen text under 20 characters pairing song title directly with 'sfx edit'",
+       "example": "{song} sfx edit",
+       "fallback": "ov-kw"
+      },
+      "why": "op-ov-song-sfx (+1.03) was the highest scoring ovStyle arm because it instantly communicates audio focus within half a second."
      }
     },
     "descHook": {
@@ -903,12 +1014,26 @@
        "fallback": "kw-line"
       },
       "why": "The 'rate' descHook scored +0.50 (highest descHook arm). Combining keyword context with an explicit sound-design rating prompt directly feeds comment section engagement."
+     },
+     "op-kw-headphones-rate": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.43,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "keyword first, prompts headphone usage for sound design audio while requesting a 1-10 comment rating",
+       "example": "{kw} sound design: use headphones & rate 1-10",
+       "fallback": "kw-line"
+      },
+      "why": "op-rate-sfx (+0.43) and rate (+0.27) show that prompting viewers to rate sound design increases comment interaction and viewer retention."
      }
     }
    },
    "posterior": {
-    "week": "2026-W48",
-    "n": 9,
+    "week": "2026-W49",
+    "n": 11,
     "dims": {
      "titleStyle": {
       "op-song-sfx": {
@@ -923,13 +1048,13 @@
       },
       "llm-hook": {
        "uses": 2,
-       "mean": 0.31,
-       "sd": 0.67
+       "mean": 0.35,
+       "sd": 0.69
       },
       "llm-free": {
        "uses": 1,
-       "mean": 0.17,
-       "sd": 0.75
+       "mean": 0.11,
+       "sd": 0.77
       },
       "kw-song": {
        "uses": 0,
@@ -948,91 +1073,101 @@
       },
       "kw-emoji": {
        "uses": 1,
-       "mean": -0.14,
-       "sd": 0.8
+       "mean": -0.09,
+       "sd": 0.82
       }
      },
      "ovStyle": {
       "op-ov-song-sfx": {
        "uses": 1,
-       "mean": 0.85,
-       "sd": 0.77
+       "mean": 1.03,
+       "sd": 0.74
+      },
+      "op-ov-song-sfx-short": {
+       "uses": 0,
+       "mean": 0.47,
+       "sd": 1
       },
       "ov-song": {
        "uses": 5,
-       "mean": -0.01,
-       "sd": 0.45
+       "mean": 0.03,
+       "sd": 0.47
       },
       "ov-llm": {
        "uses": 2,
-       "mean": -0.14,
-       "sd": 0.69
+       "mean": -0.08,
+       "sd": 0.71
       },
       "ov-kw": {
-       "uses": 1,
-       "mean": -0.42,
-       "sd": 0.8
+       "uses": 3,
+       "mean": -0.43,
+       "sd": 0.57
       }
      },
      "hashtagSet": {
       "niche3": {
-       "uses": 4,
-       "mean": 0.55,
-       "sd": 0.5
+       "uses": 5,
+       "mean": 0.63,
+       "sd": 0.46
       },
       "title-subject": {
-       "uses": 1,
-       "mean": 0.17,
-       "sd": 0.75
+       "uses": 2,
+       "mean": -0.32,
+       "sd": 0.62
       },
       "minimal": {
        "uses": 4,
-       "mean": -0.71,
-       "sd": 0.54
+       "mean": -0.62,
+       "sd": 0.56
       }
      },
      "emojiSet": {
       "moai": {
        "uses": 6,
-       "mean": 0.17,
-       "sd": 0.43
-      },
-      "music": {
-       "uses": 0,
-       "mean": 0,
-       "sd": 1
+       "mean": 0.29,
+       "sd": 0.44
       },
       "spark": {
-       "uses": 0,
-       "mean": 0,
-       "sd": 1
+       "uses": 1,
+       "mean": 0.09,
+       "sd": 0.76
       },
       "fire": {
        "uses": 3,
-       "mean": -0.29,
-       "sd": 0.58
+       "mean": -0.19,
+       "sd": 0.6
+      },
+      "music": {
+       "uses": 1,
+       "mean": -0.53,
+       "sd": 0.73
       }
      },
      "descHook": {
-      "rate": {
-       "uses": 4,
-       "mean": 0.5,
-       "sd": 0.52
-      },
       "op-rate-sfx": {
        "uses": 0,
        "mean": 0.43,
        "sd": 1
       },
+      "op-kw-headphones-rate": {
+       "uses": 0,
+       "mean": 0.43,
+       "sd": 1
+      },
+      "rate": {
+       "uses": 5,
+       "mean": 0.27,
+       "sd": 0.47
+      },
       "llm-line": {
        "uses": 3,
-       "mean": -0.07,
-       "sd": 0.56
+       "mean": 0.02,
+       "sd": 0.58
       },
       "kw-line": {
-       "uses": 2,
-       "mean": -0.68,
-       "sd": 0.65
+       "uses": 3,
+       "mean": -0.41,
+       "sd": 0.58
       }
      }
     }
@@ -1054,6 +1189,20 @@
        "fallback": "ov-kw"
       },
       "why": "ov-kw succeeded (+1.44, +1.07), while ov-song failed. Adding 'slowmo' clarifies content type instantly during feed seed test."
+     },
+     "op-ov-cinematic-slowmo": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.43,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "State the song or character with explicit slowmo context in under 26 characters, lowercase latin text only.",
+       "example": "{song} slowmo edit",
+       "fallback": "ov-kw"
+      },
+      "why": "op-ov-slowmo-kw achieved a +0.60 mean score and was used in a top-3 upload (+0.85). Explicitly indicating 'slowmo edit' on screen immediately sets visual expectations for scrollers in the feed."
      }
     },
     "descHook": {
@@ -1070,18 +1219,53 @@
        "fallback": "kw-line"
       },
       "why": "kw-line (+0.62) significantly beat generic llm-line (-0.23), proving clear keyword-first description lines capture seed audience and search indexing better."
+     },
+     "op-kw-cinematic-line": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.4,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "One clean sentence starting with the exact song anime edit keyword and describing the slow motion aesthetic.",
+       "example": "{song} anime edit in cinematic slow motion {e1}",
+       "fallback": "kw-line"
+      },
+      "why": "kw-line scored +0.55 mean score, whereas unconstrained llm-line scored -0.35. Standardizing the audio-visual style right after the primary keyword optimizes search ranking."
+     }
+    },
+    "titleStyle": {
+     "op-kw-slowmo": {
+      "status": "active",
+      "source": "opro-2026-W49",
+      "added": "2026-W49",
+      "mu0": 0.43,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "Song name first followed by 'anime slowmo edit' and a single ending emoji, kept between 25 and 40 characters.",
+       "example": "{song} anime slowmo edit {e}",
+       "fallback": "kw-emoji"
+      },
+      "why": "The top upload 'golden hour anime edit' (+0.85) used direct visual style keywords. Adding 'slowmo' targets exact search intent ('anime edit') while giving a clear hook within the 40-character visible "
      }
     }
    },
    "posterior": {
-    "week": "2026-W48",
-    "n": 6,
+    "week": "2026-W49",
+    "n": 7,
     "dims": {
      "titleStyle": {
-      "song-anime": {
-       "uses": 5,
-       "mean": 0.09,
-       "sd": 0.46
+      "op-kw-slowmo": {
+       "uses": 0,
+       "mean": 0.43,
+       "sd": 1
+      },
+      "llm-free": {
+       "uses": 1,
+       "mean": 0.34,
+       "sd": 0.77
       },
       "kw-emoji": {
        "uses": 0,
@@ -1098,97 +1282,107 @@
        "mean": 0,
        "sd": 1
       },
-      "llm-free": {
-       "uses": 0,
-       "mean": 0,
-       "sd": 1
+      "song-anime": {
+       "uses": 5,
+       "mean": -0.12,
+       "sd": 0.46
       },
       "llm-hook": {
        "uses": 1,
-       "mean": -0.11,
-       "sd": 0.76
+       "mean": -0.19,
+       "sd": 0.78
       }
      },
      "ovStyle": {
       "op-ov-slowmo-kw": {
+       "uses": 1,
+       "mean": 0.6,
+       "sd": 0.77
+      },
+      "op-ov-cinematic-slowmo": {
        "uses": 0,
        "mean": 0.43,
        "sd": 1
-      },
-      "ov-kw": {
-       "uses": 4,
-       "mean": 0.09,
-       "sd": 0.5
       },
       "ov-llm": {
        "uses": 0,
        "mean": 0,
        "sd": 1
       },
+      "ov-kw": {
+       "uses": 4,
+       "mean": -0.1,
+       "sd": 0.49
+      },
       "ov-song": {
        "uses": 2,
-       "mean": -0.05,
-       "sd": 0.63
+       "mean": -0.2,
+       "sd": 0.65
       }
      },
      "hashtagSet": {
       "minimal": {
-       "uses": 3,
-       "mean": 0.29,
-       "sd": 0.55
+       "uses": 4,
+       "mean": 0.22,
+       "sd": 0.52
       },
       "niche3": {
        "uses": 2,
-       "mean": 0.03,
-       "sd": 0.63
+       "mean": -0.03,
+       "sd": 0.62
       },
       "title-subject": {
        "uses": 1,
-       "mean": -0.48,
-       "sd": 0.77
+       "mean": -0.57,
+       "sd": 0.74
       }
      },
      "emojiSet": {
-      "spark": {
-       "uses": 4,
-       "mean": 0.09,
-       "sd": 0.5
-      },
       "music": {
-       "uses": 1,
-       "mean": 0.03,
-       "sd": 0.75
+       "uses": 2,
+       "mean": 0.18,
+       "sd": 0.65
       },
       "moai": {
        "uses": 0,
        "mean": 0,
        "sd": 1
       },
+      "spark": {
+       "uses": 4,
+       "mean": -0.1,
+       "sd": 0.49
+      },
       "fire": {
        "uses": 1,
-       "mean": -0.11,
-       "sd": 0.76
+       "mean": -0.19,
+       "sd": 0.78
       }
      },
      "descHook": {
       "kw-line": {
-       "uses": 1,
-       "mean": 0.62,
-       "sd": 0.76
+       "uses": 2,
+       "mean": 0.55,
+       "sd": 0.65
       },
       "op-kw-clean-search": {
        "uses": 0,
        "mean": 0.47,
        "sd": 1
       },
+      "op-kw-cinematic-line": {
+       "uses": 0,
+       "mean": 0.4,
+       "sd": 1
+      },
       "rate": {
        "uses": 1,
-       "mean": 0.03,
-       "sd": 0.75
+       "mean": -0.09,
+       "sd": 0.77
       },
       "llm-line": {
        "uses": 4,
-       "mean": -0.23,
+       "mean": -0.35,
        "sd": 0.5
       }
      }
@@ -1196,5 +1390,5 @@
    }
   }
  },
- "updatedAt": "2026-11-29T09:39:37.184Z"
+ "updatedAt": "2026-12-06T09:40:22.482Z"
 }
