@@ -551,13 +551,13 @@
     "section": 0.856
    },
    "total": 0.633,
-   "status": "probation",
+   "status": "active",
    "added": "2026-10-17T21:19:17Z",
    "last_used": "2026-11-27T12:21:36Z",
    "uses": 2,
    "perf": {
-    "n": 1,
-    "sum": 3.703
+    "n": 2,
+    "sum": 7.189
    }
   },
   {
@@ -2284,8 +2284,8 @@
    "total": 0.743,
    "status": "probation",
    "added": "2026-10-17T21:50:17Z",
-   "last_used": "2026-11-05T10:27:11Z",
-   "uses": 1,
+   "last_used": "2026-12-07T12:43:33Z",
+   "uses": 2,
    "perf": {
     "n": 1,
     "sum": 5.286

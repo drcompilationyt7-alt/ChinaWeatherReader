@@ -1,47 +1,55 @@
 {
-  "updatedAt": "2026-12-06T11:04:24.791Z",
+  "updatedAt": "2026-12-07T12:16:59.860Z",
   "channel": {
     "title": "Zero Yen Otaku",
-    "subscribers": 48,
-    "totalViews": 60689,
-    "totalVideos": 78
+    "subscribers": 50,
+    "totalViews": 61771,
+    "totalVideos": 79
   },
-  "sampleSize": 77,
+  "sampleSize": 78,
   "reliable": true,
   "globalMeanScore": 59.2,
-  "typicalScore": 21.5,
+  "typicalScore": 21.8,
   "topTitles": [
     {
-      "videoId": "JXQbkWw8AUQ",
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "views": 931,
-      "score": 491.1,
+      "videoId": "gNlGp6oe9b8",
+      "title": "dandelions (slowed) but every frame is anime ✨",
+      "views": 1156,
+      "score": 619.6,
       "country": "Global",
       "ageDays": 2
     },
     {
       "videoId": "eKbeP3YF9-k",
       "title": "best romance anime 🔥 #romanceanime",
-      "views": 1885,
-      "score": 433,
+      "views": 1924,
+      "score": 325.7,
       "country": null,
-      "ageDays": 2.8
+      "ageDays": 3.9
     },
     {
       "videoId": "FsAHMJ7PJT0",
       "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "views": 1425,
-      "score": 318.6,
+      "views": 1429,
+      "score": 250.6,
       "country": "Global",
-      "ageDays": 4
+      "ageDays": 5
+    },
+    {
+      "videoId": "JXQbkWw8AUQ",
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "views": 1081,
+      "score": 210.1,
+      "country": "Global",
+      "ageDays": 3
     },
     {
       "videoId": "ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "views": 2357,
-      "score": 207,
+      "views": 2362,
+      "score": 191.9,
       "country": "Global",
-      "ageDays": 13
+      "ageDays": 14
     },
     {
       "videoId": "Q2sHEUBLuOE",
@@ -49,23 +57,7 @@
       "views": 2914,
       "score": 137.3,
       "country": "Global",
-      "ageDays": 16
-    },
-    {
-      "videoId": "d_HRMQ5ia34",
-      "title": "highest acapella (the eminence in shadow opening) 🗿",
-      "views": 1044,
-      "score": 136.4,
-      "country": "Global",
-      "ageDays": 4.8
-    },
-    {
-      "videoId": "j8C8-qXQln0",
-      "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "views": 1664,
-      "score": 134,
-      "country": "Global",
-      "ageDays": 10
+      "ageDays": 17
     },
     {
       "videoId": "Bw95121fb80",
@@ -73,7 +65,15 @@
       "views": 1138,
       "score": 125.9,
       "country": null,
-      "ageDays": 31
+      "ageDays": 32
+    },
+    {
+      "videoId": "j8C8-qXQln0",
+      "title": "bling bang bang born (mashle opening) acapella 🎧",
+      "views": 1665,
+      "score": 121.3,
+      "country": "Global",
+      "ageDays": 11
     },
     {
       "videoId": "bX7DiNYiQxQ",
@@ -81,15 +81,15 @@
       "views": 1585,
       "score": 119.2,
       "country": null,
-      "ageDays": 31.9
+      "ageDays": 33
     },
     {
-      "videoId": "E2sRguiaJao",
-      "title": "best anime waifu ranked by fans 🔥 #waifu",
-      "views": 1113,
-      "score": 116.4,
-      "country": "Global",
-      "ageDays": 5.9
+      "videoId": "OP4oWjr6juI",
+      "title": "yoru ni kakeru acapella but the beat drops 🎶",
+      "views": 1056,
+      "score": 114,
+      "country": null,
+      "ageDays": 43
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,7 @@
       "views": 1,
       "score": 0.1,
       "country": null,
-      "ageDays": 69
+      "ageDays": 70
     },
     {
       "videoId": "aJ9WPdgjEoU",
@@ -107,7 +107,7 @@
       "views": 5,
       "score": 0.1,
       "country": null,
-      "ageDays": 61
+      "ageDays": 62
     },
     {
       "videoId": "dXj0c9t-rqY",
@@ -115,7 +115,7 @@
       "views": 6,
       "score": 0.2,
       "country": null,
-      "ageDays": 65
+      "ageDays": 66
     },
     {
       "videoId": "TU8oZz2apfk",
@@ -123,7 +123,7 @@
       "views": 6,
       "score": 0.3,
       "country": null,
-      "ageDays": 70
+      "ageDays": 71
     },
     {
       "videoId": "h469omNRzVE",
@@ -131,44 +131,44 @@
       "views": 3,
       "score": 0.3,
       "country": null,
-      "ageDays": 67
+      "ageDays": 68
     }
   ],
   "titlePatterns": [
     {
       "name": "short (<= 40 chars)",
       "n": 43,
-      "lift": 1.07
+      "lift": 1
     }
   ],
   "countries": {
     "Global": {
-      "n": 28,
-      "meanScore": 90.7,
+      "n": 29,
+      "meanScore": 93.3,
       "weight": 1.6
     }
   },
   "channels": {},
   "categories": {
-    "meme-anime": {
+    "edit-slowmo": {
       "n": 8,
-      "meanScore": 126.9,
-      "weight": 1.6
+      "meanScore": 108.1,
+      "weight": 1.52
     },
     "edit-sound": {
       "n": 7,
-      "meanScore": 116.8,
+      "meanScore": 104.4,
+      "weight": 1.6
+    },
+    "meme-anime": {
+      "n": 8,
+      "meanScore": 87.1,
       "weight": 1.6
     },
     "edit-ranking": {
       "n": 4,
-      "meanScore": 97.8,
+      "meanScore": 90,
       "weight": 1.6
-    },
-    "edit-slowmo": {
-      "n": 7,
-      "meanScore": 37.6,
-      "weight": 1.17
     },
     "meme-japanese": {
       "n": 1,
@@ -184,68 +184,68 @@
   "eggs": {},
   "history": [
     {
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "score": 6.199
+      "title": "dandelions (slowed) but every frame is anime ✨",
+      "score": 6.431
     },
     {
       "title": "best romance anime 🔥 #romanceanime",
-      "score": 6.073
+      "score": 5.789
     },
     {
       "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "score": 5.767
+      "score": 5.528
+    },
+    {
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "score": 5.352
     },
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "score": 5.338
+      "score": 5.262
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
       "score": 4.929
     },
     {
-      "title": "highest acapella (the eminence in shadow opening) 🗿",
-      "score": 4.923
+      "title": "montero anime edit sound design 🗿",
+      "score": 4.843
     },
     {
       "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "score": 4.905
-    },
-    {
-      "title": "montero anime edit sound design 🗿",
-      "score": 4.843
+      "score": 4.807
     },
     {
       "title": "bling bang bang born acapella 🎧",
       "score": 4.789
     },
     {
-      "title": "best anime waifu ranked by fans 🔥 #waifu",
-      "score": 4.766
-    },
-    {
-      "title": "golden hour anime edit 💿",
-      "score": 4.747
-    },
-    {
       "title": "yoru ni kakeru acapella but the beat drops 🎶",
       "score": 4.745
+    },
+    {
+      "title": "highest acapella (the eminence in shadow opening) 🗿",
+      "score": 4.726
     },
     {
       "title": "havana anime edit sound design 🗿",
       "score": 4.655
     },
     {
-      "title": "strongest naruto characters 🔥 #naruto",
-      "score": 4.558
+      "title": "best anime waifu ranked by fans 🔥 #waifu",
+      "score": 4.61
     },
     {
-      "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
-      "score": 4.556
+      "title": "golden hour anime edit 💿",
+      "score": 4.606
     },
     {
       "title": "how you like that acapella but the beat drops 🗿⚡",
       "score": 4.556
+    },
+    {
+      "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
+      "score": 4.553
     },
     {
       "title": "shape of you anime edit sfx 🗿 #anime",
@@ -253,11 +253,15 @@
     },
     {
       "title": "gangnam style acapella but the beat drops 🎧",
-      "score": 4.512
+      "score": 4.513
+    },
+    {
+      "title": "strongest naruto characters 🔥 #naruto",
+      "score": 4.437
     },
     {
       "title": "soda pop acapella but the beat drops ⚡",
-      "score": 4.279
+      "score": 4.282
     },
     {
       "title": "show acapella but the beat drops 🔥",
@@ -293,7 +297,7 @@
     },
     {
       "title": "golden hour (slowed) but every frame is an anime girl ✨ #anime",
-      "score": 3.952
+      "score": 3.956
     },
     {
       "title": "cupid acapella until the bass drops 🎧",
@@ -316,16 +320,12 @@
       "score": 3.837
     },
     {
-      "title": "strongest anime characters 🔥 #anime",
-      "score": 3.783
-    },
-    {
       "title": "idol acapella yoasobi 🔥🗿 #oshinoko",
       "score": 3.764
     },
     {
       "title": "hanaichi monme acapella but the beat drops 🗿",
-      "score": 3.761
+      "score": 3.758
     },
     {
       "title": "seishun complex acapella (bocchi the rock edit) 🎧🔥",
@@ -333,7 +333,7 @@
     },
     {
       "title": "love dramatic acapella but the beat drops 🗿",
-      "score": 3.744
+      "score": 3.745
     },
     {
       "title": "anime sound design edit 🗿🔥",
@@ -348,6 +348,10 @@
       "score": 3.713
     },
     {
+      "title": "strongest anime characters 🔥 #anime",
+      "score": 3.7
+    },
+    {
       "title": "idol acapella yoasobi 🗿⚡ #oshinoko",
       "score": 3.686
     },
@@ -360,20 +364,20 @@
       "score": 3.605
     },
     {
-      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "score": 3.593
-    },
-    {
       "title": "resonance acapella but the beat drops 🔥",
-      "score": 3.572
+      "score": 3.573
     },
     {
       "title": "golden hour but it's anime girls ✨ #anime",
       "score": 3.563
     },
     {
+      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
+      "score": 3.486
+    },
+    {
       "title": "blue but it's anime ✨",
-      "score": 3.459
+      "score": 3.37
     },
     {
       "title": "those eyes anime edit hits different 🔥",
@@ -385,7 +389,7 @@
     },
     {
       "title": "somewhere only we know but it's anime 🎧",
-      "score": 3.134
+      "score": 3.135
     },
     {
       "title": "ditto but it's anime ✨ #anime",
@@ -440,6 +444,10 @@
       "score": 0.852
     },
     {
+      "title": "dynamite acapella bts ✨🔥",
+      "score": 0.77
+    },
+    {
       "title": "redo acapella but the drums kick in 🎶🎧",
       "score": 0.769
     },
@@ -448,16 +456,12 @@
       "score": 0.728
     },
     {
-      "title": "dynamite acapella bts ✨🔥",
-      "score": 0.759
+      "title": "god's menu acapella but the stems stack up 🎶🎧",
+      "score": 0.68
     },
     {
       "title": "otonoke acapella 🎧🎶 #dandadan",
-      "score": 0.759
-    },
-    {
-      "title": "god's menu acapella but the stems stack up 🎶🎧",
-      "score": 0.68
+      "score": 0.716
     },
     {
       "title": "rise acapella 🥲🥲",
@@ -492,6 +496,6 @@
       "score": 0.069
     }
   ],
-  "promptSummary": "Based on 77 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 21.5/day):\nTitles that performed BEST for us:\n  - \"gangnam style acapella but the beat drops 🎧\" (931 views, Global)\n  - \"best romance anime 🔥 #romanceanime\" (1,885 views, unknown)\n  - \"Michael Jackson - Smooth Criminal (Anime Remix)\" (1,425 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,357 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,914 views, Global)\n  - \"highest acapella (the eminence in shadow opening) 🗿\" (1,044 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)",
-  "summaryLine": "Best recent: \"gangnam style acapella but the beat drops 🎧\" (931 views, 491.1/day) — typical short 21.5/day over 77 shorts"
+  "promptSummary": "Based on 78 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 21.8/day):\nTitles that performed BEST for us:\n  - \"dandelions (slowed) but every frame is anime ✨\" (1,156 views, Global)\n  - \"best romance anime 🔥 #romanceanime\" (1,924 views, unknown)\n  - \"Michael Jackson - Smooth Criminal (Anime Remix)\" (1,429 views, Global)\n  - \"gangnam style acapella but the beat drops 🎧\" (1,081 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,362 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,914 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)",
+  "summaryLine": "Best recent: \"dandelions (slowed) but every frame is anime ✨\" (1,156 views, 619.6/day) — typical short 21.8/day over 78 shorts"
 }

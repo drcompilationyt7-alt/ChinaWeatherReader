@@ -3585,7 +3585,8 @@
    "songSection": [
     9.155,
     36.571
-   ]
+   ],
+   "musicPerf": 3.486
   },
   {
    "videoId": "8dyjN3AcRAY",
@@ -4024,6 +4025,74 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "mQ9IqyiA8N8",
+   "url": "https://www.youtube.com/watch?v=mQ9IqyiA8N8",
+   "postedAt": "2026-12-07T12:43:33.253Z",
+   "publishAt": "2026-12-07T19:00:00.000Z",
+   "contentType": "sound-edit",
+   "song": "Montero",
+   "theme": "anime",
+   "emoji": "⚡,🔥",
+   "title": "Lil Nas X - Montero (Anime Remix)",
+   "clipIds": [
+    "c_1MSkCTOWdWs_101975",
+    "c_4TJNIquRzAc_132863",
+    "c_94gGChbw7Lk_4368",
+    "c_BTNEyBRynJQ_84746",
+    "c_Cw9_Kh3KSrA_50500",
+    "c_DQ6WAHp7R-o_154219",
+    "c_Ei37mjbcqGQ_4952",
+    "c_EsUbAFAOXE8_119363",
+    "c_IFYCx3opUn4_17269",
+    "c_J3kytewub_Y_352052",
+    "c_K39jx5VkIPw_790875",
+    "c_O2JRxaMNK_c_28850",
+    "c_O2JRxaMNK_c_80566",
+    "c_OcbcJ4Urg5k_528463",
+    "c_P8j50ByEd7w_29601",
+    "c_P8j50ByEd7w_37150",
+    "c_RTDeuS24k2s_771",
+    "c_UQvmIq570dE_34185",
+    "c_VeIXoZwoy4Y_16463",
+    "c_Z4ObaZlnrTY_117649",
+    "c_mBpBTRnhDl0_115884",
+    "c_mBpBTRnhDl0_192447",
+    "c_xT66YPk0Q5w_201106",
+    "c_zUiJ3TahSqE_28681",
+    "c_zv5lApSubRw_357242"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "impact",
+    "duration": 15.683,
+    "pool": "sound",
+    "render_s": {
+     "short": 1509.8,
+     "watermark_short": 34.4,
+     "total": 1544.2
+    },
+    "attempts": 1,
+    "layout": "upright"
+   },
+   "onVideoTitle": "montero anime edit",
+   "meta": {
+    "contentType": "sound-edit",
+    "emojiSet": "fire",
+    "hashtagSet": "niche3",
+    "titleStyle": "artist-remix",
+    "ovStyle": "ov-kw",
+    "descHook": "op-rate-sfx",
+    "titlePattern": "{song} but it's anime {e}",
+    "titleMode": "explore"
+   },
+   "vibe": "impact",
+   "musicPoolId": "lil_nas_x_montero",
+   "songSection": [
+    108.984,
+    138.477
+   ]
   }
  ]
 }

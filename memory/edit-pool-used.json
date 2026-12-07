@@ -247,7 +247,7 @@
    "role": "short"
   },
   "sound/impact/sound/lil_nas_x_montero": {
-   "used_at": "2026-11-05T10:27:11Z",
+   "used_at": "2026-12-07T12:43:33Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
   },
@@ -728,6 +728,38 @@
      "c_hkTFgxkntTI_196093",
      "c_4TJNIquRzAc_80322",
      "c_47f-C11UNBc_13230"
+    ]
+   },
+   {
+    "at": "2026-12-07T12:43:33Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_K39jx5VkIPw_790875",
+     "c_O2JRxaMNK_c_80566",
+     "c_Ei37mjbcqGQ_4952",
+     "c_DQ6WAHp7R-o_154219",
+     "c_EsUbAFAOXE8_119363",
+     "c_IFYCx3opUn4_17269",
+     "c_xT66YPk0Q5w_201106",
+     "c_P8j50ByEd7w_37150",
+     "c_RTDeuS24k2s_771",
+     "c_mBpBTRnhDl0_192447",
+     "c_1MSkCTOWdWs_101975",
+     "c_BTNEyBRynJQ_84746",
+     "c_mBpBTRnhDl0_115884",
+     "c_94gGChbw7Lk_4368",
+     "c_VeIXoZwoy4Y_16463",
+     "c_J3kytewub_Y_352052",
+     "c_Z4ObaZlnrTY_117649",
+     "c_Cw9_Kh3KSrA_50500",
+     "c_zUiJ3TahSqE_28681",
+     "c_O2JRxaMNK_c_28850",
+     "c_UQvmIq570dE_34185",
+     "c_OcbcJ4Urg5k_528463",
+     "c_zv5lApSubRw_357242",
+     "c_P8j50ByEd7w_29601",
+     "c_4TJNIquRzAc_132863"
     ]
    }
   ],
