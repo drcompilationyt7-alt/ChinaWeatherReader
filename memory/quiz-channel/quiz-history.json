@@ -4066,6 +4066,31 @@
     "titleStyle": "op-exact-search",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "dDP50CeSsVk",
+   "url": "https://www.youtube.com/watch?v=dDP50CeSsVk",
+   "postedAt": "2026-12-07T11:47:21.672Z",
+   "publishAt": "2026-12-07T13:00:00.000Z",
+   "format": "shape",
+   "theme": "asia",
+   "seed": 523738327,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "shape-casual",
+   "title": "guess the country by its shape 🗺️ #geography",
+   "answers": [
+    "TR",
+    "SY",
+    "VN"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

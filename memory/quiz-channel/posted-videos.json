@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=yyi_aMJfurI",
-      "title": "who would you pick anime quiz ⚔️ #anime",
-      "country": "Global",
-      "postedAt": "2026-11-07T09:00:13.781Z",
-      "videoId": "yyi_aMJfurI",
-      "category": "quiz-duel",
-      "titleSource": "duel-llm",
-      "quizFormat": "duel",
-      "quizTheme": "anime"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=YjXtoaZtDfE",
-      "title": "guess the anime character by their eyes 👁️ #anime",
-      "country": "Global",
-      "postedAt": "2026-11-07T09:07:15.780Z",
-      "videoId": "YjXtoaZtDfE",
-      "category": "quiz-eyes",
-      "titleSource": "eyes-casual",
-      "quizFormat": "eyes",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=J8VtBABB2cU",
       "title": "guess the kpop idol quiz 🧠 #kpop",
       "country": "Global",
@@ -417,6 +395,17 @@
       "titleSource": "emoji-llm",
       "quizFormat": "emoji",
       "quizTheme": "jpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dDP50CeSsVk",
+      "title": "guess the country by its shape 🗺️ #geography",
+      "country": "Global",
+      "postedAt": "2026-12-07T11:47:21.675Z",
+      "videoId": "dDP50CeSsVk",
+      "category": "quiz-shape",
+      "titleSource": "shape-casual",
+      "quizFormat": "shape",
+      "quizTheme": "asia"
     }
   ]
 }
