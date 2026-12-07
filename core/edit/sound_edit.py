@@ -3629,8 +3629,14 @@ def colour_fix_filter(stats):
 
 
 VERT_STYLE = os.environ.get('SOUND_VERT_STYLE', 'blurfit')     # 'blurfit' (context + punch-in) | 'crop' (tight 9:16 window)
-VERT_ZOOM = float(os.environ.get('SOUND_VERT_ZOOM', '1.15'))     # punch-in on the hit
-VERT_ZIN, VERT_ZOUT = int(os.environ.get('SOUND_VERT_ZIN', '8')), int(os.environ.get('SOUND_VERT_ZOUT', '14'))   # frames @ 60 fps
+# owner 2026-12-07: 'too shakey, I can't tell what the clip shows; keep the movement but slower and smoother' -> a small, slow
+# punch on the hit (was x1.15 in 8 / out 14 frames, ~1.6 jolts per second) + a slow sway; thin beat bars that grow in on the hit
+VERT_ZOOM = float(os.environ.get('SOUND_VERT_ZOOM', '1.06'))     # punch-in on the hit
+VERT_ZIN, VERT_ZOUT = int(os.environ.get('SOUND_VERT_ZIN', '14')), int(os.environ.get('SOUND_VERT_ZOUT', '40'))   # frames @ 60 fps
+VERT_SWAY = float(os.environ.get('SOUND_VERT_SWAY', '0.008'))    # slow drift, fraction of the window width (0 = off)
+VERT_SWAY_HZ = float(os.environ.get('SOUND_VERT_SWAY_HZ', '0.3'))
+VERT_BARS = float(os.environ.get('SOUND_VERT_BARS', '0.035'))    # beat bars: peak height per bar, fraction of the clip band (0 = off)
+VERT_BARS_IN, VERT_BARS_OUT = int(os.environ.get('SOUND_VERT_BARS_IN', '6')), int(os.environ.get('SOUND_VERT_BARS_OUT', '22'))
 VERT_AR_MIN = float(os.environ.get('SOUND_VERT_AR_MIN', '1.78'))     # owner: the WHOLE action on screen (full 16:9 frame in the sharp band)
 
 
@@ -3658,24 +3664,41 @@ def _blurfit_parts(s, i, in_off, fps, a0, a1, crop, col, sh, nfr):
     fgy = (1920 - fgh) // 2
     ux, uy = float(np.clip((bcx - wl) / max(wf, 1e-6), 0, 1)), float(np.clip(bcy, 0, 1))
     hit = s.get('hit') or {}
-    if hit.get('at') is not None and not hit.get('silent_only'):
-        fh = int(round((float(hit['at']) - float(s['t0'])) * fps))
+    base = 1.0 + 2.2 * VERT_SWAY      # room for the sway inside the window
+    has_hit = hit.get('at') is not None and not hit.get('silent_only')
+    fh = int(round((float(hit['at']) - float(s['t0'])) * fps)) if has_hit else 0
+    if has_hit:
         d = f'(on-{fh})'
-        z = (f"1+{VERT_ZOOM - 1:.3f}*if(lt({d},-{VERT_ZIN}),0,if(lt({d},0),{_smooth(f'({d}+{VERT_ZIN})/{VERT_ZIN}')},"
+        z = (f"{base:.4f}+{VERT_ZOOM - 1:.3f}*if(lt({d},-{VERT_ZIN}),0,if(lt({d},0),{_smooth(f'({d}+{VERT_ZIN})/{VERT_ZIN}')},"
              f"if(lt({d},{VERT_ZOUT}),{_smooth(f'({VERT_ZOUT}-{d})/{VERT_ZOUT}')},0)))")
     else:
-        z = '1'
-    zx = f"max(0,min(iw-iw/zoom,{ux:.4f}*iw-iw/zoom/2))"
-    zy = f"max(0,min(ih-ih/zoom,{uy:.4f}*ih-ih/zoom/2))"
+        z = f'{base:.4f}'
+    ph = (i * 1.7) % 6.283
+    w = 6.283 * VERT_SWAY_HZ / fps
+    sx = f"{VERT_SWAY:.4f}*iw*sin({w:.5f}*on+{ph:.3f})" if VERT_SWAY > 0 else '0'
+    sy = f"{VERT_SWAY * 0.6:.4f}*ih*sin({w * 0.73:.5f}*on+{ph + 1.1:.3f})" if VERT_SWAY > 0 else '0'
+    zx = f"max(0,min(iw-iw/zoom,{ux:.4f}*iw-iw/zoom/2+{sx}))"
+    zy = f"max(0,min(ih-ih/zoom,{uy:.4f}*ih-ih/zoom/2+{sy}))"
     cxf = float(np.clip(bcx, 0.0, 1.0))
     src = f'[{in_off + i}:v]fps={fps},trim=start={a0:.6f}:end={a1:.6f},setpts=PTS-STARTPTS,{crop}{col}split=2[va{i}][vb{i}]'
     bg = (f"[va{i}]crop=w='min(iw,ih*9/16)':h=ih:x='min(max(iw*{cxf:.4f}-min(iw,ih*9/16)/2,0),iw-min(iw,ih*9/16))':y=0,"
           f"scale=108:192:flags=area,gblur=sigma=1.5,scale=1080:1920:flags=bicubic,eq=brightness=-0.14:saturation=0.9[bg{i}]")
     fg = (f"[vb{i}]crop=w=iw*{wf:.4f}:h=ih:x=iw*{wl:.4f}:y=0,scale=2160:-2:flags=lanczos,"
           f"zoompan=z='{z}':x='{zx}':y='{zy}':d=1:s=1080x{fgh}:fps={fps},unsharp=5:5:{VERT_UNSHARP * 0.7:.2f}:5:5:0[fg{i}]")
-    out = (f"[bg{i}][fg{i}]overlay=0:{fgy}{sh},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop={nfr},"
+    bars = []
+    if VERT_BARS > 0 and has_hit:
+        # thin black bars on the clip band's top / bottom edge: grow in on the hit, ease back out (0 between hits)
+        bh = max(2, int(round(fgh * VERT_BARS)))
+        d = f'(n-{fh})'
+        e = (f"if(lt({d},-{VERT_BARS_IN}),0,if(lt({d},0),{_smooth(f'({d}+{VERT_BARS_IN})/{VERT_BARS_IN}')},"
+             f"if(lt({d},{VERT_BARS_OUT}),{_smooth(f'({VERT_BARS_OUT}-{d})/{VERT_BARS_OUT}')},0)))")
+        bars = [f"color=c=black:s=1080x{bh}:r={fps},split=2[bt{i}][bb{i}]",
+                f"[fg{i}][bt{i}]overlay=x=0:y='-{bh}+{bh}*{e}':eval=frame:shortest=1[fgt{i}]",
+                f"[fgt{i}][bb{i}]overlay=x=0:y='H-{bh}*{e}':eval=frame:shortest=1[fgb{i}]"]
+    fgl = f'fgb{i}' if bars else f'fg{i}'
+    out = (f"[bg{i}][{fgl}]overlay=0:{fgy}{sh},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop={nfr},"
            f"trim=end_frame={nfr},setpts=PTS-STARTPTS,settb=AVTB[s{i}]")
-    return [src, bg, fg, out]
+    return [src, bg, fg] + bars + [out]
 
 
 def _shot_graph(shots, fps, sharpen, colour_fix, bands, in_off=0, dec_threads=None, vertical=False, tail_next=None):
