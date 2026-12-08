@@ -96,6 +96,30 @@
    "source": "Hearts2Hearts",
    "tiles": 15,
    "edit": 11
+  },
+  "everglow": {
+   "asset": "everglow.tar",
+   "source": "EVERGLOW",
+   "tiles": 11,
+   "edit": 7
+  },
+  "2ne1": {
+   "asset": "2ne1.tar",
+   "source": "2NE1",
+   "tiles": 9,
+   "edit": 12
+  },
+  "(g)i-dle": {
+   "asset": "g-i-dle.tar",
+   "source": "(G)I-DLE",
+   "tiles": 10,
+   "edit": 12
+  },
+  "itzy": {
+   "asset": "itzy.tar",
+   "source": "ITZY",
+   "tiles": 6,
+   "edit": 10
   }
  }
 }
