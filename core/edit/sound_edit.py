@@ -3109,6 +3109,12 @@ def plan_sound_edit(music, shots, music_start=None, duration=None, mode='accent'
         import loop_phrase as LPH
         lo_r, hi_r = float(length_range[0]), float(length_range[1])
         want_s = min(max(float(duration), lo_r), hi_r) if duration is not None else lo_r + 0.3 * (hi_r - lo_r)
+        if hi_r <= 60:
+            # owner 2026-12-07: 'the song stopped in the middle of the verse, it should finish; ~25-30 s': the Short's phrase window
+            # sits in SOUND_PHRASE_RANGE (whole 4-bar phrases, 8 / 16 bars preferred) when the song and the range allow it
+            pr = [float(x) for x in os.environ.get('SOUND_PHRASE_RANGE', '22,34').split(',')]
+            if pr[0] >= lo_r and pr[1] <= hi_r:
+                lo_r, hi_r = pr[0], pr[1]
 
         def _gap(n):
             w = window_drum_onsets(music, d, n * 4 * P)
@@ -3116,6 +3122,8 @@ def plan_sound_edit(music, shots, music_start=None, duration=None, mode='accent'
         gap0 = _gap(n_bars) if REMAKE else 0.0
         nb = LPH.pick_bars(song.y, SR, d, 4 * P, lo_r, hi_r, want_s, song.dur,
                            ok=(lambda n: _gap(n) <= max(REMAKE_DRUM_GAP, gap0 + 0.05)) if REMAKE else None, log=log)
+        if not nb and n_bars > 4 and n_bars % 4:
+            nb = n_bars - n_bars % 4      # no scored phrase fits: still end on a whole 4-bar phrase, never mid-phrase
         if nb and nb != n_bars:
             log(f'loop phrase: {n_bars} -> {nb} bars ({L:.2f} -> {nb * 4 * P:.2f} s)')
             n_bars, L = nb, nb * 4 * P
@@ -3171,6 +3179,8 @@ def plan_sound_edit(music, shots, music_start=None, duration=None, mode='accent'
             while n_bars > min_bars and cap_s < REMAKE_CAP_MARGIN * n_bars * 4 * P:
                 n_bars -= 1
             if n_bars != nb0:
+                if n_bars % 4 and n_bars > 4:
+                    n_bars -= n_bars % 4      # owner 12-07: the song ends on a whole phrase, never mid-verse
                 L = n_bars * 4 * P
             log(f'beat remake: clean picture capacity {cap_s:.1f} s -> {n_bars} bars = {L:.2f} s (was {nb0})')
             n_t = int(math.floor(REMAKE_POOL_MARGIN * avail_slots(aud_ev, max(1.0, L / CAP_SCALE_S))))
@@ -4281,7 +4291,7 @@ def compile_long(songs, shots, out, mode='accent', seed=0, workdir=None, aspect=
 
 # owner 2026-10-31 late: sound Shorts ~10 s like the references (8.5-11.3 s); owner 2026-11-19: 20 s ("we can increase it to
 # 20 sec", the pool has grown: impact 371 clips); a small pool still gives a shorter one, down to SOUND_MIN_SHORT_S
-SHORT_TARGET_S, LONG_TARGET_S = float(os.environ.get('SOUND_SHORT_TARGET_S') or 20.0), 110.0   # aimed for in the caller's range
+SHORT_TARGET_S, LONG_TARGET_S = float(os.environ.get('SOUND_SHORT_TARGET_S') or 28.0), 110.0   # owner 12-07: ~25-30 s (was 20)   # aimed for in the caller's range
 RATE_SHORT, RATE_LONG = float(os.environ.get('SOUND_RATE_SHORT', '2.2')), 1.9
 # SOUND_MIN_SHORT_S: the floor (8.5 s = the shortest reference); the judge's length criterion reads the same variable
 MIN_SHORT_S, MIN_LONG_S = float(os.environ.get('SOUND_MIN_SHORT_S', '8.5')), 45.0
