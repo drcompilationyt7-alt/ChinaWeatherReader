@@ -72,6 +72,30 @@
    "source": "FIFTY FIFTY",
    "tiles": 13,
    "edit": 6
+  },
+  "stray kids": {
+   "asset": "stray-kids.tar",
+   "source": "Stray Kids",
+   "tiles": 14,
+   "edit": 10
+  },
+  "babymonster": {
+   "asset": "babymonster.tar",
+   "source": "BABYMONSTER",
+   "tiles": 17,
+   "edit": 12
+  },
+  "allday project": {
+   "asset": "allday-project.tar",
+   "source": "ALLDAY PROJECT",
+   "tiles": 12,
+   "edit": 8
+  },
+  "hearts2hearts": {
+   "asset": "hearts2hearts.tar",
+   "source": "Hearts2Hearts",
+   "tiles": 15,
+   "edit": 11
   }
  }
 }
