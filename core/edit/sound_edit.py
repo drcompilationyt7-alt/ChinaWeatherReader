@@ -2938,6 +2938,9 @@ def remake_extend(H, evs, cuts, L, song_on, fps=FPS_OUT):
     return cuts, info
 
 
+SONG_ENDS_PHRASE = os.environ.get('SOUND_END_ON_PHRASE', '1') != '0'
+
+
 def remake_fix_holds(H, evs, cuts, info, L, fps=FPS_OUT):
     """Owner 2026-10-16 hard rule: zero frozen frames. A shot whose next cut falls past its clean room (the clip would freeze) is
     fixed by (a) a slower micro-stretch of this shot (<= REMAKE_STRETCH[1], shots without kept second hits), (b) the next shot
@@ -2968,7 +2971,7 @@ def remake_fix_holds(H, evs, cuts, info, L, fps=FPS_OUT):
                 inf_n['stretch'] = round(float(min(REMAKE_STRETCH[1], max(inf_n['stretch'], need))), 4)
             cuts[i + 1] = round(c, 6)
             n_tr += 1
-    if n and info[-1]:
+    if n and info[-1] and not SONG_ENDS_PHRASE:
         last = info[-1]['subs'][-1] if info[-1]['subs'] else 0.0
         if L - H[-1] - last > REMAKE_TAIL_MAX + 0.05:
             L = max(H[-1] + last + REMAKE_TAIL_MAX, math.floor((H[-1] + last + REMAKE_TAIL_MAX) * fps + 1e-6) / fps)
@@ -3012,6 +3015,11 @@ def remake_fix_holds(H, evs, cuts, info, L, fps=FPS_OUT):
                 cuts[i + 1] = round(c2, 6)
                 info[i]['room_extra'] = round(max(0.0, over) / info[i]['stretch'] + 1e-4, 4)
                 continue
+        elif SONG_ENDS_PHRASE and room > 0 and end - H[i] <= (e['post_room0'] - m) * info[i]['stretch'] + 1e-4:
+            # owner 2026-12-07 ('the song stopped in the middle of the verse'): the last shot plays on through its own scene
+            # (real frames, no freeze) so the song finishes its phrase instead of the Short ending at the shot's clean end
+            info[i]['room_extra'] = round((end - H[i]) / info[i]['stretch'] - room + 1e-4, 4)
+            continue
         elif c >= floor_c - 1e-6:
             L = c                                   # (c) the edit ends at the last shot's clean end
             continue
