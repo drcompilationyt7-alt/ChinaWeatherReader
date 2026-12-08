@@ -4091,6 +4091,69 @@
     "titleStyle": "casual",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "8qrBHXgoY4I",
+   "url": "https://www.youtube.com/watch?v=8qrBHXgoY4I",
+   "postedAt": "2026-12-08T13:27:35.284Z",
+   "publishAt": "2026-12-08T13:00:00.000Z",
+   "format": "outfit",
+   "theme": "anime",
+   "seed": 510725307,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Holiday quiz! Guess from the outfit!",
+     "template": "Holiday quiz! Guess from the outfit!",
+     "sec": 2.1
+    },
+    {
+     "slot": "outro",
+     "used": "pool",
+     "line": "How many did you get? Happy holidays, comment your score!",
+     "template": null,
+     "sec": 2.87
+    },
+    {
+     "slot": "reveal 1",
+     "used": "ai",
+     "line": "Spot on, it is Frieren!",
+     "template": "Spot on, it is {a}!",
+     "sec": 1.79
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Tatsumaki. Did you get it?",
+     "template": null,
+     "sec": 1.65
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "Shinobu Kocho. Did you get it?",
+     "template": null,
+     "sec": 1.76
+    }
+   ],
+   "titleTemplate": "outfit-casual",
+   "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+   "answers": [
+    "outfit:frieren#1q8nsvb",
+    "outfit:tatsumaki#d3ub56",
+    "outfit:shinobu kocho#v6ydvd"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-topic-quiz",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

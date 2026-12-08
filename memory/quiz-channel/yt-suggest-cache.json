@@ -1,4 +1,8 @@
 {
+ "guess the anime character by outfit": {
+  "at": "2026-12-08T13:27:17.568Z",
+  "s": []
+ },
  "guess the country": {
   "at": "2026-12-07T11:46:57.851Z",
   "s": [
@@ -124,10 +128,6 @@
    "would you rather pokemon"
   ]
  },
- "guess the anime character by outfit": {
-  "at": "2026-11-29T10:47:53.245Z",
-  "s": []
- },
  "guess the anime character": {
   "at": "2026-11-27T11:11:06.278Z",
   "s": [
@@ -171,17 +171,6 @@
    "guess the national dish",
    "guess the filipino dish",
    "guess the country dish"
-  ]
- },
- "guess the anime character by eyes": {
-  "at": "2026-11-17T10:56:13.681Z",
-  "s": [
-   "guess the anime character by eyes",
-   "guess the anime character by their eyes demon slayer",
-   "guess the anime character by their eyes naruto",
-   "guess the anime character by their eyes wafellow",
-   "guess the anime character based on the eyes",
-   "guess the anime by eyes"
   ]
  }
 }
