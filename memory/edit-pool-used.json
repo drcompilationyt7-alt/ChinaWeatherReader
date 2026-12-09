@@ -398,6 +398,18 @@
   "ranking/clip/r_pT7ZJ_iYVzQ_6570": {
    "used_at": "2026-12-06T11:07:37Z",
    "video": "ranking_action_peak.mp4"
+  },
+  "ranking/clip/r_8uOWcT-iNMQ_0": {
+   "used_at": "2026-12-09T15:40:41Z",
+   "video": "ranking_isekai_peak.mp4"
+  },
+  "ranking/clip/r_cl6fuZpeDo8_0": {
+   "used_at": "2026-12-09T15:40:41Z",
+   "video": "ranking_isekai_peak.mp4"
+  },
+  "ranking/clip/r_NpDHWqNW2oI_0": {
+   "used_at": "2026-12-09T15:40:41Z",
+   "video": "ranking_isekai_peak.mp4"
   }
  },
  "moments": {},
@@ -1085,7 +1097,10 @@
   "_NStkus7b5E",
   "RUmbKz26g58",
   "_vbopT2iFFQ",
-  "pT7ZJ_iYVzQ"
+  "pT7ZJ_iYVzQ",
+  "8uOWcT-iNMQ",
+  "cl6fuZpeDo8",
+  "NpDHWqNW2oI"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1093,7 +1108,8 @@
   "naruto_strongest",
   "best_waifu",
   "romance_peak",
-  "action_peak"
+  "action_peak",
+  "isekai_peak"
  ],
  "ranking_lists": [
   {
@@ -1153,6 +1169,15 @@
     "ATTACK ON TITAN"
    ],
    "format": "full5"
+  },
+  {
+   "topic": "isekai_peak",
+   "entries": [
+    "THE EMINENCE IN SHADOW",
+    "REINCARNATED AS A SLIME",
+    "MUSHOKU TENSEI"
+   ],
+   "format": "open2"
   }
  ]
 }

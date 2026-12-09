@@ -1,71 +1,71 @@
 {
-  "updatedAt": "2026-12-08T13:51:09.011Z",
+  "updatedAt": "2026-12-09T15:38:02.263Z",
   "channel": {
     "title": "Zero Yen Otaku",
-    "subscribers": 51,
-    "totalViews": 62281,
-    "totalVideos": 80
+    "subscribers": 52,
+    "totalViews": 65008,
+    "totalVideos": 81
   },
-  "sampleSize": 79,
+  "sampleSize": 80,
   "reliable": true,
-  "globalMeanScore": 59.5,
-  "typicalScore": 22.1,
+  "globalMeanScore": 62.2,
+  "typicalScore": 22.4,
   "topTitles": [
     {
-      "videoId": "FZ1eqT4aezI",
-      "title": "best action anime 🔥 #anime",
-      "views": 1048,
-      "score": 634.1,
+      "videoId": "mQ9IqyiA8N8",
+      "title": "Lil Nas X - Montero (Anime Remix)",
+      "views": 1612,
+      "score": 926.6,
       "country": "Global",
-      "ageDays": 1.8
+      "ageDays": 1.9
     },
     {
       "videoId": "gNlGp6oe9b8",
       "title": "dandelions (slowed) but every frame is anime ✨",
-      "views": 1343,
-      "score": 300.9,
+      "views": 1383,
+      "score": 224.4,
       "country": "Global",
-      "ageDays": 3
+      "ageDays": 4.1
+    },
+    {
+      "videoId": "FZ1eqT4aezI",
+      "title": "best action anime 🔥 #anime",
+      "views": 1066,
+      "score": 221.7,
+      "country": "Global",
+      "ageDays": 2.9
     },
     {
       "videoId": "eKbeP3YF9-k",
       "title": "best romance anime 🔥 #romanceanime",
-      "views": 1943,
-      "score": 259.4,
+      "views": 1944,
+      "score": 214,
       "country": null,
-      "ageDays": 4.9
-    },
-    {
-      "videoId": "FsAHMJ7PJT0",
-      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "views": 1431,
-      "score": 207,
-      "country": "Global",
-      "ageDays": 6.1
+      "ageDays": 6
     },
     {
       "videoId": "ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "views": 2371,
-      "score": 191.9,
+      "views": 2372,
+      "score": 191.5,
       "country": "Global",
-      "ageDays": 15.1
+      "ageDays": 16.1
     },
     {
-      "videoId": "JXQbkWw8AUQ",
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "views": 1082,
-      "score": 155.7,
+      "videoId": "FsAHMJ7PJT0",
+      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
+      "views": 1433,
+      "score": 176.4,
       "country": "Global",
-      "ageDays": 4.1
+      "ageDays": 7.2
     },
     {
       "videoId": "Q2sHEUBLuOE",
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
       "views": 2914,
-      "score": 137.3,
+      "score": 137,
       "country": "Global",
-      "ageDays": 18.1
+      "ageDays": 19.2
     },
     {
       "videoId": "Bw95121fb80",
@@ -73,7 +73,15 @@
       "views": 1140,
       "score": 126.1,
       "country": null,
-      "ageDays": 33.1
+      "ageDays": 34.2
+    },
+    {
+      "videoId": "JXQbkWw8AUQ",
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "views": 1084,
+      "score": 119.3,
+      "country": "Global",
+      "ageDays": 5.2
     },
     {
       "videoId": "bX7DiNYiQxQ",
@@ -81,15 +89,7 @@
       "views": 1585,
       "score": 119.2,
       "country": null,
-      "ageDays": 34
-    },
-    {
-      "videoId": "OP4oWjr6juI",
-      "title": "yoru ni kakeru acapella but the beat drops 🎶",
-      "views": 1057,
-      "score": 114.1,
-      "country": null,
-      "ageDays": 44.1
+      "ageDays": 35.1
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,7 @@
       "views": 1,
       "score": 0.1,
       "country": null,
-      "ageDays": 71.1
+      "ageDays": 72.2
     },
     {
       "videoId": "aJ9WPdgjEoU",
@@ -107,7 +107,7 @@
       "views": 5,
       "score": 0.1,
       "country": null,
-      "ageDays": 63.1
+      "ageDays": 64.2
     },
     {
       "videoId": "dXj0c9t-rqY",
@@ -115,7 +115,7 @@
       "views": 6,
       "score": 0.2,
       "country": null,
-      "ageDays": 67.1
+      "ageDays": 68.2
     },
     {
       "videoId": "TU8oZz2apfk",
@@ -123,7 +123,7 @@
       "views": 6,
       "score": 0.3,
       "country": null,
-      "ageDays": 72.1
+      "ageDays": 73.2
     },
     {
       "videoId": "h469omNRzVE",
@@ -131,48 +131,53 @@
       "views": 3,
       "score": 0.3,
       "country": null,
-      "ageDays": 69.1
+      "ageDays": 70.2
     }
   ],
   "titlePatterns": [
     {
       "name": "short (<= 40 chars)",
-      "n": 44,
-      "lift": 1.11
+      "n": 45,
+      "lift": 1.19
+    },
+    {
+      "name": "has emoji",
+      "n": 75,
+      "lift": 0.33
     }
   ],
   "countries": {
     "Global": {
-      "n": 28,
-      "meanScore": 99.4,
+      "n": 29,
+      "meanScore": 106.9,
       "weight": 1.6
     }
   },
   "channels": {},
   "categories": {
-    "edit-ranking": {
-      "n": 5,
-      "meanScore": 193.8,
+    "edit-sound": {
+      "n": 8,
+      "meanScore": 197.2,
       "weight": 1.6
     },
     "edit-slowmo": {
       "n": 7,
-      "meanScore": 72.5,
-      "weight": 1.41
+      "meanScore": 60,
+      "weight": 1.34
     },
-    "edit-sound": {
-      "n": 7,
-      "meanScore": 97.7,
+    "edit-ranking": {
+      "n": 5,
+      "meanScore": 107.8,
       "weight": 1.6
     },
     "meme-anime": {
       "n": 7,
-      "meanScore": 81.4,
+      "meanScore": 73,
       "weight": 1.6
     },
     "meme-japanese": {
       "n": 1,
-      "meanScore": 52.3,
+      "meanScore": 52.4,
       "weight": 1
     },
     "meme-kpop": {
@@ -184,36 +189,40 @@
   "eggs": {},
   "history": [
     {
-      "title": "best action anime 🔥 #anime",
-      "score": 6.454
+      "title": "Lil Nas X - Montero (Anime Remix)",
+      "score": 6.833
     },
     {
       "title": "dandelions (slowed) but every frame is anime ✨",
-      "score": 5.71
+      "score": 5.418
+    },
+    {
+      "title": "best action anime 🔥 #anime",
+      "score": 5.406
     },
     {
       "title": "best romance anime 🔥 #romanceanime",
-      "score": 5.562
-    },
-    {
-      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "score": 5.337
+      "score": 5.371
     },
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "score": 5.262
+      "score": 5.26
     },
     {
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "score": 5.054
+      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
+      "score": 5.178
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
-      "score": 4.929
+      "score": 4.928
     },
     {
       "title": "montero anime edit sound design 🗿",
       "score": 4.845
+    },
+    {
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "score": 4.79
     },
     {
       "title": "bling bang bang born acapella 🎧",
@@ -224,16 +233,12 @@
       "score": 4.746
     },
     {
-      "title": "bling bang bang born (mashle opening) acapella 🎧",
-      "score": 4.716
-    },
-    {
       "title": "havana anime edit sound design 🗿",
       "score": 4.655
     },
     {
-      "title": "highest acapella (the eminence in shadow opening) 🗿",
-      "score": 4.565
+      "title": "bling bang bang born (mashle opening) acapella 🎧",
+      "score": 4.632
     },
     {
       "title": "how you like that acapella but the beat drops 🗿⚡",
@@ -249,39 +254,43 @@
     },
     {
       "title": "gangnam style acapella but the beat drops 🎧",
-      "score": 4.511
+      "score": 4.512
+    },
+    {
+      "title": "highest acapella (the eminence in shadow opening) 🗿",
+      "score": 4.422
     },
     {
       "title": "golden hour anime edit 💿",
-      "score": 4.482
+      "score": 4.372
     },
     {
       "title": "best anime waifu ranked by fans 🔥 #waifu",
-      "score": 4.469
-    },
-    {
-      "title": "strongest naruto characters 🔥 #naruto",
-      "score": 4.327
+      "score": 4.347
     },
     {
       "title": "soda pop acapella but the beat drops ⚡",
-      "score": 4.285
+      "score": 4.287
     },
     {
       "title": "show acapella but the beat drops 🔥",
       "score": 4.255
     },
     {
+      "title": "strongest naruto characters 🔥 #naruto",
+      "score": 4.229
+    },
+    {
       "title": "anime sound design edit goes insane on believer 🔥",
-      "score": 4.162
+      "score": 4.165
     },
     {
       "title": "odoriko acapella but the drums kick in 🗿🔥",
-      "score": 4.11
+      "score": 4.111
     },
     {
       "title": "idol acapella yoasobi 🎧🔥 #oshinoko",
-      "score": 4.108
+      "score": 4.109
     },
     {
       "title": "pink venom acapella but the beat drops 🗿",
@@ -293,19 +302,19 @@
     },
     {
       "title": "yoru ni kakeru acapella but beat drops 💿",
-      "score": 3.976
+      "score": 3.977
+    },
+    {
+      "title": "golden hour (slowed) but every frame is an anime girl ✨ #anime",
+      "score": 3.962
     },
     {
       "title": "idol acapella yoasobi 🎧🔥 #oshinoko",
       "score": 3.961
     },
     {
-      "title": "golden hour (slowed) but every frame is an anime girl ✨ #anime",
-      "score": 3.958
-    },
-    {
       "title": "cupid acapella until the bass drops 🎧",
-      "score": 3.939
+      "score": 3.941
     },
     {
       "title": "dandelions but it's anime ✨",
@@ -313,7 +322,7 @@
     },
     {
       "title": "Tones and I - Dance Monkey (Anime Remix)",
-      "score": 3.916
+      "score": 3.92
     },
     {
       "title": "soda pop acapella saja boys 🎧🎶",
@@ -337,7 +346,7 @@
     },
     {
       "title": "love dramatic acapella but the beat drops 🗿",
-      "score": 3.745
+      "score": 3.746
     },
     {
       "title": "anime sound design edit 🗿🔥",
@@ -377,15 +386,15 @@
     },
     {
       "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "score": 3.388
-    },
-    {
-      "title": "blue but it's anime ✨",
-      "score": 3.288
+      "score": 3.298
     },
     {
       "title": "those eyes anime edit hits different 🔥",
       "score": 3.257
+    },
+    {
+      "title": "blue but it's anime ✨",
+      "score": 3.22
     },
     {
       "title": "anime sound design edit goes insane on antifragile 🎶🔥",
@@ -397,7 +406,7 @@
     },
     {
       "title": "ditto but it's anime ✨ #anime",
-      "score": 2.623
+      "score": 2.625
     },
     {
       "title": "don't start now anime edit sfx 🗿 #anime",
@@ -448,16 +457,16 @@
       "score": 0.908
     },
     {
-      "title": "dynamite acapella bts ✨🔥",
-      "score": 0.78
-    },
-    {
       "title": "redo acapella but the drums kick in 🎶🎧",
       "score": 0.769
     },
     {
       "title": "how you like that acapella but beat drops 🗿",
       "score": 0.728
+    },
+    {
+      "title": "dynamite acapella bts ✨🔥",
+      "score": 0.759
     },
     {
       "title": "god's menu acapella but the stems stack up 🎶🎧",
@@ -500,6 +509,6 @@
       "score": 0.069
     }
   ],
-  "promptSummary": "Based on 79 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 22.1/day):\nTitles that performed BEST for us:\n  - \"best action anime 🔥 #anime\" (1,048 views, Global)\n  - \"dandelions (slowed) but every frame is anime ✨\" (1,343 views, Global)\n  - \"best romance anime 🔥 #romanceanime\" (1,943 views, unknown)\n  - \"Michael Jackson - Smooth Criminal (Anime Remix)\" (1,431 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,371 views, Global)\n  - \"gangnam style acapella but the beat drops 🎧\" (1,082 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)",
-  "summaryLine": "Best recent: \"best action anime 🔥 #anime\" (1,048 views, 634.1/day) — typical short 22.1/day over 79 shorts"
+  "promptSummary": "Based on 80 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 22.4/day):\nTitles that performed BEST for us:\n  - \"Lil Nas X - Montero (Anime Remix)\" (1,612 views, Global)\n  - \"dandelions (slowed) but every frame is anime ✨\" (1,383 views, Global)\n  - \"best action anime 🔥 #anime\" (1,066 views, Global)\n  - \"best romance anime 🔥 #romanceanime\" (1,944 views, unknown)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,372 views, Global)\n  - \"Michael Jackson - Smooth Criminal (Anime Remix)\" (1,433 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.19)\nPatterns that UNDER-perform: has emoji (x0.33)",
+  "summaryLine": "Best recent: \"Lil Nas X - Montero (Anime Remix)\" (1,612 views, 926.6/day) — typical short 22.4/day over 80 shorts"
 }

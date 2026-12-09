@@ -1,24 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=FxlEq_ZFMBA",
-      "title": "havana anime edit sound design 🗿",
-      "country": "Global",
-      "postedAt": "2026-11-08T15:00:32.706Z",
-      "videoId": "FxlEq_ZFMBA",
-      "category": "edit-sound",
-      "titleSource": "Havana"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=RvdZSfTjNjQ",
-      "title": "dandelions but it's anime ✨",
-      "country": "Global",
-      "postedAt": "2026-11-09T11:54:43.435Z",
-      "videoId": "RvdZSfTjNjQ",
-      "category": "edit-slowmo",
-      "titleSource": "Dandelions"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=HVrCvZklZ7Y",
       "title": "yoru ni kakeru acapella but beat drops 💿",
       "country": "Global",
@@ -278,6 +260,15 @@
       "videoId": "8Xnk_h675ZY",
       "category": "meme-kpop",
       "titleSource": "how you like that"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ufvTWu3b9xg",
+      "title": "best isekai anime 🔥 #isekai",
+      "country": "Global",
+      "postedAt": "2026-12-09T15:40:41.924Z",
+      "videoId": "ufvTWu3b9xg",
+      "category": "edit-ranking",
+      "titleSource": "isekai_peak"
     }
   ]
 }

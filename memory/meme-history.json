@@ -4145,6 +4145,39 @@
    "whyMode": "hit-spaced-repeat",
    "bpm": 129.98,
    "titlePattern": "{song} acapella but the beat drops {e}"
+  },
+  {
+   "videoId": "ufvTWu3b9xg",
+   "url": "https://www.youtube.com/watch?v=ufvTWu3b9xg",
+   "postedAt": "2026-12-09T15:40:41.845Z",
+   "publishAt": "2026-12-09T19:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "isekai_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "best isekai anime 🔥 #isekai",
+   "clipIds": [
+    "8uOWcT-iNMQ",
+    "cl6fuZpeDo8",
+    "NpDHWqNW2oI"
+   ],
+   "clipChannels": [
+    "@xyunovfx",
+    "@xParagonEditz",
+    "@Mila.edit243"
+   ],
+   "settings": {
+    "topic": "isekai_peak",
+    "entries": [
+     "#5 THE EMINENCE IN SHADOW",
+     "#4 REINCARNATED AS A SLIME",
+     "#3 MUSHOKU TENSEI"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
