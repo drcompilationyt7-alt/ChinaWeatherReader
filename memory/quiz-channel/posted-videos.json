@@ -1,50 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=J8VtBABB2cU",
-      "title": "guess the kpop idol quiz 🧠 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-08T14:26:30.040Z",
-      "videoId": "J8VtBABB2cU",
-      "category": "quiz-idol",
-      "titleSource": "idol-llm",
-      "quizFormat": "idol",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=vhdhMTwQkmc",
-      "title": "guess the anime character silhouette 🧠 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-08T14:30:08.915Z",
-      "videoId": "vhdhMTwQkmc",
-      "category": "quiz-silhouette",
-      "titleSource": "silhouette-llm",
-      "quizFormat": "silhouette",
-      "quizTheme": "anime"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=gEZ-8dELOdE",
-      "title": "guess the kpop song from emojis quiz 👀 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-09T10:02:44.491Z",
-      "videoId": "gEZ-8dELOdE",
-      "category": "quiz-emoji",
-      "titleSource": "emoji-llm",
-      "quizFormat": "emoji",
-      "quizTheme": "kpop song"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=PkGisraTXb4",
-      "title": "asian food quiz: can you get 3/3 💜 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-09T10:07:49.269Z",
-      "videoId": "PkGisraTXb4",
-      "category": "quiz-trivia",
-      "titleSource": "trivia-llm",
-      "quizFormat": "trivia",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=g3YGVvh7IaE",
       "title": "chinese map quiz: can you name 3/3? 🎧 #china",
       "country": "Global",
@@ -417,6 +373,17 @@
       "titleSource": "outfit-casual",
       "quizFormat": "outfit",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=8u0yq3jBDzM",
+      "title": "guess the kpop idol 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-09T15:07:32.181Z",
+      "videoId": "8u0yq3jBDzM",
+      "category": "quiz-idol",
+      "titleSource": "idol-casual",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }

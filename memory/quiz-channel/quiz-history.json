@@ -4154,6 +4154,61 @@
     "titleStyle": "casual",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "8u0yq3jBDzM",
+   "url": "https://www.youtube.com/watch?v=8u0yq3jBDzM",
+   "postedAt": "2026-12-09T15:07:32.001Z",
+   "publishAt": "2026-12-09T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 273618864,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Guess the K-pop idol now!",
+     "template": "Guess the K-pop idol now!",
+     "sec": 1.76
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "That was Jimin.",
+     "template": null,
+     "sec": 1.14
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Suzy!",
+     "template": null,
+     "sec": 0.64
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai-short",
+     "line": "It was Hyelim!",
+     "template": "It was {a}!",
+     "sec": 1.08
+    }
+   ],
+   "titleTemplate": "idol-casual",
+   "title": "guess the kpop idol 💜 #kpop",
+   "answers": [
+    "idol:jimin#te6v8s",
+    "idol:suzy#1yzujqk",
+    "idol:hyelim#11c2ino"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }
