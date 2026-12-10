@@ -242,8 +242,8 @@
    "role": "short"
   },
   "slowmo/summer_glow/sound/jvke_golden_hour@v0.85": {
-   "used_at": "2026-10-24T05:48:42Z",
-   "video": "prebuilt-slowmo-3g.mp4",
+   "used_at": "2026-12-10T17:53:43Z",
+   "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
   },
   "sound/impact/sound/lil_nas_x_montero": {
@@ -1071,6 +1071,26 @@
      "c_jyRu-7DgXLE_61800",
      "c_pcsff8mKn7M_47900",
      "c_UmEgtnzjRts_78600"
+    ]
+   },
+   {
+    "at": "2026-12-10T17:53:43Z",
+    "video": "slowmo-summer_glow-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_RVDy_c27AtY_26400",
+     "c_vkqPXIygBnw_49100",
+     "c_4N7q8h7ryEM_50800",
+     "c_JJ_0CYf70Rk_34400",
+     "c_KyVN14u4pvo_33700",
+     "c_W1uBeTXPcZA_43100",
+     "c__nAObEu6UJc_75500",
+     "c_JwDTN6NRIz8_222400",
+     "c_RVDy_c27AtY_31100",
+     "c_ez6kAVRkI50_24600",
+     "c_ld1hJRg2vtw_100",
+     "c_IvK62Isjc5s_17800",
+     "c_Uy-tbO1dA6I_81700"
     ]
    }
   ]

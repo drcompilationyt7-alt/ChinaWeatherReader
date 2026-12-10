@@ -3675,7 +3675,8 @@
    "songSection": [
     117.74,
     156.42
-   ]
+   ],
+   "musicPerf": 4.275
   },
   {
    "videoId": "E2sRguiaJao",
@@ -4178,6 +4179,61 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "2ccr2WlGWxQ",
+   "url": "https://www.youtube.com/watch?v=2ccr2WlGWxQ",
+   "postedAt": "2026-12-10T17:53:43.108Z",
+   "publishAt": "2026-12-10T19:00:00.000Z",
+   "contentType": "slowmo-edit",
+   "song": "Golden Hour",
+   "theme": "anime",
+   "emoji": "⚡,⚡",
+   "title": "golden hour (slowed) but every frame is anime ✨",
+   "clipIds": [
+    "c_4N7q8h7ryEM_50800",
+    "c_IvK62Isjc5s_17800",
+    "c_JJ_0CYf70Rk_34400",
+    "c_JwDTN6NRIz8_222400",
+    "c_KyVN14u4pvo_33700",
+    "c_RVDy_c27AtY_26400",
+    "c_RVDy_c27AtY_31100",
+    "c_Uy-tbO1dA6I_81700",
+    "c_W1uBeTXPcZA_43100",
+    "c__nAObEu6UJc_75500",
+    "c_ez6kAVRkI50_24600",
+    "c_ld1hJRg2vtw_100",
+    "c_vkqPXIygBnw_49100"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "summer_glow",
+    "duration": 28.033,
+    "pool": "slowmo",
+    "render_s": {
+     "short": 923.5,
+     "watermark_short": 57.8,
+     "total": 981.3
+    },
+    "attempts": 1,
+    "layout": "short"
+   },
+   "onVideoTitle": "golden hour anime edit",
+   "meta": {
+    "contentType": "slowmo-edit",
+    "emojiSet": "spark",
+    "hashtagSet": "minimal",
+    "titleStyle": "fixed",
+    "ovStyle": "ov-kw",
+    "descHook": "llm-line",
+    "titlePattern": "{song} (slowed) but every frame is anime {e}"
+   },
+   "vibe": "summer_glow",
+   "musicPoolId": "jvke_golden_hour@v0.85",
+   "songSection": [
+    117.74,
+    156.42
+   ]
   }
  ]
 }

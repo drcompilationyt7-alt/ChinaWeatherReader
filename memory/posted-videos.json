@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=HVrCvZklZ7Y",
-      "title": "yoru ni kakeru acapella but beat drops 💿",
-      "country": "Global",
-      "postedAt": "2026-11-10T10:43:49.265Z",
-      "videoId": "HVrCvZklZ7Y",
-      "category": "meme-japanese",
-      "titleSource": "yoru ni kakeru"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=4y13vXVgOQE",
       "title": "shape of you anime edit sfx 🗿 #anime",
       "country": "Global",
@@ -269,6 +260,15 @@
       "videoId": "ufvTWu3b9xg",
       "category": "edit-ranking",
       "titleSource": "isekai_peak"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=2ccr2WlGWxQ",
+      "title": "golden hour (slowed) but every frame is anime ✨",
+      "country": "Global",
+      "postedAt": "2026-12-10T17:53:43.516Z",
+      "videoId": "2ccr2WlGWxQ",
+      "category": "edit-slowmo",
+      "titleSource": "Golden Hour"
     }
   ]
 }

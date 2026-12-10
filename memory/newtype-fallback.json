@@ -1,24 +1,27 @@
 {
- "at": "2026-12-07T12:43:19.221Z",
- "type": "sound",
+ "at": "2026-12-10T17:52:33.331Z",
+ "type": "slowmo",
  "ok": false,
  "posted": true,
- "reason": "time budget; MUST PUBLISH: attempt 1 (score 9.65)",
+ "reason": "time budget; MUST PUBLISH: attempt 1 (score 8.15)",
  "dryRun": false,
  "attempts": [
   {
    "n": 1,
-   "song": "lil_nas_x_montero",
-   "seed": 45821,
+   "song": "jvke_golden_hour@v0.85",
+   "seed": 23830,
    "input": "first",
-   "work": "work-sound-1796645821221",
-   "min": 26.3,
-   "overall": 9.65,
+   "work": "work-slowmo-1796923830666",
+   "min": 22,
+   "overall": 8.15,
    "failed": {
-    "20_song_level_constant": 7.2
+    "10_holds": 6,
+    "11_waves": 6,
+    "12_sync": 0,
+    "13_hold_outro": 6
    },
    "result": "NOT PASS",
-   "next": "new_song"
+   "next": "recut"
   }
  ]
 }

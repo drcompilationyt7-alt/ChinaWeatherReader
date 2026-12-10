@@ -117,14 +117,14 @@
    "lyrics": "render-time only",
    "status": "active",
    "added": "2026-10-18T21:00:50Z",
-   "last_used": "2026-11-29T12:08:07Z",
-   "uses": 1,
+   "last_used": "2026-12-10T17:53:43Z",
+   "uses": 2,
    "perf": {
-    "n": 2,
-    "sum": 8.366
+    "n": 3,
+    "sum": 12.641
    },
    "version_last_used": {
-    "0.85": "2026-10-24T12:00:00Z",
+    "0.85": "2026-12-10T17:53:43Z",
     "1": "2026-11-29T12:08:07Z"
    },
    "cooldown_note": "hand-picked slowmo_3j (regular, posted ~2026-10-21) + slowmo_3g (slowed, ~2026-10-24): 30-day cooldown before generated slow-mos use it"
