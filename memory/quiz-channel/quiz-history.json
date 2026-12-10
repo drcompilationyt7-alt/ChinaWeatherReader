@@ -4209,6 +4209,61 @@
     "titleStyle": "casual",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "ATbBPYoH-i4",
+   "url": "https://www.youtube.com/watch?v=ATbBPYoH-i4",
+   "postedAt": "2026-12-10T17:02:34.425Z",
+   "publishAt": "2026-12-10T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 675485151,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai",
+     "line": "Can you guess the K-pop idol? Let us find out!",
+     "template": "Can you guess the K-pop idol? Let us find out!",
+     "sec": 2.47
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "That was Suga.",
+     "template": null,
+     "sec": 1.05
+    },
+    {
+     "slot": "reveal 2",
+     "used": "ai-short",
+     "line": "Sunmi, perfect!",
+     "template": "{a}, perfect!",
+     "sec": 1.12
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "It's Narsha!",
+     "template": null,
+     "sec": 0.92
+    }
+   ],
+   "titleTemplate": "idol-blur",
+   "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
+   "answers": [
+    "idol:suga#xukmri",
+    "idol:sunmi#16ycf1n",
+    "idol:narsha#1cwjx8v"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "speed",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

@@ -384,6 +384,17 @@
       "titleSource": "idol-casual",
       "quizFormat": "idol",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ATbBPYoH-i4",
+      "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-10T17:02:34.646Z",
+      "videoId": "ATbBPYoH-i4",
+      "category": "quiz-idol",
+      "titleSource": "idol-blur",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }
