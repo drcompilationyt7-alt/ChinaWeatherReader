@@ -3832,7 +3832,8 @@
    "songSection": [
     99.164,
     131.661
-   ]
+   ],
+   "musicPerf": 4.999
   },
   {
    "videoId": "39E9PnqJai0",
@@ -4233,6 +4234,86 @@
    "songSection": [
     117.74,
     156.42
+   ]
+  },
+  {
+   "videoId": "fzzTkEvwuKs",
+   "url": "https://www.youtube.com/watch?v=fzzTkEvwuKs",
+   "postedAt": "2026-12-11T01:11:28.232Z",
+   "publishAt": "2026-12-11T19:00:00.000Z",
+   "contentType": "sound-edit",
+   "song": "Havana",
+   "theme": "anime",
+   "emoji": "🔥,🎧",
+   "title": "Camila Cabello - Havana (Anime Remix)",
+   "clipIds": [
+    "c_1MSkCTOWdWs_101975",
+    "c_43Tn1OiBGt4_95263",
+    "c_4TJNIquRzAc_132863",
+    "c_8s6pu6QvkxY_106480",
+    "c_94gGChbw7Lk_4368",
+    "c_A_5JOOeFi5g_225697",
+    "c_A_5JOOeFi5g_326030",
+    "c_BTNEyBRynJQ_84746",
+    "c_Cw9_Kh3KSrA_50500",
+    "c_DQ6WAHp7R-o_154219",
+    "c_E6j5-a-vI14_130338",
+    "c_E6j5-a-vI14_158563",
+    "c_Ei37mjbcqGQ_4952",
+    "c_IFYCx3opUn4_17269",
+    "c_K39jx5VkIPw_790875",
+    "c_O2JRxaMNK_c_80566",
+    "c_OcbcJ4Urg5k_528463",
+    "c_P8j50ByEd7w_37150",
+    "c_RTDeuS24k2s_771",
+    "c_SH9HRJFl0oM_66147",
+    "c_UQvmIq570dE_3348",
+    "c_UQvmIq570dE_8631",
+    "c_VeIXoZwoy4Y_16463",
+    "c_X0Y72O8mY-w_6900",
+    "c_ZaJlKP4sjj0_183630",
+    "c_ZaJlKP4sjj0_48245",
+    "c_bZdd8k6wKsI_676873",
+    "c_mBpBTRnhDl0_115884",
+    "c_mBpBTRnhDl0_192447",
+    "c_tx49TtGjyv8_21800",
+    "c_upIsOnCMthw_152245",
+    "c_utLWiscq8d4_35350",
+    "c_xT66YPk0Q5w_201106",
+    "c_z1In_sZL7xg_155531",
+    "c_zAYMK_djbns_4030",
+    "c_zUiJ3TahSqE_28681",
+    "c_zv5lApSubRw_357242"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "impact",
+    "duration": 27.433,
+    "pool": "sound",
+    "render_s": {
+     "short": 1411.3,
+     "watermark_short": 71.1,
+     "total": 1482.4
+    },
+    "attempts": 1,
+    "layout": "rot90"
+   },
+   "onVideoTitle": "havana sound design",
+   "meta": {
+    "contentType": "sound-edit",
+    "emojiSet": "moai",
+    "hashtagSet": "niche3",
+    "titleStyle": "artist-remix",
+    "ovStyle": "op-ov-song-sfx",
+    "descHook": "op-rate-sfx",
+    "titlePattern": "{song} anime edit sound design {e}",
+    "titleMode": "mimic"
+   },
+   "vibe": "impact",
+   "musicPoolId": "camila_cabello_havana",
+   "songSection": [
+    119.801,
+    147.217
    ]
   }
  ]

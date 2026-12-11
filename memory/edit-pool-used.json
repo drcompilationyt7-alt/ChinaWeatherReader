@@ -257,7 +257,7 @@
    "role": "short"
   },
   "sound/impact/sound/camila_cabello_havana": {
-   "used_at": "2026-11-08T15:00:32Z",
+   "used_at": "2026-12-11T01:11:28Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
   },
@@ -772,6 +772,50 @@
      "c_zv5lApSubRw_357242",
      "c_P8j50ByEd7w_29601",
      "c_4TJNIquRzAc_132863"
+    ]
+   },
+   {
+    "at": "2026-12-11T01:11:28Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_K39jx5VkIPw_790875",
+     "c_DQ6WAHp7R-o_154219",
+     "c_O2JRxaMNK_c_80566",
+     "c_upIsOnCMthw_152245",
+     "c_A_5JOOeFi5g_326030",
+     "c_OcbcJ4Urg5k_528463",
+     "c_zAYMK_djbns_4030",
+     "c_RTDeuS24k2s_771",
+     "c_94gGChbw7Lk_4368",
+     "c_utLWiscq8d4_35350",
+     "c_zv5lApSubRw_357242",
+     "c_xT66YPk0Q5w_201106",
+     "c_4TJNIquRzAc_132863",
+     "c_VeIXoZwoy4Y_16463",
+     "c_tx49TtGjyv8_21800",
+     "c_1MSkCTOWdWs_101975",
+     "c_43Tn1OiBGt4_95263",
+     "c_Cw9_Kh3KSrA_50500",
+     "c_BTNEyBRynJQ_84746",
+     "c_UQvmIq570dE_8631",
+     "c_8s6pu6QvkxY_106480",
+     "c_A_5JOOeFi5g_225697",
+     "c_IFYCx3opUn4_17269",
+     "c_mBpBTRnhDl0_192447",
+     "c_E6j5-a-vI14_130338",
+     "c_zUiJ3TahSqE_28681",
+     "c_ZaJlKP4sjj0_48245",
+     "c_SH9HRJFl0oM_66147",
+     "c_UQvmIq570dE_3348",
+     "c_P8j50ByEd7w_37150",
+     "c_E6j5-a-vI14_158563",
+     "c_z1In_sZL7xg_155531",
+     "c_ZaJlKP4sjj0_183630",
+     "c_X0Y72O8mY-w_6900",
+     "c_mBpBTRnhDl0_115884",
+     "c_bZdd8k6wKsI_676873",
+     "c_Ei37mjbcqGQ_4952"
     ]
    }
   ],
