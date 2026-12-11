@@ -1,3 +1,64 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "sound-fzzTkEvwuKs",
+   "type": "sound",
+   "status": "queued",
+   "createdAt": "2026-12-11T01:20:23.791Z",
+   "shortVideoId": "fzzTkEvwuKs",
+   "shortUrl": "https://www.youtube.com/watch?v=fzzTkEvwuKs",
+   "shortTitle": "Camila Cabello - Havana (Anime Remix)",
+   "shortPublishAt": "2026-12-11T19:00:00.000Z",
+   "dueAt": "2026-12-18T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "sound-fzzTkEvwuKs.mp4",
+    "thumb": "sound-fzzTkEvwuKs.jpg"
+   },
+   "title": "Camila Cabello - Havana (Anime Remix, Full Version)",
+   "description": "anime sound design edit on havana by camila cabello 🔥\n\nrate this edit 1-10 👇\n\nThe full-length version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#anime #animeedit",
+   "tags": [
+    "anime sound design edit",
+    "anime",
+    "Havana",
+    "Camila Cabello",
+    "anime edit",
+    "edit",
+    "amv",
+    "sound design anime edit",
+    "anime sound design"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/sound-long",
+    "arms": {
+     "contentType": "sound-long",
+     "emojiSet": "fire",
+     "hashtagSet": "niche3",
+     "titleStyle": "artist-remix",
+     "ovStyle": "ov-llm",
+     "descHook": "kw-line",
+     "titlePattern": "anime sound design edit - every beat synced {e}"
+    },
+    "modes": {
+     "titleStyle": "thompson",
+     "ovStyle": "thompson",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "thompson"
+    },
+    "title": "Camila Cabello - Havana (Anime Remix, Full Version)",
+    "onVideoTitle": "havana hits different",
+    "titleSource": "fixed",
+    "templateId": null,
+    "facts": {
+     "song": "Havana",
+     "artist": "Camila Cabello",
+     "theme": "anime",
+     "keyword": "anime sound design edit"
+    }
+   }
+  }
+ ]
 }
