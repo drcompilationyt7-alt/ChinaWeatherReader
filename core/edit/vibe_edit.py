@@ -108,6 +108,10 @@ def music_pool_song(forced, rng):
             # the CI repair loop's 'another song' attempt (pipeline/newtype-pipeline.js)
             ex = {x.strip() for x in os.environ.get('SOUND_EXCLUDE_SONGS', '').split(',') if x.strip()}
             pool = MP.load_pool()
+            # owner 2026-12-11: a song the slow-mo edit used inside the cooldown is not a sound song either
+            import slowmo_music as SMM
+            xt = MP.recent_title_keys(SMM.POOL)
+            ex |= {x['id'] for x in pool['songs'] if MP.title_key(x.get('song')) in xt}
             pool['songs'] = [x for x in pool['songs'] if x['id'] in ver and x['id'] not in ex] or                 [x for x in pool['songs'] if x['id'] in ver]
             if not pool['songs']:
                 log('music pool: no verified song yet: the vibe songs')

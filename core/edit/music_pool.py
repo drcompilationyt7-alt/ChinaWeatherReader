@@ -42,6 +42,28 @@ HOP = 256
 BPM_LO, BPM_HI = 85.0, 140.0
 SEC_LO, SEC_HI, SEC_TARGET = 25.0, 35.0, 30.0
 COOLDOWN_DAYS = float(os.environ.get('MUSIC_COOLDOWN_DAYS', 30))
+
+
+def title_key(title):
+    """song title without versions / brackets / punctuation: the cross-pool identity (sound <-> slow-mo)"""
+    return re.sub(r'[^a-z0-9]+', '', re.sub(r'\(.*?\)|\[.*?\]', '', str(title or '').lower()))
+
+
+def recent_title_keys(pool_path, days=None):
+    """title keys of the songs another pool used within the cooldown (owner 2026-12-11 'why slow-mo and sound use the
+    same songs': a song used by one edit type is off-limits to the other inside the cooldown too)"""
+    try:
+        with open(pool_path, encoding='utf-8') as f:
+            songs = json.load(f).get('songs') or []
+    except Exception:  # noqa: BLE001
+        return set()
+    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=COOLDOWN_DAYS if days is None else days)
+    out = set()
+    for s in songs:
+        lu = parse_iso(s.get('last_used') or '')
+        if lu and lu >= cut:
+            out.add(title_key(s.get('song')))
+    return out
 MAX_PER_MONTH = int(os.environ.get('MUSIC_TOPUP_MAX', 999))   # owner 2026-11-27: no monthly cap (was 8)
 MIN_VIEWS = float(os.environ.get('MUSIC_MIN_VIEWS', 2e6))
 MIN_AUDIO = float(os.environ.get('MUSIC_MIN_AUDIO', 0.5))
@@ -611,13 +633,16 @@ def _recent(history):
     return out
 
 
-def _sample(s, rng):
+def _sample(s, rng, ref=None):
+    # 2026-12-11 fix (owner 'why the same songs'): perf is an lscore (~2-4, views scale), the prior 0-1 -> a posted song scored
+    # ~2 and won EVERY later pick. Now perf only shifts the prior by how far it beats / trails the pool's average lscore.
     perf = s.get('perf') or {}
     n = perf.get('n', 0)
     prior = float(s.get('total', 0.5))
-    mean = (perf['sum'] / n) if n else prior
+    mean = (perf['sum'] / n) if n else None
+    bonus = max(-0.2, min(0.2, 0.2 * (mean - ref))) if (n and ref is not None) else 0.0
     sd = 0.25 / math.sqrt(n + 1)
-    v = rng.gauss(0.5 * prior + 0.5 * mean if n else prior, sd)
+    v = rng.gauss(prior + bonus, sd)
     return v - (0.15 if s.get('status') == 'probation' and n < 2 else 0.0)
 
 
@@ -654,7 +679,9 @@ def pick_song(history=None, pool_path=None, fetch=False, rng=None, when=None):
     if not pool_ok:                                              # cooldown exhausted: the least recently used, never the last one
         rest = [s for s in live if norm(s['song']) != last_id and norm(s['id']) != last_id] or live
         pool_ok = sorted(rest, key=lambda s: s.get('last_used') or '')[:max(1, len(rest) // 3)]
-    s = max(pool_ok, key=lambda x: _sample(x, rng))
+    scored = [x['perf']['sum'] / x['perf']['n'] for x in live if (x.get('perf') or {}).get('n')]
+    ref = sum(scored) / len(scored) if scored else None
+    s = max(pool_ok, key=lambda x: _sample(x, rng, ref))
     path = fetch_audio(s) if fetch else None
     if not path and s.get('video_id'):
         have = glob.glob(os.path.join(CACHE, s['video_id'] + '.*'))

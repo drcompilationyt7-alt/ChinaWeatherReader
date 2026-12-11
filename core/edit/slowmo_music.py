@@ -275,16 +275,19 @@ def pick(history=None, fetch=False, rng=None, pool_path=None, when=None, exclude
     if exclude is None:
         exclude = {split_id(x.strip())[0] for x in os.environ.get('SLOWMO_EXCLUDE_SONGS', '').split(',') if x.strip()}
     exclude = set(exclude or ())
+    # owner 2026-12-11: a song the sound edit used inside the cooldown is not a slow-mo song either
+    xt = MP.recent_title_keys(MP.POOL)
+    exclude |= {r['id'] for r in pool['songs'] if MP.title_key(r.get('song')) in xt}
     if exclude and len([r for r in pool['songs'] if r['id'] not in exclude]) >= 1:
         pool = dict(pool, songs=[r for r in pool['songs'] if r['id'] not in exclude])
     virt = []
     for rec in pool['songs']:
         if last and rec['id'] == last and len(pool['songs']) > 1:
             continue
-        lu = rec.get('version_last_used') or {}
         for sp in versions(rec):
+            # 2026-12-11 fix: the cooldown is per SONG, not per version (Golden Hour posted 11-29 regular + 12-10 slowed)
             v = dict(rec, id=version_id(rec['id'], sp), song=f"{rec['song']} {VERSION_SEP}{sp:g}", speed=sp,
-                     last_used=lu.get(f'{sp:g}'), base_id=rec['id'])
+                     last_used=rec.get('last_used'), base_id=rec['id'])
             virt.append(v)
     fd, tmp = tempfile.mkstemp(suffix='.json')
     os.close(fd)
@@ -484,7 +487,7 @@ def selftest():
     assert s2['id'] != s1['id'] and s2['speed'] in (1.0, 0.95) and s2['section_hero'] is not None
     sp = [pick([], rng=random.Random(k), pool_path=pp)['speed'] for k in range(200)]
     assert 0.3 < sp.count(1.0) / len(sp) < 0.7, f'regular / slowed ~50 / 50: {sp.count(1.0)} of {len(sp)}'
-    # the same song in its other version is allowed after the cooldown of THAT version only
+    # the version use is still recorded (the cooldown itself is per song since 2026-12-11)
     p0 = load_pool(pp)
     assert p0['songs'][[x['id'] for x in p0['songs']].index(s1['id'])]['version_last_used'], 'version use recorded'
     for _ in range(2):
