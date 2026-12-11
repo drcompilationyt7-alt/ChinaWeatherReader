@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=g3YGVvh7IaE",
-      "title": "chinese map quiz: can you name 3/3? 🎧 #china",
-      "country": "Global",
-      "postedAt": "2026-11-10T19:24:19.739Z",
-      "videoId": "g3YGVvh7IaE",
-      "category": "quiz-city",
-      "titleSource": "city-llm",
-      "quizFormat": "city",
-      "quizTheme": "CN"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=N298j3W_ld4",
-      "title": "Guess the Anime Opening in 3 Seconds 🗺️ #anime",
-      "country": "Global",
-      "postedAt": "2026-11-10T19:32:23.251Z",
-      "videoId": "N298j3W_ld4",
-      "category": "quiz-opening",
-      "titleSource": "op-3sec",
-      "quizFormat": "opening",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=q36sEaG3e-I",
       "title": "would you rather asian cities edition 🤔 #asia",
       "country": "Global",
@@ -395,6 +373,17 @@
       "titleSource": "idol-blur",
       "quizFormat": "idol",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Cj9B6eLhMYw",
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-11T00:19:57.438Z",
+      "videoId": "Cj9B6eLhMYw",
+      "category": "quiz-character",
+      "titleSource": "char-ramp",
+      "quizFormat": "character",
+      "quizTheme": "anime"
     }
   ]
 }

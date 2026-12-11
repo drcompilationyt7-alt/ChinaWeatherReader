@@ -4264,6 +4264,62 @@
     "titleStyle": "speed",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "Cj9B6eLhMYw",
+   "url": "https://www.youtube.com/watch?v=Cj9B6eLhMYw",
+   "postedAt": "2026-12-11T00:19:57.260Z",
+   "publishAt": "2026-12-11T13:00:00.000Z",
+   "format": "character",
+   "theme": "anime",
+   "seed": 507827110,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Guess the anime holiday blur!",
+     "template": "Guess the anime holiday blur!",
+     "sec": 1.92
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Frieren!",
+     "template": null,
+     "sec": 0.75
+    },
+    {
+     "slot": "reveal 2",
+     "used": "ai-short",
+     "line": "Look, Shinobu Kocho!",
+     "template": "Look, {a}!",
+     "sec": 1.47
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai-short",
+     "line": "Boa Hancock is here!",
+     "template": "{a} is here!",
+     "sec": 1.53
+    }
+   ],
+   "titleTemplate": "char-ramp",
+   "title": "Guess the Anime Character (Christmas Edition) 🎄",
+   "answers": [
+    "character:frieren#vie0cx",
+    "character:shinobu kocho#13c30ay",
+    "character:boa hancock#1fgabsn"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-pop",
+    "hashtagSet": "title-tag",
+    "titleStyle": "ramp",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }
