@@ -466,7 +466,7 @@ function guardRanking(rep, videoPath) {
       { timeout: 300000, encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
     const v = JSON.parse(out.trim().split('\n').pop()).video || {};
     const exp = Number(rep.duration_expected || 0);
-    if (!(v.duration >= 30 && v.duration <= 75)) bad.push(`length ${v.duration} s (expected 30-75)`);
+    if (!(v.duration >= 30 && v.duration < 60)) bad.push(`length ${v.duration} s (expected 30-60; a claimed Short over 1 min is blocked)`);
     if (exp && Math.abs(v.duration - exp) > 3) bad.push(`length ${v.duration} s vs the segments ${exp} s`);
     if ((v.sampled || 0) < 12) bad.push(`only ${v.sampled || 0} frames decoded`);
     if ((v.blankShare || 0) > 0.15) bad.push(`blank frames ${v.blankShare}`);

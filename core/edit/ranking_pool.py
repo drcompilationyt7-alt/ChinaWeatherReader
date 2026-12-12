@@ -322,7 +322,10 @@ LIST_FORMATS = {                 # name: (slots on the list, the slots filled, i
 }
 LIST_FORMAT_W = {'full5': 0.45, 'open1': 0.10, 'open2': 0.30, 'top3': 0.15}   # owner 12-02: a 5-slot list may show 5 or only 3 (viewers can't tell, watch to the end)
 LIST_MIN = 3
-LIST_MAX_S = float(os.environ.get('RANKING_LIST_MAX_S', '58'))   # the whole video; sections shorten when a list has 4-5 entries
+# The whole video's length range in seconds (RANKING_TARGET_S='62,88' = the owner's 1 - 1:30 min, 2026-12-12). The default stays
+# under a minute: YouTube blocks a Short OVER one minute worldwide while it has any Content ID claim (support answer 15424877).
+LIST_TARGET_S = tuple(float(x) for x in (os.environ.get('RANKING_TARGET_S') or '50,57').split(','))
+LIST_SEC_MAX_S = 30.0         # one entry never takes longer than this
 LIST_SEC_MIN_S = 9.0
 
 
@@ -1841,6 +1844,68 @@ def audible_window(clip, s, e):
     return w
 
 
+def section_lengths(caps, total):
+    """The video's length shared evenly over its sections; what a short clip cannot fill goes to the longer ones."""
+    caps = [min(float(c), LIST_SEC_MAX_S) for c in caps]
+    out, left, todo = [0.0] * len(caps), float(total), list(range(len(caps)))
+    while todo:
+        share = left / len(todo)
+        full = [i for i in todo if caps[i] <= share]
+        if not full:
+            for i in todo:
+                out[i] = share
+            break
+        for i in full:
+            out[i] = caps[i]
+            left -= caps[i]
+            todo.remove(i)
+    return out
+
+
+def loose_lengths(caps, total, rng):
+    """section_lengths() varied by ~10 % each (owner 2026-12-12: "doesn't have to be even, but relatively close")"""
+    caps = [min(float(c), LIST_SEC_MAX_S) for c in caps]
+    out = [min(c, x * rng.uniform(0.9, 1.1)) for c, x in zip(caps, section_lengths(caps, total))]
+    k = min(1.0, total / sum(out))
+    return [x * k for x in out]
+
+
+def past_windows(it, led):
+    """the parts of this clip earlier videos showed (clip seconds); a use from before 2026-12-12 has no record: its best hint"""
+    u = (led.get('items') or {}).get(f'ranking/clip/{it["id"]}')
+    if not u:
+        return []
+    if u.get('windows'):
+        return [tuple(w) for w in u['windows']]
+    h = max(it.get('hints') or [], key=lambda h: h.get('q') or 0, default=None)
+    s = float(h['in'] if h else it['clip_in'])
+    return [(s, s + 19.0)]
+
+
+def section_window(it, want, led, rng):
+    """Where this video's section starts (owner 2026-12-12 "don't always use the same section of the clip, we can start at
+    different times"): the start that overlaps the parts already shown least, then the best phrase-aligned hint."""
+    ci, co = float(it['clip_in']), float(it['clip_out'])
+    last = co - want                                   # the latest start that still fits
+    if last - ci <= 0.5:
+        return ci, co
+    past = past_windows(it, led)
+    qmax = max([float(h.get('q') or 0) for h in it.get('hints') or []] + [0.01])
+    cands = {round(ci, 2): 0.0, round(last, 2): 0.0}
+    for k in range(int((last - ci) // 2) + 1):
+        cands.setdefault(round(ci + 2 * k, 2), 0.0)
+    for h in it.get('hints') or []:
+        s = round(min(max(ci, float(h['in'])), last), 2)
+        cands[s] = max(cands.get(s, 0.0), 0.3 * max(0.0, float(h.get('q') or 0)) / qmax)
+
+    def score(s):
+        ov = max([max(0.0, min(s + want, b) - max(s, a)) / want for a, b in past] + [0.0])
+        same = 0.5 if any(abs(s - a) < 3.0 for a, _ in past) else 0.0
+        return cands[s] - ov - same + rng.uniform(0, 0.1)
+    s = max(sorted(cands), key=score)
+    return s, s + want
+
+
 def audible_plan(T, items, led, seed, ld):
     """plan_list() without silent sections: a planned clip keeps only its part with sound; one without enough sound leaves
     the list. The list is planned again after either."""
@@ -2140,7 +2205,7 @@ def describe(T, entries):
     return text
 
 
-def assemble(topic, out, work=None, mark_used=False, seed=None):
+def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     """Assemble the ranking video from reviewed items only (no network). -> result dict (also written next to `out` as
     <out>.result.json) with the checks the pre-upload guard reads."""
     import ranking_compilation as RC
@@ -2156,7 +2221,26 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     # this video's list: 3-5 entries with footage in consensus order, a random format (owner 2026-11-07); the seed is the
     # topic + the day unless given, so a re-run of the same day's job builds the same list
     seed = seed if seed is not None else f'{topic}|{time.strftime("%Y-%m-%d")}'
-    pl, silent = audible_plan(T, items, led, seed, ld)
+    rng = random.Random(f'{seed}|sections')
+    total = rng.uniform(*LIST_TARGET_S)
+    cap = lambda pl: sum(min(LIST_SEC_MAX_S, float(r['item']['clip_out']) - float(r['item']['clip_in'])) for r in pl['rows'])
+    if pick:
+        # a chosen list (a replacement video): 'slot=item id,...' in any order
+        by_id, want = {x['id']: x for x in items}, dict(x.split('=') for x in pick.split(','))
+        rows = []
+        for slot, iid in want.items():
+            keys = serve_keys(by_id[iid], shows())
+            rows.append({'slot': int(slot), 'item': by_id[iid], 'entry': next(e for e in T['entries'] if entry_key(e) in keys)})
+        pl, silent = {'format': 'chosen', 'slots': 5, 'rows': sorted(rows, key=lambda r: -r['slot'])}, []
+    else:
+        pl, silent = audible_plan(T, items, led, seed, ld)
+        for k in range(1, 12):                               # clips too short for the target length: another list of the topic
+            if not pl or cap(pl) >= LIST_TARGET_S[0]:
+                break
+            p2, s2 = audible_plan(T, items, led, f'{seed}|{k}', ld)
+            silent = sorted(set(silent) | set(s2))
+            if p2 and cap(p2) > cap(pl):
+                pl = p2
     if not pl:
         return {'ok': False, 'silent': silent, 'reason': f'pool_low: topic {topic} has fewer than {LIST_MIN} entries with usable footage'}
     work = work or os.path.join(os.path.dirname(os.path.abspath(out)), f'work-ranking-{int(time.time())}')
@@ -2164,27 +2248,28 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     RC.idle()
     smap = shows()
     n = len(pl['rows'])
-    sec_s = max(LIST_SEC_MIN_S, LIST_MAX_S / n)              # 3 entries: ~19 s each, 5 entries: ~12 s
+    lens = loose_lengths([float(r['item']['clip_out']) - float(r['item']['clip_in']) for r in pl['rows']], total, rng)
+    drift = 0.0                                              # scene-cut snaps so far: the next section makes up for them
+    log(f"{n} sections for {total:.0f} s: " + ', '.join(f"{r['item']['id']} {x:.1f} s" for r, x in zip(pl['rows'], lens)))
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
     for r in pl['rows']:
         names[r['slot'] - 1] = r['entry']['name']
     parts, shown, entries, checks, guards = [], set(), [], [], []
-    for r in pl['rows']:
+    for r, want in zip(pl['rows'], lens):
         it, e, rank = r['item'], r['entry'], r['slot']
         shown.add(rank - 1)
         clip = os.path.join(ld, it['file'])
         if not os.path.exists(clip):
             return {'ok': False, 'reason': f'missing clip {it["file"]}'}
-        s_, e_ = float(it['clip_in']), float(it['clip_out'])
-        if e_ - s_ > sec_s + 0.5 and it.get('hints'):
-            # a whole named edit (owner 2026-11-17 "the ranking video decides how long and where"): start at the best
-            # phrase-aligned hint, moved earlier when the budget would run past the edit's end (the tag)
-            h = max(it['hints'], key=lambda h: h.get('q') or 0)
-            s_ = max(s_, min(float(h['in']), e_ - sec_s))
-        if e_ - s_ > sec_s + 0.5:
-            # a longer list: the section keeps its start (the character's entrance) and ends on the scene cut nearest the
-            # budget (owner rule: a section starts where the character starts)
-            e_ = min(e_, max(s_ + LIST_SEC_MIN_S, _snap(clip, s_ + sec_s, 0.6)))
+        ci, co = float(it['clip_in']), float(it['clip_out'])
+        goal, want = want, max(LIST_SEC_MIN_S, want - max(0.0, drift))
+        s_, e_ = section_window(it, want, led, rng)
+        if s_ > ci + 0.05:
+            s_ = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
+        if co - s_ > want + 0.3:
+            e_ = min(co, max(s_ + min(want, LIST_SEC_MIN_S), _snap(clip, s_ + want, 0.6)))
+        else:
+            e_ = co
         # render-time guard (owner 2026-12-03, 39E9PnqJai0 ended on Xyuno's name card): the part never runs into an end
         # credit / tag card, nor starts on a name card, whatever the stored clip holds
         try:
@@ -2207,6 +2292,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
         except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
             log(f"{it['id']}: render guard failed: {type(ex).__name__}: {ex}")
         win = {'s': s_, 'e': e_}
+        drift += (e_ - s_) - goal
         png = os.path.join(work, f'ov_{rank}.png')
         RC.overlay_png(png, T['title'], names, shown, '')
         part = os.path.join(work, f'part_{rank}.mp4')
@@ -2214,7 +2300,8 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
         RC.render_entry(clip, win, png, part)
         parts.append(part)
         entries.append({'rank': rank, 'name': e['name'], 'source': it['source_id'], 'handle': it.get('editor_handle'),
-                        'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2)})
+                        'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2),
+                        'window': [round(win['s'], 2), round(win['e'], 2)]})
         checks.append({'rank': rank, 'entry': e['name'], 'entry_key': entry_key(e), 'item_entry_key': it['entry_key'],
                        'serves': entry_key(e) in serve_keys(it, smap),
                        'status': it['status'], 'char_conf': it.get('char_conf'), 'char_method': it.get('char_method'),
@@ -2235,9 +2322,13 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
 
 def mark(res):
     lp, led = ledger()
+    pool = manifest(live_dir())['items']
     for e in res['entries']:
-        led.setdefault('items', {})[f'ranking/clip/{e["item"]}'] = {'used_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-                                                                    'video': os.path.basename(res['short'])}
+        k = f'ranking/clip/{e["item"]}'
+        old = past_windows(next((x for x in pool if x['id'] == e['item']), {'id': e['item'], 'clip_in': 0.0}), led)
+        led.setdefault('items', {})[k] = {'used_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                                          'video': os.path.basename(res['short']),
+                                          'windows': ([list(w) for w in old] + ([e['window']] if e.get('window') else []))[-4:]}
         led.setdefault('ranking_recent', []).append(e['source'])
     led.setdefault('ranking_topics_recent', []).append(res['topic'])
     # this topic's last lists: the next video of the topic prefers other entries (a different list each time)
@@ -2324,6 +2415,7 @@ def main():
     ap.add_argument('--reject', default='')
     ap.add_argument('--by', default='owner')
     ap.add_argument('--topic', default='auto')
+    ap.add_argument('--pick', default='', help='assemble: a chosen list, slot=item id,... (a replacement video)')
     ap.add_argument('--out')
     ap.add_argument('--mark-used', action='store_true')
     ap.add_argument('--json', action='store_true')
@@ -2513,7 +2605,7 @@ def main():
         el = eligible_topics()
         print(json.dumps({'eligible': el, 'next': choose_topic()}) if a.json else '\n'.join(el))
     elif a.cmd == 'assemble':
-        r = assemble(a.topic, a.out, a.work, a.mark_used)
+        r = assemble(a.topic, a.out, a.work, a.mark_used, pick=a.pick)
         print(json.dumps(r, ensure_ascii=False, indent=1))
         sys.exit(0 if r.get('ok') else 2)
     elif a.cmd == 'mark':
