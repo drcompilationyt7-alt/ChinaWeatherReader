@@ -1787,59 +1787,90 @@ TAIL_MIN_S = 6.0             # a section shorter than this after the end-card cu
 SILENT_MAX = 0.25                 # a section may be silent for at most this share of its window
 
 
-def silent_share(clip, s=0.0, e=None):
-    """Share (0-1) of clip[s..e] without sound (< -45 dB for 0.5 s or more); no audio stream = 1.0. Owner 2026-12-12
+def silent_spans(clip, s=0.0, e=None):
+    """(silent spans in clip seconds, window length) of clip[s..e]: < -45 dB for 0.5 s or more; no audio stream = all. Owner 2026-12-12
     (cP7y6radzg8: 19 s without sound): YouTube mutes some editors' uploads, the download is then a silent clip."""
     r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', clip],
                        capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise RuntimeError(f'ffprobe: {r.stderr[-120:]}')
-    if not r.stdout.strip():
-        return 1.0
-    dur = (float(e) if e is not None else _clip_dur(clip)) - float(s)
+    s = float(s)
+    dur = (float(e) if e is not None else _clip_dur(clip)) - s
     if dur <= 0:
         raise RuntimeError('empty window')
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', f'{float(s):.3f}', '-t', f'{dur:.3f}', '-i', clip, '-vn',
+    if not r.stdout.strip():
+        return [(s, s + dur)], dur
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', f'{s:.3f}', '-t', f'{dur:.3f}', '-i', clip, '-vn',
                         '-af', 'silencedetect=n=-45dB:d=0.5', '-f', 'null', '-'],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
     if r.returncode != 0:
         raise RuntimeError(f'ffmpeg: {r.stderr[-120:]}')
-    tot, start = 0.0, None
+    out, start = [], None
     for k, v in re.findall(r'silence_(start|end): (-?[\d.]+)', r.stderr):
         if k == 'start':
             start = max(0.0, float(v))
         elif start is not None:
-            tot, start = tot + float(v) - start, None
+            out.append((s + start, s + min(dur, float(v))))
+            start = None
     if start is not None:
-        tot += max(0.0, dur - start)
-    return min(1.0, tot / dur)
+        out.append((s + start, s + dur))
+    return out, dur
+
+
+def silent_share(clip, s=0.0, e=None):
+    sp, dur = silent_spans(clip, s, e)
+    return min(1.0, sum(b - a for a, b in sp) / dur)
+
+
+def audible_window(clip, s, e):
+    """The part of clip[s..e] to use (owner 2026-12-12: a silent part is skipped, the part with sound is used): the window
+    itself when it has sound, else its longest stretch between silences of 1.5 s or more; None = too little sound left."""
+    s, e = float(s), float(e)
+    sp, dur = silent_spans(clip, s, e)
+    fine = sum(b - a for a, b in sp) / dur <= SILENT_MAX
+    if fine and not any(b - a >= 1.5 and (a <= s + 0.3 or b >= e - 0.3) for a, b in sp):
+        return s, e
+    best, t = (s, s), s
+    for a, b in [x for x in sp if x[1] - x[0] >= 1.5] + [(e, e)]:
+        if a - t > best[1] - best[0]:
+            best = (t, a)
+        t = b
+    w = (round(best[0], 2), round(best[1], 2))
+    if w[1] - w[0] < LIST_SEC_MIN_S or silent_share(clip, *w) > SILENT_MAX:
+        return (s, e) if fine else None
+    return w
 
 
 def audible_plan(T, items, led, seed, ld):
-    """plan_list() without silent sections: a planned clip with no sound leaves the list and the list is planned again."""
+    """plan_list() without silent sections: a planned clip keeps only its part with sound; one without enough sound leaves
+    the list. The list is planned again after either."""
     items, ok, dropped = list(items), set(), []
     while True:
         pl = plan_list(T, items, led, seed)
-        bad = set()
+        bad, cut = set(), {}
         for row in (pl or {}).get('rows') or []:
             it = row['item']
             clip = os.path.join(ld, it['file'])
             if it['id'] in ok or not os.path.exists(clip):
                 continue
             try:
-                sh = silent_share(clip, it['clip_in'], it['clip_out'])
+                w = audible_window(clip, it['clip_in'], it['clip_out'])
             except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
                 log(f"{it['id']}: sound check failed: {type(ex).__name__}: {ex}")
-                sh = 0.0
-            if sh > SILENT_MAX:
-                log(f"{it['id']}: {sh:.0%} of the section is silent: not used")
+                w = (it['clip_in'], it['clip_out'])
+            if w is None:
+                log(f"{it['id']}: too little sound in the section: not used")
                 bad.add(it['id'])
-            else:
-                ok.add(it['id'])
-        if not bad:
+                continue
+            ok.add(it['id'])
+            if (w[0], w[1]) != (float(it['clip_in']), float(it['clip_out'])):
+                log(f"{it['id']}: silent part skipped: {it['clip_in']}-{it['clip_out']} -> {w[0]}-{w[1]}")
+                cut[it['id']] = w
+        if not bad and not cut:
             return pl, dropped
         dropped += sorted(bad)
-        items = [x for x in items if x['id'] not in bad]
+        items = [dict(x, clip_in=cut[x['id']][0], clip_out=cut[x['id']][1]) if x['id'] in cut else x
+                 for x in items if x['id'] not in bad]
 
 
 def tail_guard(it, clip, fix=True):
@@ -1851,9 +1882,13 @@ def tail_guard(it, clip, fix=True):
     dur = _clip_dur(clip)
     if dur <= 0:
         return False, 'unreadable clip'
-    sh = silent_share(clip, float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur))
-    if sh > SILENT_MAX:
-        return False, f'no sound in {sh:.0%} of the section (muted on YouTube?)'
+    w0 = (float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur))
+    w = audible_window(clip, *w0)
+    if w is None:
+        return False, 'too little sound in the section (muted on YouTube?)'
+    if w != w0 and fix:
+        log(f"{it.get('id')}: silent part skipped: {w0[0]}-{w0[1]} -> {w[0]}-{w[1]}")
+        it.update(clip_in=w[0], clip_out=w[1], win_len=round(w[1] - w[0], 2))
     keys = RC._handle_keys({'channel': it.get('source_channel'), 'handle': it.get('editor_handle')})
     ec = card_bounds(it, clip, dur)
     ci, co = float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur)
