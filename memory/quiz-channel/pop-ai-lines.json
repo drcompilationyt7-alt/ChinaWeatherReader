@@ -1,7 +1,5 @@
 {
  "used": {
-  "ready for a quick pop quiz?": "2026-10-12T09:30:06.676Z",
-  "comment your final score below!": "2026-10-12T09:30:06.676Z",
   "glasses edition! time to focus and test your smarts!": "2026-10-16T07:26:32.848Z",
   "how well did you do? comment your score below!": "2026-10-16T07:26:32.848Z",
   "that is {a}!": "2026-10-16T07:26:32.848Z",
@@ -108,6 +106,8 @@
   "{a}, perfect!": "2026-12-10T17:02:34.643Z",
   "guess the anime holiday blur!": "2026-12-11T00:19:57.436Z",
   "look, {a}!": "2026-12-11T00:19:57.436Z",
-  "{a} is here!": "2026-12-11T00:19:57.436Z"
+  "{a} is here!": "2026-12-11T00:19:57.436Z",
+  "did you win? comment your score down below!": "2026-12-12T00:39:11.514Z",
+  "spot on with {a}!": "2026-12-12T00:39:11.514Z"
  }
 }

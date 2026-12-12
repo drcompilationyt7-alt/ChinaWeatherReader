@@ -4320,6 +4320,69 @@
     "titleStyle": "ramp",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "1bQQzz4BOQk",
+   "url": "https://www.youtube.com/watch?v=1bQQzz4BOQk",
+   "postedAt": "2026-12-12T00:39:11.338Z",
+   "publishAt": "2026-12-12T13:00:00.000Z",
+   "format": "silhouette",
+   "theme": "anime",
+   "seed": 889536861,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Christmas edition! Who's this in winter clothes?",
+     "template": null,
+     "sec": 2.72
+    },
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "Did you win? Comment your score down below!",
+     "template": "Did you win? Comment your score down below!",
+     "sec": 2.26
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's Frieren!",
+     "template": null,
+     "sec": 0.94
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's Tatsumaki!",
+     "template": null,
+     "sec": 1.26
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai-short",
+     "line": "Spot on with Boa Hancock!",
+     "template": "Spot on with {a}!",
+     "sec": 1.75
+    }
+   ],
+   "titleTemplate": "sil-ramp",
+   "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+   "answers": [
+    "silhouette:frieren#8lvq7j",
+    "silhouette:tatsumaki#xiwaav",
+    "silhouette:boa hancock#1m73yb8"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-sparks",
+    "hashtagSet": "title-tag",
+    "titleStyle": "ramp",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }
