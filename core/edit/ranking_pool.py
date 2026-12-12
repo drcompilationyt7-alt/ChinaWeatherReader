@@ -1784,6 +1784,64 @@ def card_bounds(it, clip, dur=None, known=True):
 TAIL_MIN_S = 6.0             # a section shorter than this after the end-card cut is refused
 
 
+SILENT_MAX = 0.25                 # a section may be silent for at most this share of its window
+
+
+def silent_share(clip, s=0.0, e=None):
+    """Share (0-1) of clip[s..e] without sound (< -45 dB for 0.5 s or more); no audio stream = 1.0. Owner 2026-12-12
+    (cP7y6radzg8: 19 s without sound): YouTube mutes some editors' uploads, the download is then a silent clip."""
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', clip],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(f'ffprobe: {r.stderr[-120:]}')
+    if not r.stdout.strip():
+        return 1.0
+    dur = (float(e) if e is not None else _clip_dur(clip)) - float(s)
+    if dur <= 0:
+        raise RuntimeError('empty window')
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-ss', f'{float(s):.3f}', '-t', f'{dur:.3f}', '-i', clip, '-vn',
+                        '-af', 'silencedetect=n=-45dB:d=0.5', '-f', 'null', '-'],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+    if r.returncode != 0:
+        raise RuntimeError(f'ffmpeg: {r.stderr[-120:]}')
+    tot, start = 0.0, None
+    for k, v in re.findall(r'silence_(start|end): (-?[\d.]+)', r.stderr):
+        if k == 'start':
+            start = max(0.0, float(v))
+        elif start is not None:
+            tot, start = tot + float(v) - start, None
+    if start is not None:
+        tot += max(0.0, dur - start)
+    return min(1.0, tot / dur)
+
+
+def audible_plan(T, items, led, seed, ld):
+    """plan_list() without silent sections: a planned clip with no sound leaves the list and the list is planned again."""
+    items, ok, dropped = list(items), set(), []
+    while True:
+        pl = plan_list(T, items, led, seed)
+        bad = set()
+        for row in (pl or {}).get('rows') or []:
+            it = row['item']
+            clip = os.path.join(ld, it['file'])
+            if it['id'] in ok or not os.path.exists(clip):
+                continue
+            try:
+                sh = silent_share(clip, it['clip_in'], it['clip_out'])
+            except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
+                log(f"{it['id']}: sound check failed: {type(ex).__name__}: {ex}")
+                sh = 0.0
+            if sh > SILENT_MAX:
+                log(f"{it['id']}: {sh:.0%} of the section is silent: not used")
+                bad.add(it['id'])
+            else:
+                ok.add(it['id'])
+        if not bad:
+            return pl, dropped
+        dropped += sorted(bad)
+        items = [x for x in items if x['id'] not in bad]
+
+
 def tail_guard(it, clip, fix=True):
     """Owner 2026-12-03: no ranking clip ever holds the editor's end credit / tag card (nor a name card before the edit).
     RC.end_card() on the stored clip; fix=True trims the FILE to the clean part (no margin past a card) and moves
@@ -1793,6 +1851,9 @@ def tail_guard(it, clip, fix=True):
     dur = _clip_dur(clip)
     if dur <= 0:
         return False, 'unreadable clip'
+    sh = silent_share(clip, float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur))
+    if sh > SILENT_MAX:
+        return False, f'no sound in {sh:.0%} of the section (muted on YouTube?)'
     keys = RC._handle_keys({'channel': it.get('source_channel'), 'handle': it.get('editor_handle')})
     ec = card_bounds(it, clip, dur)
     ci, co = float(it.get('clip_in') or 0.0), float(it.get('clip_out') or dur)
@@ -2060,9 +2121,9 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     # this video's list: 3-5 entries with footage in consensus order, a random format (owner 2026-11-07); the seed is the
     # topic + the day unless given, so a re-run of the same day's job builds the same list
     seed = seed if seed is not None else f'{topic}|{time.strftime("%Y-%m-%d")}'
-    pl = plan_list(T, items, led, seed)
+    pl, silent = audible_plan(T, items, led, seed, ld)
     if not pl:
-        return {'ok': False, 'reason': f'pool_low: topic {topic} has fewer than {LIST_MIN} entries with usable footage'}
+        return {'ok': False, 'silent': silent, 'reason': f'pool_low: topic {topic} has fewer than {LIST_MIN} entries with usable footage'}
     work = work or os.path.join(os.path.dirname(os.path.abspath(out)), f'work-ranking-{int(time.time())}')
     os.makedirs(work, exist_ok=True)
     RC.idle()
@@ -2130,7 +2191,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None):
     res = {'ok': True, 'topic': topic, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
            'checks': checks, 'revealed': [r['slot'] for r in pl['rows']], 'reveal': pl['format'], 'slots': pl['slots'],
            'open_slots': open_slots, 'keyword': T.get('keyword'), 'hashtag': T.get('hashtag'),
-           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards}
+           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent}
     if mark_used:
         mark(res)
     wj(os.path.splitext(out)[0] + '.result.json', res)
@@ -2261,7 +2322,7 @@ def main():
             ok, note = tail_guard(it, os.path.join(ld, f), fix=False)
             if not ok:
                 bad.append(f"{it['id']} ({it.get('editor_handle')}): {note}")
-        print(f'tail-check: {n} new clip(s), {len(bad)} with an end card in the window')
+        print(f'tail-check: {n} new clip(s), {len(bad)} refused (end card in the window / no sound)')
         for x in bad:
             print('  REFUSE', x)
         sys.exit(1 if bad else 0)
