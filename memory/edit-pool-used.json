@@ -410,6 +410,18 @@
   "ranking/clip/r_NpDHWqNW2oI_0": {
    "used_at": "2026-12-09T15:40:41Z",
    "video": "ranking_isekai_peak.mp4"
+  },
+  "ranking/clip/r_hMZpKQrFlI4_0": {
+   "used_at": "2026-12-12T00:56:32Z",
+   "video": "ranking_sad_peak.mp4"
+  },
+  "ranking/clip/r_xh3nGdZa1ZI_101940": {
+   "used_at": "2026-12-12T00:56:32Z",
+   "video": "ranking_sad_peak.mp4"
+  },
+  "ranking/clip/r_33ovItNldaQ_0": {
+   "used_at": "2026-12-12T00:56:32Z",
+   "video": "ranking_sad_peak.mp4"
   }
  },
  "moments": {},
@@ -1164,7 +1176,10 @@
   "pT7ZJ_iYVzQ",
   "8uOWcT-iNMQ",
   "cl6fuZpeDo8",
-  "NpDHWqNW2oI"
+  "NpDHWqNW2oI",
+  "hMZpKQrFlI4",
+  "xh3nGdZa1ZI",
+  "33ovItNldaQ"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1173,7 +1188,8 @@
   "best_waifu",
   "romance_peak",
   "action_peak",
-  "isekai_peak"
+  "isekai_peak",
+  "sad_peak"
  ],
  "ranking_lists": [
   {
@@ -1240,6 +1256,15 @@
     "THE EMINENCE IN SHADOW",
     "REINCARNATED AS A SLIME",
     "MUSHOKU TENSEI"
+   ],
+   "format": "open2"
+  },
+  {
+   "topic": "sad_peak",
+   "entries": [
+    "I WANT TO EAT YOUR PANCREAS",
+    "A SILENT VOICE",
+    "VIOLET EVERGARDEN"
    ],
    "format": "open2"
   }

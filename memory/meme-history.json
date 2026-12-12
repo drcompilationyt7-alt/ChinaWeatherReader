@@ -4315,6 +4315,39 @@
     119.801,
     147.217
    ]
+  },
+  {
+   "videoId": "cP7y6radzg8",
+   "url": "https://www.youtube.com/watch?v=cP7y6radzg8",
+   "postedAt": "2026-12-12T00:56:32.417Z",
+   "publishAt": "2026-12-12T19:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "sad_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "saddest anime 🔥 #anime",
+   "clipIds": [
+    "hMZpKQrFlI4",
+    "xh3nGdZa1ZI",
+    "33ovItNldaQ"
+   ],
+   "clipChannels": [
+    "@xyunovfx",
+    "@BraveOrder",
+    "@purgify.mp4"
+   ],
+   "settings": {
+    "topic": "sad_peak",
+    "entries": [
+     "#5 I WANT TO EAT YOUR PANCREAS",
+     "#4 A SILENT VOICE",
+     "#3 VIOLET EVERGARDEN"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
