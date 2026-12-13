@@ -1,4 +1,25 @@
 {
+ "guess the anime character by outfit": {
+  "at": "2026-12-13T16:18:21.693Z",
+  "s": [
+   "guess the anime character by their clothes"
+  ]
+ },
+ "guess the kpop idol": {
+  "at": "2026-12-13T16:14:37.730Z",
+  "s": [
+   "guess the kpop idol",
+   "guess the kpop idol by their eyes",
+   "guess the kpop idol male",
+   "guess the kpop idol boy group",
+   "guess the kpop idol girl group",
+   "guess the kpop idol male edition",
+   "guess the kpop idol female",
+   "guess the kpop idol by their voice",
+   "guess the kpop idol bald",
+   "guess the kpop idol by hints"
+  ]
+ },
  "kpop quiz": {
   "at": "2026-12-13T15:17:16.588Z",
   "s": [
@@ -79,25 +100,6 @@
    "guess the anime character by their voice english",
    "guess the anime character by their hair"
   ]
- },
- "guess the kpop idol": {
-  "at": "2026-12-09T15:05:46.010Z",
-  "s": [
-   "guess the kpop idol",
-   "guess the kpop idol by their eyes",
-   "guess the kpop idol male",
-   "guess the kpop idol boy group",
-   "guess the kpop idol girl group",
-   "guess the kpop idol bald",
-   "guess the kpop idol male edition",
-   "guess the kpop idol female",
-   "guess the kpop idol by their voice",
-   "guess the kpop idol by emoji"
-  ]
- },
- "guess the anime character by outfit": {
-  "at": "2026-12-08T13:27:17.568Z",
-  "s": []
  },
  "guess the country": {
   "at": "2026-12-07T11:46:57.851Z",

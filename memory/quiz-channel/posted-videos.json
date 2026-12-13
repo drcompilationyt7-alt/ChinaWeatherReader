@@ -1,50 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=eWdsptVG7HA",
-      "title": "guess the kpop song quiz: 3/3 challenge 🎶 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-12T10:05:43.075Z",
-      "videoId": "eWdsptVG7HA",
-      "category": "quiz-song",
-      "titleSource": "song-llm",
-      "quizFormat": "song",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=OljGRM8U_Ek",
-      "title": "guess the city quiz asian cities only 🤯 #asia",
-      "country": "Global",
-      "postedAt": "2026-11-12T10:10:49.324Z",
-      "videoId": "OljGRM8U_Ek",
-      "category": "quiz-cityphoto",
-      "titleSource": "cityphoto-llm",
-      "quizFormat": "cityphoto",
-      "quizTheme": "asia"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=rOEfsxryjLU",
-      "title": "guess the kpop song from emojis quiz 🎶 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-13T09:49:23.487Z",
-      "videoId": "rOEfsxryjLU",
-      "category": "quiz-emoji",
-      "titleSource": "emoji-llm",
-      "quizFormat": "emoji",
-      "quizTheme": "kpop song"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=BgSU1-o7CWI",
-      "title": "How Well Do You Know Asian Food? 🧠 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-13T09:53:37.476Z",
-      "videoId": "BgSU1-o7CWI",
-      "category": "quiz-trivia",
-      "titleSource": "trivia-howwell",
-      "quizFormat": "trivia",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=cweN0o4RoXg",
       "title": "Name the K-Pop Idol Before It Unblurs 🔥 #kpop",
       "country": "Global",
@@ -372,6 +328,28 @@
       "category": "quiz-silhouette",
       "titleSource": "sil-ramp",
       "quizFormat": "silhouette",
+      "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xEltUxwTHjg",
+      "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-13T16:16:51.859Z",
+      "videoId": "xEltUxwTHjg",
+      "category": "quiz-idol",
+      "titleSource": "idol-blur",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7c_1LU6uXZs",
+      "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-13T16:18:26.780Z",
+      "videoId": "7c_1LU6uXZs",
+      "category": "quiz-outfit",
+      "titleSource": "outfit-casual",
+      "quizFormat": "outfit",
       "quizTheme": "anime"
     }
   ]

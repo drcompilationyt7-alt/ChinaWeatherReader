@@ -4383,6 +4383,57 @@
     "titleStyle": "ramp",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "xEltUxwTHjg",
+   "url": "https://www.youtube.com/watch?v=xEltUxwTHjg",
+   "postedAt": "2026-12-13T16:16:51.649Z",
+   "publishAt": "2026-12-13T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 157165934,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "idol-blur",
+   "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
+   "answers": [
+    "idol:j-hope#11yad2j",
+    "idol:hyuna#8skm6o",
+    "idol:lee jong-hyun#wxdwg6"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "speed",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "7c_1LU6uXZs",
+   "url": "https://www.youtube.com/watch?v=7c_1LU6uXZs",
+   "postedAt": "2026-12-13T16:18:26.571Z",
+   "publishAt": "2026-12-14T01:00:00.000Z",
+   "format": "outfit",
+   "theme": "anime",
+   "seed": 428868167,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "titleTemplate": "outfit-casual",
+   "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+   "answers": [
+    "outfit:frieren#1pyo76c",
+    "outfit:tatsumaki#cjv3r8",
+    "outfit:shinobu kocho#uwys6e"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
