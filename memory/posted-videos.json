@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=Q0tECAlRP88",
-      "title": "love dramatic acapella but the beat drops 🗿",
-      "country": "Global",
-      "postedAt": "2026-11-14T09:52:21.229Z",
-      "videoId": "Q0tECAlRP88",
-      "category": "meme-anime",
-      "titleSource": "love dramatic"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=CJpY8wli60c",
       "title": "don't start now anime edit sfx 🗿 #anime",
       "country": "Global",
@@ -269,6 +260,15 @@
       "videoId": "dDon_rMD_FI",
       "category": "meme-anime",
       "titleSource": "idol"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UzVQFXhmWH4",
+      "title": "funniest anime 🔥 #anime",
+      "country": "Global",
+      "postedAt": "2026-12-14T18:13:43.737Z",
+      "videoId": "UzVQFXhmWH4",
+      "category": "edit-ranking",
+      "titleSource": "comedy_peak"
     }
   ]
 }

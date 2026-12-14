@@ -4397,6 +4397,39 @@
    "whyMode": "insight-driven",
    "bpm": 165.98,
    "titlePattern": "{song} acapella but the beat drops {e}"
+  },
+  {
+   "videoId": "UzVQFXhmWH4",
+   "url": "https://www.youtube.com/watch?v=UzVQFXhmWH4",
+   "postedAt": "2026-12-14T18:13:43.623Z",
+   "publishAt": "2026-12-14T23:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "comedy_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "funniest anime 🔥 #anime",
+   "clipIds": [
+    "BHMfCH6U9ek",
+    "-ptfNP1U1X4",
+    "QiH7xghRVGo"
+   ],
+   "clipChannels": [
+    "@xParagonEditz",
+    "@Mila.edit243",
+    "@Kimyo_ae"
+   ],
+   "settings": {
+    "topic": "comedy_peak",
+    "entries": [
+     "#5 KONOSUBA",
+     "#4 SPY x FAMILY",
+     "#3 BOCCHI THE ROCK"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

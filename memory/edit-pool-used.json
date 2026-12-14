@@ -422,6 +422,36 @@
   "ranking/clip/r_33ovItNldaQ_0": {
    "used_at": "2026-12-12T00:56:32Z",
    "video": "ranking_sad_peak.mp4"
+  },
+  "ranking/clip/r_BHMfCH6U9ek_250": {
+   "used_at": "2026-12-14T18:13:43Z",
+   "video": "ranking_comedy_peak.mp4",
+   "windows": [
+    [
+     9.82,
+     29.36
+    ]
+   ]
+  },
+  "ranking/clip/r_-ptfNP1U1X4_0": {
+   "used_at": "2026-12-14T18:13:43Z",
+   "video": "ranking_comedy_peak.mp4",
+   "windows": [
+    [
+     0,
+     20.97
+    ]
+   ]
+  },
+  "ranking/clip/r_QiH7xghRVGo_5180": {
+   "used_at": "2026-12-14T18:13:43Z",
+   "video": "ranking_comedy_peak.mp4",
+   "windows": [
+    [
+     1.5,
+     16.47
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1179,7 +1209,10 @@
   "NpDHWqNW2oI",
   "hMZpKQrFlI4",
   "xh3nGdZa1ZI",
-  "33ovItNldaQ"
+  "33ovItNldaQ",
+  "BHMfCH6U9ek",
+  "-ptfNP1U1X4",
+  "QiH7xghRVGo"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1189,7 +1222,8 @@
   "romance_peak",
   "action_peak",
   "isekai_peak",
-  "sad_peak"
+  "sad_peak",
+  "comedy_peak"
  ],
  "ranking_lists": [
   {
@@ -1265,6 +1299,15 @@
     "I WANT TO EAT YOUR PANCREAS",
     "A SILENT VOICE",
     "VIOLET EVERGARDEN"
+   ],
+   "format": "open2"
+  },
+  {
+   "topic": "comedy_peak",
+   "entries": [
+    "KONOSUBA",
+    "SPY x FAMILY",
+    "BOCCHI THE ROCK"
    ],
    "format": "open2"
   }
