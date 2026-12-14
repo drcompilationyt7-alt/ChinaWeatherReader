@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=cweN0o4RoXg",
-      "title": "Name the K-Pop Idol Before It Unblurs 🔥 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-14T09:12:51.069Z",
-      "videoId": "cweN0o4RoXg",
-      "category": "quiz-idol",
-      "titleSource": "idol-blur",
-      "quizFormat": "idol",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=zl2L0THYWl4",
-      "title": "Guess the Anime From One Scene 🎬 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-14T09:20:00.411Z",
-      "videoId": "zl2L0THYWl4",
-      "category": "quiz-scene",
-      "titleSource": "scene-4sec",
-      "quizFormat": "scene",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=rIwslaMsFiI",
       "title": "Can You Recognize These 3 Countries? 🔥 #geography",
       "country": "Global",
@@ -351,6 +329,28 @@
       "titleSource": "outfit-casual",
       "quizFormat": "outfit",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JG9K9YAT1Oc",
+      "title": "would you rather (kpop christmas edition) 🎄 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-14T17:47:13.503Z",
+      "videoId": "JG9K9YAT1Oc",
+      "category": "quiz-wyr",
+      "titleSource": "wyr-kxmas-casual",
+      "quizFormat": "wyr",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fRAwyPMsa-I",
+      "title": "guess the kpop song from emojis winter round 🎶",
+      "country": "Global",
+      "postedAt": "2026-12-14T17:49:41.396Z",
+      "videoId": "fRAwyPMsa-I",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-llm",
+      "quizFormat": "emoji",
+      "quizTheme": "jpop song"
     }
   ]
 }

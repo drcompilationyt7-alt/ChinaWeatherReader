@@ -4434,6 +4434,58 @@
     "titleStyle": "casual",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "JG9K9YAT1Oc",
+   "url": "https://www.youtube.com/watch?v=JG9K9YAT1Oc",
+   "postedAt": "2026-12-14T17:47:13.211Z",
+   "publishAt": "2026-12-14T13:00:00.000Z",
+   "format": "wyr",
+   "theme": "kpop",
+   "seed": 303617154,
+   "length": "quick",
+   "edition": "kpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "wyr-kxmas-casual",
+   "title": "would you rather (kpop christmas edition) 🎄 #kpop",
+   "answers": [
+    "wyr:watch nct 127 sing be there|see shinee sing winter wonderland",
+    "wyr:watch tts sing dear santa live|watch red velvet sing beautiful",
+    "wyr:watch twice perform merry & happy|watch aespa do dreams come true"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
+  },
+  {
+   "videoId": "fRAwyPMsa-I",
+   "url": "https://www.youtube.com/watch?v=fRAwyPMsa-I",
+   "postedAt": "2026-12-14T17:49:41.118Z",
+   "publishAt": "2026-12-15T01:00:00.000Z",
+   "format": "emoji",
+   "theme": "jpop song",
+   "seed": 379598459,
+   "length": "quick",
+   "edition": "jpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-llm",
+   "title": "guess the kpop song from emojis winter round 🎶",
+   "answers": [
+    "emoji:christmas eve (tatsuro yamashita)",
+    "emoji:meri kuri (boa)",
+    "emoji:winter song (dreams come true)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "format3",
+    "titleStyle": "op-exact-search",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
