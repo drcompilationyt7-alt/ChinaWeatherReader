@@ -452,6 +452,11 @@
      16.47
     ]
    ]
+  },
+  "sound/impact/sound/dua_lipa_levitating": {
+   "used_at": "2026-12-15T05:31:43Z",
+   "video": "sound-impact-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -858,6 +863,53 @@
      "c_mBpBTRnhDl0_115884",
      "c_bZdd8k6wKsI_676873",
      "c_Ei37mjbcqGQ_4952"
+    ]
+   },
+   {
+    "at": "2026-12-15T05:31:43Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_3iKoZbmQKo0_76816",
+     "c_SH9HRJFl0oM_66147",
+     "c_VeIXoZwoy4Y_6228",
+     "c_43Tn1OiBGt4_95263",
+     "c_utLWiscq8d4_35350",
+     "c_ZaJlKP4sjj0_183630",
+     "c_xT66YPk0Q5w_149513",
+     "c_47f-C11UNBc_13230",
+     "c_zUiJ3TahSqE_37647",
+     "c_cd7fEl_Bnw0_130269",
+     "c_lDzXBSxAxKw_53147",
+     "c_DQG2Ma4sedk_776389",
+     "c_EsUbAFAOXE8_119363",
+     "c_ZcPIoGELylA_18966",
+     "c_1MSkCTOWdWs_101975",
+     "c_4j1TyN4nLZA_59982",
+     "c_UQvmIq570dE_34185",
+     "c_Z1bq3cyZMVQ_131012",
+     "c_zAYMK_djbns_4030",
+     "c_K39jx5VkIPw_790875",
+     "c_tx49TtGjyv8_21800",
+     "c_hkTFgxkntTI_196093",
+     "c_L1TVoSHBDKc_93140",
+     "c_FCANUP9Xo3U_73604",
+     "c_A7ZZTRzKd9c_81832",
+     "c_T8Z-AgkwL3g_66322",
+     "c_upIsOnCMthw_132454",
+     "c_MnELmsLLEwY_17629",
+     "c_MWEQ-6iQSUM_57129",
+     "c_cyZQa2s7Aqc_57265",
+     "c_IEXTLOJKKcM_33196",
+     "c_cd7fEl_Bnw0_108305",
+     "c_4TJNIquRzAc_80322",
+     "c_X0Y72O8mY-w_6900",
+     "c_E6j5-a-vI14_158563",
+     "c_A_5JOOeFi5g_225697",
+     "c_BOKrwNqPoY8_39903",
+     "c_xT66YPk0Q5w_366354",
+     "c_Z4ObaZlnrTY_117649",
+     "c_A_5JOOeFi5g_326030"
     ]
    }
   ],

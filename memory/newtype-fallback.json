@@ -1,27 +1,89 @@
 {
- "at": "2026-12-10T17:52:33.331Z",
- "type": "slowmo",
+ "at": "2026-12-15T05:31:18.361Z",
+ "type": "sound",
  "ok": false,
  "posted": true,
- "reason": "time budget; MUST PUBLISH: attempt 1 (score 8.15)",
+ "reason": "attempts used up; MUST PUBLISH: attempt 2 (score 9.65)",
  "dryRun": false,
  "attempts": [
   {
    "n": 1,
-   "song": "jvke_golden_hour@v0.85",
-   "seed": 23830,
+   "song": "justin_bieber_sorry",
+   "seed": 7829,
    "input": "first",
-   "work": "work-slowmo-1796923830666",
-   "min": 22,
-   "overall": 8.15,
+   "work": "work-sound-1797307829070",
+   "min": 19.8,
+   "overall": 8.68,
    "failed": {
-    "10_holds": 6,
-    "11_waves": 6,
-    "12_sync": 0,
-    "13_hold_outro": 6
+    "6_vertical_framing_quality": 7.2,
+    "14_every_shot_a_clear_cause": 0,
+    "9_overall_vs_ref": 2.5
    },
    "result": "NOT PASS",
-   "next": "recut"
+   "next": "new_song"
+  },
+  {
+   "n": 2,
+   "song": "dua_lipa_levitating",
+   "seed": 8040,
+   "input": "new_song",
+   "work": "work-sound-1797309015980",
+   "min": 17,
+   "overall": 9.65,
+   "failed": {
+    "6_vertical_framing_quality": 7
+   },
+   "result": "NOT PASS",
+   "next": "new_song"
+  },
+  {
+   "n": 3,
+   "song": "the_weeknd_blinding_lights",
+   "seed": 8251,
+   "input": "new_song",
+   "work": "work-sound-1797310035497",
+   "min": 14,
+   "overall": 8.88,
+   "failed": {
+    "5_density_no_dead": 7.7,
+    "6_vertical_framing_quality": 7.2,
+    "14_every_shot_a_clear_cause": 0,
+    "9_overall_vs_ref": 2.5
+   },
+   "result": "NOT PASS",
+   "next": "new_song"
+  },
+  {
+   "n": 4,
+   "song": "alan_walker_faded",
+   "seed": 8462,
+   "input": "new_song",
+   "work": "work-sound-1797310872746",
+   "min": 14.9,
+   "overall": 8.47,
+   "failed": {
+    "5_density_no_dead": 4.3,
+    "6_vertical_framing_quality": 7.4,
+    "14_every_shot_a_clear_cause": 0,
+    "17_no_frozen_frames": 5,
+    "9_overall_vs_ref": 2.5
+   },
+   "result": "NOT PASS",
+   "next": "new_song"
+  },
+  {
+   "n": 5,
+   "song": "ac_dc_thunderstruck",
+   "seed": 8673,
+   "input": "new_song",
+   "work": "work-sound-1797311767996",
+   "min": 15.2,
+   "overall": 9.55,
+   "failed": {
+    "6_vertical_framing_quality": 6.9
+   },
+   "result": "NOT PASS",
+   "next": "new_song"
   }
  ]
 }
