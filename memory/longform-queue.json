@@ -59,6 +59,68 @@
      "keyword": "anime sound design edit"
     }
    }
+  },
+  {
+   "id": "sound-MsmM0zOHsaU",
+   "type": "sound",
+   "status": "queued",
+   "createdAt": "2026-12-15T05:37:43.179Z",
+   "shortVideoId": "MsmM0zOHsaU",
+   "shortUrl": "https://www.youtube.com/watch?v=MsmM0zOHsaU",
+   "shortTitle": "Dua Lipa - Levitating (Anime Remix)",
+   "shortPublishAt": "2026-12-15T23:00:00.000Z",
+   "dueAt": "2026-12-22T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "sound-MsmM0zOHsaU.mp4",
+    "thumb": "sound-MsmM0zOHsaU.jpg"
+   },
+   "title": "Dua Lipa - Levitating (Anime Remix, Full Version)",
+   "description": "anime sound design edit on levitating: rate it 1-10 🎧\n\nThe full-length version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#anime #animeedit",
+   "tags": [
+    "anime sound design edit",
+    "anime",
+    "Levitating",
+    "Dua Lipa",
+    "anime edit",
+    "edit",
+    "amv",
+    "sound design anime edit",
+    "anime sound design",
+    "anime levitating",
+    "anime levitating edit"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/sound-long",
+    "arms": {
+     "contentType": "sound-long",
+     "emojiSet": "music",
+     "hashtagSet": "minimal",
+     "titleStyle": "artist-remix",
+     "ovStyle": "ov-kw",
+     "descHook": "rate",
+     "titlePattern": "anime sound design edit | {song} {e}"
+    },
+    "modes": {
+     "titleStyle": "thompson",
+     "ovStyle": "explore",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "thompson"
+    },
+    "title": "Dua Lipa - Levitating (Anime Remix, Full Version)",
+    "onVideoTitle": "anime sound design edit",
+    "titleSource": "fixed",
+    "templateId": null,
+    "facts": {
+     "song": "Levitating",
+     "artist": "Dua Lipa",
+     "theme": "anime",
+     "keyword": "anime sound design edit"
+    }
+   }
   }
  ]
 }
