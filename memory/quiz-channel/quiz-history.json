@@ -4486,6 +4486,94 @@
     "titleStyle": "op-exact-search",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "djol-vZFMmQ",
+   "url": "https://www.youtube.com/watch?v=djol-vZFMmQ",
+   "postedAt": "2026-12-15T03:46:53.994Z",
+   "publishAt": "2026-12-15T13:00:00.000Z",
+   "format": "shape",
+   "theme": "asia",
+   "seed": 23860965,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "shape-outline",
+   "title": "Name the Country From Its Outline 🧠 #geography",
+   "answers": [
+    "TH",
+    "IQ",
+    "VN"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-pop",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "wSnJMQiJCiw",
+   "url": "https://www.youtube.com/watch?v=wSnJMQiJCiw",
+   "postedAt": "2026-12-15T03:48:06.148Z",
+   "publishAt": "2026-12-16T01:00:00.000Z",
+   "format": "character",
+   "theme": "anime",
+   "seed": 634329949,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Guess the blurred anime character!",
+     "template": "Guess the blurred anime character!",
+     "sec": 2.05
+    },
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "Did you win? Comment your final score below!",
+     "template": "Did you win? Comment your final score below!",
+     "sec": 2.47
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's Frieren!",
+     "template": null,
+     "sec": 0.94
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "That was Kurena Kukumila.",
+     "template": null,
+     "sec": 1.92
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "That was Shinobu Kocho.",
+     "template": null,
+     "sec": 1.55
+    }
+   ],
+   "titleTemplate": "char-blur",
+   "title": "Guess the Anime Character (Christmas Edition) 🎄",
+   "answers": [
+    "character:frieren#v8eeny",
+    "character:kurena kukumila#1ho6m1d",
+    "character:shinobu kocho#13m2lzx"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "none",
+    "hashtagSet": "format3",
+    "titleStyle": "speed",
+    "descHook": "op-score-challenge"
+   }
   }
  ]
 }

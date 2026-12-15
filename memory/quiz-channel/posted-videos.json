@@ -351,6 +351,28 @@
       "titleSource": "emoji-llm",
       "quizFormat": "emoji",
       "quizTheme": "jpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=djol-vZFMmQ",
+      "title": "Name the Country From Its Outline 🧠 #geography",
+      "country": "Global",
+      "postedAt": "2026-12-15T03:46:53.997Z",
+      "videoId": "djol-vZFMmQ",
+      "category": "quiz-shape",
+      "titleSource": "shape-outline",
+      "quizFormat": "shape",
+      "quizTheme": "asia"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=wSnJMQiJCiw",
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-15T03:48:06.327Z",
+      "videoId": "wSnJMQiJCiw",
+      "category": "quiz-character",
+      "titleSource": "char-blur",
+      "quizFormat": "character",
+      "quizTheme": "anime"
     }
   ]
 }
