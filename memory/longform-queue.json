@@ -121,6 +121,68 @@
      "keyword": "anime sound design edit"
     }
    }
+  },
+  {
+   "id": "slowmo-Omgr6DBJktg",
+   "type": "slowmo",
+   "status": "queued",
+   "createdAt": "2026-12-16T06:15:20.282Z",
+   "shortVideoId": "Omgr6DBJktg",
+   "shortUrl": "https://www.youtube.com/watch?v=Omgr6DBJktg",
+   "shortTitle": "perfect (slowed) but every frame is anime ✨",
+   "shortPublishAt": "2026-12-16T23:00:00.000Z",
+   "dueAt": "2026-12-23T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "slowmo-Omgr6DBJktg.mp4",
+    "thumb": "slowmo-Omgr6DBJktg.jpg"
+   },
+   "title": "anime summer slow motion edit hits different 🎧🎶",
+   "description": "anime summer slow motion edit on perfect: rate it 1-10 🎧\n\nThe full-length version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#anime #animeedit",
+   "tags": [
+    "anime summer slow motion edit",
+    "anime",
+    "Perfect",
+    "Ed Sheeran",
+    "anime edit",
+    "edit",
+    "amv",
+    "anime slow motion edit",
+    "anime summer edit",
+    "anime perfect edit",
+    "anime perfect ed sheeran"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/slowmo-long",
+    "arms": {
+     "contentType": "slowmo-long",
+     "emojiSet": "music",
+     "hashtagSet": "minimal",
+     "titleStyle": "llm-hook",
+     "ovStyle": "ov-song",
+     "descHook": "rate",
+     "titlePattern": "anime summer slow motion edit hits different {e}"
+    },
+    "modes": {
+     "titleStyle": "thompson",
+     "ovStyle": "thompson",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "explore"
+    },
+    "title": "anime summer slow motion edit hits different 🎧🎶",
+    "onVideoTitle": "anime x perfect",
+    "titleSource": "llm",
+    "templateId": null,
+    "facts": {
+     "song": "Perfect",
+     "artist": "Ed Sheeran",
+     "theme": "anime",
+     "keyword": "anime summer slow motion edit"
+    }
+   }
   }
  ]
 }
