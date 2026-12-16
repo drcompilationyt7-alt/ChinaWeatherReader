@@ -46,7 +46,14 @@ if any(x.startswith('opencv') for x in JOB['pip']):
     sh([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'opencv-python', 'opencv-contrib-python', 'opencv-python-headless',
         'opencv-contrib-python-headless'])
 sh([sys.executable, '-m', 'pip', 'install', '-q'] + JOB['pip'])
-sh([sys.executable, '-c', 'import cv2; print("cv2", cv2.__version__)'])
+if any(x.startswith('opencv') for x in JOB['pip']):
+    # 2026-12-16: a dependency (rapidocr) pulls the full opencv-python next to our headless build; both write cv2/ and the
+    # mixed package lost its native part ("module 'cv2' has no attribute 'setNumThreads'", ranking 12-10): keep ONE build
+    sh([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'opencv-python', 'opencv-contrib-python', 'opencv-python-headless',
+        'opencv-contrib-python-headless'])
+    sh([sys.executable, '-m', 'pip', 'install', '-q', '--no-deps', '--force-reinstall']
+       + [x for x in JOB['pip'] if x.startswith('opencv')])
+sh([sys.executable, '-c', 'import cv2; cv2.setNumThreads(1); print("cv2", cv2.__version__)'])
 os.makedirs(REPO, exist_ok=True)
 sh(f"cd {REPO} && git init -q && git fetch -q --depth 1 https://github.com/{JOB['repo']} {JOB['sha']} && git checkout -q FETCH_HEAD", check=True)
 if JOB['inputs_url']:
@@ -55,6 +62,10 @@ if JOB['inputs_url']:
             urllib.request.urlretrieve(JOB['inputs_url'], '/tmp/inputs.tar.gz'); break
         except Exception as e:
             print('inputs download', e, flush=True); time.sleep(20 * (k + 1))
+    if not os.path.exists('/tmp/inputs.tar.gz'):
+        # the session started after GitHub stopped waiting (the inputs are deleted then): nothing to do
+        log('inputs gone: this session started after the GitHub job gave up waiting (Kaggle queue)')
+        sys.exit(0)
     with tarfile.open('/tmp/inputs.tar.gz') as t:
         for m in t.getmembers():
             dest = ('/' + m.name[4:]) if m.name.startswith('abs/') else os.path.join(REPO, m.name[4:])
@@ -172,6 +183,8 @@ def main():
     ap.add_argument('--apt', default='ffmpeg libgl1 libsndfile1')
     ap.add_argument('--env', action='append', default=[])
     ap.add_argument('--wait-min', type=float, default=300)
+    ap.add_argument('--queue-min', type=float, default=float(os.environ.get('KAGGLE_QUEUE_MIN') or 60),
+                    help='give up when the session has not STARTED after this long (Kaggle queue)')
     ap.add_argument('--cookie-env', default='', help='comma-separated env var names holding cookie jars (one per run, rotating)')
     ap.add_argument('cmd', nargs=argparse.REMAINDER)
     a = ap.parse_args()
@@ -197,6 +210,7 @@ def main():
     log('push:', (r.stdout + r.stderr).strip()[-300:])
     rc = 3
     if r.returncode == 0:
+        t_push = time.time()
         t_end = time.time() + a.wait_min * 60
         last = ''
         time.sleep(60)
@@ -206,6 +220,11 @@ def main():
                 log(s)
                 last = s
             if any(k in s for k in ('COMPLETE', 'ERROR', 'CANCEL')):
+                break
+            if 'QUEUED' in s.upper() and time.time() - t_push > a.queue_min * 60:
+                # 2026-12-10..16: every session sat QUEUED for 4+ h, then started without inputs and crashed
+                log(f'KAGGLE QUEUE: the session has not started after {a.queue_min:.0f} min - the account may be blocked or '
+                    f'busy (check kaggle.com: other running / queued sessions, notices); giving up')
                 break
             time.sleep(60)
         else:
