@@ -937,6 +937,38 @@
     "word": "shoot",
     "note": "auto (vision model) 2026-11-13 (Black Lagoon Premium Edition - Available Now - Rev)"
    }
+  ],
+  "c_2qTREpoEAF0_80235": [
+   {
+    "t": 1.012,
+    "action": "sword",
+    "word": "clash",
+    "note": "auto (vision model) 2026-12-01 (Mash vs Carpaccio 4K - Mashle S2 EP5)"
+   }
+  ],
+  "c_ftT-bUveJPY_52583": [
+   {
+    "t": 1.125,
+    "action": "fist",
+    "word": "punch",
+    "note": "auto (vision model) 2026-12-08 (MEGALOBOX 2: NOMAD | The Grand Finale: \"Gearless J)"
+   }
+  ],
+  "c_ftT-bUveJPY_56789": [
+   {
+    "t": 1.4,
+    "action": "metal",
+    "word": "clash",
+    "note": "auto (vision model) 2026-12-08 (MEGALOBOX 2: NOMAD | The Grand Finale: \"Gearless J)"
+   }
+  ],
+  "c_ftT-bUveJPY_4637": [
+   {
+    "t": 1.4,
+    "action": "fist",
+    "word": "punch",
+    "note": "auto (vision model) 2026-12-08 (MEGALOBOX 2: NOMAD | The Grand Finale: \"Gearless J)"
+   }
   ]
  }
 }
