@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=rIwslaMsFiI",
-      "title": "Can You Recognize These 3 Countries? 🔥 #geography",
-      "country": "Global",
-      "postedAt": "2026-11-15T09:40:33.587Z",
-      "videoId": "rIwslaMsFiI",
-      "category": "quiz-shape",
-      "titleSource": "shape-all5",
-      "quizFormat": "shape",
-      "quizTheme": "asia"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=Pe29XHzxJEs",
       "title": "VTuber Quiz: Easy to IMPOSSIBLE 🦊 #vtuber",
       "country": "Global",
@@ -372,6 +361,28 @@
       "category": "quiz-character",
       "titleSource": "char-blur",
       "quizFormat": "character",
+      "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TrXc2ClR5wE",
+      "title": "guess the kpop idol 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-16T03:04:36.624Z",
+      "videoId": "TrXc2ClR5wE",
+      "category": "quiz-idol",
+      "titleSource": "idol-casual",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3vg4j5xoRH8",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-16T03:06:20.401Z",
+      "videoId": "3vg4j5xoRH8",
+      "category": "quiz-silhouette",
+      "titleSource": "sil-casual",
+      "quizFormat": "silhouette",
       "quizTheme": "anime"
     }
   ]

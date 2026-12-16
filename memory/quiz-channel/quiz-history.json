@@ -4574,6 +4574,124 @@
     "titleStyle": "speed",
     "descHook": "op-score-challenge"
    }
+  },
+  {
+   "videoId": "TrXc2ClR5wE",
+   "url": "https://www.youtube.com/watch?v=TrXc2ClR5wE",
+   "postedAt": "2026-12-16T03:04:36.435Z",
+   "publishAt": "2026-12-16T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 399292760,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Guess the K-pop idol!",
+     "template": null,
+     "sec": 1.58
+    },
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "How did you do? Share your score below!",
+     "template": "How did you do? Share your score below!",
+     "sec": 2.1
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's RM!",
+     "template": null,
+     "sec": 0.98
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's IU!",
+     "template": null,
+     "sec": 0.75
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "It's Dana!",
+     "template": null,
+     "sec": 0.9
+    }
+   ],
+   "titleTemplate": "idol-casual",
+   "title": "guess the kpop idol 💜 #kpop",
+   "answers": [
+    "idol:rm#qijlvg",
+    "idol:iu#2g5ptt",
+    "idol:dana#1aqvxhm"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "3vg4j5xoRH8",
+   "url": "https://www.youtube.com/watch?v=3vg4j5xoRH8",
+   "postedAt": "2026-12-16T03:06:20.224Z",
+   "publishAt": "2026-12-17T01:00:00.000Z",
+   "format": "silhouette",
+   "theme": "anime",
+   "seed": 644350072,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Christmas edition! Who's this in winter clothes?",
+     "template": null,
+     "sec": 2.72
+    },
+    {
+     "slot": "reveal 1",
+     "used": "ai-short",
+     "line": "It is Frieren!",
+     "template": "It is {a}!",
+     "sec": 1.21
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's Itachi Uchiha!",
+     "template": null,
+     "sec": 1.58
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai",
+     "line": "That is Taiga Aisaka!",
+     "template": "That is {a}!",
+     "sec": 1.67
+    }
+   ],
+   "titleTemplate": "sil-casual",
+   "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+   "answers": [
+    "silhouette:frieren#8vvbwi",
+    "silhouette:itachi uchiha#115akfn",
+    "silhouette:taiga aisaka#oef29x"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }

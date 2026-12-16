@@ -1,10 +1,5 @@
 {
  "used": {
-  "glasses edition! time to focus and test your smarts!": "2026-10-16T07:26:32.848Z",
-  "how well did you do? comment your score below!": "2026-10-16T07:26:32.848Z",
-  "that is {a}!": "2026-10-16T07:26:32.848Z",
-  "did you catch {a} right away?": "2026-10-16T07:26:32.848Z",
-  "it is {a}!": "2026-10-16T07:26:32.848Z",
   "can you guess the character from their outfit?": "2026-10-17T07:08:43.449Z",
   "we have {a}!": "2026-10-17T07:08:43.449Z",
   "spot on, {a}!": "2026-10-17T07:08:43.449Z",
@@ -110,6 +105,9 @@
   "did you win? comment your score down below!": "2026-12-12T00:39:11.514Z",
   "spot on with {a}!": "2026-12-12T00:39:11.514Z",
   "guess the blurred anime character!": "2026-12-15T03:48:06.326Z",
-  "did you win? comment your final score below!": "2026-12-15T03:48:06.326Z"
+  "did you win? comment your final score below!": "2026-12-15T03:48:06.326Z",
+  "how did you do? share your score below!": "2026-12-16T03:04:36.621Z",
+  "it is {a}!": "2026-12-16T03:06:20.400Z",
+  "that is {a}!": "2026-12-16T03:06:20.400Z"
  }
 }
