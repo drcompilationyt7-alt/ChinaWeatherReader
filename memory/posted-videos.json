@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=CJpY8wli60c",
-      "title": "don't start now anime edit sfx 🗿 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-15T10:41:23.241Z",
-      "videoId": "CJpY8wli60c",
-      "category": "edit-sound",
-      "titleSource": "Don't Start Now"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=ThtpGwsMOH4",
       "title": "first love but it's anime ✨",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "MsmM0zOHsaU",
       "category": "edit-sound",
       "titleSource": "Levitating"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Omgr6DBJktg",
+      "title": "perfect (slowed) but every frame is anime ✨",
+      "country": "Global",
+      "postedAt": "2026-12-16T04:49:04.210Z",
+      "videoId": "Omgr6DBJktg",
+      "category": "edit-slowmo",
+      "titleSource": "Perfect"
     }
   ]
 }

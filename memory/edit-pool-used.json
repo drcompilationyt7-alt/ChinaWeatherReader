@@ -457,6 +457,11 @@
    "used_at": "2026-12-15T05:31:43Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
+  },
+  "slowmo/summer_glow/sound/ed_sheeran_perfect@v1": {
+   "used_at": "2026-12-16T04:49:03Z",
+   "video": "slowmo-summer_glow-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -1229,6 +1234,47 @@
      "c_ld1hJRg2vtw_100",
      "c_IvK62Isjc5s_17800",
      "c_Uy-tbO1dA6I_81700"
+    ]
+   },
+   {
+    "at": "2026-12-16T04:49:03Z",
+    "video": "slowmo-summer_glow-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_JwDTN6NRIz8_81500",
+     "c_pPkXWZRwIp0_32600",
+     "c_wDMwvB_0Tmw_5900",
+     "c_zvolzAxb5Kw_16900",
+     "c_aU3DiMqHFxU_5600",
+     "c_Fayq32jCPyc_77900",
+     "c_lgFJG6cp5rY_47900",
+     "c_4i1wh2PH_sg_8000",
+     "c_j7YiygBQHY0_36400",
+     "c_gh8moSuawPc_86400",
+     "c_vkqPXIygBnw_33100",
+     "c_LQUqqOIKJIU_18700",
+     "c_c4I2rbIWhU8_45100",
+     "c_kAZT4AMgrkY_27100",
+     "c_QyxzVjf5Xlc_151300",
+     "c_djXtjnXDRl4_22800",
+     "c_W1uBeTXPcZA_38100",
+     "c_xTgLRbnUhMA_33600",
+     "c_ISOIATL26Fo_259600",
+     "c_Hv9G5ZCCfnk_383500",
+     "c_DyX4tduQRU4_5300",
+     "c_C6ZWhqGB_hg_59700",
+     "c_56jgd7Nxq1g_18600",
+     "c_mZVpCUtjcf4_9000",
+     "c_UZUoCqfeh8U_112750",
+     "c_gHCaoA0bzFk_41100",
+     "c_G2zSBZnKS-M_87400",
+     "c_tM_alLegXoE_86200",
+     "c_xsX9PJnjBrA_124600",
+     "c_MsEsk2aREbM_2200",
+     "c_ZK9RxMzGgQk_166500",
+     "c_Hw3j0cStHmk_88600",
+     "c_NVBFIjU2I8E_54100",
+     "c_f6fmYbpWDzg_12300"
     ]
    }
   ]

@@ -1,86 +1,77 @@
 {
- "at": "2026-12-15T05:31:18.361Z",
- "type": "sound",
+ "at": "2026-12-16T04:48:41.201Z",
+ "type": "slowmo",
  "ok": false,
  "posted": true,
- "reason": "attempts used up; MUST PUBLISH: attempt 2 (score 9.65)",
+ "reason": "attempts used up; MUST PUBLISH: attempt 5 (score 8.13)",
  "dryRun": false,
  "attempts": [
   {
    "n": 1,
-   "song": "justin_bieber_sorry",
-   "seed": 7829,
+   "song": "yung_kai_blue@v1",
+   "seed": 91329,
    "input": "first",
-   "work": "work-sound-1797307829070",
-   "min": 19.8,
-   "overall": 8.68,
+   "work": "work-slowmo-1797391328986",
+   "min": 24.9,
+   "overall": 7.94,
    "failed": {
-    "6_vertical_framing_quality": 7.2,
-    "14_every_shot_a_clear_cause": 0,
-    "9_overall_vs_ref": 2.5
+    "3_lyrics": 0,
+    "12_sync": 0,
+    "14_groove": 5
    },
-   "result": "NOT PASS",
+   "result": "NOT PASS (HARD: lyrics_wrong)",
    "next": "new_song"
   },
   {
    "n": 2,
-   "song": "dua_lipa_levitating",
-   "seed": 8040,
+   "song": "radwimps_sparkle@v0.85",
+   "seed": 91540,
    "input": "new_song",
-   "work": "work-sound-1797309015980",
-   "min": 17,
-   "overall": 9.65,
-   "failed": {
-    "6_vertical_framing_quality": 7
-   },
-   "result": "NOT PASS",
+   "work": "work-slowmo-1797392824040",
+   "min": 5.5,
+   "result": "render failed: no_lyrics: no sung words placed in the chosen window (no lyric-less slow-mo)",
    "next": "new_song"
   },
   {
    "n": 3,
-   "song": "the_weeknd_blinding_lights",
-   "seed": 8251,
+   "song": "ive_love_dive@v0.9",
+   "seed": 91751,
    "input": "new_song",
-   "work": "work-sound-1797310035497",
-   "min": 14,
-   "overall": 8.88,
-   "failed": {
-    "5_density_no_dead": 7.7,
-    "6_vertical_framing_quality": 7.2,
-    "14_every_shot_a_clear_cause": 0,
-    "9_overall_vs_ref": 2.5
-   },
-   "result": "NOT PASS",
+   "work": "work-slowmo-1797393151922",
+   "min": 8.9,
+   "result": "render failed: no_lyrics: no sung words placed in the chosen window (no lyric-less slow-mo)",
    "next": "new_song"
   },
   {
    "n": 4,
-   "song": "alan_walker_faded",
-   "seed": 8462,
+   "song": "sixpence_none_the_richer_kiss_me@v1",
+   "seed": 91962,
    "input": "new_song",
-   "work": "work-sound-1797310872746",
-   "min": 14.9,
-   "overall": 8.47,
+   "work": "work-slowmo-1797393684727",
+   "min": 22.1,
+   "overall": 7.01,
    "failed": {
-    "5_density_no_dead": 4.3,
-    "6_vertical_framing_quality": 7.4,
-    "14_every_shot_a_clear_cause": 0,
-    "17_no_frozen_frames": 5,
-    "9_overall_vs_ref": 2.5
+    "5_layout": 7.67,
+    "11_waves": 0,
+    "12_sync": 0,
+    "13_hold_outro": 0,
+    "14_groove": 5
    },
    "result": "NOT PASS",
    "next": "new_song"
   },
   {
    "n": 5,
-   "song": "ac_dc_thunderstruck",
-   "seed": 8673,
+   "song": "ed_sheeran_perfect@v1",
+   "seed": 92173,
    "input": "new_song",
-   "work": "work-sound-1797311767996",
-   "min": 15.2,
-   "overall": 9.55,
+   "work": "work-slowmo-1797395010074",
+   "min": 25.2,
+   "overall": 8.13,
    "failed": {
-    "6_vertical_framing_quality": 6.9
+    "9_no_sfx": 2,
+    "11_waves": 7,
+    "12_sync": 0
    },
    "result": "NOT PASS",
    "next": "new_song"

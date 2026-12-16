@@ -671,11 +671,14 @@
    "lyrics": "render-time only",
    "status": "probation",
    "added": "2026-10-18T21:13:56Z",
-   "last_used": null,
-   "uses": 0,
+   "last_used": "2026-12-16T04:49:04Z",
+   "uses": 1,
    "perf": {
     "n": 0,
     "sum": 0.0
+   },
+   "version_last_used": {
+    "1": "2026-12-16T04:49:04Z"
    }
   },
   {
@@ -1346,13 +1349,13 @@
    },
    "total": 0.878,
    "lyrics": "render-time only",
-   "status": "probation",
+   "status": "active",
    "added": "2026-10-18T21:35:55Z",
    "last_used": "2026-12-05T12:53:55Z",
    "uses": 2,
    "perf": {
-    "n": 1,
-    "sum": 4.05
+    "n": 2,
+    "sum": 8.495000000000001
    },
    "version_last_used": {
     "1": "2026-11-09T11:54:43Z",
