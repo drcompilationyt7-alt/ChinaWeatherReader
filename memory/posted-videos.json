@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=ThtpGwsMOH4",
-      "title": "first love but it's anime ✨",
-      "country": "Global",
-      "postedAt": "2026-11-16T11:10:10.868Z",
-      "videoId": "ThtpGwsMOH4",
-      "category": "edit-slowmo",
-      "titleSource": "First Love"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=jrLfWG5qVFU",
       "title": "imagination acapella but the beat drops 🔥",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "Omgr6DBJktg",
       "category": "edit-slowmo",
       "titleSource": "Perfect"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nbrce9KdWzM",
+      "title": "cutest anime couples ranked by fans 🔥 #animecouple",
+      "country": "Global",
+      "postedAt": "2026-12-17T09:04:51.190Z",
+      "videoId": "nbrce9KdWzM",
+      "category": "edit-ranking",
+      "titleSource": "cutest_couples"
     }
   ]
 }

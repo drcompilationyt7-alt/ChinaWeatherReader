@@ -346,8 +346,18 @@
    "video": "ranking_best_waifu.mp4"
   },
   "ranking/clip/r_XRFsFVLAHnM_0": {
-   "used_at": "2026-11-30T12:57:54Z",
-   "video": "ranking_best_waifu.mp4"
+   "used_at": "2026-12-17T09:04:51Z",
+   "video": "ranking_cutest_couples.mp4",
+   "windows": [
+    [
+     60.44,
+     79.44
+    ],
+    [
+     30.73,
+     41.33
+    ]
+   ]
   },
   "ranking/clip/r_jp5nWaL7V5Q_1580": {
    "used_at": "2026-11-30T12:57:54Z",
@@ -462,6 +472,46 @@
    "used_at": "2026-12-16T04:49:03Z",
    "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_s4RESUSoUjA_0": {
+   "used_at": "2026-12-17T09:04:51Z",
+   "video": "ranking_cutest_couples.mp4",
+   "windows": [
+    [
+     10.93,
+     20.8
+    ]
+   ]
+  },
+  "ranking/clip/r_fTghPwF15zs_18040": {
+   "used_at": "2026-12-17T09:04:51Z",
+   "video": "ranking_cutest_couples.mp4",
+   "windows": [
+    [
+     1.5,
+     11.61
+    ]
+   ]
+  },
+  "ranking/clip/r_ISGo6FYMbvc_0": {
+   "used_at": "2026-12-17T09:04:51Z",
+   "video": "ranking_cutest_couples.mp4",
+   "windows": [
+    [
+     16.5,
+     27.53
+    ]
+   ]
+  },
+  "ranking/clip/r_6t0VhiyWN08_8130": {
+   "used_at": "2026-12-17T09:04:51Z",
+   "video": "ranking_cutest_couples.mp4",
+   "windows": [
+    [
+     1.5,
+     12.6
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1310,7 +1360,12 @@
   "33ovItNldaQ",
   "BHMfCH6U9ek",
   "-ptfNP1U1X4",
-  "QiH7xghRVGo"
+  "QiH7xghRVGo",
+  "XRFsFVLAHnM",
+  "s4RESUSoUjA",
+  "fTghPwF15zs",
+  "ISGo6FYMbvc",
+  "6t0VhiyWN08"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1321,7 +1376,8 @@
   "action_peak",
   "isekai_peak",
   "sad_peak",
-  "comedy_peak"
+  "comedy_peak",
+  "cutest_couples"
  ],
  "ranking_lists": [
   {
@@ -1408,6 +1464,17 @@
     "BOCCHI THE ROCK"
    ],
    "format": "open2"
+  },
+  {
+   "topic": "cutest_couples",
+   "entries": [
+    "HIMMEL X FRIEREN",
+    "MIYAMURA X HORI",
+    "JINWOO X CHA HAE-IN",
+    "LOID X YOR",
+    "HIRO X ZERO TWO"
+   ],
+   "format": "full5"
   }
  ]
 }
