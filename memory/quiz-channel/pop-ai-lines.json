@@ -1,12 +1,5 @@
 {
  "used": {
-  "can you guess the character from their outfit?": "2026-10-17T07:08:43.449Z",
-  "we have {a}!": "2026-10-17T07:08:43.449Z",
-  "spot on, {a}!": "2026-10-17T07:08:43.449Z",
-  "time for a pop culture test!": "2026-10-18T07:25:51.128Z",
-  "how well did you do? drop your score below!": "2026-10-18T07:25:51.128Z",
-  "{a}! did you get that right?": "2026-10-18T07:25:51.128Z",
-  "boom, {a}!": "2026-10-18T07:25:51.128Z",
   "let's test your pop culture skills!": "2026-10-23T07:48:44.513Z",
   "drop your final score below!": "2026-10-23T07:48:44.513Z",
   "guess the anime from these emojis!": "2026-10-23T07:54:48.042Z",
@@ -108,6 +101,7 @@
   "did you win? comment your final score below!": "2026-12-15T03:48:06.326Z",
   "how did you do? share your score below!": "2026-12-16T03:04:36.621Z",
   "it is {a}!": "2026-12-16T03:06:20.400Z",
-  "that is {a}!": "2026-12-16T03:06:20.400Z"
+  "that is {a}!": "2026-12-16T03:06:20.400Z",
+  "{a}!": "2026-12-17T08:40:15.936Z"
  }
 }

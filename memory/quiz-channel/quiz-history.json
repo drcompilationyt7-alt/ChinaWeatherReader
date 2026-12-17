@@ -4692,6 +4692,87 @@
     "titleStyle": "casual",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "mc8UgD7bV8o",
+   "url": "https://www.youtube.com/watch?v=mc8UgD7bV8o",
+   "postedAt": "2026-12-17T08:40:15.759Z",
+   "publishAt": "2026-12-17T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 609433424,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Guess the K-pop idol!",
+     "template": null,
+     "sec": 1.58
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Easy. V!",
+     "template": null,
+     "sec": 0.87
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's Lu Han!",
+     "template": null,
+     "sec": 0.91
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai",
+     "line": "Kim So-hye!",
+     "template": "{a}!",
+     "sec": 1.03
+    }
+   ],
+   "titleTemplate": "idol-casual",
+   "title": "guess the kpop idol 💜 #kpop",
+   "answers": [
+    "idol:v#19jd90v",
+    "idol:lu han#1qf62u4",
+    "idol:kim so-hye#1d5qcg4"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "dJ-Kq-RXGwM",
+   "url": "https://www.youtube.com/watch?v=dJ-Kq-RXGwM",
+   "postedAt": "2026-12-17T08:53:51.647Z",
+   "publishAt": "2026-12-18T01:00:00.000Z",
+   "format": "wyr",
+   "theme": "kpop",
+   "seed": 589110802,
+   "length": "quick",
+   "edition": "kpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "wyr-kxmas",
+   "title": "Would You Rather: K-Pop Christmas Edition 🎄 #kpop",
+   "answers": [
+    "wyr:watch taeyeon sing this christmas|watch exo perform sing for you",
+    "wyr:watch txt sing sweet dreams live|watch enhypen perform very merry xmas",
+    "wyr:watch svt sing ainochikara live|watch monsta x sing christmas"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "format3",
+    "titleStyle": "keyword",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }

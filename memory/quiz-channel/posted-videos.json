@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=Pe29XHzxJEs",
-      "title": "VTuber Quiz: Easy to IMPOSSIBLE 🦊 #vtuber",
-      "country": "Global",
-      "postedAt": "2026-11-16T10:01:05.827Z",
-      "videoId": "Pe29XHzxJEs",
-      "category": "quiz-vtuber",
-      "titleSource": "vt-ramp",
-      "quizFormat": "vtuber",
-      "quizTheme": "vtubers"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=op7i41bl02A",
       "title": "Anime Eyes Quiz: Glasses Edition 👓",
       "country": "Global",
@@ -384,6 +373,28 @@
       "titleSource": "sil-casual",
       "quizFormat": "silhouette",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=mc8UgD7bV8o",
+      "title": "guess the kpop idol 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-17T08:40:15.938Z",
+      "videoId": "mc8UgD7bV8o",
+      "category": "quiz-idol",
+      "titleSource": "idol-casual",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dJ-Kq-RXGwM",
+      "title": "Would You Rather: K-Pop Christmas Edition 🎄 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-17T08:53:51.826Z",
+      "videoId": "dJ-Kq-RXGwM",
+      "category": "quiz-wyr",
+      "titleSource": "wyr-kxmas",
+      "quizFormat": "wyr",
+      "quizTheme": "kpop"
     }
   ]
 }
