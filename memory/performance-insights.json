@@ -1,71 +1,79 @@
 {
-  "updatedAt": "2026-12-17T09:02:28.536Z",
+  "updatedAt": "2026-12-18T08:55:53.245Z",
   "channel": {
     "title": "Zero Yen Otaku",
-    "subscribers": 62,
-    "totalViews": 75856,
-    "totalVideos": 89
+    "subscribers": 64,
+    "totalViews": 77170,
+    "totalVideos": 90
   },
-  "sampleSize": 87,
+  "sampleSize": 88,
   "reliable": true,
-  "globalMeanScore": 54.9,
-  "typicalScore": 24,
+  "globalMeanScore": 55,
+  "typicalScore": 24.3,
   "topTitles": [
+    {
+      "videoId": "MsmM0zOHsaU",
+      "title": "Dua Lipa - Levitating (Anime Remix)",
+      "views": 1249,
+      "score": 286.9,
+      "country": "Global",
+      "ageDays": 2.4
+    },
     {
       "videoId": "mQ9IqyiA8N8",
       "title": "Lil Nas X - Montero (Anime Remix)",
-      "views": 1921,
-      "score": 238.4,
+      "views": 1926,
+      "score": 216,
       "country": "Global",
-      "ageDays": 9.6
+      "ageDays": 10.6
     },
     {
       "videoId": "ufvTWu3b9xg",
       "title": "best isekai anime 🔥 #isekai",
-      "views": 2783,
-      "score": 234.3,
+      "views": 2788,
+      "score": 208,
       "country": "Global",
-      "ageDays": 7.6
+      "ageDays": 8.6
+    },
+    {
+      "videoId": "ObGBSWEq7w8",
+      "title": "Ed Sheeran - Shape of You (Anime Remix)",
+      "views": 2402,
+      "score": 193.3,
+      "country": "Global",
+      "ageDays": 24.9
     },
     {
       "videoId": "UzVQFXhmWH4",
       "title": "funniest anime 🔥 #anime",
-      "views": 1336,
-      "score": 226.1,
+      "views": 1456,
+      "score": 181.9,
       "country": "Global",
-      "ageDays": 2.4
+      "ageDays": 3.4
     },
     {
       "videoId": "dDon_rMD_FI",
       "title": "idol (oshi no ko opening) acapella but the beat drops 🔥",
       "views": 1165,
-      "score": 202.3,
+      "score": 158.2,
       "country": "Global",
-      "ageDays": 3.4
+      "ageDays": 4.4
     },
     {
-      "videoId": "ObGBSWEq7w8",
-      "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "views": 2400,
-      "score": 193,
+      "videoId": "2ccr2WlGWxQ",
+      "title": "golden hour (slowed) but every frame is anime ✨",
+      "views": 1015,
+      "score": 151.7,
       "country": "Global",
-      "ageDays": 23.9
+      "ageDays": 7.6
     },
     {
       "videoId": "cP7y6radzg8",
       "title": "saddest anime 🔥 #anime",
       "views": 1971,
-      "score": 181.7,
+      "score": 150.8,
       "country": "Global",
-      "ageDays": 4.6
-    },
-    {
-      "videoId": "2ccr2WlGWxQ",
-      "title": "golden hour (slowed) but every frame is anime ✨",
-      "views": 1014,
-      "score": 174.5,
-      "country": "Global",
-      "ageDays": 6.6
+      "ageDays": 5.6
     },
     {
       "videoId": "Q2sHEUBLuOE",
@@ -73,7 +81,7 @@
       "views": 2915,
       "score": 137,
       "country": "Global",
-      "ageDays": 26.9
+      "ageDays": 27.9
     },
     {
       "videoId": "Bw95121fb80",
@@ -81,15 +89,7 @@
       "views": 1141,
       "score": 126.2,
       "country": null,
-      "ageDays": 41.9
-    },
-    {
-      "videoId": "bX7DiNYiQxQ",
-      "title": "bling bang bang born acapella 🎧",
-      "views": 1587,
-      "score": 119.2,
-      "country": null,
-      "ageDays": 42.8
+      "ageDays": 42.9
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,7 @@
       "views": 1,
       "score": 0.1,
       "country": null,
-      "ageDays": 79.9
+      "ageDays": 80.9
     },
     {
       "videoId": "aJ9WPdgjEoU",
@@ -107,7 +107,7 @@
       "views": 5,
       "score": 0.1,
       "country": null,
-      "ageDays": 71.9
+      "ageDays": 72.9
     },
     {
       "videoId": "dXj0c9t-rqY",
@@ -115,7 +115,7 @@
       "views": 6,
       "score": 0.2,
       "country": null,
-      "ageDays": 75.9
+      "ageDays": 76.9
     },
     {
       "videoId": "TU8oZz2apfk",
@@ -123,7 +123,7 @@
       "views": 6,
       "score": 0.3,
       "country": null,
-      "ageDays": 80.9
+      "ageDays": 81.9
     },
     {
       "videoId": "h469omNRzVE",
@@ -131,14 +131,14 @@
       "views": 3,
       "score": 0.3,
       "country": null,
-      "ageDays": 77.9
+      "ageDays": 78.9
     }
   ],
   "titlePatterns": [
     {
       "name": "short (<= 40 chars)",
-      "n": 49,
-      "lift": 1.2
+      "n": 50,
+      "lift": 1.26
     },
     {
       "name": "has emoji",
@@ -149,67 +149,71 @@
   "countries": {
     "Global": {
       "n": 28,
-      "meanScore": 93.2,
+      "meanScore": 95.1,
       "weight": 1.6
     }
   },
   "channels": {},
   "categories": {
     "edit-sound": {
-      "n": 6,
-      "meanScore": 109.7,
+      "n": 7,
+      "meanScore": 130.4,
       "weight": 1.6
     },
     "edit-ranking": {
       "n": 8,
-      "meanScore": 122.8,
+      "meanScore": 109.5,
       "weight": 1.6
     },
     "meme-anime": {
       "n": 6,
-      "meanScore": 87.6,
+      "meanScore": 79.6,
       "weight": 1.6
     },
     "edit-slowmo": {
-      "n": 6,
-      "meanScore": 58.8,
-      "weight": 1.3
+      "n": 5,
+      "meanScore": 63.1,
+      "weight": 1.46
     },
     "meme-kpop": {
       "n": 2,
-      "meanScore": 45.5,
+      "meanScore": 40.8,
       "weight": 1
     }
   },
   "eggs": {},
   "history": [
     {
+      "title": "Dua Lipa - Levitating (Anime Remix)",
+      "score": 5.663
+    },
+    {
       "title": "Lil Nas X - Montero (Anime Remix)",
-      "score": 5.478
+      "score": 5.38
     },
     {
       "title": "best isekai anime 🔥 #isekai",
-      "score": 5.461
-    },
-    {
-      "title": "funniest anime 🔥 #anime",
-      "score": 5.425
-    },
-    {
-      "title": "idol (oshi no ko opening) acapella but the beat drops 🔥",
-      "score": 5.315
+      "score": 5.342
     },
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "score": 5.268
+      "score": 5.269
     },
     {
-      "title": "saddest anime 🔥 #anime",
-      "score": 5.208
+      "title": "funniest anime 🔥 #anime",
+      "score": 5.209
+    },
+    {
+      "title": "idol (oshi no ko opening) acapella but the beat drops 🔥",
+      "score": 5.07
     },
     {
       "title": "golden hour (slowed) but every frame is anime ✨",
-      "score": 5.167
+      "score": 5.028
+    },
+    {
+      "title": "saddest anime 🔥 #anime",
+      "score": 5.023
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
@@ -240,36 +244,36 @@
       "score": 4.559
     },
     {
-      "title": "best romance anime 🔥 #romanceanime",
-      "score": 4.556
+      "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
+      "score": 4.553
     },
     {
-      "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
-      "score": 4.554
+      "title": "best romance anime 🔥 #romanceanime",
+      "score": 4.538
     },
     {
       "title": "shape of you anime edit sfx 🗿 #anime",
       "score": 4.518
     },
     {
+      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
+      "score": 4.513
+    },
+    {
       "title": "gangnam style acapella but the beat drops 🎧",
       "score": 4.513
     },
     {
-      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "score": 4.51
-    },
-    {
       "title": "how you like that acapella but the beat drops 🗿",
-      "score": 4.508
-    },
-    {
-      "title": "dandelions (slowed) but every frame is anime ✨",
-      "score": 4.338
+      "score": 4.4
     },
     {
       "title": "soda pop acapella but the beat drops ⚡",
-      "score": 4.303
+      "score": 4.304
+    },
+    {
+      "title": "dandelions (slowed) but every frame is anime ✨",
+      "score": 4.258
     },
     {
       "title": "show acapella but the beat drops 🔥",
@@ -280,24 +284,20 @@
       "score": 4.175
     },
     {
-      "title": "Camila Cabello - Havana (Anime Remix)",
-      "score": 4.159
-    },
-    {
-      "title": "best action anime 🔥 #anime",
-      "score": 4.152
-    },
-    {
       "title": "odoriko acapella but the drums kick in 🗿🔥",
       "score": 4.114
     },
     {
       "title": "idol acapella yoasobi 🎧🔥 #oshinoko",
-      "score": 4.11
+      "score": 4.109
+    },
+    {
+      "title": "best action anime 🔥 #anime",
+      "score": 4.064
     },
     {
       "title": "golden hour anime edit 💿",
-      "score": 4.063
+      "score": 4.064
     },
     {
       "title": "pink venom acapella but the beat drops 🗿",
@@ -305,7 +305,7 @@
     },
     {
       "title": "strongest naruto characters 🔥 #naruto",
-      "score": 4.014
+      "score": 4.015
     },
     {
       "title": "yoru ni kakeru acapella but the beat drops ⚡🔥",
@@ -313,23 +313,27 @@
     },
     {
       "title": "golden hour (slowed) but every frame is an anime girl ✨ #anime",
-      "score": 3.991
+      "score": 4
+    },
+    {
+      "title": "Camila Cabello - Havana (Anime Remix)",
+      "score": 3.999
     },
     {
       "title": "yoru ni kakeru acapella but beat drops 💿",
-      "score": 3.977
+      "score": 3.98
     },
     {
       "title": "idol acapella yoasobi 🎧🔥 #oshinoko",
-      "score": 3.964
-    },
-    {
-      "title": "Tones and I - Dance Monkey (Anime Remix)",
-      "score": 3.949
+      "score": 3.965
     },
     {
       "title": "cupid acapella until the bass drops 🎧",
       "score": 3.942
+    },
+    {
+      "title": "Tones and I - Dance Monkey (Anime Remix)",
+      "score": 3.935
     },
     {
       "title": "best anime waifu ranked by fans 🔥 #waifu",
@@ -340,12 +344,8 @@
       "score": 3.926
     },
     {
-      "title": "gangnam style acapella but the beat drops 🎧",
-      "score": 3.897
-    },
-    {
       "title": "soda pop acapella saja boys 🎧🎶",
-      "score": 3.875
+      "score": 3.876
     },
     {
       "title": "highest acapella (the eminence in shadow opening) 🗿",
@@ -354,6 +354,10 @@
     {
       "title": "idol acapella yoasobi 🗿",
       "score": 3.838
+    },
+    {
+      "title": "gangnam style acapella but the beat drops 🎧",
+      "score": 3.823
     },
     {
       "title": "idol acapella yoasobi 🔥🗿 #oshinoko",
@@ -365,7 +369,7 @@
     },
     {
       "title": "hanaichi monme acapella but the beat drops 🗿",
-      "score": 3.76
+      "score": 3.761
     },
     {
       "title": "love dramatic acapella but the beat drops 🗿",
@@ -401,7 +405,7 @@
     },
     {
       "title": "resonance acapella but the beat drops 🔥",
-      "score": 3.574
+      "score": 3.573
     },
     {
       "title": "golden hour but it's anime girls ✨ #anime",
@@ -453,11 +457,11 @@
     },
     {
       "title": "chaos ga kiwamaru acapella (blue lock edit) 🔥",
-      "score": 1.19
+      "score": 1.208
     },
     {
       "title": "magnetic acapella ✨⚡",
-      "score": 1.063
+      "score": 1.074
     },
     {
       "title": "unravel acapella 🗿",
@@ -473,11 +477,11 @@
     },
     {
       "title": "hana ni natte acapella the apothecary diaries edit ✨🔥",
-      "score": 0.926
+      "score": 0.92
     },
     {
       "title": "clattanoia acapella but each stem makes the edit harder 🔥",
-      "score": 0.869
+      "score": 0.902
     },
     {
       "title": "dynamite acapella bts ✨🔥",
@@ -532,6 +536,6 @@
       "score": 0.069
     }
   ],
-  "promptSummary": "Based on 87 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 24/day):\nTitles that performed BEST for us:\n  - \"Lil Nas X - Montero (Anime Remix)\" (1,921 views, Global)\n  - \"best isekai anime 🔥 #isekai\" (2,783 views, Global)\n  - \"funniest anime 🔥 #anime\" (1,336 views, Global)\n  - \"idol (oshi no ko opening) acapella but the beat drops 🔥\" (1,165 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,400 views, Global)\n  - \"saddest anime 🔥 #anime\" (1,971 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.2)\nPatterns that UNDER-perform: has emoji (x0.33)",
-  "summaryLine": "Best recent: \"Lil Nas X - Montero (Anime Remix)\" (1,921 views, 238.4/day) — typical short 24/day over 87 shorts"
+  "promptSummary": "Based on 88 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 24.3/day):\nTitles that performed BEST for us:\n  - \"Dua Lipa - Levitating (Anime Remix)\" (1,249 views, Global)\n  - \"Lil Nas X - Montero (Anime Remix)\" (1,926 views, Global)\n  - \"best isekai anime 🔥 #isekai\" (2,788 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,402 views, Global)\n  - \"funniest anime 🔥 #anime\" (1,456 views, Global)\n  - \"idol (oshi no ko opening) acapella but the beat drops 🔥\" (1,165 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that WORK for this channel: short (<= 40 chars) (x1.26)\nPatterns that UNDER-perform: has emoji (x0.33)",
+  "summaryLine": "Best recent: \"Dua Lipa - Levitating (Anime Remix)\" (1,249 views, 286.9/day) — typical short 24.3/day over 88 shorts"
 }
