@@ -1,0 +1,47 @@
+name: Delete one Zero Yen video
+# Manual only, on the owner's request. Deletes a single video; the exact title must match, or nothing happens.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "YouTube video id", required: true }
+      title: { description: "Exact current title (safety check)", required: true }
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      CSEC: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      REF: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      VID: ${{ inputs.video_id }}
+      TITLE: ${{ inputs.title }}
+      PYTHONIOENCODING: utf8
+    steps:
+      - shell: python
+        run: |
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          E = os.environ
+          def call(url, data=None, tok=None, method=None):
+              r = urllib.request.Request(url, data=data, method=method, headers={"Authorization": "Bearer " + tok} if tok else {})
+              try:
+                  with urllib.request.urlopen(r, timeout=60) as f:
+                      b = f.read()
+                      return json.loads(b) if b else {}
+              except urllib.error.HTTPError as e:
+                  sys.exit(f"HTTP {e.code}: {e.read().decode()[:500]}")
+          tok = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": E["CID"], "client_secret": E["CSEC"],
+              "refresh_token": E["REF"], "grant_type": "refresh_token"}).encode())["access_token"]
+          A = "https://www.googleapis.com/youtube/v3/"
+          q = urllib.parse.urlencode({"part": "snippet,status,contentDetails", "id": E["VID"]})
+          look = lambda: call(A + "videos?" + q, tok=tok)["items"]
+          me = call(A + "channels?part=id&mine=true", tok=tok)["items"][0]["id"]
+          v = look()
+          if not v: sys.exit("video not found")
+          s = v[0]["snippet"]
+          print(s["title"], "|", v[0]["contentDetails"]["duration"], "|", v[0]["status"]["privacyStatus"])
+          if s["channelId"] != me: sys.exit("not this channel's video")
+          if s["title"].strip() != E["TITLE"].strip(): sys.exit("title does not match, nothing deleted")
+          call(A + "videos?" + urllib.parse.urlencode({"id": E["VID"]}), tok=tok, method="DELETE")
+          print("deleted; still listed:", bool(look()))
