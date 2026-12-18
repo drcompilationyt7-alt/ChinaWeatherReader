@@ -4773,6 +4773,58 @@
     "titleStyle": "keyword",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "t4wxJ8A1wWg",
+   "url": "https://www.youtube.com/watch?v=t4wxJ8A1wWg",
+   "postedAt": "2026-12-18T08:31:49.162Z",
+   "publishAt": "2026-12-18T13:00:00.000Z",
+   "format": "outfit",
+   "theme": "anime",
+   "seed": 687568769,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "titleTemplate": "outfit-casual",
+   "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+   "answers": [
+    "outfit:frieren#1qineka",
+    "outfit:tatsumaki#ctupg7",
+    "outfit:shinobu kocho#umz6hf"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
+  },
+  {
+   "videoId": "govuyJUA194",
+   "url": "https://www.youtube.com/watch?v=govuyJUA194",
+   "postedAt": "2026-12-18T08:36:36.565Z",
+   "publishAt": "2026-12-19T01:00:00.000Z",
+   "format": "emoji",
+   "theme": "jpop song",
+   "seed": 378943130,
+   "length": "quick",
+   "edition": "jpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-jxmas-name",
+   "title": "Guess the K-Pop Song From Emojis 🎶",
+   "answers": [
+    "emoji:snow halation (μ's)",
+    "emoji:itsuka no merry christmas (b'z)",
+    "emoji:winter fall (l'arc~en~ciel)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword-only",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=op7i41bl02A",
-      "title": "Anime Eyes Quiz: Glasses Edition 👓",
-      "country": "Global",
-      "postedAt": "2026-11-17T10:57:16.732Z",
-      "videoId": "op7i41bl02A",
-      "category": "quiz-eyes",
-      "titleSource": "eyes-ramp",
-      "quizFormat": "eyes",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=aBFXTBfz5rw",
       "title": "Guess the Asian Dish From One Photo 🔥 #asianfood",
       "country": "Global",
@@ -395,6 +384,28 @@
       "titleSource": "wyr-kxmas",
       "quizFormat": "wyr",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=t4wxJ8A1wWg",
+      "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-18T08:31:49.348Z",
+      "videoId": "t4wxJ8A1wWg",
+      "category": "quiz-outfit",
+      "titleSource": "outfit-casual",
+      "quizFormat": "outfit",
+      "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=govuyJUA194",
+      "title": "Guess the K-Pop Song From Emojis 🎶",
+      "country": "Global",
+      "postedAt": "2026-12-18T08:36:36.744Z",
+      "videoId": "govuyJUA194",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-jxmas-name",
+      "quizFormat": "emoji",
+      "quizTheme": "jpop song"
     }
   ]
 }
