@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=aBFXTBfz5rw",
-      "title": "Guess the Asian Dish From One Photo 🔥 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-18T10:49:43.654Z",
-      "videoId": "aBFXTBfz5rw",
-      "category": "quiz-cuisine",
-      "titleSource": "dish-guess",
-      "quizFormat": "cuisine",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=yN_1JhlvH20",
       "title": "would you rather (food edition) 🧠 #asianfood",
       "country": "Global",
@@ -406,6 +395,28 @@
       "titleSource": "emoji-jxmas-name",
       "quizFormat": "emoji",
       "quizTheme": "jpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UBipEtAWQrQ",
+      "title": "guess the vtuber 👀 #vtuber",
+      "country": "Global",
+      "postedAt": "2026-12-19T08:06:53.497Z",
+      "videoId": "UBipEtAWQrQ",
+      "category": "quiz-vtuber",
+      "titleSource": "vt-casual",
+      "quizFormat": "vtuber",
+      "quizTheme": "vtubers"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=YZU-p1CdUBo",
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-19T08:09:21.364Z",
+      "videoId": "YZU-p1CdUBo",
+      "category": "quiz-character",
+      "titleSource": "char-ramp",
+      "quizFormat": "character",
+      "quizTheme": "anime"
     }
   ]
 }

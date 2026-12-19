@@ -4825,6 +4825,124 @@
     "titleStyle": "keyword-only",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "UBipEtAWQrQ",
+   "url": "https://www.youtube.com/watch?v=UBipEtAWQrQ",
+   "postedAt": "2026-12-19T08:06:53.318Z",
+   "publishAt": "2026-12-19T13:00:00.000Z",
+   "format": "vtuber",
+   "theme": "vtubers",
+   "seed": 801073865,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Name the VTuber before it unblurs!",
+     "template": null,
+     "sec": 2.42
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Hoshimachi Suisei. Did you get it?",
+     "template": null,
+     "sec": 2.16
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's Pavolia Reine!",
+     "template": null,
+     "sec": 1.56
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "That was Momosuzu Nene.",
+     "template": null,
+     "sec": 1.62
+    }
+   ],
+   "titleTemplate": "vt-casual",
+   "title": "guess the vtuber 👀 #vtuber",
+   "answers": [
+    "vtuber:hoshimachi suisei#lxmsdx",
+    "vtuber:pavolia reine#15be0xx",
+    "vtuber:momosuzu nene#1wwpgh0"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-pop",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "YZU-p1CdUBo",
+   "url": "https://www.youtube.com/watch?v=YZU-p1CdUBo",
+   "postedAt": "2026-12-19T08:09:21.185Z",
+   "publishAt": "2026-12-20T01:00:00.000Z",
+   "format": "character",
+   "theme": "anime",
+   "seed": 724749538,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Holiday anime quiz! Ready to guess?",
+     "template": "Holiday anime quiz! Ready to guess?",
+     "sec": 2.25
+    },
+    {
+     "slot": "outro",
+     "used": "pool",
+     "line": "How many did you get? Happy holidays, comment your score!",
+     "template": null,
+     "sec": 2.87
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Easy. Frieren!",
+     "template": null,
+     "sec": 1.23
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Taiga Aisaka!",
+     "template": null,
+     "sec": 1.18
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "Boa Hancock!",
+     "template": null,
+     "sec": 0.99
+    }
+   ],
+   "titleTemplate": "char-ramp",
+   "title": "Guess the Anime Character (Christmas Edition) 🎄",
+   "answers": [
+    "character:frieren#uof7a0",
+    "character:taiga aisaka#3wqu9g",
+    "character:boa hancock#1fgabsn"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "fire",
+    "hashtagSet": "title-tag",
+    "titleStyle": "ramp",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
