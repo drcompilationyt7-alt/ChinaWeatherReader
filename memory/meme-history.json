@@ -4683,6 +4683,39 @@
    "whyMode": "explore",
    "bpm": 116,
    "titlePattern": "{song} acapella but the beat drops {e}"
+  },
+  {
+   "videoId": "k5HHgjUkOy0",
+   "url": "https://www.youtube.com/watch?v=k5HHgjUkOy0",
+   "postedAt": "2026-12-19T08:47:19.827Z",
+   "publishAt": "2026-12-19T23:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "jjk_strongest",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "strongest jjk characters 🔥 #jujutsukaisen",
+   "clipIds": [
+    "DsCBgScKmB0",
+    "l3xGSMayfgI",
+    "quP6PUr4jGw"
+   ],
+   "clipChannels": [
+    "@xyunovfx",
+    "@TruckKun",
+    "@tsurrealistic"
+   ],
+   "settings": {
+    "topic": "jjk_strongest",
+    "entries": [
+     "#3 TOJI",
+     "#2 SUKUNA",
+     "#1 YUJI"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
