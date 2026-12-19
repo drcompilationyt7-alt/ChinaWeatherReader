@@ -3,7 +3,7 @@
   {
    "id": "sound-fzzTkEvwuKs",
    "type": "sound",
-   "status": "scheduled",
+   "status": "deleted",
    "createdAt": "2026-12-11T01:20:23.791Z",
    "shortVideoId": "fzzTkEvwuKs",
    "shortUrl": "https://www.youtube.com/watch?v=fzzTkEvwuKs",
@@ -67,7 +67,7 @@
   {
    "id": "sound-MsmM0zOHsaU",
    "type": "sound",
-   "status": "queued",
+   "status": "rejected",
    "createdAt": "2026-12-15T05:37:43.179Z",
    "shortVideoId": "MsmM0zOHsaU",
    "shortUrl": "https://www.youtube.com/watch?v=MsmM0zOHsaU",
@@ -129,7 +129,7 @@
   {
    "id": "slowmo-Omgr6DBJktg",
    "type": "slowmo",
-   "status": "queued",
+   "status": "rejected",
    "createdAt": "2026-12-16T06:15:20.282Z",
    "shortVideoId": "Omgr6DBJktg",
    "shortUrl": "https://www.youtube.com/watch?v=Omgr6DBJktg",
