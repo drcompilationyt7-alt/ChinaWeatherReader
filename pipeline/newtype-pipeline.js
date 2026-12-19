@@ -674,7 +674,7 @@ async function renderLong({ type, songId, title, outputDir }) {
   // the thumbnail text: the song name only (<= 5 words), tagged
   const song = String(title || songId).replace(/\s*\((Anime Remix|slowed[^)]*)\)\s*$/i, '').replace(/\s+but it'?s anime.*$/i, '').split(' - ').slice(-1)[0];
   const thumbPath = path.join(work, 'thumb.jpg');
-  const t = await runCli([CORE('long_thumb.py'), longPath, thumbPath, '--title', song, '--tag', type === 'slowmo' ? 'FULL SLOWED' : 'FULL VERSION'], 10, {});
+  const t = await runCli([CORE('long_thumb.py'), longPath, thumbPath, '--title', song, '--tag', type === 'slowmo' ? 'EXTENDED SLOWED' : 'EXTENDED'], 10, {});
   return { longPath, thumbPath: fs.existsSync(thumbPath) ? thumbPath : null, workDir: work, durationS: rep.duration_long || null };
 }
 

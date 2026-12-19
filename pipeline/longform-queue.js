@@ -173,7 +173,7 @@ async function enqueue(result, upload) {
   const meta = await optimizeMetadata({ channel: 'meme', contentType: `${type}-long`, facts: { ...(result.facts || {}) } });
   // sound (owner 2026-11-15): the short's "Artist - Song (Anime Remix)" title, marked as the full version
   if (type === 'sound' && / \(Anime Remix\)$/.test(result.title || '')) {
-    meta.title = result.title.replace(/ \(Anime Remix\)$/, ' (Anime Remix, Full Version)');
+    meta.title = result.title.replace(/ \(Anime Remix\)$/, ' (Anime Remix, Extended)');
     if (meta.choice) meta.choice = { ...meta.choice, title: meta.title, titleSource: 'fixed', arms: { ...(meta.choice.arms || {}), titleStyle: 'artist-remix' } };
   }
   const name = `${type}-${(upload.videoId || Date.now())}.mp4`;
@@ -188,7 +188,7 @@ async function enqueue(result, upload) {
     id: name.replace(/\.mp4$/, ''), type, status: 'queued', createdAt: new Date().toISOString(), shortVideoId: upload.videoId || null, shortUrl,
     shortTitle: result.title, shortPublishAt, dueAt: dueAt(shortPublishAt, c).toISOString(), asset: { store: st.name, name, thumb },
     title: meta.title,
-    description: buildDescription(meta, 'The full-length version of one of our Shorts.', 'More edits every day on this channel.'),
+    description: buildDescription(meta, 'The longer version of one of our Shorts.', 'More edits every day on this channel.'),
     tags: meta.tags, categoryId: result.categoryId, playlistTitle: 'full edits', metaChoice: meta.choice || null,
   };
   const q = loadQueue();

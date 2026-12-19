@@ -22,6 +22,8 @@ import argparse
 import json
 import os
 import random
+import re
+import subprocess
 import sys
 import time
 
@@ -42,6 +44,7 @@ if os.environ.get('SLOWMO_SHORT_LEN'):
         pass
 SOUND_SHORT_LEN = (8.5, 50.0)   # sound: ~20 s (sound_edit SOUND_SHORT_TARGET_S, owner 2026-11-19; was ~10 s since 10-31)
 LONG_LEN = (90.0, 180.0)
+SOUND_LONG_LEN = (40.0, 80.0)   # sound: 2-3 sections of the song, each approved clip once (sound_edit.render_long, 2026-12-18)
 
 
 def log(*a):
@@ -98,7 +101,7 @@ def music_pool_song(forced, rng):
                 return None
             start, end = alts[k - 1][0], alts[k - 1][1]
         s = {'id': rec['id'], 'song': rec['song'], 'artist': rec['artist'], 'audio_path': path,
-             'section_start': start, 'section_end': end, 'tempo': rec.get('tempo')}
+             'section_start': start, 'section_end': end, 'tempo': rec.get('tempo'), 'sections': [x[0] for x in alts]}
     else:
         pool_path = None
         if os.environ.get('SOUND_MUSIC_VERIFIED_ONLY', '1') != '0':
@@ -131,7 +134,7 @@ def music_pool_song(forced, rng):
         return None
     log(f"music pool: {s['id']} section {s.get('section_start')}-{s.get('section_end')} s")
     return {'id': s['id'], 'title': s['song'], 'artist': s['artist'], 'file': s['audio_path'], 'music_pool': True,
-            'section': [s.get('section_start'), s.get('section_end')], 'tempo': s.get('tempo')}
+            'section': [s.get('section_start'), s.get('section_end')], 'tempo': s.get('tempo'), 'sections': s.get('sections')}
 
 
 def slowmo_pool_song(forced, rng):
@@ -243,8 +246,9 @@ def render(kind, song, shots, out, aspect, length, seed, workdir, vibe_def):
     if kind == 'sound':
         import sound_edit as M
         if aspect != '9:16':
-            return M.render_vibe(song['file'], shots, out, aspect=aspect, length=length, seed=seed, workdir=workdir,
-                                 theme=vibe_def.get('theme'), title=song.get('title'))
+            secs = [x for x in [ms] + list(song.get('sections') or []) if x is not None]
+            return M.render_long(song['file'], shots, out, sections=secs or [0.0], length=SOUND_LONG_LEN, seed=seed, workdir=workdir,
+                                 theme=vibe_def.get('theme'), title=song.get('title'), threads=int(os.environ.get('SOUND_THREADS') or 0) or None)
         # owner 2026-10-12: a REAL vertical Short. The edit is planned and rendered as its 16:9 master (sync, hits and
         # mix untouched), then core/edit/reframe.py crops every shot to 9:16 around its subject (face / action centre,
         # one eased move per shot). The references deliver rot90 / letterbox; the owner overruled both.
@@ -278,6 +282,35 @@ def render(kind, song, shots, out, aspect, length, seed, workdir, vibe_def):
     return M.render_vibe_isolated(song['file'], shots, out, aspect=aspect, length=length, seed=seed, workdir=workdir,
                          song_speed=float((song.get('treatment') or {}).get('speed') or 0.95), title=song.get('title'), artist=song.get('artist'),
                          section=sec)
+
+
+def trim_black_start(path, keep=0.4):
+    """The slow-mo long opened on ~2.7 s of plain black before its first lyric word (it reads as a frozen video): cut it to
+    `keep` s. -> seconds removed."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-t', '12', '-i', path, '-vf', 'blackdetect=d=0.5:pic_th=0.97:pix_th=0.12',
+                        '-an', '-f', 'null', '-'], capture_output=True, text=True, errors='replace')
+    black = re.search(r'black_start:0(?:\.0+)? ', r.stderr or '')
+    still = [b for a, b in frozen_runs(path, 0.5) if a < 0.05]        # black AND still: up to the first word's first frame
+    cut = still[0] - keep if black and still else 0.0
+    if cut < 0.3:
+        return 0.0
+    tmp = path + '.trim.mp4'
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', path, '-ss', f'{cut:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15',
+                        '-pix_fmt', 'yuv420p', '-af', f'afade=t=in:st={cut:.3f}:d=0.25', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', tmp])
+    if r.returncode != 0:
+        return 0.0
+    os.replace(tmp, path)
+    log(f'long: {cut:.2f} s of black start cut')
+    return cut
+
+
+def frozen_runs(path, min_s):
+    """[(start, seconds)] where the finished picture stands still >= min_s (measured on the file, before the moving watermark)."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-vf', f'freezedetect=n=-60dB:d={min_s}', '-an', '-f', 'null', '-'],
+                       capture_output=True, text=True, errors='replace')
+    st = [float(x) for x in re.findall(r'freeze_start: ([\d.]+)', r.stderr or '')]
+    du = [float(x) for x in re.findall(r'freeze_duration: ([\d.]+)', r.stderr or '')]
+    return [(a, du[i] if i < len(du) else 99.0) for i, a in enumerate(st)]
 
 
 def main():
@@ -318,6 +351,10 @@ def main():
         print(json.dumps(res))
         sys.exit(code)
 
+    if a.long_only and kind == 'sound':
+        # the longer version of a posted short: every approved clip may play (the cooldown / reuse cap guard the daily shorts;
+        # with them only ~20 s of clean picture was left)
+        os.environ.update(SOUND_COOLDOWN_VIDEOS='0', SOUND_REUSE_CAP='1.0', CLIP_ROT_SOUND_MIN_FRESH='0', CLIP_ROT_SOUND_PER_CLIP='99')
     vibe, st = pick_vibe(kind, a.vibe, rng)
     if not vibe:
         res.update(reason='pool_low', pools=st)
@@ -434,6 +471,12 @@ def main():
             t0 = time.time()
             r = render(kind, song, shots, raw, '16:9', LONG_LEN, seed + 1, os.path.join(work, 'long'), vdef)
             res['render_s']['long'] = round(time.time() - t0, 1)
+            if r.get('ok'):
+                if kind == 'slowmo':
+                    r['duration'] = round(float(r.get('duration') or 0) - trim_black_start(r['video']), 3)
+                fz = frozen_runs(r['video'], 0.4 if kind == 'sound' else 1.0)
+                if fz:       # owner 2026-12-18 'have freeze frame not good': never delivered, whatever the planner thinks
+                    r = {'ok': False, 'reason': 'frozen picture in the finished long: ' + ', '.join(f'{b:.1f} s at {a:.1f}' for a, b in fz[:5])}
             if r.get('ok'):
                 final = os.path.join(a.out, f'{kind}-{vibe}-long.mp4')
                 t0 = time.time()

@@ -3091,6 +3091,8 @@ def plan_sound_edit(music, shots, music_start=None, duration=None, mode='accent'
             dk = d + k * 16 * P
             if dk < 0.0 or dk + L > song.dur - 1.0:
                 continue
+            if any(dk < w1 and w0 < dk + L for w0, w1 in _TAKEN_WINS):
+                continue        # render_long: another section of this video
             w = window_drum_onsets(music, dk, L)
             gmax = float(np.max(np.diff(np.concatenate([[0.0], w, [L]])))) if len(w) else 99.0
             if hinted and gmax <= REMAKE_DRUM_GAP:
@@ -4686,6 +4688,9 @@ def vibe_events(shots, cache_dir=None, voiced_budget=None):
     return events
 
 
+_TAKEN_WINS = []        # render_long: the song windows already in the video (the section search keeps off them)
+
+
 def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0, workdir=None, theme=None, title=None,
                 threads=None, music_start=None):
     """One sound edit from a vibe pool. song: the song file (played untouched, speed 1.0); shots: pool / library
@@ -4710,7 +4715,7 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
         return res
     try:
         lo, hi = float(length[0]), float(length[1])
-        long_form = aspect == '16:9'
+        long_form = aspect == '16:9' and hi >= 80      # shorter 16:9 = one section of render_long, planned like a Short
         shots = [_pool_shot(s) for s in shots or [] if s.get('path') and os.path.exists(s['path'])]
         if not shots:
             return fail('pool_low', detail='no clips')
@@ -4733,7 +4738,7 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
             try:
                 # music_start: the section start the music pool picked (core/edit/music_pool.py; None = the planner's own choice)
                 plan = plan_sound_edit(song, shots, music_start=music_start, duration=target, mode='accent',
-                                       deliver='master' if long_form else os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
+                                       deliver='master' if aspect == '16:9' else os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
                                        watermark=None, seed=seed, workdir=os.path.join(workdir, 'plan'),
                                        events=[dict(e) for e in events], aspect=aspect, length_range=rr,
                                        rate=RATE_LONG if long_form else RATE_SHORT, loop_end=False,
@@ -4779,7 +4784,7 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
                 REMAKE_CAP_MARGIN = mg
                 try:
                     alt = plan_sound_edit(song, shots, music_start=music_start, duration=target, mode='accent',
-                                          deliver=os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
+                                          deliver='master' if aspect == '16:9' else os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
                                           watermark=None, seed=sd, workdir=os.path.join(workdir, f'plan{extra}'),
                                           events=[dict(e) for e in events], aspect=aspect, length_range=ranges[0],
                                           rate=RATE_SHORT, loop_end=False, lufs=VIBE_LUFS, hit_db=VIBE_HIT_DB)
@@ -4811,7 +4816,7 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
                 evs2 = [dict(e) for e in events if (os.path.abspath(e['path']), round(float(e['t']), 3)) not in drop]
                 try:
                     alt = plan_sound_edit(song, shots, music_start=music_start, duration=target, mode='accent',
-                                          deliver=os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
+                                          deliver='master' if aspect == '16:9' else os.environ.get('SOUND_DELIVER', 'rot90'), theme=theme, title=title,
                                           watermark=None, seed=seed, workdir=os.path.join(workdir, f'plan_drop{k + 1}'),
                                           events=evs2, aspect=aspect, length_range=ranges[0],
                                           rate=RATE_SHORT, loop_end=False, lufs=VIBE_LUFS, hit_db=VIBE_HIT_DB)
@@ -4823,9 +4828,13 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
                 log(f'replan without {len(drop)} holding event(s): {alt["duration"]:.2f} s, hold max '
                     f'{alt["sound_edit"].get("hold_s_max")}, recent {share_a:.0%} (was {plan["duration"]:.2f} s, '
                     f'{plan["sound_edit"].get("hold_s_max")})')
-                if (_rank(alt) > _rank(plan) and alt['duration'] >= 0.85 * plan['duration']
+                if aspect == '16:9' and _ok(alt) and alt['duration'] >= lo - 0.5:
+                    plan = alt          # a section of the long: clean beats longer (the other sections add the length)
+                elif (_rank(alt) > _rank(plan) and alt['duration'] >= 0.85 * plan['duration']
                         and (not capped or share_a <= REUSE_CAP + 1e-6)):
                     plan = alt
+        if aspect == '16:9' and REMAKE and not _ok(plan):
+            return fail(f'not_clean: {plan["duration"]:.1f} s, longest frozen hold {plan["sound_edit"].get("hold_s_max")} s (max {max_hold} s)')
         if capped and REUSE_CAP < 1.0 and not long_form:
             # owner 2026-10-22 "no variety and good match need both": a short under the length / hold bar, or over the reuse
             # cap, is not made (vibe_edit exits 2 -> the daily run posts stem). Measured on the plan's shots (distinct clips).
@@ -4880,6 +4889,103 @@ def render_vibe(song, shots, out, *, aspect='9:16', length=(30.0, 50.0), seed=0,
         import traceback
         traceback.print_exc()
         return fail(f'{type(ex).__name__}: {ex}'[:500])
+
+
+def probe_dur(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
+def _join_trim(a, b):
+    """(cut off a's end, cut off b's start) in seconds so the beat runs on over the join of two sections of one song."""
+    ra, rb = a['sound_edit'], b['sound_edit']
+    P = 60.0 / float(ra['bpm'])
+    x = ((ra['song_window'][1] - ra['hook_downbeat']) - (rb['song_window'][0] - rb['hook_downbeat'])) % P
+    if min(x, P - x) < 0.012:
+        return 0.0, 0.0
+    first = float(b['shots'][0]['hit']['at'])
+    last = float(a['duration']) - float(a['shots'][-1]['hit']['at'])
+    room_b, room_a = first - x, last - (P - x)          # picture left before b's first hit / after a's last hit
+    if max(room_a, room_b) < 0.12:
+        return 0.0, 0.0
+    return (0.0, x) if room_b >= room_a else (P - x, 0.0)
+
+
+def render_long(song, shots, out, *, sections, length=(40.0, 80.0), seed=0, workdir=None, theme=None, title=None, threads=None):
+    """The 16:9 long of one song (owner 2026-12-18: the first one had freeze frames). One 90-180 s window needs more clean hits
+    than the pool has (28 of 82 shots froze), so the long is 2-3 strong sections of the song in song order, each planned and
+    checked exactly like a Short (whole phrase, longest hold <= SOUND_MAX_HOLD_S), no clip or moment twice, joined on the beat.
+    sections: section starts in song seconds, best first. Under length[0] -> ok False (no long is better than a bad one)."""
+    t_start = time.time()
+    out = os.path.abspath(out)
+    workdir = os.path.abspath(workdir or tempfile.mkdtemp(prefix='sound_long_'))
+    os.makedirs(workdir, exist_ok=True)
+    res = {'ok': False, 'video': out, 'duration': 0.0, 'used': [], 'plan': None, 'render_s': 0.0}
+    lo, hi = float(length[0]), float(length[1])
+    ev_cache = os.environ.get('SOUND_EV_CACHE') or os.path.join(tempfile.gettempdir(), 'sound-edit-events')
+    os.makedirs(ev_cache, exist_ok=True)
+    shots = [_pool_shot(s) for s in shots or [] if s.get('path') and os.path.exists(s['path'])]
+    mk = moment_keys(shots, ev_cache)
+    key = {s.get('pool_id'): mk[i] for i, s in enumerate(shots)}
+    segs, gone, total, why = [], set(), 0.0, []
+    _TAKEN_WINS.clear()
+    dur_song = probe_dur(song)
+    # the pool's own sections first, then other places of the song (a section the clips cannot fill cleanly is skipped)
+    sections = list(sections) + [dur_song * x for x in (0.2, 0.4, 0.6, 0.05, 0.75)]
+    for k, st in enumerate(sections):
+        if len(segs) >= 3 or total >= hi - 12:
+            break
+        left = [s for s in shots if key.get(s.get('pool_id')) not in gone]
+        seg = os.path.join(workdir, f'sec{k}.mp4')
+        r = render_vibe(song, left, seg, aspect='16:9', length=(12.0, min(50.0, hi - total)), seed=seed + k,
+                        workdir=os.path.join(workdir, f'sec{k}'), theme=theme, title=title, threads=threads, music_start=float(st))
+        if not r.get('ok'):
+            why.append(f'{float(st):.0f} s: {r.get("reason")}')
+            continue
+        with open(r['plan'], encoding='utf-8') as f:
+            pl = json.load(f)
+        win = [float(x) for x in pl['sound_edit']['song_window']]
+        if any(win[0] < g['win'][1] - 1 and g['win'][0] < win[1] - 1 for g in segs):
+            why.append(f'{float(st):.0f} s: moved onto a section already in the video')
+            continue
+        segs.append({'win': win, 'plan': pl, 'file': seg, 'used': r['used']})
+        gone |= {key.get(u) for u in r['used']}
+        _TAKEN_WINS.append((win[0] - 0.5, win[1] - 0.5))
+        total += float(r['duration'])
+        log(f'long: section {win[0]:.1f}-{win[1]:.1f} s ok ({len(r["used"])} clips), total {total:.1f} s')
+    _TAKEN_WINS.clear()
+    res['render_s'] = round(time.time() - t_start, 1)
+    if total < lo:
+        res['reason'] = f'long_too_short: {total:.1f} s of clean sections (< {lo:.0f} s)' + (': ' + '; '.join(why) if why else '')
+        log('render_long failed:', res['reason'])
+        return res
+    segs.sort(key=lambda g: g['win'][0])
+    cut = [[0.0, float(g['plan']['duration'])] for g in segs]
+    for i in range(len(segs) - 1):
+        ta, tb = _join_trim(segs[i]['plan'], segs[i + 1]['plan'])
+        cut[i][1] -= ta
+        cut[i + 1][0] += tb
+    parts, inputs = [], []
+    for i, (g, (a, b)) in enumerate(zip(segs, cut)):
+        a, b = round(a * FPS_OUT) / FPS_OUT, round(b * FPS_OUT) / FPS_OUT
+        inputs += ['-i', g['file']]
+        tail = 0.6 if i == len(segs) - 1 else 0.012
+        parts.append(f'[{i}:v]trim={a:.5f}:{b:.5f},setpts=PTS-STARTPTS[v{i}];[{i}:a]atrim={a:.5f}:{b:.5f},asetpts=PTS-STARTPTS,'
+                     f'afade=t=in:d=0.012,afade=t=out:st={b - a - tail:.5f}:d={tail}[a{i}]')
+    parts.append(''.join(f'[v{i}][a{i}]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=1[v][a]')
+    r = _gpu.run(['ffmpeg', '-y', '-v', 'error', '-nostdin'] + inputs + ['-filter_complex', ';'.join(parts), '-map', '[v]', '-map', '[a]',
+                  '-r', str(FPS_OUT), '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p']
+                 + (['-threads', str(threads)] if threads else []) + ['-c:a', 'aac', '-b:a', '256k', '-ar', str(MSR), '-movflags', '+faststart', out],
+                 'final', capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(out):
+        res['reason'] = 'long concat failed: ' + (r.stderr or '')[-300:]
+        return res
+    plan_path = os.path.join(workdir, 'plan.json')
+    with open(plan_path, 'w', encoding='utf-8') as f:
+        json.dump({'aspect': '16:9', 'frame': 'full', 'deliver': {'mode': 'none'}, 'cut': cut, 'sections': [g['plan'] for g in segs]}, f, indent=1)
+    res.update(ok=True, duration=round(probe(out)['dur'], 3), used=[u for g in segs for u in g['used']], plan=plan_path,
+               render_s=round(time.time() - t_start, 1), skipped=why)
+    return res
 
 
 # ---------------------------------------------------------------- cli
