@@ -296,6 +296,32 @@
    "added": [],
    "rejected": [],
    "note": "LLM call failed: no proposals this week"
+  },
+  {
+   "week": "2026-W51",
+   "pool": "quiz/quiz",
+   "at": "2026-12-20T07:25:24.238Z",
+   "n": 113,
+   "retired": [],
+   "added": [
+    {
+     "dim": "descHook",
+     "id": "op-pick-comment",
+     "mu0": 0.43
+    }
+   ],
+   "rejected": [
+    {
+     "dim": "titleStyle",
+     "id": "op-speed-reveal",
+     "why": "fails on 4/12 recent videos: no keyword"
+    },
+    {
+     "dim": "emojiSet",
+     "id": "op-kpop-hype",
+     "why": "emojiSet already has 8 active arms"
+    }
+   ]
   }
  ],
  "pools": {
@@ -464,6 +490,20 @@
       "status": "retired",
       "retiredAt": "2026-W44",
       "why": "mean -0.55 after 9 uses vs op-comment-score (z 2.24)"
+     },
+     "op-pick-comment": {
+      "status": "active",
+      "source": "opro-2026-W51",
+      "added": "2026-W51",
+      "mu0": 0.43,
+      "n0": 1,
+      "def": {
+       "llm": true,
+       "guide": "LLM writes in the style: presents the quiz hook and directly invites viewers to share their answers or preferred choices in the comments to drive engagement.",
+       "example": "{hook} Comment your picks below! {cta}",
+       "fallback": "no-peek"
+      },
+      "why": "op-comment-score (+0.35) performed very well by prompting comments right away. Expanding this to ask for specific quiz picks/choices fits Would You Rather and guessing formats perfectly."
      }
     },
     "hashtagSet": {
@@ -480,150 +520,155 @@
     }
    },
    "posterior": {
-    "week": "2026-W50",
-    "n": 102,
+    "week": "2026-W51",
+    "n": 113,
     "dims": {
      "titleStyle": {
-      "casual": {
-       "uses": 20,
-       "mean": 0.35,
-       "sd": 0.29
-      },
       "ramp": {
-       "uses": 9,
+       "uses": 11,
+       "mean": 0.33,
+       "sd": 0.4
+      },
+      "casual": {
+       "uses": 24,
+       "mean": 0.32,
+       "sd": 0.26
+      },
+      "speed": {
+       "uses": 11,
        "mean": 0.2,
-       "sd": 0.45
+       "sd": 0.37
       },
       "challenge": {
        "uses": 11,
-       "mean": 0.12,
-       "sd": 0.37
+       "mean": 0.08,
+       "sd": 0.39
       },
       "keyword": {
-       "uses": 16,
-       "mean": 0.01,
+       "uses": 17,
+       "mean": 0.03,
        "sd": 0.31
       },
       "op-exact-search": {
-       "uses": 29,
-       "mean": 0.01,
-       "sd": 0.23
-      },
-      "speed": {
-       "uses": 8,
-       "mean": -0.12,
-       "sd": 0.43
+       "uses": 30,
+       "mean": -0.1,
+       "sd": 0.24
       },
       "llm": {
        "uses": 5,
-       "mean": -0.32,
-       "sd": 0.6
+       "mean": -0.34,
+       "sd": 0.62
       },
       "fans": {
        "uses": 4,
-       "mean": -0.46,
-       "sd": 0.64
+       "mean": -0.48,
+       "sd": 0.66
       }
      },
      "hashtagSet": {
       "title-tag": {
-       "uses": 86,
-       "mean": 0.14,
+       "uses": 95,
+       "mean": 0.16,
        "sd": 0.14
       },
       "two": {
        "uses": 9,
-       "mean": -0.31,
-       "sd": 0.49
+       "mean": -0.36,
+       "sd": 0.51
       },
       "format3": {
-       "uses": 7,
-       "mean": -0.59,
-       "sd": 0.48
+       "uses": 9,
+       "mean": -0.48,
+       "sd": 0.42
       }
      },
      "emojiSet": {
-      "op-hype-eyes": {
-       "uses": 12,
-       "mean": 0.37,
-       "sd": 0.33
-      },
       "topic": {
-       "uses": 16,
-       "mean": 0.32,
-       "sd": 0.33
+       "uses": 19,
+       "mean": 0.46,
+       "sd": 0.3
+      },
+      "op-hype-eyes": {
+       "uses": 14,
+       "mean": 0.35,
+       "sd": 0.32
       },
       "op-quiz-sparks": {
-       "uses": 7,
-       "mean": 0.28,
+       "uses": 8,
+       "mean": 0.27,
        "sd": 0.39
+      },
+      "op-quiz-pop": {
+       "uses": 16,
+       "mean": 0.19,
+       "sd": 0.33
       },
       "fire": {
        "uses": 16,
-       "mean": 0.16,
-       "sd": 0.36
-      },
-      "op-quiz-pop": {
-       "uses": 14,
-       "mean": 0.05,
-       "sd": 0.35
+       "mean": 0.11,
+       "sd": 0.37
       },
       "none": {
-       "uses": 14,
-       "mean": 0,
+       "uses": 15,
+       "mean": 0.02,
        "sd": 0.33
       },
       "op-topic-quiz": {
        "uses": 9,
-       "mean": -0.15,
-       "sd": 0.38
+       "mean": -0.16,
+       "sd": 0.4
       },
       "op-fire-brain": {
        "uses": 8,
-       "mean": -0.2,
-       "sd": 0.44
+       "mean": -0.22,
+       "sd": 0.46
       },
       "template": {
-       "uses": 6,
-       "mean": -0.6,
-       "sd": 0.51
+       "uses": 8,
+       "mean": -0.76,
+       "sd": 0.44
       }
      },
      "descHook": {
+      "op-pick-comment": {
+       "uses": 0,
+       "mean": 0.43,
+       "sd": 1
+      },
       "op-comment-score": {
-       "uses": 25,
-       "mean": 0.39,
-       "sd": 0.25
+       "uses": 29,
+       "mean": 0.35,
+       "sd": 0.24
       },
       "no-peek": {
-       "uses": 36,
-       "mean": 0.22,
-       "sd": 0.21
+       "uses": 42,
+       "mean": 0.25,
+       "sd": 0.2
       },
       "op-score-challenge": {
-       "uses": 15,
-       "mean": 0.04,
+       "uses": 16,
+       "mean": 0.06,
        "sd": 0.32
       },
       "keyword": {
        "uses": 9,
-       "mean": -0.31,
-       "sd": 0.51
-      },
-      "challenge": {
-       "uses": 14,
-       "mean": -0.56,
-       "sd": 0.35
+       "mean": -0.36,
+       "sd": 0.53
       },
       "op-target-comment": {
        "uses": 3,
-       "mean": -0.58,
-       "sd": 0.63
+       "mean": -0.57,
+       "sd": 0.65
+      },
+      "challenge": {
+       "uses": 14,
+       "mean": -0.62,
+       "sd": 0.37
       }
      }
     }
    }
   }
  },
- "updatedAt": "2026-12-13T15:19:43.665Z"
+ "updatedAt": "2026-12-20T07:25:24.240Z"
 }
