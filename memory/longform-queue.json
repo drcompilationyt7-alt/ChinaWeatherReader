@@ -187,6 +187,68 @@
      "keyword": "anime summer slow motion edit"
     }
    }
+  },
+  {
+   "id": "sound-HL9ddrqNcjY",
+   "type": "sound",
+   "status": "queued",
+   "createdAt": "2026-12-20T10:36:06.901Z",
+   "shortVideoId": "HL9ddrqNcjY",
+   "shortUrl": "https://www.youtube.com/watch?v=HL9ddrqNcjY",
+   "shortTitle": "Adele - Rolling in the Deep (Anime Remix)",
+   "shortPublishAt": "2026-12-20T12:00:00.000Z",
+   "dueAt": "2026-12-27T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "sound-HL9ddrqNcjY.mp4",
+    "thumb": "sound-HL9ddrqNcjY.jpg"
+   },
+   "title": "Adele - Rolling in the Deep (Anime Remix, Extended)",
+   "description": "anime sound design edit on rolling in the deep by adele 💿\n\nrate this edit 1-10 👇\n\nThe longer version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#animeedit",
+   "tags": [
+    "anime sound design edit",
+    "anime",
+    "Rolling in the Deep",
+    "Adele",
+    "anime edit",
+    "edit",
+    "amv",
+    "sound design anime edit",
+    "anime sound design",
+    "rolling in the deep anime edit",
+    "rolling in the deep anime"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/sound-long",
+    "arms": {
+     "contentType": "sound-long",
+     "emojiSet": "music",
+     "hashtagSet": "title-subject",
+     "titleStyle": "artist-remix",
+     "ovStyle": "ov-song",
+     "descHook": "kw-line",
+     "titlePattern": "anime sound design edit scratch my brain {e} #{tag}"
+    },
+    "modes": {
+     "titleStyle": "explore",
+     "ovStyle": "thompson",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "thompson"
+    },
+    "title": "Adele - Rolling in the Deep (Anime Remix, Extended)",
+    "onVideoTitle": "rolling in the deep",
+    "titleSource": "fixed",
+    "templateId": null,
+    "facts": {
+     "song": "Rolling in the Deep",
+     "artist": "Adele",
+     "theme": "anime",
+     "keyword": "anime sound design edit"
+    }
+   }
   }
  ]
 }
