@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=yN_1JhlvH20",
-      "title": "would you rather (food edition) 🧠 #asianfood",
-      "country": "Global",
-      "postedAt": "2026-11-19T10:42:31.945Z",
-      "videoId": "yN_1JhlvH20",
-      "category": "quiz-wyr",
-      "titleSource": "wyr-casual",
-      "quizFormat": "wyr",
-      "quizTheme": "food"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=lZNyh-FvaSw",
       "title": "guess the city name: asia photo quiz 🧠 #asia",
       "country": "Global",
@@ -417,6 +406,28 @@
       "titleSource": "char-ramp",
       "quizFormat": "character",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UKDo9p1JUzk",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-20T08:25:27.828Z",
+      "videoId": "UKDo9p1JUzk",
+      "category": "quiz-silhouette",
+      "titleSource": "sil-casual",
+      "quizFormat": "silhouette",
+      "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yjY4VssxryA",
+      "title": "Guess the K-Pop Idol 🔥 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-20T08:30:01.803Z",
+      "videoId": "yjY4VssxryA",
+      "category": "quiz-idol",
+      "titleSource": "idol-guess",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }

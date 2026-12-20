@@ -4943,6 +4943,96 @@
     "titleStyle": "ramp",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "UKDo9p1JUzk",
+   "url": "https://www.youtube.com/watch?v=UKDo9p1JUzk",
+   "postedAt": "2026-12-20T08:25:27.560Z",
+   "publishAt": "2026-12-20T13:00:00.000Z",
+   "format": "silhouette",
+   "theme": "anime",
+   "seed": 112696401,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "ai-short",
+     "line": "Holiday anime time! Guess the shadows!",
+     "template": "Holiday anime time! Guess the shadows!",
+     "sec": 2.52
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "It's Frieren!",
+     "template": null,
+     "sec": 0.94
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "Boa Hancock. Did you get it?",
+     "template": null,
+     "sec": 1.76
+    }
+   ],
+   "titleTemplate": "sil-casual",
+   "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+   "answers": [
+    "silhouette:frieren#95uxlh",
+    "silhouette:tohru honda#1b3xka8",
+    "silhouette:boa hancock#1m73yb8"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-pop",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-comment-score"
+   }
+  },
+  {
+   "videoId": "yjY4VssxryA",
+   "url": "https://www.youtube.com/watch?v=yjY4VssxryA",
+   "postedAt": "2026-12-20T08:30:01.557Z",
+   "publishAt": "2026-12-21T01:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 480429373,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Jessica Jung. Did you get it?",
+     "template": null,
+     "sec": 1.75
+    },
+    {
+     "slot": "reveal 3",
+     "used": "ai",
+     "line": "Wonwoo for the win!",
+     "template": "{a} for the win!",
+     "sec": 1.27
+    }
+   ],
+   "titleTemplate": "idol-guess",
+   "title": "Guess the K-Pop Idol 🔥 #kpop",
+   "answers": [
+    "idol:jisoo#fwhpy3",
+    "idol:jessica jung#12aop9x",
+    "idol:wonwoo#t15ejs"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
