@@ -542,6 +542,11 @@
      20.31
     ]
    ]
+  },
+  "sound/impact/sound/adele_rolling_in_the_deep": {
+   "used_at": "2026-12-20T10:12:11Z",
+   "video": "sound-impact-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -995,6 +1000,57 @@
      "c_xT66YPk0Q5w_366354",
      "c_Z4ObaZlnrTY_117649",
      "c_A_5JOOeFi5g_326030"
+    ]
+   },
+   {
+    "at": "2026-12-20T10:12:11Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_3iKoZbmQKo0_76816",
+     "c_z1In_sZL7xg_155531",
+     "c_UQvmIq570dE_8631",
+     "c_47f-C11UNBc_13230",
+     "c_BOKrwNqPoY8_55559",
+     "c_xT66YPk0Q5w_149513",
+     "c_IFYCx3opUn4_17269",
+     "c_krc6M4vPx28_36300",
+     "c_2qTREpoEAF0_80235",
+     "c_zUiJ3TahSqE_37647",
+     "c_94gGChbw7Lk_4368",
+     "c_KbjmnBu7scU_45969",
+     "c_4j1TyN4nLZA_59982",
+     "c_L1TVoSHBDKc_93140",
+     "c_IvlTzGeBmHE_115630",
+     "c_A7ZZTRzKd9c_81832",
+     "c_biPUhMQn8Qw_161771",
+     "c_upIsOnCMthw_132454",
+     "c_5yCCTdiI_bo_159497",
+     "c_X0Y72O8mY-w_6900",
+     "c_UQvmIq570dE_3348",
+     "c_bZdd8k6wKsI_676873",
+     "c_VeIXoZwoy4Y_16463",
+     "c_IEXTLOJKKcM_33196",
+     "c_Ipr0YNnwlXA_40900",
+     "c_Z1bq3cyZMVQ_131012",
+     "c_E6j5-a-vI14_158563",
+     "c_8s6pu6QvkxY_106480",
+     "c_hkTFgxkntTI_196093",
+     "c_P8j50ByEd7w_29601",
+     "c_Z4ObaZlnrTY_117649",
+     "c_O2JRxaMNK_c_28850",
+     "c_Cw9_Kh3KSrA_50500",
+     "c_VeIXoZwoy4Y_6228",
+     "c_cd7fEl_Bnw0_130269",
+     "c_K39jx5VkIPw_790875",
+     "c_E6j5-a-vI14_130338",
+     "c_ftT-bUveJPY_56789",
+     "c_ZaJlKP4sjj0_48245",
+     "c_fqXR5TiMYV0_53097",
+     "c_BOKrwNqPoY8_39903",
+     "c_utLWiscq8d4_35350",
+     "c_tx49TtGjyv8_21800",
+     "c_DQ6WAHp7R-o_154219"
     ]
    }
   ],

@@ -4316,7 +4316,8 @@
    "songSection": [
     119.801,
     147.217
-   ]
+   ],
+   "musicPerf": 3.742
   },
   {
    "videoId": "cP7y6radzg8",
@@ -4716,6 +4717,93 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "HL9ddrqNcjY",
+   "url": "https://www.youtube.com/watch?v=HL9ddrqNcjY",
+   "postedAt": "2026-12-20T10:12:11.933Z",
+   "publishAt": "2026-12-20T12:00:00.000Z",
+   "contentType": "sound-edit",
+   "song": "Rolling in the Deep",
+   "theme": "anime",
+   "emoji": "🗿",
+   "title": "Adele - Rolling in the Deep (Anime Remix)",
+   "clipIds": [
+    "c_2qTREpoEAF0_80235",
+    "c_3iKoZbmQKo0_76816",
+    "c_47f-C11UNBc_13230",
+    "c_4j1TyN4nLZA_59982",
+    "c_5yCCTdiI_bo_159497",
+    "c_8s6pu6QvkxY_106480",
+    "c_94gGChbw7Lk_4368",
+    "c_A7ZZTRzKd9c_81832",
+    "c_BOKrwNqPoY8_39903",
+    "c_BOKrwNqPoY8_55559",
+    "c_Cw9_Kh3KSrA_50500",
+    "c_DQ6WAHp7R-o_154219",
+    "c_E6j5-a-vI14_130338",
+    "c_E6j5-a-vI14_158563",
+    "c_IEXTLOJKKcM_33196",
+    "c_IFYCx3opUn4_17269",
+    "c_Ipr0YNnwlXA_40900",
+    "c_IvlTzGeBmHE_115630",
+    "c_K39jx5VkIPw_790875",
+    "c_KbjmnBu7scU_45969",
+    "c_L1TVoSHBDKc_93140",
+    "c_O2JRxaMNK_c_28850",
+    "c_P8j50ByEd7w_29601",
+    "c_UQvmIq570dE_3348",
+    "c_UQvmIq570dE_8631",
+    "c_VeIXoZwoy4Y_16463",
+    "c_VeIXoZwoy4Y_6228",
+    "c_X0Y72O8mY-w_6900",
+    "c_Z1bq3cyZMVQ_131012",
+    "c_Z4ObaZlnrTY_117649",
+    "c_ZaJlKP4sjj0_48245",
+    "c_bZdd8k6wKsI_676873",
+    "c_biPUhMQn8Qw_161771",
+    "c_cd7fEl_Bnw0_130269",
+    "c_fqXR5TiMYV0_53097",
+    "c_ftT-bUveJPY_56789",
+    "c_hkTFgxkntTI_196093",
+    "c_krc6M4vPx28_36300",
+    "c_tx49TtGjyv8_21800",
+    "c_upIsOnCMthw_132454",
+    "c_utLWiscq8d4_35350",
+    "c_xT66YPk0Q5w_149513",
+    "c_z1In_sZL7xg_155531",
+    "c_zUiJ3TahSqE_37647"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "impact",
+    "duration": 27.417,
+    "pool": "sound",
+    "render_s": {
+     "short": 456,
+     "watermark_short": 54.1,
+     "total": 510.2
+    },
+    "attempts": 5,
+    "layout": "rot90"
+   },
+   "onVideoTitle": "sfx anime edit",
+   "meta": {
+    "contentType": "sound-edit",
+    "emojiSet": "moai",
+    "hashtagSet": "niche3",
+    "titleStyle": "artist-remix",
+    "ovStyle": "op-ov-song-sfx-short",
+    "descHook": "op-kw-headphones-rate",
+    "titlePattern": "{song} but it's anime {e}",
+    "titleMode": "mimic"
+   },
+   "vibe": "impact",
+   "musicPoolId": "adele_rolling_in_the_deep",
+   "songSection": [
+    100.801,
+    130.501
+   ]
   }
  ]
 }
