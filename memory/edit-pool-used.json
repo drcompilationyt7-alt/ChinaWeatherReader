@@ -313,8 +313,18 @@
    "video": "ranking_strongest_overall.mp4"
   },
   "ranking/clip/r_e7opqhHiVcg_3340": {
-   "used_at": "2026-11-24T13:08:03Z",
-   "video": "ranking_strongest_overall.mp4"
+   "used_at": "2026-12-21T09:57:15Z",
+   "video": "ranking_strongest_overall.mp4",
+   "windows": [
+    [
+     1.5,
+     20.5
+    ],
+    [
+     5.53,
+     15.63
+    ]
+   ]
   },
   "ranking/clip/r_2owfmwfXB84_0": {
    "used_at": "2026-11-24T13:08:03Z",
@@ -547,6 +557,46 @@
    "used_at": "2026-12-20T10:12:11Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_gj6V7av-hjQ_12050": {
+   "used_at": "2026-12-21T09:57:15Z",
+   "video": "ranking_strongest_overall.mp4",
+   "windows": [
+    [
+     1.5,
+     11.4
+    ]
+   ]
+  },
+  "ranking/clip/r_0L4vMBSgCAE_21480": {
+   "used_at": "2026-12-21T09:57:15Z",
+   "video": "ranking_strongest_overall.mp4",
+   "windows": [
+    [
+     5.76,
+     15.69
+    ]
+   ]
+  },
+  "ranking/clip/r_3FwbNIJ9rgw_0": {
+   "used_at": "2026-12-21T09:57:15Z",
+   "video": "ranking_strongest_overall.mp4",
+   "windows": [
+    [
+     11.1,
+     21.23
+    ]
+   ]
+  },
+  "ranking/clip/r_bNkJXhRqxG8_250": {
+   "used_at": "2026-12-21T09:57:15Z",
+   "video": "ranking_strongest_overall.mp4",
+   "windows": [
+    [
+     14.58,
+     24.5
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1454,7 +1504,12 @@
   "6t0VhiyWN08",
   "DsCBgScKmB0",
   "l3xGSMayfgI",
-  "quP6PUr4jGw"
+  "quP6PUr4jGw",
+  "gj6V7av-hjQ",
+  "0L4vMBSgCAE",
+  "3FwbNIJ9rgw",
+  "e7opqhHiVcg",
+  "bNkJXhRqxG8"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1467,7 +1522,8 @@
   "sad_peak",
   "comedy_peak",
   "cutest_couples",
-  "jjk_strongest"
+  "jjk_strongest",
+  "strongest_overall"
  ],
  "ranking_lists": [
   {
@@ -1574,6 +1630,17 @@
     "YUJI"
    ],
    "format": "top3"
+  },
+  {
+   "topic": "strongest_overall",
+   "entries": [
+    "MADARA",
+    "GOKU",
+    "SUNG JINWOO",
+    "SAITAMA",
+    "RIMURU"
+   ],
+   "format": "full5"
   }
  ]
 }
