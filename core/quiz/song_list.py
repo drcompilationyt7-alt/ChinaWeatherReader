@@ -443,14 +443,14 @@ def cmd_mine(a):
     # the famous first, the types in turn: every night's batch opens new formats of each kind
     todo.sort(key=lambda s: (st.get(s['key'], {}).get('tries', 0), s['fame']))
     if not only:
-        try:                                             # the season's trailers first: they are only good for a few weeks
-            sea = [s for s in SF.season_anime() if s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
-                   and st.get(s['key'], {}).get('tries', 0) < 3]
-            thm = [s for s in SF.theme_anime() if s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
-                   and st.get(s['key'], {}).get('tries', 0) < 3]
-        except Exception as e:  # noqa: BLE001
-            log('no season calendar:', e)
-            sea, thm = [], []
+        def fresh(get):
+            try:
+                return [s for s in get() if s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
+                        and st.get(s['key'], {}).get('tries', 0) < 3]
+            except Exception as e:  # noqa: BLE001
+                log('no anime calendar:', e)
+                return []
+        sea, thm = fresh(SF.season_anime), fresh(SF.theme_anime)     # the season's trailers first: only good for a few weeks
     else:
         thm = []
         sea = [s for s in SF.season_anime() if s['key'] in only] if any(k.startswith('season-') for k in only) else []
@@ -465,7 +465,7 @@ def cmd_mine(a):
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
     det, haar, t0, clips, tried, fails = RF._face_det(), _haar(), time.time(), {}, {}, 0
-    log(f'{len(todo)} songs to mine, face model {"on" if det else "OFF"}')
+    log(f'{len(sea)} season trailers, {len(thm)} theme trailers, {len(todo)} in all to mine, face model {"on" if det else "OFF"}')
     for s in todo:
         if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
             break

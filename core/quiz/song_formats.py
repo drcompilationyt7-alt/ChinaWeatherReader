@@ -26,6 +26,8 @@ import datetime as dt
 import random
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -70,7 +72,13 @@ MONTH = 'January February March April May June July August September October Nov
 def anilist(query, **v):
     req = urllib.request.Request('https://graphql.anilist.co', json.dumps({'query': query, 'variables': v}).encode(),
                                  {'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'song-list/1.0'})
-    return json.load(urllib.request.urlopen(req, timeout=40))['data']
+    for i in range(4):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=40))['data']
+        except urllib.error.HTTPError as e:              # 30 requests a minute; 429 clears after a minute
+            if e.code not in (429, 500, 502, 503) or i == 3:
+                raise
+            time.sleep(min(90, int(e.headers.get('Retry-After') or 30) + 2))
 
 
 def season_start(y, q):
@@ -126,7 +134,7 @@ def _fits(v, m):
 def _base(t):
     """the franchise: 'SAKAMOTO DAYS Season 2' -> 'sakamoto days'"""
     t = re.split(r':| season | part | cour | \d+(st|nd|rd|th)? | movie| final|\s-\s', ' ' + t.lower() + ' ')[0]
-    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+    return re.sub(r' (i{1,3}|iv|v)$', '', re.sub(r'[^a-z0-9]+', ' ', t).strip())
 
 
 def theme_anime(n=12):
