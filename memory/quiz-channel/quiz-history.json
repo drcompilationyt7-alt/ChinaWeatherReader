@@ -5033,6 +5033,58 @@
     "titleStyle": "keyword",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "Upouj2hxyNw",
+   "url": "https://www.youtube.com/watch?v=Upouj2hxyNw",
+   "postedAt": "2026-12-21T09:11:41.642Z",
+   "publishAt": "2026-12-21T13:00:00.000Z",
+   "format": "trivia",
+   "theme": "anime",
+   "seed": 23132429,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "titleTemplate": "trivia-casual",
+   "title": "Anime Quiz: Christmas Edition 🎄",
+   "answers": [
+    "trivia:which fairy tail wizard uses ice-make magic?",
+    "trivia:which anime features the first kiss that never ends winter arc?",
+    "trivia:which anime's second season is called 'christmas showdown'?"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
+  },
+  {
+   "videoId": "naf6-HsE0KE",
+   "url": "https://www.youtube.com/watch?v=naf6-HsE0KE",
+   "postedAt": "2026-12-21T09:14:12.267Z",
+   "publishAt": "2026-12-22T01:00:00.000Z",
+   "format": "emoji",
+   "theme": "kpop song",
+   "seed": 780276359,
+   "length": "quick",
+   "edition": "kpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-kxmas-casual",
+   "title": "guess the kpop christmas song from emojis 🎄 #kpop",
+   "answers": [
+    "emoji:heart shaker (twice)",
+    "emoji:candy (nct dream)",
+    "emoji:candle light (nct dream)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
