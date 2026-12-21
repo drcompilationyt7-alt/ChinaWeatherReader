@@ -8,7 +8,7 @@ Prints the pool for the date (or N lines 'date pool' with --days). Unknown names
 import argparse, datetime as dt, os
 
 DEFAULT = ['slowmo', 'sound', 'quiz']
-KNOWN = set(DEFAULT) | {'ranking'}
+KNOWN = set(DEFAULT) | {'ranking', 'songs'}   # songs: 2026-12-21, clips for the song-list Shorts
 
 
 def parse(rot):

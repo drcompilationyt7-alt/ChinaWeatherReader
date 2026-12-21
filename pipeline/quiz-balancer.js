@@ -48,7 +48,7 @@ function bucketOf(format, theme) {
   if (format === 'idol') return 'kpop';
   if (format === 'vtuber') return 'vtuber';
   if (format === 'cuisine') return 'culture';
-  if (['trivia', 'emoji', 'song', 'wyr'].includes(format)) {
+  if (['trivia', 'emoji', 'song', 'wyr', 'songlist'].includes(format)) {
     if (/kpop|k-pop|jpop|j-pop|mixed/.test(t)) return 'kpop';   // J-pop songs count as the music (kpop) bucket
     if (/vtuber/.test(t)) return 'vtuber';
     if (/cities|asia|travel/.test(t)) return 'geo';

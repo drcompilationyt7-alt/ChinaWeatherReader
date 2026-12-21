@@ -1,0 +1,68 @@
+name: Song-list mining (nightly rotation, staging only)
+
+# 2026-12-21 (owner: "create a mining for this as well"): clips for the song-list Shorts (core/quiz/song_list.py). One job, on
+# Kaggle (GitHub cannot download from YouTube), staging only: Claude reviews every clip (pull / import) before it can be used.
+# Runs as the "songs" night of pool-mine-nightly.yml (repo variable MINE_WEEK), or by hand.
+
+on:
+  workflow_call:
+    inputs:
+      called:
+        type: string
+        default: 'false'
+      budget_min:
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      called:
+        description: 'leave false'
+        required: false
+        default: 'false'
+      budget_min:
+        description: 'Mining budget in minutes (empty: 150)'
+        required: false
+        default: ''
+
+concurrency:
+  group: ${{ inputs.called == 'true' && format('pool-mine-called-{0}', github.run_id) || 'pool-mine' }}
+  cancel-in-progress: false
+
+jobs:
+  mine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 285
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: State
+        run: |
+          mkdir -p /tmp/st
+          gh release download edit-pools-staging --repo "$GITHUB_REPOSITORY" --pattern song-list-state.json --dir /tmp/st || echo '{}' > /tmp/st/song-list-state.json
+          python -m pip install -q kaggle six numpy pillow opencv-python-headless
+      - name: Mine on Kaggle
+        id: mine
+        continue-on-error: true      # whatever was mined before a timeout is still staged
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+          K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
+          K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
+        run: |
+          B="${{ inputs.budget_min || '150' }}"; B=$(( B > 180 ? 180 : B ))
+          python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug mine-songs --inputs /tmp/st --outputs work/out \
+            --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 30)) \
+            --env YT_JS_RUNTIMES=deno --env OMP_NUM_THREADS=4 --env PYTHONIOENCODING=utf-8 -- \
+            "set -o pipefail; python core/quiz/song_list.py mine --out work/out --state /tmp/st/song-list-state.json --budget-min $B 2>&1 | grep -v 'rawvideo\|repeated' | tail -c 12000"
+      - name: Stage the clips
+        run: |
+          ls work/out | wc -l
+          test -s work/out/clips.json
+          python core/quiz/song_list.py stage --out work/out --state /tmp/st/song-list-state.json | tee -a "$GITHUB_STEP_SUMMARY"

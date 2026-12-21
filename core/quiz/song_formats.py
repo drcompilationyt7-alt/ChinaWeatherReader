@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""
+Every list format of the song-list Shorts (song_list.py), built from core/quiz/assets/song-list-catalog.txt (owner 2026-12-21:
+"make format for everyone of them": the list kinds of the reference channel, our own songs, wording and look).
+
+A format exists only when the reviewed pool holds enough DIFFERENT songs for it (never a short list). Kinds:
+  known / skip      a dare: "... EVERYONE knows", "... NOBODY skips"            (the reference's strongest by far)
+  show              the openings of one show, oldest first
+  evolution         one opening / hit per era, oldest first, the year on screen
+  each_year         one opening per year, years in a row
+  iconic            newest to oldest, the year on screen
+  year              openings of one year
+  endings, films, fight, underrated
+  most_viewed       countdown by the YouTube views of the official video (jpop / kpop only: anime uploads are fan uploads,
+                    their views say nothing about the song)
+
+  season            the most awaited anime of a season / what to watch now: official trailers + release dates (AniList,
+                    asked again on the day of the render: a moved date is never shown)
+
+  python core/quiz/song_formats.py             formats of the full catalog
+  python core/quiz/song_formats.py --pool      formats the reviewed pool can already make
+"""
+import json
+import os
+import datetime as dt
+import random
+import re
+import sys
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CATALOG = os.path.join(HERE, 'assets', 'song-list-catalog.txt')
+POOL = os.path.join(HERE, 'assets', 'song-list-pool.json')
+N = 7
+SHOW_ALIAS = {'Attack on Titan': ['shingeki no kyojin'], 'Demon Slayer': ['kimetsu no yaiba'], 'My Hero Academia': ['boku no hero academia'],
+              'Naruto Shippuden': ['naruto shippuuden', 'naruto'], "JoJo's Bizarre Adventure": ['jojo', 'jojos bizarre adventure'],
+              'Haikyuu!!': ['haikyuu', 'haikyu'], 'Your Lie in April': ['shigatsu wa kimi no uso'], 'ERASED': ['boku dake ga inai machi'],
+              'Pokémon': ['pokemon'], 'Steins;Gate': ['steins gate'], 'Re:ZERO': ['re zero'], 'One-Punch Man': ['one punch man'],
+              'Dragon Ball': ['dragonball', 'dbz'], 'Sword Art Online': ['sao'], 'Hunter x Hunter': ['hunter hunter', 'hxh']}
+TAG = {'anime': '#anime', 'jpop': '#jpop', 'kpop': '#kpop'}
+
+
+def key(t, a):
+    k = re.sub(r'[^a-z0-9]+', '-', f'{t} {a}'.lower()).strip('-')
+    return k[:70]
+
+
+def catalog():
+    out = []
+    for ln in open(CATALOG, encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if not ln or ln.startswith('#'):
+            continue
+        ty, kind, y, f, t, a, show, al, tags = ln.split('|')
+        al = [x for x in al.split(';') if x] if show != 'Steins;Gate' else []
+        s = {'key': key(t, a), 'type': ty, 'kind': kind, 'year': int(y) if y else None, 'fame': int(f), 'title': t, 'artist': a,
+             'show': show, 'tags': [x for x in tags.split(',') if x]}
+        what = {'op': 'opening', 'ed': 'ending', 'ins': 'insert song', 'film': 'movie song'}.get(kind)
+        s['query'] = f'{show} {what} {t} creditless' if kind in ('op', 'ed') else f'{show} {t} {a}' if what else f'{a} {t} Official MV'
+        who = [a] + re.split(r' x | feat\. | & ', a) + ([show] + SHOW_ALIAS.get(show, []) if show else [])
+        s['match'] = [[t] + al, list(dict.fromkeys(who))]
+        out.append(s)
+    return out
+
+
+SEASONS = ('WINTER', 'SPRING', 'SUMMER', 'FALL')
+MONTH = 'January February March April May June July August September October November December'.split()
+
+
+def anilist(query, **v):
+    req = urllib.request.Request('https://graphql.anilist.co', json.dumps({'query': query, 'variables': v}).encode(),
+                                 {'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'song-list/1.0'})
+    return json.load(urllib.request.urlopen(req, timeout=40))['data']
+
+
+def season_start(y, q):
+    return dt.date(y, 3 * SEASONS.index(q) + 1, 1)
+
+
+def seasons(today=None):
+    """the running season (its first 6 weeks) and the next one (from 75 days before it starts)"""
+    d = today or dt.date.today()
+    q = (d.month - 1) // 3
+    n = (d.year + (q == 3), SEASONS[(q + 1) % 4])
+    out = [(d.year, SEASONS[q])] if (d - season_start(d.year, SEASONS[q])).days <= 42 else []
+    return out + ([n] if (season_start(*n) - d).days <= 75 else [])
+
+
+def season_anime(today=None, n=24):
+    """the most followed new anime of those seasons that have an official YouTube trailer, as songs of type 'season'"""
+    out = []
+    for y, q in seasons(today):
+        g = '''query($q:MediaSeason,$y:Int){Page(perPage:30){media(season:$q,seasonYear:$y,type:ANIME,sort:POPULARITY_DESC,isAdult:false,
+               format_in:[TV,ONA,MOVIE]){id popularity genres tags{name rank} title{english romaji} startDate{year month day} trailer{id site}}}}'''
+        k = 0
+        for m in anilist(g, q=q, y=y)['Page']['media']:
+            tr = m.get('trailer') or {}
+            if tr.get('site') != 'youtube' or not m['startDate'].get('month') or 'Ecchi' in m['genres'] or k == n:
+                continue
+            k += 1
+            t = m['title']['english'] or m['title']['romaji']
+            out.append({'key': f"season-{y}-{q.lower()}-{m['id']}", 'type': 'season', 'kind': 'trailer', 'year': y, 'season': q, 'fame': 1, 'title': t,
+                        'artist': '', 'show': '', 'tags': [], 'trailer': tr['id'], 'anilist': m['id'], 'pop': m['popularity'], 'date': m['startDate'],
+                        'themes': [th for th, (_, v) in THEMES.items() if _fits(v, m)]})
+    return out
+
+
+# owner 2026-12-21: "do it by theme like fantasy or romance or action or isekai or overpowered"
+THEMES = {'isekai': ('ISEKAI', dict(tag='Isekai')), 'romance': ('ROMANCE', dict(genre='Romance', no='Action')), 'action': ('ACTION', dict(genre='Action')),
+          'fantasy': ('FANTASY', dict(genre='Fantasy', also='Adventure')), 'overpowered': ('OVERPOWERED MC', dict(names=[   # AniList has no such tag: hand-picked
+              'One-Punch Man', 'Solo Leveling', 'Overlord', 'The Eminence in Shadow', 'Mob Psycho 100', 'MASHLE: MAGIC AND MUSCLES',
+              'The Misfit of Demon King Academy', 'That Time I Got Reincarnated as a Slime', 'The Disastrous Life of Saiki K.',
+              'Classroom of the Elite', 'Hellsing Ultimate']))}
+
+
+def _fits(v, m):
+    """does a season entry (AniList media) belong to the theme"""
+    if v.get('no') in m['genres'] or (v.get('also') and v['also'] not in m['genres']):
+        return False
+    if v.get('names'):
+        t = _base(m['title']['english'] or m['title']['romaji'])
+        return any(t == _base(x) for x in v['names'])
+    return v.get('genre') in m['genres'] or any(x['name'] == v.get('tag') and x['rank'] >= 60 for x in m.get('tags') or [])
+
+
+def _base(t):
+    """the franchise: 'SAKAMOTO DAYS Season 2' -> 'sakamoto days'"""
+    t = re.split(r':| season | part | cour | \d+(st|nd|rd|th)? | movie| final|\s-\s', ' ' + t.lower() + ' ')[0]
+    return re.sub(r'[^a-z0-9]+', ' ', t).strip()
+
+
+def theme_anime(n=12):
+    """well rated, well known anime per theme with an official trailer (one per franchise and theme), as entries of type 'theme'"""
+    out = {}
+    for th, (_, v) in THEMES.items():
+        F = '{id popularity genres title{english romaji} startDate{year} trailer{id site}}'
+        if v.get('names'):
+            q = '{' + ''.join(f'a{i}:Media(search:{json.dumps(x)},type:ANIME,format_in:[TV,ONA,OVA]){F}' for i, x in enumerate(v['names'])) + '}'
+            L = [x for x in anilist(q).values() if x]
+        else:
+            k = 'tag' if v.get('tag') else 'genre'
+            L = anilist(f'''query($v:String){{Page(perPage:50){{media({k}:$v,type:ANIME,sort:POPULARITY_DESC,isAdult:false,averageScore_greater:74,
+                format_in:[TV,ONA],status_in:[FINISHED,RELEASING]{',minimumTagRank:70' if k == 'tag' else ''}){F}}}}}''', v=v[k])['Page']['media']
+            L = [m for m in L if v.get('no') not in m['genres'] and (not v.get('also') or v['also'] in m['genres'])]
+        seen = set()
+        for m in L:
+            tr, t = m.get('trailer') or {}, m['title']['english'] or m['title']['romaji']
+            if tr.get('site') != 'youtube' or 'Ecchi' in m['genres'] or _base(t) in seen or len(seen) == n:
+                continue
+            seen.add(_base(t))
+            e = out.setdefault(m['id'], {'key': f"theme-{m['id']}", 'type': 'theme', 'kind': 'trailer', 'year': m['startDate']['year'], 'fame': 2, 'title': t,
+                                         'artist': '', 'show': '', 'tags': [], 'trailer': tr['id'], 'anilist': m['id'], 'pop': m['popularity'], 'themes': []})
+            e['themes'].append(th)
+    return list(out.values())
+
+
+def refresh_dates(items):
+    """today's dates of season entries; one that left its season is dropped. No answer from AniList = no season list today."""
+    now = {m['id']: m for m in anilist('query($i:[Int]){Page(perPage:50){media(id_in:$i){id season seasonYear popularity startDate{year month day}}}}',
+                                       i=[s['anilist'] for s in items])['Page']['media']}
+    return [{**s, 'date': now[s['anilist']]['startDate'], 'pop': now[s['anilist']]['popularity']} for s in items
+            if s['anilist'] in now and (now[s['anilist']]['seasonYear'], now[s['anilist']]['season']) == (s['year'], s['season'])
+            and now[s['anilist']]['startDate'].get('month')]
+
+
+def date_text(d, today=None):
+    t = f"{MONTH[d['month'] - 1][:3] if d.get('day') else MONTH[d['month'] - 1]}{' ' + str(d['day']) if d.get('day') else ''}"
+    out = d.get('day') and dt.date(d['year'], d['month'], d['day']) <= (today or dt.date.today())
+    return 'out now' if out else f'starts {t}' if d.get('day') else f'coming in {t}'
+
+
+def pool():
+    """reviewed clips: catalog entry + clip facts (asset, len, views)"""
+    try:
+        clips = json.load(open(POOL, encoding='utf-8'))['clips']
+    except (OSError, ValueError, KeyError):
+        clips = {}
+    return [{**s, **clips[s['key']]} for s in catalog() if s['key'] in clips] + [{**c['info'], **c} for c in clips.values() if c.get('info')]
+
+
+def _distinct(songs, n, by=('artist',), cap=1):
+    out, c = [], {}
+    for s in songs:
+        ks = [(b, s[b]) for b in by if s.get(b)]
+        if all(c.get(k, 0) < cap for k in ks):
+            out.append(s)
+            for k in ks:
+                c[k] = c.get(k, 0) + 1
+        if len(out) == n:
+            break
+    return out
+
+
+def _spread(by_year, n):
+    ys = sorted(by_year)
+    return [ys[round(i * (len(ys) - 1) / (n - 1))] for i in range(n)]
+
+
+def plans(songs, seed=1, last=None, today=None):
+    """{id: plan}. last: {song key: last time used}: the songs unused for longest come first, then the famous ones."""
+    rng, last, out = random.Random(seed), last or {}, {}
+    season, themed = [s for s in songs if s['type'] == 'season'], [s for s in songs if s['type'] == 'theme']
+    songs = [s for s in songs if s['type'] not in ('season', 'theme')]
+    rng.shuffle(themed)
+    rng.shuffle(songs)
+    fresh = sorted(songs, key=lambda s: (last.get(s['key'], ''), s['fame']))
+    op = [s for s in fresh if s['kind'] == 'op']
+    G = {'anime': ('ANIME SONGS', 'Anime songs', [s for s in fresh if s['type'] == 'anime' and s['kind'] != 'ed']),
+         'opening': ('ANIME OPENINGS', 'Anime openings', op),
+         'jpop': ('JAPANESE SONGS', 'Japanese songs', [s for s in fresh if s['type'] == 'jpop' or (s['type'] == 'anime' and (s['year'] or 0) >= 2019 and s['kind'] != 'ed')]),
+         'kpop': ('K-POP SONGS', 'K-pop songs', [s for s in fresh if s['type'] == 'kpop'])}
+
+    def add(pid, kind, items, head, title, label='rank', q='know', tag='#anime'):
+        if len(items) >= N and len({s['key'] for s in items[:N]}) == N:
+            out[pid] = dict(id=pid, kind=kind, songs=items[:N], head=head, title=f'{title} 🔥 {tag}', label=label, q=q)
+
+    for y, q in seasons(today):
+        L = sorted([s for s in season if (s['year'], s['season']) == (y, q)], key=lambda s: -s['pop'])[:N][::-1]
+        soon = season_start(y, q) > (today or dt.date.today())
+        nm = f'{q} {y}'
+        add(f"season_{'soon' if soon else 'now'}_{q.lower()}_{y}", 'season', L, ['MOST AWAITED' if soon else 'BEST NEW', 'ANIME', f'OF {nm}' if soon else 'THIS SEASON'],
+            f'Most awaited anime of {nm.capitalize()}' if soon else f'New anime to watch this season ({nm.capitalize()})', label='date', q='watch')
+        for th, (nm2, v) in THEMES.items():              # one theme of the season, when it has seven
+            L = sorted([s for s in season if (s['year'], s['season']) == (y, q) and th in s.get('themes', [])], key=lambda s: -s['pop'])[:N][::-1]
+            low = 'overpowered MC' if th == 'overpowered' else th
+            add(f"season_{th}_{q.lower()}_{y}", 'season_theme', L, ['MOST AWAITED' if soon else 'NEW', nm2, f'ANIME OF {nm}'],
+                f"{'Most awaited' if soon else 'New'} {low.upper()} anime of {nm.capitalize()}", label='date', q='watch')
+    for th, (nm, _) in THEMES.items():
+        L = sorted([s for s in themed if th in s['themes']], key=lambda s: last.get(s['key'], ''))
+        add(f'theme_{th}', 'theme', L, [nm, 'ANIME', 'YOU HAVE TO WATCH'], f"{'OVERPOWERED main character' if th == 'overpowered' else nm} anime you HAVE to watch", label='year', q='seen')
+    for g, (H, T, L) in G.items():
+        tag = TAG.get(g, '#anime')
+        big = [s for s in L if s['fame'] == 1]
+        by = ('artist', 'show')
+        add(f'known_{g}', 'known', _distinct(big, N, by), [H, 'EVERYONE', 'KNOWS'], f'{T} EVERYONE knows', tag=tag)
+        add(f'skip_{g}', 'skip', _distinct([s for s in L if s['fame'] <= 2], N, by), [H, 'NOBODY', 'SKIPS'], f'{T} NOBODY skips', q='skip', tag=tag)
+    for show in sorted({s['show'] for s in op}):
+        L = sorted([s for s in op if s['show'] == show], key=lambda s: (last.get(s['key'], ''), s['fame']))[:N]
+        L.sort(key=lambda s: s['year'] or 0)
+        nm = "JoJo" if show.startswith('JoJo') else show
+        slug = re.sub(r'\W+', '_', nm.lower()).strip('_')
+        big = sum(s['fame'] == 1 for s in L) >= 3            # "everyone knows" only where that is true
+        add(f'show_{slug}', 'show', L, [nm.upper(), 'OPENINGS', 'EVERYONE KNOWS'] if big else ['THE BEST', nm.upper(), 'OPENINGS'],
+            f'{nm} openings EVERYONE knows' if big else f'The best {nm} openings', label='year', q='know' if big else 'best')
+    for g, H, T, L in (('opening', 'ANIME OPENINGS', 'anime openings', op), ('kpop', 'K-POP', 'K-pop', G['kpop'][2]),
+                       ('jpop', 'JAPANESE MUSIC', 'Japanese music', [s for s in fresh if s['type'] == 'jpop'])):
+        by = {}
+        for s in sorted(L, key=lambda s: (last.get(s['key'], ''), s['fame'])):
+            if s['year']:
+                by.setdefault(s['year'], []).append(s)
+        tag = TAG.get(g, '#anime')
+        if len(by) >= N:
+            ev = [by[y][0] for y in _spread(by, N)]
+            rg = f"{ev[0]['year']} - {ev[-1]['year']}"
+            add(f'evolution_{g}', 'evolution', ev, ['EVOLUTION OF', H, rg], f'Evolution of {T} ({rg})', label='year', q='era', tag=tag)
+            add(f'iconic_{g}', 'iconic', ev[::-1], ['MOST ICONIC', H, f"{ev[-1]['year']} - {ev[0]['year']}"],
+                f"Most iconic {T if g != 'jpop' else 'Japanese songs'} ({ev[-1]['year']} - {ev[0]['year']})", label='year', q='best', tag=tag)
+            for y in sorted(by, reverse=True):
+                ys = range(y - N + 1, y + 1)
+                if all(k in by for k in ys):
+                    add(f'each_year_{g}_{ys[0]}', 'each_year', [by[k][0] for k in ys], [H, 'OF EACH YEAR', f'{ys[0]} - {y}'],
+                        f"The best {'anime opening' if g == 'opening' else 'K-pop song' if g == 'kpop' else 'Japanese song'} of each year ({ys[0]} - {y})",
+                        label='year', q='agree', tag=tag)
+        for y, L2 in by.items():
+            add(f'year_{g}_{y}', 'year', _distinct(L2, N, ('show',) if g == 'opening' else ('artist',)), ['THE BEST', H, f'OF {y}'],
+                f"The best {'anime openings' if g == 'opening' else 'K-pop songs' if g == 'kpop' else 'Japanese songs'} of {y}", q='best', tag=tag)
+    A = [s for s in fresh if s['type'] == 'anime']
+    add('endings', 'endings', _distinct([s for s in A if s['kind'] == 'ed'], N, ('show',)), ['ANIME ENDINGS', 'NOBODY', 'SKIPS'], 'Anime ENDINGS nobody skips', q='skip')
+    add('fight', 'fight', _distinct([s for s in A if 'fight' in s['tags']], N, ('show',), 2), ['ANIME SONGS', 'THAT START', 'A FIGHT'], 'Anime songs that mean the FIGHT is starting', q='best')
+    add('underrated', 'underrated', _distinct([s for s in A if 'underrated' in s['tags']], N, ('show',)), ['UNDERRATED', 'ANIME', 'OPENINGS'], 'Most UNDERRATED anime openings')
+    for g, H in (('kpop', 'K-POP VIDEOS'), ('jpop', 'JAPANESE SONGS')):
+        L = sorted([s for s in songs if s['type'] == g and s.get('views')], key=lambda s: -s['views'])
+        if len(L) >= 15:         # a "most viewed" claim needs a wide field, not just the seven clips we happen to have
+            add(f'most_viewed_{g}', 'most_viewed', L[:N][::-1], ['MOST VIEWED', H, 'ON YOUTUBE'], f"Most viewed {'K-pop videos' if g == 'kpop' else 'Japanese songs'} on YouTube",
+                label='views', q='best', tag=TAG[g])
+    return out
+
+
+if __name__ == '__main__':
+    P = plans(pool() if '--pool' in sys.argv else catalog())
+    ks = [s['key'] for s in catalog()]
+    assert len(ks) == len(set(ks)), [k for k in ks if ks.count(k) > 1]
+    for i, p in P.items():
+        print(f"{i:26s} {p['title']}\n{'':28s}" + ' | '.join(f"{s['title']} ({s['year']})" for s in p['songs']))
+    print(len(P), 'formats,', len({p['kind'] for p in P.values()}), 'kinds,', len(ks), 'songs')

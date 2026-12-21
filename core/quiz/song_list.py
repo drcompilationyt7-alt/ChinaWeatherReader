@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """
-Song-list Shorts for the quiz channel (owner 2026-12-19: "start making these type of shorts"): 8 famous songs, ~7 s of each chorus
-with its official video filling the 9:16 frame, the song's number, title and artist, a progress bar, and the question
-"how many do you know?". Study of the reference channel (45 Shorts): always 56 s, 8 songs, no voice, the title is a dare
-("Japanese songs EVERYONE knows" 2.4M / 674K / 347K, "Anime songs NOBODY skips" 534K, openings of one show 163K); rankings by
-stream counts and by year do far worse (10-100K). Our own look (channel font, colours, score question), never a copy of its clips.
+Song-list Shorts for the quiz channel (owner 2026-12-19: "start making these type of shorts"; 12-21: "love it, the format and all
+that", every list kind of the reference channel, songs slightly longer, made on GitHub without supervision): 7 famous songs, ~8 s
+of the most replayed part of each with its video filling the 9:16 frame, title cards, a progress bar, a question at the end.
+Under 59 s always (a claimed Short over 1 min is blocked worldwide). Formats: song_formats.py.
 
-  python core/quiz/song_list.py --list jpop_known --out output/quiz/list [--songs "Title;Title;..."] [--seed N]
+Quality without supervision: YouTube is only touched by the MINER (Kaggle, nightly rotation). A mined clip passes the automatic
+gates (clip_gate) and then Claude's eye (pull -> sheets -> import) before it is in the pool; the render uses pool clips ONLY and
+checks the finished file (check_video). Anything wrong -> exit 1, and the channel posts a normal quiz instead.
 
-Songs: core/quiz/assets/songs.json (match rules keep covers out: media.fetch_song). Every song starts on a beat at the most replayed
-moment and lasts whole bars; < 59 s in total (a claimed Short over 1 min is blocked worldwide).
+  mine    --out DIR --state FILE [--budget-min 120] [--only key,key]   songs of the catalog without a clip yet -> DIR/<key>.mp4 + clips.json
+  stage   --out DIR --state FILE                              (CI) DIR -> one tar + the state on the staging release
+  pull                                                        (PC) staged tars -> output/song-list/review/*.jpg + index.txt
+  import  [--reject N,N]                                      (PC) the rest -> release song-list-clips + assets/song-list-pool.json
+  render  --plan ID|auto --out DIR [--history FILE] [--seed N]   one Short from the pool; prints one JSON line
 """
 import argparse
 import json
@@ -31,15 +35,22 @@ import media  # noqa: E402
 import reframe as RF  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-SEG, N_SONGS, MAX_TOTAL = 7.0, 8, 58.0
+SEG, N_SONGS, MAX_TOTAL = 8.2, 7, 58.4
 FONT = os.path.join(HERE, 'assets', 'fonts', 'LilitaOne-Regular.ttf')
 ACCENT, WHITE, INK = (255, 92, 138), (255, 255, 255), (18, 14, 26)
-LISTS = {
-    'jpop_known': dict(head=['JAPANESE SONGS', 'EVERYONE', 'KNOWS'], title='Japanese songs EVERYONE knows 🔥 #jpop', types=('jpop', 'anime')),
-    'kpop_known': dict(head=['K-POP SONGS', 'EVERYONE', 'KNOWS'], title='K-pop songs EVERYONE knows 🔥 #kpop', types=('kpop',)),
-    'anime_skip': dict(head=['ANIME SONGS', 'NOBODY', 'SKIPS'], title='Anime songs NOBODY skips 🔥 #anime', types=('anime',)),
-    'kpop_skip': dict(head=['K-POP SONGS', 'NOBODY', 'SKIPS'], title='K-pop songs NOBODY skips 🔥 #kpop', types=('kpop',)),
-}
+ROOT = os.path.dirname(os.path.dirname(HERE))
+WORK = os.path.join(ROOT, 'output', 'song-list')
+STAGING, CLIPS, STATE = 'edit-pools-staging', 'song-list-clips', 'song-list-state.json'
+REPO = os.environ.get('GITHUB_REPOSITORY') or 'drcompilationyt7-alt/ChinaWeatherReader'
+# uploads never to be used: 7aMOurgDB-o burnt-in subtitles, pmanD_s7G3U staff credits on screen, JuYeHPFR3f0 480p fan slideshow
+BLOCK = {'7aMOurgDB-o', 'pmanD_s7G3U', 'JuYeHPFR3f0'}
+QUESTION = {'know': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'OUT OF {N_SONGS}?'),
+            'skip': ('which one do you never skip?', 'WHICH ONE DO', 'YOU NEVER SKIP?'),
+            'best': ('which one is your #1?', 'WHICH ONE IS', 'YOUR #1?'),
+            'watch': ('which one are you watching?', 'WHICH ONE ARE', 'YOU WATCHING?'),
+            'seen': (f'how many of these {N_SONGS} have you seen?', 'HOW MANY', 'HAVE YOU SEEN?'),
+            'era': ('which era is yours?', 'WHICH ERA', 'IS YOURS?'),
+            'agree': ('do you agree with every year?', 'WHAT WOULD', 'YOU CHANGE?')}
 
 
 def log(*a):
@@ -53,28 +64,6 @@ def run(cmd, **k):
     return r
 
 
-def pick(lst, names, seed):
-    songs = [s for s in json.load(open(os.path.join(HERE, 'assets', 'songs.json'), encoding='utf-8'))['songs'] if not s.get('season_only')]
-    if names:
-        by = {s['title'].lower(): s for s in songs}
-        out = []
-        for n in names.split(';'):
-            n, _, at = n.strip().partition('@')          # "APT.@6.9": start there, not at the most replayed moment
-            if n:
-                out.append({**by[n.strip().lower()], **({'at': float(at)} if at else {})})
-        return out
-    rng = random.Random(seed)
-    pool = [s for s in songs if s['type'] in lst['types'] and s.get('clip', True)]
-    rng.shuffle(pool)
-    pool.sort(key=lambda s: s.get('difficulty', 2))      # the biggest songs first; spares at the end
-    out, artists = [], set()
-    for s in pool:
-        if s['artist'] not in artists:
-            out.append(s)
-            artists.add(s['artist'])
-    return out
-
-
 def bars(a, start):
     """(start on a beat, length of whole bars near SEG) from the song's own beat grid."""
     import librosa
@@ -84,15 +73,16 @@ def bars(a, start):
     tempo, b = librosa.beat.beat_track(y=y, sr=22050, units='time')
     b = np.asarray(b) + t0
     if len(b) < 10:
-        return start, SEG
+        return start, SEG, 0.0
     P = float(np.median(np.diff(b)))
     i = int(np.argmin(np.abs(b - start)))
     n = max(1, int(round(SEG / (4 * P)))) * 4
     L = n * P
-    if not 5.8 <= L <= 7.9:
+    bar = 4 * P
+    if not SEG - 1.2 <= L <= SEG + 1.0:
         n = int(round(SEG / P))
         L = n * P
-    return max(0.0, float(b[i]) - 0.03), L
+    return max(0.0, float(b[i]) - 0.03), L, bar
 
 
 def _haar():
@@ -151,6 +141,12 @@ def vertical(src, out, dur, det, haar):
     return len(cuts)
 
 
+class BadUpload(RuntimeError):
+    def __init__(self, vid, why):
+        super().__init__(why)
+        self.vid = vid
+
+
 def fetch_retry(song, work, k, det, haar, tries=3):
     """fetch, again after a pause when YouTube refuses the download; a finished song is kept for the next run."""
     key = re.sub(r'\W+', '_', f"{song['title']}-{song['artist']}-{song.get('at', '')}").strip('_')
@@ -171,16 +167,36 @@ def fetch_retry(song, work, k, det, haar, tries=3):
             time.sleep(25 * (i + 1))
 
 
-def fetch(song, work, k, det, haar):
-    out, info = media.fetch_song(song, seconds=SEG + 1.0, video=False)
-    if out is None:
-        raise RuntimeError(str(info))
-    vt = media._fold(info.get('videoTitle'))
-    if any(f' {x} ' in vt for x in ('lyric', 'lyrics', 'audio', 'visualizer', 'sub', 'subs', 'romaji')):
-        raise RuntimeError('only a lyric / audio upload: ' + str(info.get('videoTitle')))
-    vid = info['video']
+def fetch_trailer(song):
+    """the official trailer of a season entry: same facts as media.fetch_song"""
+    vid = song['trailer']
+    vi = media._video_info(vid)
+    if not vi:
+        raise RuntimeError('download failed: no info for the trailer ' + vid)
     ap = media._cache_path(f'songaudio:{vid}', '.m4a')
-    start, L = bars(media._decode(ap), song.get('at', info['start']))
+    err = None if os.path.exists(ap) else media._download_audio(f'https://www.youtube.com/watch?v={vid}', ap, vi.get('duration'), 240)
+    if err:
+        raise RuntimeError('download failed: ' + err)
+    a = media._decode(ap)
+    start = media._best_window(a, vi.get('heatmap'), SEG + 1.0, lo=6.0, hi=110.0, skip_end=14.0)     # the end is logos and dates
+    return {'video': vid, 'videoTitle': vi.get('title'), 'channel': vi.get('channel'), 'start': start}
+
+
+def fetch(song, work, k, det, haar):
+    if song.get('trailer'):
+        info = fetch_trailer(song)
+    else:
+        out, info = media.fetch_song(song, seconds=SEG + 1.0, video=False)
+        if out is None:
+            raise RuntimeError(str(info))
+    vt = media._fold(info.get('videoTitle'))
+    if not song.get('trailer') and any(f' {x} ' in vt for x in ('lyric', 'lyrics', 'audio', 'visualizer', 'sub', 'subs', 'romaji')):
+        raise BadUpload(info['video'], 'only a lyric / audio upload: ' + str(info.get('videoTitle')))
+    vid = info['video']
+    if vid in BLOCK:
+        raise BadUpload(vid, 'blocked upload')
+    ap = media._cache_path(f'songaudio:{vid}', '.m4a')
+    start, L, bar = bars(media._decode(ap), song.get('at', info['start']))
     full = os.path.join(work, f'{vid}.mp4')
     if not os.path.exists(full):
         r = media._yt(['-f', 'bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]', '-N', '4', '-o', full, '--force-overwrites',
@@ -193,6 +209,8 @@ def fetch(song, work, k, det, haar):
             raise RuntimeError('video download failed')
     raw = os.path.join(work, f'{k}_raw.mp4')
     w, h = media.probe_size(full)
+    if h < 700 and w < 1200:
+        raise BadUpload(vid, f'only {w}x{h}')
     run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{start:.3f}', '-i', full, '-t', f'{L:.3f}', '-an', '-r', str(FPS), '-c:v', 'libx264',
          '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', raw])
     box = media.pillarbox(raw, w, h)
@@ -208,7 +226,7 @@ def fetch(song, work, k, det, haar):
          '-ac', '2', '-ar', '48000', wav])
     log(f"{song['title']} - {song['artist']}: {info.get('videoTitle')} @ {start:.2f} s, {L:.2f} s, {shots} shots, {w}x{h}")
     return {'song': song['title'], 'artist': song['artist'], 'video': vid, 'videoTitle': info.get('videoTitle'), 'start': round(start, 2),
-            'len': round(L, 3), 'v': v, 'a': wav}
+            'len': round(L, 3), 'bar': round(bar, 3), 'shots': shots, 'v': v, 'a': wav}
 
 
 # ---------------------------------------------------------------- text
@@ -227,30 +245,46 @@ def _line(d, y, text, size, fill, max_w=940, stroke=9):
     return size
 
 
-def card_head(lst):
+def card_head(plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    _line(d, 730, lst['head'][0], 104, WHITE)
-    _line(d, 845, lst['head'][1], 150, ACCENT, stroke=11)
-    _line(d, 1005, lst['head'][2], 104, WHITE)
-    _line(d, 1150, f'how many of these {N_SONGS} do you know?', 54, WHITE, stroke=7)
+    _line(d, 730, plan['head'][0], 104, WHITE)
+    _line(d, 845, plan['head'][1], 150, ACCENT, stroke=11)
+    _line(d, 1005, plan['head'][2], 104, WHITE)
+    _line(d, 1150, QUESTION[plan['q']][0], 54, WHITE, stroke=7)
     return im
 
 
-def card_song(k, s):
+def card_song(k, s, plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    _line(d, 1080, f'#{k + 1}', 92, ACCENT)
-    _line(d, 1185, s['song'], 92, WHITE)
-    _line(d, 1298, s['artist'], 54, (255, 214, 226), stroke=7)
+    n = len(plan['songs'])
+    top = {'year': str(s['year']), 'views': f'#{n - k}'}.get(plan['label'], f'#{k + 1}')
+    sub = s['show'] or s['artist']                       # an anime song is known by its show
+    if plan['label'] == 'views':
+        v = s['views']
+        sub = f"{s['artist']} · {v / 1e9:.1f}B views" if v >= 1e9 else f"{s['artist']} · {v / 1e6:.0f}M views"
+    if plan['label'] == 'date':
+        import song_formats as SF
+        top, sub = f'#{n - k}', SF.date_text(s['date'])
+    _line(d, 1080, top, 92, ACCENT)
+    if d.textlength(s['title'], font=_font(60)) > 940:   # a long anime title: two lines
+        import textwrap
+        ls = textwrap.wrap(s['title'], max(18, len(s['title']) // 2 + 6), break_on_hyphens=False)[:2]
+        for i, t in enumerate(ls):
+            _line(d, 1180 + 58 * i, t, 54, WHITE, stroke=7)
+        _line(d, 1312, sub, 54, (255, 214, 226), stroke=7)
+        return im
+    _line(d, 1185, s['title'], 92, WHITE)
+    _line(d, 1298, sub, 54, (255, 214, 226), stroke=7)
     return im
 
 
-def card_end():
+def card_end(plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    _line(d, 760, 'HOW MANY', 120, WHITE)
-    _line(d, 890, f'OUT OF {N_SONGS}?', 120, ACCENT)
+    _line(d, 760, QUESTION[plan['q']][1], 120, WHITE)
+    _line(d, 890, QUESTION[plan['q']][2], 120, ACCENT)
     return im
 
 
@@ -286,8 +320,8 @@ def pop(t):
 
 
 def compose(segs, lst, out, wm='@asianpopquiz'):
-    heads, end = prep(card_head(lst)), prep(card_end())
-    cards = [prep(card_song(k, s)) for k, s in enumerate(segs)]
+    heads, end = prep(card_head(lst)), prep(card_end(lst))
+    cards = [prep(card_song(k, s, lst)) for k, s in enumerate(segs)]
     wim = Image.new('RGBA', (W, H))
     ImageDraw.Draw(wim).text((W / 2, 1480), wm, font=_font(34), fill=(255, 255, 255, 120), anchor='mm', stroke_width=2, stroke_fill=(0, 0, 0, 80))
     wmk = prep(wim)
@@ -343,36 +377,347 @@ def compose(segs, lst, out, wm='@asianpopquiz'):
     return sum(lens)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--list', required=True, choices=list(LISTS))
-    ap.add_argument('--songs', help='exact titles of songs.json, in order, ";" between them; "Title@62.5" sets the start')
-    ap.add_argument('--out', required=True)
-    ap.add_argument('--seed', type=int, default=1)
-    a = ap.parse_args()
-    lst = LISTS[a.list]
-    work = os.path.join(a.out, 'work-' + a.list)
+# ---------------------------------------------------------------- pool: mine -> stage -> review -> import
+def _gh(*a, ok=False):
+    r = subprocess.run(['gh', *a, '--repo', REPO], capture_output=True, text=True, encoding='utf-8')
+    if r.returncode != 0 and not ok:
+        raise RuntimeError('gh ' + ' '.join(a[:3]) + ': ' + (r.stderr or '')[-300:])
+    return r
+
+
+def _load(p, d):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except (OSError, ValueError):
+        return d
+
+
+def _save(p, o):
+    with open(p + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(o, f, ensure_ascii=False, indent=1)
+    os.replace(p + '.tmp', p)
+
+
+def _sample(path, n=24):
+    """n small grey frames spread over a clip"""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'fps=6,scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
+    f = np.frombuffer(r.stdout, np.uint8)
+    f = f[:len(f) // (108 * 192) * 108 * 192].reshape(-1, 192, 108).astype(np.float32)
+    return f[np.linspace(0, len(f) - 1, min(n, len(f))).astype(int)] if len(f) else f
+
+
+def _rms_db(path, t0=0.0, dur=None):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', path] + (['-t', f'{dur:.3f}'] if dur else [])
+                       + ['-vn', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True)
+    y = np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+    return 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9) if len(y) else -120.0
+
+
+def clip_gate(path, length):
+    """the reason a mined clip is no good, or None"""
+    f = _sample(path)
+    if len(f) < 20:
+        return 'unreadable video'
+    flat = float((f.std(axis=(1, 2)) < 9).mean())
+    if flat > 0.25:
+        return f'black / blank on {flat:.0%} of the frames'
+    if float(np.abs(np.diff(f, axis=0)).mean()) < 2.0:
+        return 'a still picture'
+    db = _rms_db(path)
+    if db < -26:
+        return f'too quiet ({db:.0f} dB)'
+    if not SEG - 2.2 <= length <= SEG + 1.4:
+        return f'length {length:.1f} s'
+    return None
+
+
+def cmd_mine(a):
+    import song_formats as SF
+    search = media._search
+    media._search = lambda q, n=6: [e for e in search(q, n) if e.get('id') not in BLOCK]
+    st = _load(a.state, {}).get('songs', {})
+    have = {s['key'] for s in SF.pool()}
+    only = set(filter(None, (a.only or '').split(',')))
+    todo = [s for s in SF.catalog() if (s['key'] in only if only else s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
+                                        and st.get(s['key'], {}).get('tries', 0) < 3)]
+    # the famous first, the types in turn: every night's batch opens new formats of each kind
+    todo.sort(key=lambda s: (st.get(s['key'], {}).get('tries', 0), s['fame']))
+    if not only:
+        try:                                             # the season's trailers first: they are only good for a few weeks
+            sea = [s for s in SF.season_anime() if s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
+                   and st.get(s['key'], {}).get('tries', 0) < 3]
+            thm = [s for s in SF.theme_anime() if s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
+                   and st.get(s['key'], {}).get('tries', 0) < 3]
+        except Exception as e:  # noqa: BLE001
+            log('no season calendar:', e)
+            sea, thm = [], []
+    else:
+        thm = []
+        sea = [s for s in SF.season_anime() if s['key'] in only] if any(k.startswith('season-') for k in only) else []
+    q = {}
+    for s in todo:
+        q.setdefault((s['fame'], s['type']), []).append(s)
+    rest = [s for fame in (1, 2, 3) for grp in [[q.get((fame, t), []) for t in ('anime', 'kpop', 'jpop')]]
+            for i in range(max(map(len, grp), default=0)) for g in grp for s in g[i:i + 1]]
+    first = sum(s['fame'] == 1 for s in rest)
+    todo = sea + rest[:first // 2] + thm + rest[first // 2:]
+    os.makedirs(a.out, exist_ok=True)
+    work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
-    det, haar = RF._face_det(), _haar()
-    segs = []
-    for s in pick(lst, a.songs, a.seed):
-        if len(segs) >= N_SONGS:
+    det, haar, t0, clips, tried, fails = RF._face_det(), _haar(), time.time(), {}, {}, 0
+    log(f'{len(todo)} songs to mine, face model {"on" if det else "OFF"}')
+    for s in todo:
+        if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
             break
         try:
-            segs.append(fetch_retry(s, work, len(segs), det, haar))
+            for t in range(3):                           # a bad upload is blocked and the next one tried
+                try:
+                    r = fetch_retry(s, work, s['key'], det, haar)
+                    out = os.path.join(a.out, s['key'] + '.mp4')
+                    run(['ffmpeg', '-y', '-v', 'error', '-i', r['v'], '-i', r['a'], '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium',
+                         '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out])
+                    why = clip_gate(out, r['len'])
+                    if not why:
+                        break
+                    os.remove(out)
+                    raise BadUpload(r['video'], 'gate: ' + why)
+                except BadUpload as e:
+                    log(f"{s['title']}: {e.vid} {e}")
+                    if t == 2:
+                        raise
+                    BLOCK.add(e.vid)
+                    s = {**s, 'query': s['query'] + ' '}  # a new cache key: search again without that upload
+                    for f in os.listdir(work):
+                        if f.endswith('.json'):
+                            os.remove(os.path.join(work, f))
+            views = (media._video_info(r['video']) or {}).get('view_count') if s['type'] in ('kpop', 'jpop') else None
+            clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots')} | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
+            fails = 0
         except Exception as e:  # noqa: BLE001
-            log(f"skipped {s['title']} - {s['artist']}: {str(e)[:200]}")
-    if len(segs) < N_SONGS:
-        raise SystemExit(f'only {len(segs)} of {N_SONGS} songs: no video')       # never a short list
+            tried[s['key']] = str(e)[:160]
+            fails = fails + 1 if 'download failed' in str(e) or 'search failed' in str(e) else 0
+            log(f"skipped {s['title']}: {str(e)[:160]}")
+        for f in os.listdir(work):                       # sources are large: gone after each song
+            if f.endswith(('.mp4', '.wav', '.json')):
+                os.remove(os.path.join(work, f))
+        _save(os.path.join(a.out, 'clips.json'), {'clips': clips, 'tried': tried})
+        if fails >= 8:
+            log('YouTube refuses everything: stopping')
+            break
+    print(json.dumps({'ok': True, 'mined': len(clips), 'skipped': len(tried), 'min': round((time.time() - t0) / 60)}))
+
+
+def cmd_stage(a):
+    import tarfile
+    c = _load(os.path.join(a.out, 'clips.json'), {'clips': {}, 'tried': {}})
+    st = _load(a.state, {'songs': {}})
+    st.setdefault('songs', {})
+    day = time.strftime('%Y%m%d-%H%M', time.gmtime())
+    for k, why in c['tried'].items():
+        st['songs'][k] = {'st': 'failed', 'why': why, 'tries': st['songs'].get(k, {}).get('tries', 0) + 1}
+    if c['clips']:
+        tar = f"song-cand-{day}-n{len(c['clips'])}.tar"
+        with tarfile.open(tar, 'w') as t:
+            t.add(os.path.join(a.out, 'clips.json'), 'clips.json')
+            for k in c['clips']:
+                t.add(os.path.join(a.out, k + '.mp4'), k + '.mp4')
+                st['songs'][k] = {'st': 'staged'}
+        _gh('release', 'upload', STAGING, tar)
+    p = os.path.join(os.path.dirname(os.path.abspath(a.state)), STATE)
+    _save(p, st)
+    _gh('release', 'upload', STAGING, p, '--clobber')
+    print(json.dumps({'ok': True, 'staged': len(c['clips']), 'failed': c['tried']}, ensure_ascii=False))
+
+
+def cmd_pull(a):
+    import tarfile
+    import song_formats as SF
+    names = [x['name'] for x in json.loads(_gh('release', 'view', STAGING, '--json', 'assets').stdout)['assets'] if x['name'].startswith('song-cand-')]
+    rv = os.path.join(WORK, 'review')
+    os.makedirs(rv, exist_ok=True)
+    cat, rows = {s['key']: s for s in SF.catalog()}, []
+    for n in names:
+        d = os.path.join(WORK, 'staged', n[:-4])
+        if not os.path.exists(os.path.join(d, 'clips.json')):
+            os.makedirs(d, exist_ok=True)
+            _gh('release', 'download', STAGING, '--pattern', n, '--dir', WORK, '--clobber')
+            with tarfile.open(os.path.join(WORK, n)) as t:
+                t.extractall(d, filter='data')
+            os.remove(os.path.join(WORK, n))
+        for k, c in _load(os.path.join(d, 'clips.json'), {'clips': {}})['clips'].items():
+            if c.get('info'):
+                cat[k] = c['info']
+            if k in cat:
+                rows.append({'n': len(rows), 'key': k, 'dir': d, 'tar': n, 'clip': c})
+    for i in range(0, len(rows), 14):                    # 2 columns x 7 rows, 6 frames of each clip
+        im = Image.new('RGB', (1720, 7 * 300), (18, 18, 22))
+        dr = ImageDraw.Draw(im)
+        for j, r in enumerate(rows[i:i + 14]):
+            x, y, s = j % 2 * 860, j // 2 * 300, cat[r['key']]
+            for q in range(6):
+                f = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{r['clip']['len'] * (q + 0.4) / 6:.2f}", '-i', os.path.join(r['dir'], r['key'] + '.mp4'),
+                                    '-frames:v', '1', '-vf', 'scale=140:249', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+                if len(f) == 140 * 249 * 3:
+                    im.paste(Image.frombytes('RGB', (140, 249), f), (x + q * 142, y + 26))
+            dr.text((x + 4, y + 2), f"{r['n']}. {s['title']} - {s['show'] or s['artist']} {s['year'] or ''}", font=ImageFont.truetype(FONT, 20), fill=(255, 230, 90))
+        im.save(os.path.join(rv, f'songs_{i // 14:02d}.jpg'), quality=88)
+    _save(os.path.join(rv, 'index.json'), rows)
+    with open(os.path.join(rv, 'index.txt'), 'w', encoding='utf-8') as f:
+        for r in rows:
+            f.write(f"{r['n']}\t{cat[r['key']]['title']} | {cat[r['key']]['show'] or cat[r['key']]['artist']} | {r['clip']['videoTitle']} | {r['clip']['len']} s\n")
+    print(json.dumps({'ok': True, 'to_review': len(rows), 'review': rv}))
+
+
+def cmd_import(a):
+    import shutil
+    import song_formats as SF
+    rows = _load(os.path.join(WORK, 'review', 'index.json'), [])
+    rej = {int(x) for x in (a.reject or '').split(',') if x.strip()}
+    keep = [r for r in rows if r['n'] not in rej]
+    _gh('release', 'view', CLIPS, ok=True).returncode and _gh('release', 'create', CLIPS, '--title', 'Song-list clips (reviewed)', '--notes',
+                                                              'Reviewed clips of the song-list Shorts (core/quiz/song_list.py).', '--prerelease')
+    for i in range(0, len(keep), 10):
+        _gh('release', 'upload', CLIPS, *[os.path.join(r['dir'], r['key'] + '.mp4') for r in keep[i:i + 10]], '--clobber')
+    up = {x['name']: x['size'] for x in json.loads(_gh('release', 'view', CLIPS, '--json', 'assets').stdout)['assets']}
+    pool = _load(SF.POOL, {'clips': {}})
+    _gh('release', 'download', STAGING, '--pattern', STATE, '--dir', WORK, '--clobber')
+    st = _load(os.path.join(WORK, STATE), {'songs': {}})
+    for r in rows:
+        if r['n'] in rej:
+            st['songs'][r['key']] = {'st': 'rejected'}
+            continue
+        if up.get(r['key'] + '.mp4') != os.path.getsize(os.path.join(r['dir'], r['key'] + '.mp4')):
+            raise SystemExit('not on the release, nothing deleted: ' + r['key'])
+        pool['clips'][r['key']] = r['clip']
+        st['songs'][r['key']] = {'st': 'live'}
+    _save(SF.POOL, pool)
+    _save(os.path.join(WORK, STATE), st)
+    _gh('release', 'upload', STAGING, os.path.join(WORK, STATE), '--clobber')
+    for t in {r['tar'] for r in rows}:
+        _gh('release', 'delete-asset', STAGING, t, '--yes')
+    shutil.rmtree(WORK, ignore_errors=True)              # no large local pools
+    print(json.dumps({'ok': True, 'imported': len(keep), 'rejected': len(rows) - len(keep), 'pool': len(pool['clips'])}))
+
+
+# ---------------------------------------------------------------- render from the pool
+WEIGHT = {'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+
+
+def choose(plans, hist, seed):
+    """weighted by what works on the reference channel; no plan again within 12 uploads, no kind twice in a row, topics in turn"""
+    ups = [u for u in hist if u.get('format') == 'songlist']
+    recent = [str(u.get('theme') or '') for u in ups]
+    ok = {i: p for i, p in plans.items() if i not in recent[-12:]} or plans
+    news = [i for i, p in ok.items() if p['kind'] == 'season' and i not in recent]
+    if news:                                             # season lists are news: each once, as soon as the clips are there
+        return news[0]
+    ok = {i: p for i, p in ok.items() if p['kind'] != 'season'} or ok
+    lk = recent[-1] if recent else ''
+    fam = lambda i: 'kpop' if 'kpop' in i else 'jpop' if 'jpop' in i else 'anime'  # noqa: E731
+    w = {i: WEIGHT[p['kind']] / sum(q['kind'] == p['kind'] for q in ok.values()) * (0.15 if lk and i.split('_')[0] == lk.split('_')[0] else 1)
+         * (0.5 if lk and fam(i) == fam(lk) else 1) for i, p in ok.items()}
+    return random.Random(seed).choices(list(w), weights=list(w.values()))[0]
+
+
+def check_video(path, lens):
+    """problems of the finished Short (empty = ok to publish)"""
+    bad = []
+    r = json.loads(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', path]).stdout)
+    dur = float(r['format']['duration'])
+    kinds = {x['codec_type']: x for x in r['streams']}
+    if not 45 <= dur < 59.3 or abs(dur - sum(lens)) > 0.4:
+        bad.append(f'duration {dur:.1f} s')
+    if 'audio' not in kinds or (kinds.get('video', {}).get('width'), kinds.get('video', {}).get('height')) != (W, H):
+        bad.append('streams')
+    t = 0.0
+    f = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'fps=5,scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    f = np.frombuffer(f, np.uint8).reshape(-1, 192, 108).astype(np.float32)
+    for k, L in enumerate(lens):
+        db = _rms_db(path, t + 0.3, L - 0.8)
+        g = f[int((t + 0.4) * 5):int((t + L - 0.2) * 5)][:, 20:105]          # the picture above the cards
+        if db < -28:
+            bad.append(f'song {k + 1} silent ({db:.0f} dB)')
+        if len(g) < 5 or float(np.abs(np.diff(g, axis=0)).mean()) < 0.8:
+            bad.append(f'song {k + 1} frozen')
+        t += L
+    return bad
+
+
+def cmd_render(a):
+    import urllib.request
+    import song_formats as SF
+    hist = _load(a.history, {'uploads': []}).get('uploads', []) if a.history else []
+    last = {}
+    for i, u in enumerate(hist):
+        if u.get('format') == 'songlist':
+            for x in u.get('answers') or []:
+                last[x.split(':', 1)[-1]] = f'{i:06d}'
+    songs = SF.pool()
+    sea = [s for s in songs if s['type'] == 'season' and (s['year'], s['season']) in SF.seasons()]
+    songs = [s for s in songs if s['type'] != 'season']
+    if sea:
+        try:
+            songs += SF.refresh_dates(sea)
+        except Exception as e:  # noqa: BLE001
+            log('AniList does not answer, no season list today:', e)
+    plans = SF.plans(songs, a.seed, last)
+    if not plans:
+        raise SystemExit('the pool cannot make any format yet')
+    pid = choose(plans, hist, a.seed) if a.plan == 'auto' else a.plan
+    plan = plans[pid]
+    os.makedirs(a.out, exist_ok=True)
+    tmp = os.path.join(a.out, 'clips')
+    os.makedirs(tmp, exist_ok=True)
+    segs = [dict(s) for s in plan['songs']]
+    for s in segs:
+        p = os.path.join(tmp, s['key'] + '.mp4')
+        for i in range(4):
+            if os.path.exists(p):
+                break
+            try:
+                urllib.request.urlretrieve(f"https://github.com/{REPO}/releases/download/{CLIPS}/{s['key']}.mp4", p + '.part')
+                os.replace(p + '.part', p)
+            except OSError as e:
+                log(f"{s['key']}: {e}")
+                time.sleep(8 * (i + 1))
+        s['v'] = s['a'] = p
     while sum(s['len'] for s in segs) > MAX_TOTAL:       # whole bars make some songs longer: the longest one loses a bar
         s = max(segs, key=lambda q: q['len'])
-        s['len'] *= 0.75
-    out = os.path.join(a.out, a.list + '.mp4')
-    total = compose(segs, lst, out)
-    with open(os.path.join(a.out, a.list + '.json'), 'w', encoding='utf-8') as f:
-        json.dump({'list': a.list, 'title': lst['title'], 'duration': round(total, 2), 'songs': [{k: v for k, v in s.items() if k not in ('v', 'a')} for s in segs]},
-                  f, ensure_ascii=False, indent=1)
-    log(f'done {out}: {total:.1f} s')
+        s['len'] -= s['bar'] if 0.8 <= s.get('bar', 0) <= 3 else s['len'] * 0.2
+    out = os.path.join(a.out, f'songlist-{pid}-{a.seed}.mp4')
+    total = compose(segs, plan, out)
+    bad = check_video(out, [int(round(s['len'] * FPS)) / FPS for s in segs])
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    if bad:
+        os.remove(out)
+        raise SystemExit('check failed: ' + '; '.join(bad))
+    print(json.dumps({'ok': True, 'path': out, 'plan': pid, 'kind': plan['kind'], 'title': plan['title'], 'question': QUESTION[plan['q']][0],
+                      'duration': round(total, 2), 'songs': [{k: s[k] for k in ('key', 'title', 'artist', 'show', 'year', 'len')} | ({'when': SF.date_text(s['date'])} if s.get('date') else {}) for s in segs]}, ensure_ascii=False))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest='cmd', required=True)
+    p = sp.add_parser('mine')
+    p.add_argument('--out', required=True)
+    p.add_argument('--state', default='')
+    p.add_argument('--budget-min', type=float, default=120)
+    p.add_argument('--max', type=int, default=120)
+    p.add_argument('--only')
+    p = sp.add_parser('stage')
+    p.add_argument('--out', required=True)
+    p.add_argument('--state', required=True)
+    sp.add_parser('pull')
+    p = sp.add_parser('import')
+    p.add_argument('--reject')
+    p = sp.add_parser('render')
+    p.add_argument('--plan', default='auto')
+    p.add_argument('--out', required=True)
+    p.add_argument('--history')
+    p.add_argument('--seed', type=int, default=1)
+    a = ap.parse_args()
+    {'mine': cmd_mine, 'stage': cmd_stage, 'pull': cmd_pull, 'import': cmd_import, 'render': cmd_render}[a.cmd](a)
 
 
 if __name__ == '__main__':

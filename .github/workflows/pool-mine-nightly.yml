@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       pool:
-        description: 'Force a pool (slowmo / sound / quiz / ranking); empty = tonight''s rotation'
+        description: 'Force a pool (slowmo / sound / quiz / ranking / songs); empty = tonight''s rotation'
         required: false
         default: ''
 
@@ -50,7 +50,7 @@ jobs:
           FORCE: ${{ inputs.pool }}
         run: |
           POOL=$(python3 scripts/pool-mine-rotation.py)
-          case "$FORCE" in slowmo|sound|quiz|ranking) POOL="$FORCE" ;; esac
+          case "$FORCE" in slowmo|sound|quiz|ranking|songs) POOL="$FORCE" ;; esac
           echo "tonight: $POOL"
           echo "pool=$POOL" >> "$GITHUB_OUTPUT"
           echo "### Tonight's pool: $POOL" >> "$GITHUB_STEP_SUMMARY"
@@ -92,6 +92,16 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/ranking-pool-mine.yml
+    with:
+      called: 'true'
+    secrets: inherit
+
+  songs:
+    needs: pick
+    if: needs.pick.outputs.pool == 'songs'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/song-list-mine.yml
     with:
       called: 'true'
     secrets: inherit

@@ -1,0 +1,263 @@
+# type|kind|year|fame 1..3|title|artist|show|title aliases ;|tags     (year = when the song came out as that opening / single; empty = unknown, never on a year list)
+anime|op|2002|3|R★O★C★K★S|HOUND DOG|Naruto|rocks|
+anime|op|2003|1|Haruka Kanata|ASIAN KUNG-FU GENERATION|Naruto||
+anime|op|2003|2|Kanashimi wo Yasashisa ni|little by little|Naruto||
+anime|op|2004|1|GO!!!|FLOW|Naruto|go;fighting dreamers|
+anime|op|2004|3|Seishun Kyousoukyoku|Sambomaster|Naruto||underrated
+anime|op|2007|2|Hero's Come Back!!|nobodyknows+|Naruto Shippuden|heros come back;hero s come back|fight
+anime|op|2007|3|distance|LONG SHOT PARTY|Naruto Shippuden||underrated
+anime|op|2008|1|Blue Bird|Ikimono-gakari|Naruto Shippuden||
+anime|op|2009|2|CLOSER|Joe Inoue|Naruto Shippuden||
+anime|op|2009|3|Hotaru no Hikari|Ikimono-gakari|Naruto Shippuden||
+anime|op|2010|1|Sign|FLOW|Naruto Shippuden||
+anime|op|2010|3|Toumei Datta Sekai|Motohiro Hata|Naruto Shippuden||
+anime|op|2011|2|Diver|NICO Touches the Walls|Naruto Shippuden||
+anime|op|2014|1|Silhouette|KANA-BOON|Naruto Shippuden||
+anime|op|2016|2|Blood Circulator|ASIAN KUNG-FU GENERATION|Naruto Shippuden||
+anime|op|1999|1|We Are!|Hiroshi Kitadani|ONE PIECE|we are|
+anime|op|2000|2|Believe|Folder5|ONE PIECE||
+anime|op|2009|2|Share the World|TVXQ|ONE PIECE||
+anime|op|2011|2|We Go!|Hiroshi Kitadani|ONE PIECE|we go|
+anime|op|2014|2|Wake up!|AAA|ONE PIECE|wake up|
+anime|op|2015|2|Hard Knock Days|GENERATIONS|ONE PIECE||
+anime|op|2017|3|Hope|Namie Amuro|ONE PIECE||
+anime|op|2019|2|OVER THE TOP|Hiroshi Kitadani|ONE PIECE||fight
+anime|film|2022|1|New Genesis|Ado|ONE PIECE|shinjidai;新時代|
+anime|film|2022|2|Tot Musica|Ado|ONE PIECE||fight
+anime|op|2004|1|Asterisk|ORANGE RANGE|Bleach||
+anime|op|2005|2|D-tecnoLife|UVERworld|Bleach|d technolife;d tecnolife|
+anime|op|2005|3|Ichirin no Hana|HIGH and MIGHTY COLOR|Bleach||
+anime|op|2006|3|Tonight, Tonight, Tonight|BEAT CRUSADERS|Bleach||
+anime|op|2007|1|Rolling star|YUI|Bleach||
+anime|op|2007|2|ALONES|Aqua Timez|Bleach||
+anime|op|2007|2|After Dark|ASIAN KUNG-FU GENERATION|Bleach||
+anime|op|2009|2|Velonica|Aqua Timez|Bleach||
+anime|op|2010|1|Ranbu no Melody|SID|Bleach||
+anime|op|2022|2|Scar|Tatsuya Kitani|Bleach||
+anime|op|2013|1|Guren no Yumiya|Linked Horizon|Attack on Titan||fight
+anime|op|2013|2|Jiyuu no Tsubasa|Linked Horizon|Attack on Titan||
+anime|op|2017|1|Shinzou wo Sasageyo!|Linked Horizon|Attack on Titan|shinzou wo sasageyo;sasageyo|fight
+anime|op|2018|2|Red Swan|YOSHIKI feat. HYDE|Attack on Titan||
+anime|op|2019|3|Shoukei to Shikabane no Michi|Linked Horizon|Attack on Titan||
+anime|op|2020|2|My War|Shinsei Kamattechan|Attack on Titan|boku no sensou|
+anime|op|2022|1|The Rumbling|SiM|Attack on Titan|rumbling|fight
+anime|ed|2022|2|Akuma no Ko|Ai Higuchi|Attack on Titan||
+anime|op|2020|1|Kaikai Kitan|Eve|JUJUTSU KAISEN||
+anime|op|2021|2|VIVID VICE|Who-ya Extended|JUJUTSU KAISEN||
+anime|op|2023|1|Ao no Sumika|Tatsuya Kitani|JUJUTSU KAISEN|where our blue is|
+anime|op|2023|1|SPECIALZ|King Gnu|JUJUTSU KAISEN||
+anime|ed|2020|1|LOST IN PARADISE|ALI|JUJUTSU KAISEN||
+anime|ed|2023|3|more than words|Hitsujibungaku|JUJUTSU KAISEN||
+anime|op|2019|1|Gurenge|LiSA|Demon Slayer||
+anime|film|2020|2|Homura|LiSA|Demon Slayer||
+anime|op|2021|3|Akeboshi|LiSA|Demon Slayer||
+anime|op|2021|1|Zankyosanka|Aimer|Demon Slayer|zankyou sanka;zankyousanka|fight
+anime|ed|2021|3|Asa ga Kuru|Aimer|Demon Slayer||
+anime|op|2023|2|Kizuna no Kiseki|MAN WITH A MISSION x milet|Demon Slayer||
+anime|op|2024|2|MUGEN|MY FIRST STORY x HYDE|Demon Slayer||
+anime|ins|2019|2|Kamado Tanjiro no Uta|Go Shiina|Demon Slayer||fight
+anime|op|2016|1|THE DAY|Porno Graffitti|My Hero Academia||
+anime|op|2017|1|Peace Sign|Kenshi Yonezu|My Hero Academia||
+anime|op|2017|3|Sora ni Utaeba|amazarashi|My Hero Academia||underrated
+anime|op|2018|2|ODD FUTURE|UVERworld|My Hero Academia||
+anime|op|2018|3|Make my story|Lenny code fiction|My Hero Academia||
+anime|op|2019|2|Polaris|BLUE ENCOUNT|My Hero Academia||
+anime|op|2020|3|Star Marker|KANA-BOON|My Hero Academia||
+anime|op|2023|3|Bokura no|Eve|My Hero Academia||
+anime|op|2012|2|Sono Chi no Sadame|Hiroaki TOMMY Tominaga|JoJo's Bizarre Adventure||
+anime|op|2013|1|BLOODY STREAM|Coda|JoJo's Bizarre Adventure||
+anime|op|2014|2|STAND PROUD|Jin Hashimoto|JoJo's Bizarre Adventure||
+anime|op|2015|3|end of THE WORLD|JO☆STARS|JoJo's Bizarre Adventure|sono chi no kioku|
+anime|op|2016|2|Crazy Noisy Bizarre Town|THE DU|JoJo's Bizarre Adventure||
+anime|op|2016|2|Great Days|Karen Aoki|JoJo's Bizarre Adventure||
+anime|op|2018|1|Fighting Gold|Coda|JoJo's Bizarre Adventure||
+anime|op|2021|3|STONE OCEAN|ichigo|JoJo's Bizarre Adventure||
+anime|op|2012|1|crossing field|LiSA|Sword Art Online||
+anime|op|2012|2|INNOCENCE|Eir Aoi|Sword Art Online||
+anime|op|2014|1|IGNITE|Eir Aoi|Sword Art Online||
+anime|op|2014|3|courage|Haruka Tomatsu|Sword Art Online||
+anime|op|2018|2|ADAMAS|LiSA|Sword Art Online||
+anime|op|2019|3|RESISTER|ASCA|Sword Art Online||
+anime|op|2019|3|Resolution|Haruka Tomatsu|Sword Art Online||
+anime|op|2020|3|ANIMA|ReoNa|Sword Art Online||underrated
+anime|op|1986|3|Makafushigi Adventure!|Hiroki Takahashi|Dragon Ball|makafushigi adventure;mystical adventure|
+anime|op|1989|1|CHA-LA HEAD-CHA-LA|Hironobu Kageyama|Dragon Ball||
+anime|op|1993|2|WE GOTTA POWER|Hironobu Kageyama|Dragon Ball||
+anime|op|1996|1|DAN DAN Kokoro Hikareteku|FIELD OF VIEW|Dragon Ball|dan dan|
+anime|op|2009|3|Dragon Soul|Takayoshi Tanimoto|Dragon Ball||
+anime|op|2015|2|Chouzetsu Dynamic!|Kazuya Yoshii|Dragon Ball|chozetsu dynamic;chouzetsu dynamic|
+anime|op|2017|1|Limit-Break x Survivor|Kiyoshi Hikawa|Dragon Ball|limit break x survivor;genkai toppa x survivor|
+anime|op|2014|1|Imagination|SPYAIR|Haikyuu!!||
+anime|op|2014|2|Ah Yeah!!|Sukima Switch|Haikyuu!!|ah yeah|
+anime|op|2015|2|I'm a Believer|SPYAIR|Haikyuu!!|im a believer;i m a believer|
+anime|op|2016|2|FLY HIGH!!|BURNOUT SYNDROMES|Haikyuu!!|fly high|
+anime|op|2016|1|Hikari Are|BURNOUT SYNDROMES|Haikyuu!!||
+anime|op|2020|2|PHOENIX|BURNOUT SYNDROMES|Haikyuu!!||
+anime|op|2020|3|Toppakou|SUPER BEAVER|Haikyuu!!|breakthrough|
+anime|op|2017|2|Haruka Mirai|KANKAKU PIERO|Black Clover||
+anime|op|2018|2|PAiNT it BLACK|BiSH|Black Clover||
+anime|op|2018|1|Black Rover|Vickeblanka|Black Clover||
+anime|op|2019|3|JUSTadICE|Seiko Oomori|Black Clover|justadice;just a dice|
+anime|op|2020|1|Black Catcher|Vickeblanka|Black Clover||
+anime|op|2021|3|Grandeur|Snow Man|Black Clover||
+anime|op|2006|2|Pray|Tommy heavenly6|Gintama||
+anime|op|2007|3|Gin-iro no Sora|redballoon|Gintama|giniro no sora;gin iro no sora|
+anime|op|2008|2|Donten|DOES|Gintama||
+anime|op|2009|3|Light Infection|Prague|Gintama||
+anime|op|2015|3|DAY x DAY|BLUE ENCOUNT|Gintama|day day|
+anime|op|2015|2|Pride Kakumei|CHiCO with HoneyWorks|Gintama|pride revolution|
+anime|op|2017|3|KNOW KNOW KNOW|DOES|Gintama||
+anime|op|2009|2|Snow Fairy|FUNKIST|Fairy Tail||
+anime|op|2014|1|MASAYUME CHASING|BoA|Fairy Tail||
+anime|op|2014|3|STRIKE BACK|BACK-ON|Fairy Tail||
+anime|op|2009|1|again|YUI|Fullmetal Alchemist: Brotherhood||
+anime|op|2009|2|Hologram|NICO Touches the Walls|Fullmetal Alchemist: Brotherhood||
+anime|op|2010|2|Period|CHEMISTRY|Fullmetal Alchemist: Brotherhood||
+anime|op|2010|2|Rain|SID|Fullmetal Alchemist: Brotherhood||
+anime|op|2003|2|Melissa|Porno Graffitti|Fullmetal Alchemist||
+anime|op|2014|1|unravel|TK from Ling tosite sigure|Tokyo Ghoul||
+anime|op|2018|3|asphyxia|Cö shu Nie|Tokyo Ghoul||underrated
+anime|op|2006|1|the WORLD|Nightmare|Death Note||
+anime|op|2007|2|What's up, people?!|Maximum the Hormone|Death Note|whats up people;what s up people|
+anime|op|2006|1|COLORS|FLOW|Code Geass||
+anime|op|2008|3|O2|ORANGE RANGE|Code Geass||
+anime|op|1995|1|A Cruel Angel's Thesis|Yoko Takahashi|Neon Genesis Evangelion|cruel angel s thesis;cruel angels thesis;zankoku na tenshi no these|
+anime|op|1998|1|Tank!|SEATBELTS|Cowboy Bebop|tank|
+anime|op|1992|1|Moonlight Densetsu|DALI|Sailor Moon||
+anime|op|1992|2|Hohoemi no Bakudan|Matsuko Mawatari|Yu Yu Hakusho|smile bomb|
+anime|op|1993|2|Kimi ga Suki da to Sakebitai|BAAD|Slam Dunk||
+anime|op|1996|2|Sobakasu|JUDY AND MARY|Rurouni Kenshin|freckles|
+anime|op|1997|1|Mezase Pokemon Master|Rica Matsumoto|Pokémon|mezase pokemon master;aim to be a pokemon master|
+anime|op|1998|3|Catch You Catch Me|Gumi|Cardcaptor Sakura||
+anime|op|1999|1|Butter-Fly|Koji Wada|Digimon Adventure|butterfly;butter fly|
+anime|op|1999|2|Driver's High|L'Arc~en~Ciel|Great Teacher Onizuka|drivers high;driver s high|
+anime|op|2000|2|Change the World|V6|Inuyasha||
+anime|op|2002|3|INVOKE|T.M.Revolution|Gundam SEED||
+anime|op|2004|2|Battlecry|Nujabes|Samurai Champloo||
+anime|op|2006|2|Bouken Desho Desho?|Aya Hirano|The Melancholy of Haruhi Suzumiya|bouken desho desho|
+anime|op|2007|2|Motteke! Sailor Fuku|Lucky Star|Lucky Star|motteke sailor fuku|
+anime|op|2007|2|Sorairo Days|Shoko Nakagawa|Gurren Lagann||
+anime|op|2010|1|My Soul, Your Beats!|Lia|Angel Beats!|my soul your beats|
+anime|op|2011|1|Hacking to the Gate|Kanako Ito|Steins;Gate||
+anime|op|2011|2|Connect|ClariS|Madoka Magica||
+anime|op|2011|2|oath sign|LiSA|Fate/Zero||
+anime|op|2011|2|My Dearest|supercell|Guilty Crown||underrated
+anime|op|2011|1|departure!|Masatoshi Ono|Hunter x Hunter|departure|
+anime|op|2013|2|sirius|Eir Aoi|Kill la Kill||
+anime|op|2014|2|Goya no Machiawase|Hello Sleepwalkers|Noragami||
+anime|op|2014|2|Let Me Hear|Fear, and Loathing in Las Vegas|Parasyte||
+anime|op|2014|2|Skyreach|Sora Amamiya|Akame ga Kill||
+anime|op|2014|1|Hikaru Nara|Goose house|Your Lie in April||
+anime|op|2015|2|Flyers|BRADIO|Death Parade||
+anime|op|2015|1|THE HERO!!|JAM Project|One-Punch Man|the hero|fight
+anime|op|2015|2|Hey Kids!!|THE ORAL CIGARETTES|Noragami|kyouran hey kids;hey kids|
+anime|op|2016|2|Re:Re:|ASIAN KUNG-FU GENERATION|ERASED|re re|
+anime|op|2016|2|Redo|Konomi Suzuki|Re:ZERO||
+anime|op|2016|2|99|MOB CHOIR|Mob Psycho 100||
+anime|op|2018|2|KISS OF DEATH|Mika Nakashima x HYDE|Darling in the FranXX||
+anime|op|2019|2|Touch off|UVERworld|The Promised Neverland||
+anime|op|2019|2|Inferno|Mrs. GREEN APPLE|Fire Force||
+anime|op|2019|2|MUKANJYO|Survive Said The Prophet|Vinland Saga||
+anime|op|2019|2|Good Morning World!|BURNOUT SYNDROMES|Dr. STONE|good morning world|
+anime|op|2019|2|Love Dramatic|Masayuki Suzuki|Kaguya-sama: Love is War||
+anime|op|2020|3|Wild Side|ALI|BEASTARS||underrated
+anime|op|2021|1|Kaibutsu|YOASOBI|BEASTARS|monster|
+anime|op|2021|1|Cry Baby|Official HIGE DANDISM|Tokyo Revengers||
+anime|op|2021|2|Iro Kousui|Yoh Kamiyama|Horimiya||
+anime|op|2021|3|BOY|King Gnu|Ranking of Kings||underrated
+anime|op|2022|1|Mixed Nuts|Official HIGE DANDISM|SPY x FAMILY||
+anime|op|2022|2|Souvenir|BUMP OF CHICKEN|SPY x FAMILY||
+anime|op|2022|1|KICK BACK|Kenshi Yonezu|Chainsaw Man||
+anime|op|2022|2|Chaos ga Kiwamaru|UNISON SQUARE GARDEN|BLUE LOCK||
+anime|op|2022|2|Seishun Complex|Kessoku Band|Bocchi the Rock!||
+anime|op|2023|1|Idol|YOASOBI|OSHI NO KO||
+anime|op|2023|1|The Brave|YOASOBI|Frieren|yuusha;yusha;勇者|
+anime|op|2024|1|Bling-Bang-Bang-Born|Creepy Nuts|MASHLE||
+anime|op|2024|1|Otonoke|Creepy Nuts|DAN DA DAN||
+anime|op|2024|2|LEveL|SawanoHiroyuki[nZk]|Solo Leveling||
+anime|op|2024|2|Fatal|GEMN|OSHI NO KO||
+anime|op|2024|2|Abyss|YUNGBLUD|Kaiju No. 8||
+anime|op|2024|2|Sunny|Yorushika|Frieren|haru;晴る|
+anime|op|2025|1|ReawakeR|LiSA|Solo Leveling||
+anime|film|2016|1|Zenzenzense|RADWIMPS|Your Name||
+anime|film|2016|2|Sparkle|RADWIMPS|Your Name||
+anime|film|2022|1|Suzume|RADWIMPS|Suzume||
+anime|film|2025|1|IRIS OUT|Kenshi Yonezu|Chainsaw Man||
+anime|ed|1987|2|Get Wild|TM NETWORK|City Hunter||
+anime|ed|2002|2|Wind|Akeboshi|Naruto||
+anime|ed|2006|1|Hare Hare Yukai|Aya Hirano|The Melancholy of Haruhi Suzumiya||
+anime|ed|2009|2|Don't say "lazy"|HO-KAGO TEA TIME|K-ON!|don t say lazy;dont say lazy|
+anime|ed|2011|1|Secret Base|Ai Kayano|Anohana||
+anime|ed|2011|2|Just Awake|Fear, and Loathing in Las Vegas|Hunter x Hunter||
+anime|ed|2012|1|Roundabout|Yes|JoJo's Bizarre Adventure||
+anime|ed|2019|2|Chikatto Chika Chika|Konomi Kohara|Kaguya-sama: Love is War|chika dance;chikatto|
+anime|ed|2022|1|Comedy|Gen Hoshino|SPY x FAMILY|kigeki;喜劇|
+anime|ed|2023|2|Anytime Anywhere|milet|Frieren||
+jpop|song|1979|1|Stay With Me|Miki Matsubara||mayonaka no door;真夜中のドア|
+jpop|song|1984|1|Plastic Love|Mariya Takeuchi|||
+jpop|song|1999|1|First Love|Hikaru Utada|||
+jpop|song|2007|2|Polyrhythm|Perfume||ポリリズム|
+jpop|song|2011|1|PONPONPON|Kyary Pamyu Pamyu|||
+jpop|song|2014|2|Gimme Chocolate!!|BABYMETAL||gimme chocolate|
+jpop|song|2016|1|PPAP|PIKOTARO||pen pineapple apple pen|
+jpop|song|2017|1|Uchiage Hanabi|DAOKO x Kenshi Yonezu||打上花火|
+jpop|song|2018|1|Lemon|Kenshi Yonezu|||
+jpop|song|2018|2|Ao to Natsu|Mrs. GREEN APPLE||青と夏|
+jpop|song|2019|1|Racing into the Night|YOASOBI||yoru ni kakeru;夜に駆ける|
+jpop|song|2019|1|Pretender|Official HIGE DANDISM|||
+jpop|song|2019|1|Hakujitsu|King Gnu||白日|
+jpop|song|2020|1|Shinunoga E-Wa|Fujii Kaze||shinunoga e wa;死ぬのがいいわ|
+jpop|song|2020|1|Usseewa|Ado||うっせぇわ|
+jpop|song|2021|2|Odoriko|Vaundy||踊り子|
+jpop|song|2021|2|One Last Kiss|Hikaru Utada|||
+jpop|song|2022|1|NIGHT DANCER|imase|||
+jpop|song|2022|2|Subtitle|Official HIGE DANDISM|||
+jpop|song|2023|1|Show|Ado||唱|
+jpop|song|2023|2|Otonablue|ATARASHII GAKKO!||otona blue;オトナブルー|
+jpop|song|2024|2|Hai Yorokonde|Kocchi no Kento||はいよろこんで|
+kpop|song|2009|1|Gee|Girls' Generation|||
+kpop|song|2009|1|Sorry, Sorry|Super Junior||sorry sorry|
+kpop|song|2012|1|Gangnam Style|PSY||강남스타일|
+kpop|song|2012|1|FANTASTIC BABY|BIGBANG|||
+kpop|song|2013|2|Growl|EXO||으르렁|
+kpop|song|2015|1|BANG BANG BANG|BIGBANG||뱅뱅뱅|
+kpop|song|2016|1|BOOMBAYAH|BLACKPINK||붐바야|
+kpop|song|2016|1|CHEER UP|TWICE|||
+kpop|song|2016|1|TT|TWICE|||
+kpop|song|2017|2|Spring Day|BTS||봄날|
+kpop|song|2017|2|Gashina|SUNMI||가시나|
+kpop|song|2018|1|DDU-DU DDU-DU|BLACKPINK||뚜두뚜두|
+kpop|song|2018|1|LOVE SCENARIO|iKON||사랑을 했다|
+kpop|song|2018|1|SOLO|JENNIE|||
+kpop|song|2018|2|What is Love?|TWICE||what is love|
+kpop|song|2019|1|Boy With Luv|BTS||작은 것들을 위한 시|
+kpop|song|2019|1|Kill This Love|BLACKPINK|||
+kpop|song|2019|2|FANCY|TWICE|||
+kpop|song|2019|2|DALLA DALLA|ITZY||달라달라|
+kpop|song|2019|2|Psycho|Red Velvet|||
+kpop|song|2020|1|Dynamite|BTS|||
+kpop|song|2020|1|How You Like That|BLACKPINK|||
+kpop|song|2020|2|WANNABE|ITZY|||
+kpop|song|2020|2|God's Menu|Stray Kids||gods menu;god s menu;神메뉴|
+kpop|song|2021|1|Butter|BTS|||
+kpop|song|2021|2|Next Level|aespa|||
+kpop|song|2021|1|Money|LISA|||
+kpop|song|2022|1|LOVE DIVE|IVE|||
+kpop|song|2022|1|Pink Venom|BLACKPINK|||
+kpop|song|2022|1|Hype Boy|NewJeans|||
+kpop|song|2022|2|ANTIFRAGILE|LE SSERAFIM|||
+kpop|song|2022|2|MANIAC|Stray Kids|||
+kpop|song|2022|2|TOMBOY|(G)I-DLE|||
+kpop|song|2023|1|Super Shy|NewJeans|||
+kpop|song|2023|1|Cupid|FIFTY FIFTY|||
+kpop|song|2023|1|Seven|Jung Kook|||
+kpop|song|2023|1|Flower|JISOO||꽃|
+kpop|song|2023|2|Queencard|(G)I-DLE||퀸카|
+kpop|song|2023|2|I AM|IVE|||
+kpop|song|2023|2|Super|SEVENTEEN||손오공|
+kpop|song|2024|1|APT.|ROSÉ & Bruno Mars||apt|
+kpop|song|2024|1|Supernova|aespa|||
+kpop|song|2024|2|Magnetic|ILLIT|||
+kpop|song|2024|2|Whiplash|aespa|||
+kpop|song|2025|1|Golden|HUNTR/X||golden|
+kpop|song|2025|2|Soda Pop|Saja Boys|||

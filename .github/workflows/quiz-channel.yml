@@ -99,6 +99,7 @@ env:
   KOKORO_PITCH: "0"     # owner 12-04: no pitch shift / time stretch (they made it glitchy)
   KOKORO_SPEED: "1.0"   # owner 12-04: 100 % speed
   KOKORO_DIR: /home/runner/.cache/kokoro
+  SONG_LIST_DAYS: ${{ vars.SONG_LIST_DAYS || '2,4,6' }}   # UTC weekdays whose first short is a song list (off = never)
   QUIZ_FORMAT: ${{ github.event.inputs.format }}
   POP_EDITION: ${{ github.event.inputs.edition }}
   DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
@@ -169,6 +170,8 @@ jobs:
           python3 -m pip install faster-whisper --break-system-packages
           # would-you-rather reveal clips: the SigLIP relevance gate (core/quiz/render_pop.py wyr_clip_window) needs sentencepiece
           python3 -m pip install sentencepiece --break-system-packages
+          # song-list Shorts (pipeline/song-list.js)
+          python3 -m pip install opencv-python-headless --break-system-packages
           curl -fsSL https://deno.land/install.sh | sh
           echo "$HOME/.deno/bin" >> $GITHUB_PATH
           # 2026-11-08: a transient GitHub / npm 5xx (504 on a package's binary download) failed both quiz + edit runs:

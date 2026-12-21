@@ -270,6 +270,7 @@ class DailyRunner {
     if (insights) logger.info(`Learning: ${insights.summaryLine}`);
 
     const { runWorldQuizPipeline, recordUpload } = require('../pipeline/world-quiz-pipeline');
+    const songList = require('../pipeline/song-list');
     const spacing = parseFloat(process.env.QUIZ_SPACING_HOURS || '4');
     const base = process.env.PUBLISH_AT ? new Date(process.env.PUBLISH_AT) : null;
     const uploaded = [];
@@ -277,6 +278,13 @@ class DailyRunner {
 
     for (let k = 0; k < count; k++) {
       let result = null;
+      if (k === 0) {   // the song-list slot (Tue + Thu + Sat, or a queued sample); any problem -> a normal quiz
+        try {
+          result = await songList.runSongList({ outputDir: outDir });
+        } catch (e) {
+          logger.warn(`Song list skipped, a quiz instead: ${(e.message || '').substring(0, 200)}`);
+        }
+      }
       for (let attempt = 1; attempt <= 2 && !result; attempt++) {
         try {
           result = await runWorldQuizPipeline({ outputDir: outDir });
@@ -304,6 +312,7 @@ class DailyRunner {
       }
       const up = await this._uploadToYouTube({ ...result, publishAt });
       if (!up) { errors.push('upload failed'); continue; }
+      try { songList.markDone(result, up); } catch (e) { logger.warn(`Song-list queue save failed: ${e.message}`); }
       try { recordUpload(result, { ...up, publishAt }); } catch (e) { logger.warn(`Quiz history save failed: ${e.message}`); }
       this._trackPostedVideo(up.url, result.title, result.country, {
         videoId: up.videoId || null, category: result.category, titleSource: result.quiz.titleTemplate,
