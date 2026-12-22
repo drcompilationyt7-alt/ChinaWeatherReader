@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          sudo apt-get install -y -q ffmpeg > /dev/null
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
           python -m pip install -q six numpy pillow opencv-python-headless
       - name: Sheets
         run: |
