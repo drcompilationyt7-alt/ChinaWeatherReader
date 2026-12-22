@@ -436,6 +436,7 @@ def cmd_mine(a):
     search = media._search
     media._search = lambda q, n=6: [e for e in search(q, n) if e.get('id') not in BLOCK]
     st = _load(a.state, {}).get('songs', {})
+    BLOCK.update(v for x in st.values() for v in x.get('block', []))      # uploads turned down in a review
     have = {s['key'] for s in SF.pool()}
     only = set(filter(None, (a.only or '').split(',')))
     todo = [s for s in SF.catalog() if (s['key'] in only if only else s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
@@ -514,14 +515,14 @@ def cmd_stage(a):
     st.setdefault('songs', {})
     day = time.strftime('%Y%m%d-%H%M', time.gmtime())
     for k, why in c['tried'].items():
-        st['songs'][k] = {'st': 'failed', 'why': why, 'tries': st['songs'].get(k, {}).get('tries', 0) + 1}
+        st['songs'][k] = {**st['songs'].get(k, {}), 'st': 'failed', 'why': why, 'tries': st['songs'].get(k, {}).get('tries', 0) + 1}
     if c['clips']:
         tar = f"song-cand-{day}-n{len(c['clips'])}.tar"
         with tarfile.open(tar, 'w') as t:
             t.add(os.path.join(a.out, 'clips.json'), 'clips.json')
             for k in c['clips']:
                 t.add(os.path.join(a.out, k + '.mp4'), k + '.mp4')
-                st['songs'][k] = {'st': 'staged'}
+                st['songs'][k] = {**st['songs'].get(k, {}), 'st': 'staged'}
         _gh('release', 'upload', STAGING, tar)
     p = os.path.join(os.path.dirname(os.path.abspath(a.state)), STATE)
     _save(p, st)
@@ -587,7 +588,11 @@ def cmd_import(a):
     st = _load(os.path.join(WORK, STATE), {'songs': {}})
     for r in rows:
         if r['n'] in rej:
-            st['songs'][r['key']] = {'st': 'rejected'}
+            old = st['songs'].get(r['key'], {})
+            if r['clip'].get('info'):                    # a trailer: there is no better one
+                st['songs'][r['key']] = {'st': 'rejected'}
+            else:                                        # a song: the miner tries again with another upload
+                st['songs'][r['key']] = {'st': 'failed', 'why': 'review', 'tries': old.get('tries', 0) + 1, 'block': old.get('block', []) + [r['clip']['video']]}
             continue
         if up.get(r['key'] + '.mp4') != os.path.getsize(os.path.join(r['dir'], r['key'] + '.mp4')):
             raise SystemExit('not on the release, nothing deleted: ' + r['key'])
