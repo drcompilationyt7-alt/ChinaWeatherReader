@@ -1,0 +1,69 @@
+name: Song-list review (sheets / import)
+
+# 2026-12-22 (owner: "reduce the amount of internet u take"): the staged clips (600 MB a night) stay on GitHub. "sheets" makes the
+# review pictures (artifact, a few MB); Claude looks at them, then "import" publishes the reviewed tars minus the rejected clips.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [sheets, import]
+        default: sheets
+      tars:
+        description: 'import: the reviewed tars, comma separated (printed by sheets)'
+        required: false
+        default: ''
+      reject:
+        description: 'import: numbers or song keys to reject, comma separated'
+        required: false
+        default: ''
+
+concurrency:
+  group: song-list-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+      TARS: ${{ inputs.tars }}
+      REJECT: ${{ inputs.reject }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get install -y -q ffmpeg > /dev/null
+          python -m pip install -q six numpy pillow opencv-python-headless
+      - name: Sheets
+        run: |
+          if [ "${{ inputs.action }}" = import ] && [ -z "$TARS" ]; then echo "import needs the reviewed tars"; exit 1; fi
+          python core/quiz/song_list.py pull --tars "$TARS" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: inputs.action == 'sheets'
+        with:
+          name: song-review
+          path: output/song-list/review
+          retention-days: 7
+      - name: Import
+        if: inputs.action == 'import'
+        run: |
+          python core/quiz/song_list.py import --reject "$REJECT" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4          # a copy of the pool list, in case the push below fails
+        if: inputs.action == 'import'
+        with:
+          name: song-list-pool
+          path: core/quiz/assets/song-list-pool.json
+      - name: Commit
+        if: inputs.action == 'import'
+        run: |
+          git config user.name Bot && git config user.email bot@users.noreply.github.com
+          git add core/quiz/assets/song-list-pool.json
+          git commit -q -m "Song-list pool: reviewed clips" && git pull -q --rebase && git push -q

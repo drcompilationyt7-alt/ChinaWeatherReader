@@ -11,8 +11,8 @@ checks the finished file (check_video). Anything wrong -> exit 1, and the channe
 
   mine    --out DIR --state FILE [--budget-min 120] [--only key,key]   songs of the catalog without a clip yet -> DIR/<key>.mp4 + clips.json
   stage   --out DIR --state FILE                              (CI) DIR -> one tar + the state on the staging release
-  pull                                                        (PC) staged tars -> output/song-list/review/*.jpg + index.txt
-  import  [--reject N,N]                                      (PC) the rest -> release song-list-clips + assets/song-list-pool.json
+  pull    [--tars A,B]                                        staged tars -> output/song-list/review/*.jpg + index.txt
+  import  [--reject N,N]                                      (both on GitHub: song-list-review.yml) the rest -> release song-list-clips + assets/song-list-pool.json
   render  --plan ID|auto --out DIR [--history FILE] [--seed N]   one Short from the pool; prints one JSON line
 """
 import argparse
@@ -533,6 +533,8 @@ def cmd_pull(a):
     import tarfile
     import song_formats as SF
     names = [x['name'] for x in json.loads(_gh('release', 'view', STAGING, '--json', 'assets').stdout)['assets'] if x['name'].startswith('song-cand-')]
+    if a.tars:                                           # exactly the tars that were reviewed: a newer one waits for its own review
+        names = [n for n in names if n in a.tars.split(',')]
     rv = os.path.join(WORK, 'review')
     os.makedirs(rv, exist_ok=True)
     cat, rows = {s['key']: s for s in SF.catalog()}, []
@@ -565,14 +567,15 @@ def cmd_pull(a):
     with open(os.path.join(rv, 'index.txt'), 'w', encoding='utf-8') as f:
         for r in rows:
             f.write(f"{r['n']}\t{cat[r['key']]['title']} | {cat[r['key']]['show'] or cat[r['key']]['artist']} | {r['clip']['videoTitle']} | {r['clip']['len']} s\n")
-    print(json.dumps({'ok': True, 'to_review': len(rows), 'review': rv}))
+    print(json.dumps({'ok': True, 'to_review': len(rows), 'review': rv, 'tars': ','.join(names)}))
 
 
 def cmd_import(a):
     import shutil
     import song_formats as SF
     rows = _load(os.path.join(WORK, 'review', 'index.json'), [])
-    rej = {int(x) for x in (a.reject or '').split(',') if x.strip()}
+    rej = {x.strip() for x in (a.reject or '').split(',') if x.strip()}      # numbers of the sheet or song keys
+    rej = {r['n'] for r in rows if str(r['n']) in rej or r['key'] in rej}
     keep = [r for r in rows if r['n'] not in rej]
     _gh('release', 'view', CLIPS, ok=True).returncode and _gh('release', 'create', CLIPS, '--title', 'Song-list clips (reviewed)', '--notes',
                                                               'Reviewed clips of the song-list Shorts (core/quiz/song_list.py).', '--prerelease')
@@ -708,7 +711,7 @@ def main():
     p = sp.add_parser('stage')
     p.add_argument('--out', required=True)
     p.add_argument('--state', required=True)
-    sp.add_parser('pull')
+    sp.add_parser('pull').add_argument('--tars', default='')
     p = sp.add_parser('import')
     p.add_argument('--reject')
     p = sp.add_parser('render')
