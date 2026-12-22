@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=wuoXQg8y9cY",
-      "title": "Can You Name These Anime Outfits? 🔥 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-21T10:01:08.271Z",
-      "videoId": "wuoXQg8y9cY",
-      "category": "quiz-outfit",
-      "titleSource": "outfit-design",
-      "quizFormat": "outfit",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=k8KFc8LppuU",
       "title": "Guess the Anime Character (Maid Cafe Edition) ☕",
       "country": "Global",
@@ -439,6 +428,28 @@
       "titleSource": "emoji-kxmas-casual",
       "quizFormat": "emoji",
       "quizTheme": "kpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6Stw3tuoWQI",
+      "title": "Japanese songs EVERYONE knows 🔥 #jpop",
+      "country": "Asia",
+      "postedAt": "2026-12-22T09:08:40.421Z",
+      "videoId": "6Stw3tuoWQI",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-known",
+      "quizFormat": "songlist",
+      "quizTheme": "known_jpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vQjHjB3IFoo",
+      "title": "Guess the K-Pop Song From Emojis 🎶",
+      "country": "Global",
+      "postedAt": "2026-12-22T09:12:48.320Z",
+      "videoId": "vQjHjB3IFoo",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-jxmas-guess",
+      "quizFormat": "emoji",
+      "quizTheme": "jpop song"
     }
   ]
 }

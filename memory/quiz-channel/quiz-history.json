@@ -5085,6 +5085,55 @@
     "titleStyle": "casual",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "6Stw3tuoWQI",
+   "url": "https://www.youtube.com/watch?v=6Stw3tuoWQI",
+   "postedAt": "2026-12-22T09:08:40.418Z",
+   "publishAt": "2026-12-22T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "known_jpop",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-known",
+   "title": "Japanese songs EVERYONE knows 🔥 #jpop",
+   "answers": [
+    "song:bling-bang-bang-born-creepy-nuts",
+    "song:shinunoga-e-wa-fujii-kaze",
+    "song:kick-back-kenshi-yonezu",
+    "song:usseewa-ado",
+    "song:plastic-love-mariya-takeuchi",
+    "song:night-dancer-imase",
+    "song:lemon-kenshi-yonezu",
+    "song:blue-bird-ikimono-gakari"
+   ]
+  },
+  {
+   "videoId": "vQjHjB3IFoo",
+   "url": "https://www.youtube.com/watch?v=vQjHjB3IFoo",
+   "postedAt": "2026-12-22T09:12:48.036Z",
+   "publishAt": "2026-12-23T01:00:00.000Z",
+   "format": "emoji",
+   "theme": "jpop song",
+   "seed": 850945285,
+   "length": "quick",
+   "edition": "jpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-jxmas-guess",
+   "title": "Guess the K-Pop Song From Emojis 🎶",
+   "answers": [
+    "emoji:yuki no hana (mika nakashima)",
+    "emoji:snow magic fantasy (sekai no owari)",
+    "emoji:winter song (dreams come true)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "format3",
+    "titleStyle": "keyword-only",
+    "descHook": "op-pick-comment"
+   }
   }
  ]
 }
