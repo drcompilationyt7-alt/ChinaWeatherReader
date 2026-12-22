@@ -4843,6 +4843,52 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "1B2xSNvnI9I",
+   "url": "https://www.youtube.com/watch?v=1B2xSNvnI9I",
+   "postedAt": "2026-12-22T09:49:31.286Z",
+   "publishAt": "2026-12-22T12:00:00.000Z",
+   "song": "odoriko",
+   "theme": "japanese",
+   "emoji": "🗿",
+   "title": "odoriko acapella but the beat drops ⚡",
+   "clipIds": [
+    "5TToahKbScw",
+    "wfMv9s7BGm4",
+    "Cb451mDRWp4",
+    "OO6jOGIpUMs",
+    "YWXKuZ0Oy2M",
+    "hJaEZb9nk08",
+    "mZMJyNyWRk0"
+   ],
+   "clipChannels": [
+    "Vaundy",
+    "심쓰"
+   ],
+   "followUpOf": "2ETGsUNONIc",
+   "clipSource": "Vaundy",
+   "settings": {
+    "drop": 14,
+    "edit": 6,
+    "look": "cinematic",
+    "hashtag": false,
+    "hook": "drop"
+   },
+   "onVideoTitle": "full song goes crazy",
+   "meta": {
+    "contentType": "stem-edit",
+    "emojiSet": "moai",
+    "hashtagSet": "minimal",
+    "titleStyle": "fixed",
+    "ovStyle": "ov-llm",
+    "descHook": "drop",
+    "titlePattern": "{song} acapella but the beat drops {e}"
+   },
+   "why": "spaced repeat of hit \"odoriko acapella but the drums kick in 🗿🔥\" (1087 views)",
+   "whyMode": "hit-spaced-repeat",
+   "bpm": 157.02,
+   "titlePattern": "{song} acapella but the beat drops {e}"
   }
  ]
 }

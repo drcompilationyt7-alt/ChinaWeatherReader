@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=aTa6TLYjtqM",
-      "title": "ditto but it's anime ✨ #anime",
-      "country": "Global",
-      "postedAt": "2026-11-21T11:25:41.960Z",
-      "videoId": "aTa6TLYjtqM",
-      "category": "edit-slowmo",
-      "titleSource": "Ditto (slowed)"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=8bZT3PReCyM",
       "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "Pw03IbDCI2k",
       "category": "edit-ranking",
       "titleSource": "strongest_overall"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1B2xSNvnI9I",
+      "title": "odoriko acapella but the beat drops ⚡",
+      "country": "Global",
+      "postedAt": "2026-12-22T09:49:31.290Z",
+      "videoId": "1B2xSNvnI9I",
+      "category": "meme-japanese",
+      "titleSource": "odoriko"
     }
   ]
 }
