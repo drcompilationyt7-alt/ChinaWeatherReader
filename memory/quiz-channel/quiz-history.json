@@ -5134,6 +5134,55 @@
     "titleStyle": "keyword-only",
     "descHook": "op-pick-comment"
    }
+  },
+  {
+   "videoId": "qthIHdarOFU",
+   "url": "https://www.youtube.com/watch?v=qthIHdarOFU",
+   "postedAt": "2026-12-23T08:56:27.239Z",
+   "publishAt": "2026-12-23T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "known_kpop",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-known",
+   "title": "K-pop songs EVERYONE knows 🔥 #kpop",
+   "answers": [
+    "song:how-you-like-that-blackpink",
+    "song:apt-ros-bruno-mars",
+    "song:dynamite-bts",
+    "song:super-shy-newjeans",
+    "song:gangnam-style-psy",
+    "song:cupid-fifty-fifty",
+    "song:love-dive-ive",
+    "song:bang-bang-bang-bigbang"
+   ]
+  },
+  {
+   "videoId": "Ul1hhcflZZA",
+   "url": "https://www.youtube.com/watch?v=Ul1hhcflZZA",
+   "postedAt": "2026-12-23T08:59:52.472Z",
+   "publishAt": "2026-12-24T01:00:00.000Z",
+   "format": "character",
+   "theme": "anime",
+   "seed": 778769995,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "titleTemplate": "char-casual",
+   "title": "Guess the Anime Character (Christmas Edition) 🎄",
+   "answers": [
+    "character:frieren#vie0cx",
+    "character:tohru honda#r6x1tv",
+    "character:sasha blose#1tbaobp"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "no-peek"
+   }
   }
  ]
 }

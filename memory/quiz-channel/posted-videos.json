@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=k8KFc8LppuU",
-      "title": "Guess the Anime Character (Maid Cafe Edition) ☕",
-      "country": "Global",
-      "postedAt": "2026-11-22T09:59:37.913Z",
-      "videoId": "k8KFc8LppuU",
-      "category": "quiz-character",
-      "titleSource": "character-llm",
-      "quizFormat": "character",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=Rchi3aOKGuc",
       "title": "Would You Rather: K-Pop Edition 🎶 #kpop",
       "country": "Global",
@@ -450,6 +439,28 @@
       "titleSource": "emoji-jxmas-guess",
       "quizFormat": "emoji",
       "quizTheme": "jpop song"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qthIHdarOFU",
+      "title": "K-pop songs EVERYONE knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-23T08:56:27.301Z",
+      "videoId": "qthIHdarOFU",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-known",
+      "quizFormat": "songlist",
+      "quizTheme": "known_kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ul1hhcflZZA",
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-23T08:59:52.699Z",
+      "videoId": "Ul1hhcflZZA",
+      "category": "quiz-character",
+      "titleSource": "char-casual",
+      "quizFormat": "character",
+      "quizTheme": "anime"
     }
   ]
 }
