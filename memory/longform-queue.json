@@ -249,6 +249,67 @@
      "keyword": "anime sound design edit"
     }
    }
+  },
+  {
+   "id": "slowmo-7BlUhKXTs7Q",
+   "type": "slowmo",
+   "status": "queued",
+   "createdAt": "2026-12-23T11:09:10.035Z",
+   "shortVideoId": "7BlUhKXTs7Q",
+   "shortUrl": "https://www.youtube.com/watch?v=7BlUhKXTs7Q",
+   "shortTitle": "ocean eyes (slowed) but every frame is anime ✨",
+   "shortPublishAt": "2026-12-23T12:00:00.000Z",
+   "dueAt": "2026-12-30T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "slowmo-7BlUhKXTs7Q.mp4",
+    "thumb": "slowmo-7BlUhKXTs7Q.jpg"
+   },
+   "title": "anime summer slow motion edit | ocean eyes ⚡⚡ #anime",
+   "description": "anime summer slow motion edit on ocean eyes: rate it 1-10 ⚡\n\nThe longer version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#animeedit",
+   "tags": [
+    "anime summer slow motion edit",
+    "anime",
+    "Ocean Eyes",
+    "Billie Eilish",
+    "anime edit",
+    "edit",
+    "amv",
+    "anime slow motion edit",
+    "anime ocean eyes",
+    "ocean eyes anime amv"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/slowmo-long",
+    "arms": {
+     "contentType": "slowmo-long",
+     "emojiSet": "spark",
+     "hashtagSet": "title-subject",
+     "titleStyle": "kw-song",
+     "ovStyle": "ov-kw",
+     "descHook": "rate",
+     "titlePattern": "anime summer slow motion edit | {song} {e} #{tag}"
+    },
+    "modes": {
+     "titleStyle": "explore",
+     "ovStyle": "explore",
+     "hashtagSet": "explore",
+     "emojiSet": "explore",
+     "descHook": "thompson"
+    },
+    "title": "anime summer slow motion edit | ocean eyes ⚡⚡ #anime",
+    "onVideoTitle": "anime",
+    "titleSource": "template",
+    "templateId": null,
+    "facts": {
+     "song": "Ocean Eyes",
+     "artist": "Billie Eilish",
+     "theme": "anime",
+     "keyword": "anime summer slow motion edit"
+    }
+   }
   }
  ]
 }
