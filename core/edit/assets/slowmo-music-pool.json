@@ -120,8 +120,8 @@
    "last_used": "2026-12-10T17:53:43Z",
    "uses": 2,
    "perf": {
-    "n": 3,
-    "sum": 12.641
+    "n": 4,
+    "sum": 17.173000000000002
    },
    "version_last_used": {
     "0.85": "2026-12-10T17:53:43Z",
@@ -3066,11 +3066,14 @@
    "lyrics": "render-time only",
    "status": "probation",
    "added": "2026-11-27T20:22:38Z",
-   "last_used": null,
-   "uses": 0,
+   "last_used": "2026-12-23T10:17:59Z",
+   "uses": 1,
    "perf": {
     "n": 0,
     "sum": 0.0
+   },
+   "version_last_used": {
+    "0.95": "2026-12-23T10:17:59Z"
    }
   },
   {

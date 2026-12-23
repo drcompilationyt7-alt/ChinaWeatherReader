@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=8bZT3PReCyM",
-      "title": "love dramatic (kaguya-sama opening) acapella but drums kick in 🔥",
-      "country": "Global",
-      "postedAt": "2026-11-22T10:36:27.635Z",
-      "videoId": "8bZT3PReCyM",
-      "category": "meme-anime",
-      "titleSource": "love dramatic"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "1B2xSNvnI9I",
       "category": "meme-japanese",
       "titleSource": "odoriko"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=7BlUhKXTs7Q",
+      "title": "ocean eyes (slowed) but every frame is anime ✨",
+      "country": "Global",
+      "postedAt": "2026-12-23T10:17:59.090Z",
+      "videoId": "7BlUhKXTs7Q",
+      "category": "edit-slowmo",
+      "titleSource": "Ocean Eyes"
     }
   ]
 }

@@ -597,6 +597,11 @@
      24.5
     ]
    ]
+  },
+  "slowmo/summer_glow/sound/billie_eilish_ocean_eyes@v0.95": {
+   "used_at": "2026-12-23T10:17:58Z",
+   "video": "slowmo-summer_glow-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -1461,6 +1466,27 @@
      "c_Hw3j0cStHmk_88600",
      "c_NVBFIjU2I8E_54100",
      "c_f6fmYbpWDzg_12300"
+    ]
+   },
+   {
+    "at": "2026-12-23T10:17:58Z",
+    "video": "slowmo-summer_glow-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_EJM5UTY_qjE_119300",
+     "c_p7gOOAop8gY_43900",
+     "c_i1pJFCpSXV0_86100",
+     "c_I7Mr9br2dRU_28100",
+     "c_dlvaEpLLcxI_65600",
+     "c_zec5TRzrHyA_49300",
+     "c_WXbDJxfjxRY_38700",
+     "c__v12N8Gw5Sg_51900",
+     "c_Hw3j0cStHmk_120100",
+     "c_ZPyt5_6dzUU_33900",
+     "c_x1_t1_5fTwk_116000",
+     "c_pWVnaH2a6HI_33000",
+     "c_rPVnnMhoF1Y_87700",
+     "c_tFaZymQbp84_25700"
     ]
    }
   ]

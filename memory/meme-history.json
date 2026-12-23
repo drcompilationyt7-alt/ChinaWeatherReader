@@ -4236,7 +4236,8 @@
    "songSection": [
     117.74,
     156.42
-   ]
+   ],
+   "musicPerf": 4.532
   },
   {
    "videoId": "fzzTkEvwuKs",
@@ -4889,6 +4890,62 @@
    "whyMode": "hit-spaced-repeat",
    "bpm": 157.02,
    "titlePattern": "{song} acapella but the beat drops {e}"
+  },
+  {
+   "videoId": "7BlUhKXTs7Q",
+   "url": "https://www.youtube.com/watch?v=7BlUhKXTs7Q",
+   "postedAt": "2026-12-23T10:17:58.812Z",
+   "publishAt": "2026-12-23T12:00:00.000Z",
+   "contentType": "slowmo-edit",
+   "song": "Ocean Eyes",
+   "theme": "anime",
+   "emoji": "💿,✨",
+   "title": "ocean eyes (slowed) but every frame is anime ✨",
+   "clipIds": [
+    "c_EJM5UTY_qjE_119300",
+    "c_Hw3j0cStHmk_120100",
+    "c_I7Mr9br2dRU_28100",
+    "c_WXbDJxfjxRY_38700",
+    "c_ZPyt5_6dzUU_33900",
+    "c__v12N8Gw5Sg_51900",
+    "c_dlvaEpLLcxI_65600",
+    "c_i1pJFCpSXV0_86100",
+    "c_p7gOOAop8gY_43900",
+    "c_pWVnaH2a6HI_33000",
+    "c_rPVnnMhoF1Y_87700",
+    "c_tFaZymQbp84_25700",
+    "c_x1_t1_5fTwk_116000",
+    "c_zec5TRzrHyA_49300"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "summer_glow",
+    "duration": 26.133,
+    "pool": "slowmo",
+    "render_s": {
+     "short": 557,
+     "watermark_short": 42,
+     "total": 599.1
+    },
+    "attempts": 5,
+    "layout": "short"
+   },
+   "onVideoTitle": "ocean eyes slowmo edit",
+   "meta": {
+    "contentType": "slowmo-edit",
+    "emojiSet": "music",
+    "hashtagSet": "niche3",
+    "titleStyle": "fixed",
+    "ovStyle": "op-ov-cinematic-slowmo",
+    "descHook": "kw-line",
+    "titlePattern": "{song} (slowed) but every frame is anime {e}"
+   },
+   "vibe": "summer_glow",
+   "musicPoolId": "billie_eilish_ocean_eyes@v0.95",
+   "songSection": [
+    37.64,
+    80.86
+   ]
   }
  ]
 }
