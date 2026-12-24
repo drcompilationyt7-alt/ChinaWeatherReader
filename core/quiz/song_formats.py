@@ -252,7 +252,7 @@ def plans(songs, seed=1, last=None, today=None):
     for u, who in UNIT.items():
         L = sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame']))
         solo = any(s['artist'] != u for s in L[:N])
-        add(f'artist_kpop_{u.lower()}', 'artist', L, [u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs EVERYONE knows", tag='#kpop')
+        add(f'artist_kpop_{u.lower()}', 'artist', L, [u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag='#kpop')
     for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
         add(f'group_kpop_{g}', 'group', _distinct([s for s in kp if s['artist'] in who and s['fame'] <= 2], N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
             f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')
