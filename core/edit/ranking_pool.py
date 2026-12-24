@@ -331,11 +331,29 @@ LIST_SEC_MAX_S = 18.0         # one entry never takes longer than this (30 until
 LIST_SEC_MIN_S = 9.0
 
 
+FAMILY_PICKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'ranking-family-picks.json')
+
+
+def family_picks(family):
+    """{clip id: [entry names it may stand for]} of a topic family (core/edit/refs/ranking-family-picks.json; [] = never), None = no list"""
+    return (rj(FAMILY_PICKS, {}) or {}).get(family) if family else None
+
+
 def entry_clips(T, e, items, led, th=None, smap=None):
     """the reviewed sections that may show this entry now (theme, reuse gap, blocklist; strongest lists: the main-character
     rule), least recently used first, then the best"""
     th = th or topic_theme(T)
-    cands = usable(items, entry_key(e), led, (), th, smap)
+    wrong = set(family_picks('_wrong') or ())
+    items = [it for it in items if it['id'] not in wrong]
+    picks = family_picks(T.get('family'))
+    if picks is not None:
+        # reviewed by eye for this family: the clip shows exactly the entries written there (a couple needs both on screen);
+        # a clip not looked at yet may stand for its show, never for a couple
+        seen = [dict(it, serves=[entry_key(e)], themes=None, theme=th) for it in items if e['name'] in picks.get(it['id'], ())]
+        new = [] if e.get('kind') == 'couple' else [it for it in items if it['id'] not in picks]
+        cands = usable(seen, entry_key(e), led, (), None, None) + usable(new, entry_key(e), led, (), th, smap)
+    else:
+        cands = usable(items, entry_key(e), led, (), th, smap)
     if th == 'action' and e.get('kind') != 'anime':
         cands = [it for it in cands if ((it.get('cast') or {}).get(e['name']) is None
                  or float((it.get('cast') or {}).get(e['name']) or 0.0) >= CAST_MIN_STRONG)
@@ -2412,7 +2430,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                         'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2),
                         'window': [round(win['s'], 2), round(win['e'], 2)]})
         checks.append({'rank': rank, 'entry': e['name'], 'entry_key': entry_key(e), 'item_entry_key': it['entry_key'],
-                       'serves': entry_key(e) in serve_keys(it, smap),
+                       'serves': entry_key(e) in serve_keys(it, smap) or e['name'] in (family_picks(T.get('family')) or {}).get(it['id'], ()),
                        'status': it['status'], 'char_conf': it.get('char_conf'), 'char_method': it.get('char_method'),
                        'reviewed_by': it.get('reviewed_by')})
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
