@@ -1,0 +1,45 @@
+name: Ranking pool sheets (review a topic family by eye)
+
+# 2026-12-24: contact sheets of every clip a topic family (romance) may use -> artifact "ranking-sheets" (a few MB instead of the 2 GB pool)
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: 'topic family in core/edit/refs/ranking-topics.json'
+        required: false
+        default: 'romance'
+
+permissions:
+  contents: read
+
+jobs:
+  sheets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      EDIT_POOL_DIR: output/edit-pools
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install opencv-python-headless numpy scipy pillow psutil
+      - name: Pull the live ranking pool
+        run: node scripts/edit-pools-store.js pull --preset ranking
+      - name: Sheets
+        env:
+          FAMILY: ${{ inputs.family }}
+        run: python core/edit/ranking_sheets.py --family "$FAMILY" --out sheets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranking-sheets
+          path: sheets
+          retention-days: 5
