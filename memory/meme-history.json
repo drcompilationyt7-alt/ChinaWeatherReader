@@ -4946,6 +4946,39 @@
     37.64,
     80.86
    ]
+  },
+  {
+   "videoId": "uE_BnIWtCfw",
+   "url": "https://www.youtube.com/watch?v=uE_BnIWtCfw",
+   "postedAt": "2026-12-24T09:34:44.181Z",
+   "publishAt": "2026-12-24T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "naruto_strongest",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "strongest naruto characters 🔥 #naruto",
+   "clipIds": [
+    "0yjNKqXKH_8",
+    "Ml20wRdbg7w",
+    "kocHqsJOdfc"
+   ],
+   "clipChannels": [
+    "@SuperoidShodits",
+    "@Mila.edit243",
+    "@purgify.mp4"
+   ],
+   "settings": {
+    "topic": "naruto_strongest",
+    "entries": [
+     "#3 MADARA",
+     "#2 SASUKE",
+     "#1 NARUTO"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

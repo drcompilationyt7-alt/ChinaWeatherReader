@@ -602,6 +602,36 @@
    "used_at": "2026-12-23T10:17:58Z",
    "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_0yjNKqXKH_8_18920": {
+   "used_at": "2026-12-24T09:34:44Z",
+   "video": "ranking_naruto_strongest.mp4",
+   "windows": [
+    [
+     1.5,
+     19.96
+    ]
+   ]
+  },
+  "ranking/clip/r_Ml20wRdbg7w_0": {
+   "used_at": "2026-12-24T09:34:44Z",
+   "video": "ranking_naruto_strongest.mp4",
+   "windows": [
+    [
+     0,
+     20.8
+    ]
+   ]
+  },
+  "ranking/clip/r_kocHqsJOdfc_30190": {
+   "used_at": "2026-12-24T09:34:44Z",
+   "video": "ranking_naruto_strongest.mp4",
+   "windows": [
+    [
+     1.5,
+     16.6
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1535,7 +1565,10 @@
   "0L4vMBSgCAE",
   "3FwbNIJ9rgw",
   "e7opqhHiVcg",
-  "bNkJXhRqxG8"
+  "bNkJXhRqxG8",
+  "0yjNKqXKH_8",
+  "Ml20wRdbg7w",
+  "kocHqsJOdfc"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1549,7 +1582,8 @@
   "comedy_peak",
   "cutest_couples",
   "jjk_strongest",
-  "strongest_overall"
+  "strongest_overall",
+  "naruto_strongest"
  ],
  "ranking_lists": [
   {
@@ -1667,6 +1701,15 @@
     "RIMURU"
    ],
    "format": "full5"
+  },
+  {
+   "topic": "naruto_strongest",
+   "entries": [
+    "MADARA",
+    "SASUKE",
+    "NARUTO"
+   ],
+   "format": "top3"
   }
  ]
 }
