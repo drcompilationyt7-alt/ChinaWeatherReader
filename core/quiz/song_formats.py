@@ -39,6 +39,12 @@ SHOW_ALIAS = {'Attack on Titan': ['shingeki no kyojin'], 'Demon Slayer': ['kimet
               'Haikyuu!!': ['haikyuu', 'haikyu'], 'Your Lie in April': ['shigatsu wa kimi no uso'], 'ERASED': ['boku dake ga inai machi'],
               'Pokémon': ['pokemon'], 'Steins;Gate': ['steins gate'], 'Re:ZERO': ['re zero'], 'One-Punch Man': ['one punch man'],
               'Dragon Ball': ['dragonball', 'dbz'], 'Sword Art Online': ['sao'], 'Hunter x Hunter': ['hunter hunter', 'hxh']}
+# one artist's songs (solo songs of its members count) and girl / boy groups: the follow-ups of "K-pop songs EVERYONE knows"
+# (2026-12-23: 10,000 views in a day, ten times any other quiz Short)
+UNIT = {'BLACKPINK': ('BLACKPINK', 'JENNIE', 'LISA', 'JISOO', 'ROSÉ', 'ROSÉ & Bruno Mars'), 'BTS': ('BTS', 'Jung Kook', 'Jimin'), 'TWICE': ('TWICE',)}
+GIRLS = {"Girls' Generation", 'BLACKPINK', 'TWICE', 'ITZY', 'Red Velvet', 'aespa', 'IVE', 'NewJeans', 'LE SSERAFIM', '(G)I-DLE', 'FIFTY FIFTY', 'ILLIT', 'Wonder Girls',
+         '2NE1', 'T-ARA', 'EXID', 'MOMOLAND', 'MAMAMOO', 'BABYMONSTER'}
+BOYS = {'Super Junior', 'BIGBANG', 'EXO', 'BTS', 'iKON', 'Stray Kids', 'SEVENTEEN', 'SHINee'}
 TAG = {'anime': '#anime', 'jpop': '#jpop', 'kpop': '#kpop'}
 
 
@@ -242,6 +248,14 @@ def plans(songs, seed=1, last=None, today=None):
         by = ('artist', 'show')
         add(f'known_{g}', 'known', _distinct(big, N, by), [H, 'EVERYONE', 'KNOWS'], f'{T} EVERYONE knows', tag=tag)
         add(f'skip_{g}', 'skip', _distinct([s for s in L if s['fame'] <= 2], N, by), [H, 'NOBODY', 'SKIPS'], f'{T} NOBODY skips', q='skip', tag=tag)
+    kp = G['kpop'][2]
+    for u, who in UNIT.items():
+        L = sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame']))
+        solo = any(s['artist'] != u for s in L[:N])
+        add(f'artist_kpop_{u.lower()}', 'artist', L, [u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs EVERYONE knows", tag='#kpop')
+    for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
+        add(f'group_kpop_{g}', 'group', _distinct([s for s in kp if s['artist'] in who and s['fame'] <= 2], N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
+            f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')
     for show in sorted({s['show'] for s in op}):
         L = sorted([s for s in op if s['show'] == show], key=lambda s: (last.get(s['key'], ''), s['fame']))[:N]
         L.sort(key=lambda s: s['year'] or 0)

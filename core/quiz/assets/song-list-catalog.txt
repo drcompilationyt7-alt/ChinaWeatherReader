@@ -261,3 +261,59 @@ kpop|song|2024|2|Magnetic|ILLIT|||
 kpop|song|2024|2|Whiplash|aespa|||
 kpop|song|2025|1|Golden|HUNTR/X||golden|
 kpop|song|2025|2|Soda Pop|Saja Boys|||
+kpop|song|2008|2|Nobody|Wonder Girls|||
+kpop|song|2008|2|HARU HARU|BIGBANG||하루하루|
+kpop|song|2009|2|Ring Ding Dong|SHINee|||
+kpop|song|2011|1|I AM THE BEST|2NE1||내가 제일 잘 나가|
+kpop|song|2011|2|Roly-Poly|T-ARA||roly poly|
+kpop|song|2013|2|I GOT A BOY|Girls' Generation|||
+kpop|song|2014|2|UP & DOWN|EXID||위아래;up and down|
+kpop|song|2015|2|LOSER|BIGBANG|||
+kpop|song|2016|1|WHISTLE|BLACKPINK||휘파람|
+kpop|song|2016|2|PLAYING WITH FIRE|BLACKPINK||불장난|
+kpop|song|2016|2|Blood Sweat & Tears|BTS||피 땀 눈물;blood sweat tears|
+kpop|song|2016|2|VERY NICE|SEVENTEEN||아주 NICE|
+kpop|song|2017|1|AS IF IT'S YOUR LAST|BLACKPINK||마지막처럼;as if its your last|
+kpop|song|2017|1|DNA|BTS|||
+kpop|song|2017|1|MIC Drop|BTS|||
+kpop|song|2017|1|LIKEY|TWICE|||
+kpop|song|2017|2|Red Flavor|Red Velvet||빨간 맛|
+kpop|song|2018|1|FAKE LOVE|BTS|||
+kpop|song|2018|1|IDOL|BTS|||
+kpop|song|2018|2|BBoom BBoom|MOMOLAND||뿜뿜|
+kpop|song|2018|2|Bad Boy|Red Velvet|||
+kpop|song|2018|2|Love Shot|EXO|||
+kpop|song|2019|1|Feel Special|TWICE|||
+kpop|song|2019|2|HIP|MAMAMOO|||
+kpop|song|2020|1|Lovesick Girls|BLACKPINK|||
+kpop|song|2020|1|I CAN'T STOP ME|TWICE||i cant stop me|
+kpop|song|2020|2|ON|BTS|||
+kpop|song|2020|2|Any Song|ZICO||아무노래|
+kpop|song|2020|2|eight|IU||에잇|
+kpop|song|2021|1|Permission to Dance|BTS|||
+kpop|song|2021|1|LALISA|LISA|||
+kpop|song|2021|2|On The Ground|ROSÉ|||
+kpop|song|2021|2|ELEVEN|IVE|||
+kpop|song|2021|2|Savage|aespa|||
+kpop|song|2021|2|Celebrity|IU|||
+kpop|song|2022|1|After LIKE|IVE|||
+kpop|song|2022|1|Shut Down|BLACKPINK|||
+kpop|song|2022|1|Ditto|NewJeans|||
+kpop|song|2022|2|Attention|NewJeans|||
+kpop|song|2022|2|FEARLESS|LE SSERAFIM|||
+kpop|song|2022|2|Nxde|(G)I-DLE|||
+kpop|song|2023|1|OMG|NewJeans|||
+kpop|song|2023|1|UNFORGIVEN|LE SSERAFIM|||
+kpop|song|2023|1|Standing Next to You|Jung Kook|||
+kpop|song|2023|2|Perfect Night|LE SSERAFIM|||
+kpop|song|2023|2|Spicy|aespa|||
+kpop|song|2023|2|Drama|aespa|||
+kpop|song|2023|2|S-Class|Stray Kids||특;s class|
+kpop|song|2023|2|LALALALA|Stray Kids||락|
+kpop|song|2023|2|You & Me|JENNIE||you me|
+kpop|song|2024|1|Who|Jimin|||
+kpop|song|2024|2|SHEESH|BABYMONSTER|||
+kpop|song|2024|2|EASY|LE SSERAFIM|||
+kpop|song|2024|2|toxic till the end|ROSÉ|||
+kpop|song|2025|1|like JENNIE|JENNIE|||
+kpop|song|2025|1|JUMP|BLACKPINK||뛰어|

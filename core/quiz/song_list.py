@@ -459,7 +459,7 @@ def cmd_mine(a):
     for s in todo:
         q.setdefault((s['fame'], s['type']), []).append(s)
     rest = [s for fame in (1, 2, 3) for grp in [[q.get((fame, t), []) for t in ('anime', 'kpop', 'jpop')]]
-            for i in range(max(map(len, grp), default=0)) for g in grp for s in g[i:i + 1]]
+            for i in range(max(map(len, grp), default=0)) for g, k in zip(grp, (1, 3, 1)) for s in g[i * k:(i + 1) * k]]      # K-pop three times as fast (2026-12-24)
     first = sum(s['fame'] == 1 for s in rest)
     todo = sea + rest[:first // 2] + thm + rest[first // 2:]
     os.makedirs(a.out, exist_ok=True)
@@ -608,7 +608,10 @@ def cmd_import(a):
 
 
 # ---------------------------------------------------------------- render from the pool
-WEIGHT = {'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+WEIGHT = {'group': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+
+
+KPOP_BOOST = 2.5     # 2026-12-24: the K-pop list got 10,000 views in a day (374 likes), the Japanese one 1,800
 
 
 def choose(plans, hist, seed):
@@ -623,7 +626,7 @@ def choose(plans, hist, seed):
     lk = recent[-1] if recent else ''
     fam = lambda i: 'kpop' if 'kpop' in i else 'jpop' if 'jpop' in i else 'anime'  # noqa: E731
     w = {i: WEIGHT[p['kind']] / sum(q['kind'] == p['kind'] for q in ok.values()) * (0.15 if lk and i.split('_')[0] == lk.split('_')[0] else 1)
-         * (0.5 if lk and fam(i) == fam(lk) else 1) for i, p in ok.items()}
+         * (0.5 if lk and fam(i) == fam(lk) else 1) * (KPOP_BOOST if fam(i) == 'kpop' else 1) for i, p in ok.items()}
     return random.Random(seed).choices(list(w), weights=list(w.values()))[0]
 
 
