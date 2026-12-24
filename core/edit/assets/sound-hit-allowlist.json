@@ -953,6 +953,30 @@
     "word": "punch",
     "note": "auto (vision model) 2026-12-08 (MEGALOBOX 2: NOMAD | The Grand Finale: \"Gearless J)"
    }
+  ],
+  "c_ZxLt6OTBcuo_126573": [
+   {
+    "t": 0.765,
+    "action": "stomp",
+    "word": "drop",
+    "note": "auto (vision model) 2026-12-22 (Vinland Saga: Thors Vs Entire Pirate Crew (One Man)"
+   }
+  ],
+  "c_ZxLt6OTBcuo_86569": [
+   {
+    "t": 1.4,
+    "action": "stomp",
+    "word": "punch",
+    "note": "auto (vision model) 2026-12-22 (Vinland Saga: Thors Vs Entire Pirate Crew (One Man)"
+   }
+  ],
+  "c_vqoTfI03qdM_330727": [
+   {
+    "t": 0.307,
+    "action": "crack",
+    "word": "shatter",
+    "note": "auto (vision model) 2026-12-22 (BLEACH TYBW: FINAL SEASON | ALL BANKAI & TRANSFORM)"
+   }
   ]
  }
 }
