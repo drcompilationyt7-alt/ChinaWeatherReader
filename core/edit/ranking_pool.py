@@ -327,7 +327,7 @@ LIST_MIN = 3
 # The whole video's length range in seconds (RANKING_TARGET_S='62,88' = the owner's 1 - 1:30 min, 2026-12-12). The default stays
 # under a minute: YouTube blocks a Short OVER one minute worldwide while it has any Content ID claim (support answer 15424877).
 LIST_TARGET_S = tuple(float(x) for x in (os.environ.get('RANKING_TARGET_S') or '50,57').split(','))
-LIST_SEC_MAX_S = 30.0         # one entry never takes longer than this
+LIST_SEC_MAX_S = 18.0         # one entry never takes longer than this (30 until 2026-12-24: one show for 26 s is half the video)
 LIST_SEC_MIN_S = 9.0
 
 
@@ -1935,7 +1935,37 @@ def lit_start(spans, s, limit):
     return t if t <= limit else float(s)
 
 
-def section_window(it, want, led, rng, spans=()):
+def longest_blank(spans, s, e):
+    return max([min(e, b) - max(s, a) for a, b in spans if b > s and a < e] + [0.0])
+
+
+def face_opening(clip, ci, co):
+    """-> f(t): 0..1, how much a face fills the picture in the 1.5 s from t on (the first half second counts double). The video's
+    first section opens on a face (2026-12-24: a test list opened on 3 s of hair and a skirt); None = no detector here."""
+    import cv2
+    import numpy as np
+    import reframe as RFR
+    det = RFR._face_det()
+    if det is None:
+        return None
+    w, h, step = 480, 270, 0.25
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{ci:.3f}', '-t', f'{co - ci:.3f}', '-i', clip, '-an', '-vf', f'fps={1 / step:g},scale={w}:{h}', '-pix_fmt', 'bgr24',
+                        '-f', 'rawvideo', '-'], capture_output=True, timeout=180)
+    a = np.frombuffer(r.stdout, np.uint8)
+    a = a[:len(a) // (w * h * 3) * (w * h * 3)].reshape(-1, h, w, 3)
+    v = []
+    for fr in a:
+        fs = [f for f in det(np.ascontiguousarray(fr), conf=0.4)]
+        v.append(min(1.0, max([f[2] * f[3] for f in fs] + [0.0]) / 0.07))
+
+    def f(t):
+        i = max(0, int(round((t - ci) / step)))
+        x = v[i:i + 6]
+        return float(np.average(x, weights=[2, 2, 1, 1, 1, 1][:len(x)])) if x else 0.0
+    return f
+
+
+def section_window(it, want, led, rng, spans=(), face=None):
     """Where this video's section starts (owner 2026-12-12 "don't always use the same section of the clip, we can start at
     different times"): the start that overlaps the parts already shown least, then the best phrase-aligned hint."""
     ci, co = float(it['clip_in']), float(it['clip_out'])
@@ -1945,8 +1975,9 @@ def section_window(it, want, led, rng, spans=()):
     past = past_windows(it, led)
     qmax = max([float(h.get('q') or 0) for h in it.get('hints') or []] + [0.01])
     cands = {round(ci, 2): 0.0, round(last, 2): 0.0}
-    for k in range(int((last - ci) // 2) + 1):
-        cands.setdefault(round(ci + 2 * k, 2), 0.0)
+    grid = 0.5 if face else 2.0
+    for k in range(int((last - ci) // grid) + 1):
+        cands.setdefault(round(ci + grid * k, 2), 0.0)
     for h in it.get('hints') or []:
         s = round(min(max(ci, float(h['in'])), last), 2)
         cands[s] = max(cands.get(s, 0.0), 0.3 * max(0.0, float(h.get('q') or 0)) / qmax)
@@ -1955,7 +1986,8 @@ def section_window(it, want, led, rng, spans=()):
         ov = max([max(0.0, min(s + want, b) - max(s, a)) / want for a, b in past] + [0.0])
         same = 0.5 if any(abs(s - a) < 3.0 for a, _ in past) else 0.0
         # an empty picture right at the start costs the viewer, inside the part it still costs a little
-        return cands[s] - ov - same - 1.5 * blank_share(spans, s, s + 1.5) - blank_share(spans, s, s + want) + rng.uniform(0, 0.1)
+        return cands[s] - ov - same - 1.5 * blank_share(spans, s, s + 1.5) - blank_share(spans, s, s + want) \
+            - 0.5 * max(0.0, longest_blank(spans, s, s + want) - 0.6) + (1.3 * face(s) if face else 0.0) + rng.uniform(0, 0.1)
     s = max(sorted(cands), key=score)
     return s, s + want
 
@@ -2322,9 +2354,19 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
         except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
             log(f"{it['id']}: blank check failed: {type(ex).__name__}: {ex}")
             spans = []
-        s_, e_ = section_window(it, want, led, rng, spans)
+        face = None
+        if not parts:
+            try:
+                face = face_opening(clip, ci, co)
+            except Exception as ex:  # noqa: BLE001
+                log(f"{it['id']}: face check failed: {type(ex).__name__}: {ex}")
+        s_, e_ = section_window(it, want, led, rng, spans, face)
         if s_ > ci + 0.05:
-            s_ = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
+            s2 = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
+            if face is None or face(s2) >= 0.8 * face(s_):
+                s_ = s2
+        if face:
+            log(f"{it['id']}: opens at {s_:.2f}, face {face(s_):.2f} (from the start: {face(ci):.2f})")
         if co - s_ > want + 0.3:
             e_ = min(co, max(s_ + min(want, LIST_SEC_MIN_S), _snap(clip, s_ + want, 0.6)))
         else:
