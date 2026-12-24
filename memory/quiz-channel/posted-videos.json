@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=Rchi3aOKGuc",
-      "title": "Would You Rather: K-Pop Edition 🎶 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-23T11:05:24.220Z",
-      "videoId": "Rchi3aOKGuc",
-      "category": "quiz-wyr",
-      "titleSource": "wyr-edition",
-      "quizFormat": "wyr",
-      "quizTheme": "kpop"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=Pe9vYJUDMec",
       "title": "guess the kpop song from emojis 3/3 🎶 #kpop",
       "country": "Global",
@@ -461,6 +450,28 @@
       "titleSource": "char-casual",
       "quizFormat": "character",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=G9ICMCij8sc",
+      "title": "Most awaited anime of Winter 2027 🔥 #anime",
+      "country": "Asia",
+      "postedAt": "2026-12-24T09:01:45.526Z",
+      "videoId": "G9ICMCij8sc",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-season",
+      "quizFormat": "songlist",
+      "quizTheme": "season_soon_winter_2027"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=j2jhUw_gUdU",
+      "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-24T09:04:44.695Z",
+      "videoId": "j2jhUw_gUdU",
+      "category": "quiz-idol",
+      "titleSource": "idol-blur",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }
