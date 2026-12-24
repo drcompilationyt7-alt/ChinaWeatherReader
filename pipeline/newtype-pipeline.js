@@ -290,7 +290,9 @@ async function runNewType({ type, outputDir, wantLong = false } = {}) {
   if (type === 'sound' && process.env.SOUND_AB !== 'off' && !process.env.SOUND_VERTICAL_NATIVE) {
     let n = 0;
     try { n = (JSON.parse(fs.readFileSync(HISTORY_FILE(), 'utf8')).uploads || []).filter(u => u.contentType === CT.sound && !u.long).length; } catch (e) { /* no history */ }
-    abLayout = n % 2 === 0 ? 'rot90' : 'upright';
+    // 2026-12-24 result: upright kept 35-36 % of the viewers (32-59 likes), turned 22-28 % (12-14 likes) -> always upright;
+    // SOUND_AB=on alternates again
+    abLayout = process.env.SOUND_AB === 'on' && n % 2 === 0 ? 'rot90' : 'upright';
     tenv.SOUND_VERTICAL_NATIVE = abLayout === 'rot90' ? 'rot90' : '1';
     if (abLayout === 'upright') tenv.EDIT_ROTATE_HINT = '0';
     logger.info(`sound A/B: layout ${abLayout} (sound upload #${n + 1})`);
@@ -557,6 +559,18 @@ function soundTitle(artist, song) {
 async function finishNewType(type, rep, work, videoPath, abs, t0, attempts) {
   let longPath = abs(rep.long);
   if (longPath && !fs.existsSync(longPath)) longPath = null;
+  // 2026-12-24: the posted slow-mo starts on its first picture (never ~5 s of words on black) and is upright
+  // (core/edit/slowmo_finish.py, from the judged render's clean master; SLOWMO_FINISH=off: the old turned delivery). Any failure keeps the judged file.
+  if (type === 'slowmo' && process.env.SLOWMO_FINISH !== 'off') {
+    try {
+      const raw = path.join(work, `work-slowmo-${rep.vibe}`, 'short_raw.mp4');
+      const out = path.join(work, 'slowmo-post.mp4');
+      const r = JSON.parse(execFileSync(python(), [CORE('slowmo_finish.py'), '--raw', raw, '--out', out], { timeout: 1200000, encoding: 'utf8' }).trim().split('\n').pop());
+      if (!r.ok) throw new Error(r.reason || 'check failed');
+      logger.success(`slow-mo: starts on the picture (${r.cut} s of black cut), upright, ${r.duration} s`);
+      videoPath = out; rep.short = out; rep.duration_short = r.duration; rep.ab_layout = `${rep.ab_layout || 'any'}-upright`;
+    } catch (e) { logger.warn(`slow-mo finish failed, posting the judged file: ${(e.message || '').slice(0, 200)}`); }
+  }
   logger.success(`${type}: rendered ${path.basename(videoPath)}${longPath ? ' + long' : ''} in ${Math.round((Date.now() - t0) / 1000)} s (vibe ${rep.vibe})`);
   const song = rep.song_title ? String(rep.song_title) : (rep.song && !/^s_/.test(String(rep.song)) ? String(rep.song) : null);
   const artist = rep.song_artist ? String(rep.song_artist).trim() : null;

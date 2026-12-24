@@ -2026,7 +2026,7 @@
    "order": "score",
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "best romance anime",
+   "keyword": "romance anime you need to watch",
    "hashtag": "romanceanime",
    "basis": "AniList average score (refresh fills it); entries are shows, any good edit of the show counts.",
    "entries": [
@@ -2128,6 +2128,75 @@
      ]
     },
     {
+     "name": "A SIGN OF AFFECTION",
+     "anime": "A Sign of Affection",
+     "search": "a sign of affection",
+     "q": [
+      "a sign of affection edit 4k",
+      "a sign of affection edit"
+     ],
+     "alias": [
+      "sign of affection",
+      "yubisaki"
+     ],
+     "anilist": {
+      "id": 166794,
+      "title": "A Sign of Affection",
+      "score": 81,
+      "popularity": 147975
+     },
+     "chars": [
+      "Yuki Itose",
+      "Itsuomi Nagi"
+     ]
+    },
+    {
+     "name": "THE DANGERS IN MY HEART",
+     "anime": "The Dangers in My Heart",
+     "search": "dangers in my heart",
+     "q": [
+      "dangers in my heart edit 4k",
+      "dangers in my heart edit"
+     ],
+     "alias": [
+      "dangers in my heart",
+      "bokuyaba",
+      "anna yamada"
+     ],
+     "anilist": {
+      "id": 153152,
+      "title": "The Dangers in My Heart",
+      "score": 81,
+      "popularity": 170417
+     },
+     "chars": [
+      "Anna Yamada",
+      "Kyoutarou Ichikawa"
+     ]
+    },
+    {
+     "name": "SMOKING BEHIND THE SUPERMARKET",
+     "anime": "Smoking Behind the Supermarket with You",
+     "search": "smoking behind the supermarket",
+     "q": [
+      "smoking behind the supermarket edit 4k",
+      "smoking behind the supermarket edit"
+     ],
+     "alias": [
+      "smoking behind"
+     ],
+     "anilist": {
+      "id": 196187,
+      "title": "Smoking Behind the Supermarket with You",
+      "score": 81,
+      "popularity": 144723
+     },
+     "chars": [
+      "Yamada",
+      "Sasaki"
+     ]
+    },
+    {
      "name": "MY DRESS-UP DARLING",
      "anime": "My Dress-Up Darling",
      "search": "my dress up darling",
@@ -2150,6 +2219,32 @@
      "chars": [
       "Marin Kitagawa",
       "Wakana Gojou"
+     ]
+    },
+    {
+     "name": "MAKEINE",
+     "anime": "Makeine: Too Many Losing Heroines!",
+     "search": "makeine",
+     "q": [
+      "makeine edit 4k",
+      "makeine edit"
+     ],
+     "alias": [
+      "makeine",
+      "losing heroines",
+      "anna yanami"
+     ],
+     "anilist": {
+      "id": 171457,
+      "title": "Makeine: Too Many Losing Heroines!",
+      "score": 80,
+      "popularity": 139278
+     },
+     "chars": [
+      "Anna Yanami",
+      "Lemon Yakishio",
+      "Chika Komari",
+      "Kazuhiko Nukumizu"
      ]
     },
     {
@@ -2180,6 +2275,162 @@
      ]
     },
     {
+     "name": "HYOUKA",
+     "anime": "Hyouka",
+     "search": "hyouka",
+     "q": [
+      "hyouka edit 4k",
+      "hyouka edit"
+     ],
+     "alias": [
+      "hyouka",
+      "chitanda"
+     ],
+     "wiki": "hyouka",
+     "anilist": {
+      "id": 12189,
+      "title": "Hyouka",
+      "score": 79,
+      "popularity": 361633
+     },
+     "chars": [
+      "Houtarou Oreki",
+      "Eru Chitanda",
+      "Mayaka Ibara",
+      "Satoshi Fukube"
+     ]
+    },
+    {
+     "name": "TORADORA!",
+     "anime": "Toradora!",
+     "search": "toradora",
+     "q": [
+      "toradora edit 4k",
+      "toradora edit"
+     ],
+     "alias": [
+      "toradora",
+      "taiga aisaka"
+     ],
+     "anilist": {
+      "id": 4224,
+      "title": "Toradora!",
+      "score": 77,
+      "popularity": 558010
+     },
+     "chars": [
+      "Taiga Aisaka",
+      "Ryuuji Takasu",
+      "Ami Kawashima",
+      "Minori Kushieda",
+      "Yuusaku Kitamura"
+     ]
+    },
+    {
+     "name": "LOVING YAMADA AT LV999",
+     "anime": "My Love Story with Yamada-kun at Lv999",
+     "search": "loving yamada",
+     "q": [
+      "loving yamada edit 4k",
+      "loving yamada edit"
+     ],
+     "alias": [
+      "yamada",
+      "lv999"
+     ],
+     "wiki": "my-love-story-with-yamada-kun-at-lv999",
+     "anilist": {
+      "id": 154965,
+      "title": "My Love Story with Yamada-kun at Lv999",
+      "score": 77,
+      "popularity": 217793
+     },
+     "chars": [
+      "Akito Yamada",
+      "Akane Kinoshita"
+     ]
+    },
+    {
+     "name": "QUINTUPLETS",
+     "anime": "The Quintessential Quintuplets",
+     "search": "quintessential quintuplets",
+     "q": [
+      "quintessential quintuplets edit 4k",
+      "quintessential quintuplets edit"
+     ],
+     "alias": [
+      "quintuplets",
+      "gotoubun",
+      "miku nakano",
+      "nino nakano"
+     ],
+     "anilist": {
+      "id": 103572,
+      "title": "The Quintessential Quintuplets",
+      "score": 76,
+      "popularity": 336708
+     },
+     "chars": [
+      "Itsuki Nakano",
+      "Miku Nakano",
+      "Nino Nakano",
+      "Yotsuba Nakano",
+      "Ichika Nakano",
+      "Fuutarou Uesugi"
+     ]
+    },
+    {
+     "name": "MORE THAN A MARRIED COUPLE",
+     "anime": "More Than a Married Couple, But Not Lovers",
+     "search": "more than a married couple",
+     "q": [
+      "more than a married couple edit 4k",
+      "more than a married couple edit"
+     ],
+     "alias": [
+      "married couple",
+      "akari watanabe"
+     ],
+     "wiki": "more-than-a-married-couple-but-not-lovers",
+     "anilist": {
+      "id": 141949,
+      "title": "More than a Married Couple, but Not Lovers.",
+      "score": 76,
+      "popularity": 177752
+     },
+     "chars": [
+      "Shiori Sakurazaka",
+      "Akari Watanabe",
+      "Jirou Yakuin",
+      "Sadaharu Kamo",
+      "Minami Tenjin"
+     ]
+    },
+    {
+     "name": "TOMO-CHAN IS A GIRL",
+     "anime": "Tomo-chan Is a Girl!",
+     "search": "tomo chan is a girl",
+     "q": [
+      "tomo chan is a girl edit 4k",
+      "tomo chan is a girl edit"
+     ],
+     "alias": [
+      "tomo-?chan"
+     ],
+     "anilist": {
+      "id": 151806,
+      "title": "Tomo-chan Is a Girl!",
+      "score": 76,
+      "popularity": 185769
+     },
+     "chars": [
+      "Misuzu Gundou",
+      "Tomo Aizawa",
+      "Carol Olston",
+      "Junichirou Kubota"
+     ]
+    },
+    {
      "name": "ROSHIDERE",
      "anime": "Alya Sometimes Hides Her Feelings in Russian",
      "wiki": "roshidere",
@@ -2205,7 +2456,9 @@
      ],
      "added": "2026-11-12 owner"
     }
-   ]
+   ],
+   "emoji": "🩷",
+   "family": "romance"
   },
   "action_peak": {
    "title": [
@@ -3122,7 +3375,12 @@
       "zero two",
       "hiro",
       "franxx"
-     ]
+     ],
+     "anilist": {
+      "id": 124380,
+      "favourites": 2128,
+      "in_pool": true
+     }
     },
     {
      "name": "LOID X YOR",
@@ -3164,7 +3422,12 @@
       "loid",
       "yor",
       "twilight"
-     ]
+     ],
+     "anilist": {
+      "id": 138101,
+      "favourites": 10169,
+      "in_pool": true
+     }
     },
     {
      "name": "WAKANA X MARIN",
@@ -3207,7 +3470,13 @@
       "wakana",
       "dress-up darling",
       "dress up darling"
-     ]
+     ],
+     "anilist": {
+      "id": 133678,
+      "favourites": 3455,
+      "name": "Wakana Gojou",
+      "in_pool": false
+     }
     },
     {
      "name": "SHIROGANE X KAGUYA",
@@ -3249,7 +3518,12 @@
      "alias": [
       "kaguya",
       "shirogane"
-     ]
+     ],
+     "anilist": {
+      "id": 121101,
+      "favourites": 9125,
+      "in_pool": true
+     }
     },
     {
      "name": "JINWOO X CHA HAE-IN",
@@ -3285,7 +3559,12 @@
       "hae-in",
       "hae in",
       "jinwoo"
-     ]
+     ],
+     "anilist": {
+      "id": 129928,
+      "favourites": 15239,
+      "in_pool": true
+     }
     },
     {
      "name": "MIYAMURA X HORI",
@@ -3328,7 +3607,12 @@
       "horimiya",
       "hori",
       "miyamura"
-     ]
+     ],
+     "anilist": {
+      "id": 66173,
+      "favourites": 14798,
+      "in_pool": true
+     }
     },
     {
      "name": "HIMMEL X FRIEREN",
@@ -3368,7 +3652,12 @@
      "alias": [
       "himmel",
       "frieren"
-     ]
+     ],
+     "anilist": {
+      "id": 184311,
+      "favourites": 4634,
+      "in_pool": true
+     }
     },
     {
      "name": "TAKI X MITSUHA",
@@ -3411,7 +3700,12 @@
       "kimi no na wa",
       "mitsuha",
       "taki"
-     ]
+     ],
+     "anilist": {
+      "id": 121516,
+      "favourites": 2853,
+      "in_pool": true
+     }
     },
     {
      "name": "RINTARO X WAGURI",
@@ -3456,10 +3750,771 @@
       "fragrant flower",
       "kaoru hana"
      ],
-     "added": "2026-12-02 owner: an anime edit of the show like Kratos' Waguri edit counts"
+     "added": "2026-12-02 owner: an anime edit of the show like Kratos' Waguri edit counts",
+     "anilist": {
+      "id": 268677,
+      "favourites": 3469,
+      "name": "Rintarou Tsumugi",
+      "in_pool": false
+     }
+    }
+   ],
+   "emoji": "🩷",
+   "family": "romance"
+  },
+  "romance_school": {
+   "title": [
+    "HIGH SCHOOL",
+    "ROMANCE ANIME"
+   ],
+   "kind": "anime",
+   "order": "score",
+   "pace": "calm",
+   "reveal": "countdown",
+   "keyword": "high school romance anime to watch",
+   "hashtag": "romanceanime",
+   "emoji": "🩷",
+   "family": "romance",
+   "basis": "owner 2026-12-24 (@the_snow0000: one romance theme per video, every show has clips in the pool). AniList average score (refresh fills it).",
+   "entries": [
+    {
+     "name": "KAGUYA-SAMA",
+     "anime": "Kaguya-sama: Love is War -Ultra Romantic-",
+     "wiki": "kaguyasama-wa-kokurasetai",
+     "search": "kaguya sama",
+     "q": [
+      "kaguya sama edit 4k",
+      "kaguya sama love is war amv edit"
+     ],
+     "alias": [
+      "kaguya"
+     ],
+     "anilist": {
+      "id": 125367,
+      "title": "Kaguya-sama: Love is War -Ultra Romantic-",
+      "score": 89,
+      "popularity": 296759
+     },
+     "chars": [
+      "Kaguya Shinomiya",
+      "Chika Fujiwara",
+      "Miko Iino",
+      "Yuu Ishigami",
+      "Miyuki Shirogane"
+     ]
+    },
+    {
+     "name": "THE FRAGRANT FLOWER",
+     "anime": "The Fragrant Flower Blooms with Dignity",
+     "search": "fragrant flower blooms with dignity",
+     "q": [
+      "fragrant flower blooms with dignity edit 4k",
+      "kaoru hana wa rin to saku amv edit"
+     ],
+     "alias": [
+      "fragrant flower",
+      "kaoru hana",
+      "waguri"
+     ],
+     "wiki": "kaoruhana",
+     "anilist": {
+      "id": 181444,
+      "title": "The Fragrant Flower Blooms With Dignity",
+      "score": 84,
+      "popularity": 217490
+     },
+     "chars": [
+      "Kaoruko Waguri",
+      "Rintarou Tsumugi"
+     ]
+    },
+    {
+     "name": "HORIMIYA",
+     "anime": "Horimiya",
+     "search": "horimiya",
+     "q": [
+      "horimiya edit 4k",
+      "horimiya amv edit"
+     ],
+     "wiki": "horimiya",
+     "anilist": {
+      "id": 124080,
+      "title": "Horimiya",
+      "score": 81,
+      "popularity": 551204
+     },
+     "chars": [
+      "Izumi Miyamura",
+      "Kyouko Hori"
+     ]
+    },
+    {
+     "name": "BLUE BOX",
+     "anime": "Blue Box",
+     "search": "blue box anime",
+     "q": [
+      "blue box anime edit 4k",
+      "ao no hako amv edit"
+     ],
+     "alias": [
+      "blue box",
+      "ao no hako",
+      "chinatsu"
+     ],
+     "wiki": "bluebox",
+     "anilist": {
+      "id": 170942,
+      "title": "Blue Box",
+      "score": 81,
+      "popularity": 155072
+     },
+     "chars": [
+      "Hina Chouno",
+      "Chinatsu Kano",
+      "Taiki Inomata"
+     ]
+    },
+    {
+     "name": "THE DANGERS IN MY HEART",
+     "anime": "The Dangers in My Heart",
+     "search": "dangers in my heart",
+     "q": [
+      "dangers in my heart edit 4k",
+      "dangers in my heart edit"
+     ],
+     "alias": [
+      "dangers in my heart",
+      "bokuyaba",
+      "anna yamada"
+     ],
+     "anilist": {
+      "id": 153152,
+      "title": "The Dangers in My Heart",
+      "score": 81,
+      "popularity": 170417
+     },
+     "chars": [
+      "Anna Yamada",
+      "Kyoutarou Ichikawa"
+     ]
+    },
+    {
+     "name": "MY DRESS-UP DARLING",
+     "anime": "My Dress-Up Darling",
+     "search": "my dress up darling",
+     "q": [
+      "marin kitagawa edit 4k",
+      "my dress up darling amv edit"
+     ],
+     "alias": [
+      "marin",
+      "dress.?up darling",
+      "bisque"
+     ],
+     "wiki": "my-dress-up-darling",
+     "anilist": {
+      "id": 132405,
+      "title": "My Dress-Up Darling",
+      "score": 80,
+      "popularity": 438776
+     },
+     "chars": [
+      "Marin Kitagawa",
+      "Wakana Gojou"
+     ]
+    },
+    {
+     "name": "MAKEINE",
+     "anime": "Makeine: Too Many Losing Heroines!",
+     "search": "makeine",
+     "q": [
+      "makeine edit 4k",
+      "makeine edit"
+     ],
+     "alias": [
+      "makeine",
+      "losing heroines",
+      "anna yanami"
+     ],
+     "anilist": {
+      "id": 171457,
+      "title": "Makeine: Too Many Losing Heroines!",
+      "score": 80,
+      "popularity": 139278
+     },
+     "chars": [
+      "Anna Yanami",
+      "Lemon Yakishio",
+      "Chika Komari",
+      "Kazuhiko Nukumizu"
+     ]
+    },
+    {
+     "name": "HYOUKA",
+     "anime": "Hyouka",
+     "search": "hyouka",
+     "q": [
+      "hyouka edit 4k",
+      "hyouka edit"
+     ],
+     "alias": [
+      "hyouka",
+      "chitanda"
+     ],
+     "wiki": "hyouka",
+     "anilist": {
+      "id": 12189,
+      "title": "Hyouka",
+      "score": 79,
+      "popularity": 361633
+     },
+     "chars": [
+      "Houtarou Oreki",
+      "Eru Chitanda",
+      "Mayaka Ibara",
+      "Satoshi Fukube"
+     ]
+    },
+    {
+     "name": "KIMI NI TODOKE",
+     "anime": "Kimi ni Todoke: From Me to You",
+     "search": "kimi ni todoke",
+     "q": [
+      "kimi ni todoke edit 4k",
+      "kimi ni todoke amv"
+     ],
+     "alias": [
+      "kimi ni todoke",
+      "sawako"
+     ],
+     "wiki": "kiminitodoke",
+     "anilist": {
+      "id": 6045,
+      "title": "Kimi ni Todoke: From Me to You",
+      "score": 79,
+      "popularity": 255035
+     },
+     "chars": [
+      "Sawako Kuronuma",
+      "Shouta Kazehaya",
+      "Ayane Yano",
+      "Ryuu Sanada",
+      "Chizuru Yoshida"
+     ]
+    },
+    {
+     "name": "TORADORA!",
+     "anime": "Toradora!",
+     "search": "toradora",
+     "q": [
+      "toradora edit 4k",
+      "toradora edit"
+     ],
+     "alias": [
+      "toradora",
+      "taiga aisaka"
+     ],
+     "anilist": {
+      "id": 4224,
+      "title": "Toradora!",
+      "score": 77,
+      "popularity": 558010
+     },
+     "chars": [
+      "Taiga Aisaka",
+      "Ryuuji Takasu",
+      "Ami Kawashima",
+      "Minori Kushieda",
+      "Yuusaku Kitamura"
+     ]
+    },
+    {
+     "name": "QUINTUPLETS",
+     "anime": "The Quintessential Quintuplets",
+     "search": "quintessential quintuplets",
+     "q": [
+      "quintessential quintuplets edit 4k",
+      "quintessential quintuplets edit"
+     ],
+     "alias": [
+      "quintuplets",
+      "gotoubun",
+      "miku nakano",
+      "nino nakano"
+     ],
+     "anilist": {
+      "id": 103572,
+      "title": "The Quintessential Quintuplets",
+      "score": 76,
+      "popularity": 336708
+     },
+     "chars": [
+      "Itsuki Nakano",
+      "Miku Nakano",
+      "Nino Nakano",
+      "Yotsuba Nakano",
+      "Ichika Nakano",
+      "Fuutarou Uesugi"
+     ]
+    },
+    {
+     "name": "MORE THAN A MARRIED COUPLE",
+     "anime": "More Than a Married Couple, But Not Lovers",
+     "search": "more than a married couple",
+     "q": [
+      "more than a married couple edit 4k",
+      "more than a married couple edit"
+     ],
+     "alias": [
+      "married couple",
+      "akari watanabe"
+     ],
+     "wiki": "more-than-a-married-couple-but-not-lovers",
+     "anilist": {
+      "id": 141949,
+      "title": "More than a Married Couple, but Not Lovers.",
+      "score": 76,
+      "popularity": 177752
+     },
+     "chars": [
+      "Shiori Sakurazaka",
+      "Akari Watanabe",
+      "Jirou Yakuin",
+      "Sadaharu Kamo",
+      "Minami Tenjin"
+     ]
+    },
+    {
+     "name": "TOMO-CHAN IS A GIRL",
+     "anime": "Tomo-chan Is a Girl!",
+     "search": "tomo chan is a girl",
+     "q": [
+      "tomo chan is a girl edit 4k",
+      "tomo chan is a girl edit"
+     ],
+     "alias": [
+      "tomo-?chan"
+     ],
+     "anilist": {
+      "id": 151806,
+      "title": "Tomo-chan Is a Girl!",
+      "score": 76,
+      "popularity": 185769
+     },
+     "chars": [
+      "Misuzu Gundou",
+      "Tomo Aizawa",
+      "Carol Olston",
+      "Junichirou Kubota"
+     ]
+    },
+    {
+     "name": "ROSHIDERE",
+     "anime": "Alya Sometimes Hides Her Feelings in Russian",
+     "wiki": "roshidere",
+     "search": "roshidere",
+     "q": [
+      "roshidere edit 4k",
+      "alya sometimes hides her feelings in russian amv edit"
+     ],
+     "alias": [
+      "roshidere",
+      "alya",
+      "alisa kujou"
+     ],
+     "anilist": {
+      "id": 162804,
+      "title": "Alya Sometimes Hides Her Feelings in Russian",
+      "score": 75,
+      "popularity": 214253
+     },
+     "chars": [
+      "Alisa Kujou",
+      "Masachika Kuze"
+     ],
+     "added": "2026-11-12 owner"
+    }
+   ]
+  },
+  "romance_sad": {
+   "title": [
+    "SADDEST",
+    "ROMANCE ANIME"
+   ],
+   "kind": "anime",
+   "order": "score",
+   "pace": "calm",
+   "reveal": "countdown",
+   "keyword": "saddest romance anime",
+   "hashtag": "romanceanime",
+   "emoji": "💔",
+   "family": "romance",
+   "basis": "owner 2026-12-24 (@the_snow0000: one romance theme per video, every show has clips in the pool). AniList average score (refresh fills it).",
+   "entries": [
+    {
+     "name": "A SILENT VOICE",
+     "anime": "A Silent Voice",
+     "search": "a silent voice",
+     "q": [
+      "a silent voice edit 4k",
+      "koe no katachi amv edit"
+     ],
+     "alias": [
+      "silent voice",
+      "koe no katachi"
+     ],
+     "wiki": "koenokatachi",
+     "anilist": {
+      "id": 20954,
+      "title": "A Silent Voice",
+      "score": 88,
+      "popularity": 727475
+     },
+     "chars": [
+      "Shouko Nishimiya",
+      "Shouya Ishida",
+      "Naoka Ueno"
+     ]
+    },
+    {
+     "name": "YOUR NAME",
+     "anime": "Your Name.",
+     "search": "your name anime",
+     "q": [
+      "your name anime edit 4k",
+      "your name anime edit"
+     ],
+     "alias": [
+      "your name",
+      "kimi no na wa",
+      "mitsuha"
+     ],
+     "anilist": {
+      "id": 21519,
+      "title": "Your Name.",
+      "score": 85
+     },
+     "chars": [
+      "Mitsuha Miyamizu",
+      "Taki Tachibana"
+     ]
+    },
+    {
+     "name": "YOUR LIE IN APRIL",
+     "anime": "Your lie in April",
+     "search": "your lie in april",
+     "q": [
+      "your lie in april edit 4k",
+      "shigatsu wa kimi no uso amv edit"
+     ],
+     "alias": [
+      "lie in april",
+      "shigatsu",
+      "kaori"
+     ],
+     "wiki": "shigatsu-wa-kimi-no-uso",
+     "anilist": {
+      "id": 20665,
+      "title": "Your lie in April",
+      "score": 84,
+      "popularity": 621415
+     },
+     "chars": [
+      "Kaori Miyazono",
+      "Kousei Arima",
+      "Ryouta Watari",
+      "Tsubaki Sawabe"
+     ]
+    },
+    {
+     "name": "I WANT TO EAT YOUR PANCREAS",
+     "anime": "I Want to Eat Your Pancreas",
+     "search": "i want to eat your pancreas",
+     "q": [
+      "i want to eat your pancreas edit",
+      "kimi no suizou wo tabetai amv"
+     ],
+     "alias": [
+      "pancreas",
+      "suizou"
+     ],
+     "wiki": "i-want-to-eat-your-pancreas",
+     "anilist": {
+      "id": 99750,
+      "title": "I Want to Eat Your Pancreas",
+      "score": 84,
+      "popularity": 381021
+     },
+     "chars": [
+      "Sakura Yamauchi",
+      "Haruki Shiga"
+     ]
+    },
+    {
+     "name": "THE TUNNEL TO SUMMER",
+     "anime": "The Tunnel to Summer, the Exit of Goodbyes",
+     "search": "tunnel to summer",
+     "q": [
+      "tunnel to summer edit 4k",
+      "tunnel to summer edit"
+     ],
+     "alias": [
+      "tunnel to summer"
+     ],
+     "anilist": {
+      "id": 142769,
+      "title": "The Tunnel to Summer, the Exit of Goodbyes",
+      "score": 80,
+      "popularity": 118616
+     },
+     "chars": [
+      "Anzu Hanashiro",
+      "Kaoru Touno"
+     ]
+    },
+    {
+     "name": "DARLING IN THE FRANXX",
+     "anime": "DARLING in the FRANXX",
+     "search": "darling in the franxx",
+     "q": [
+      "darling in the franxx edit 4k",
+      "darling in the franxx edit"
+     ],
+     "alias": [
+      "franxx",
+      "zero two"
+     ],
+     "wiki": "darling-in-the-franxx",
+     "anilist": {
+      "id": 99423,
+      "title": "DARLING in the FRANXX",
+      "score": 70,
+      "popularity": 516773
+     },
+     "chars": [
+      "Ichigo",
+      "Zero Two",
+      "Hiro",
+      "Kokoro",
+      "Goro",
+      "Mitsuru"
+     ]
+    }
+   ]
+  },
+  "romance_new": {
+   "title": [
+    "NEW ROMANCE ANIME",
+    "TO WATCH"
+   ],
+   "kind": "anime",
+   "order": "score",
+   "pace": "calm",
+   "reveal": "countdown",
+   "keyword": "new romance anime to watch",
+   "hashtag": "romanceanime",
+   "emoji": "🩷",
+   "family": "romance",
+   "basis": "owner 2026-12-24 (@the_snow0000: one romance theme per video, every show has clips in the pool). AniList average score (refresh fills it). Shows from 2024 on.",
+   "entries": [
+    {
+     "name": "THE FRAGRANT FLOWER",
+     "anime": "The Fragrant Flower Blooms with Dignity",
+     "search": "fragrant flower blooms with dignity",
+     "q": [
+      "fragrant flower blooms with dignity edit 4k",
+      "kaoru hana wa rin to saku amv edit"
+     ],
+     "alias": [
+      "fragrant flower",
+      "kaoru hana",
+      "waguri"
+     ],
+     "wiki": "kaoruhana",
+     "anilist": {
+      "id": 181444,
+      "title": "The Fragrant Flower Blooms With Dignity",
+      "score": 84,
+      "popularity": 217490
+     },
+     "chars": [
+      "Kaoruko Waguri",
+      "Rintarou Tsumugi"
+     ]
+    },
+    {
+     "name": "DAN DA DAN",
+     "anime": "DAN DA DAN",
+     "search": "dandadan",
+     "q": [
+      "dandadan edit 4k",
+      "dandadan edit"
+     ],
+     "alias": [
+      "dan ?da ?dan",
+      "okarun",
+      "momo ayase"
+     ],
+     "wiki": "dandadan",
+     "anilist": {
+      "id": 171018,
+      "title": "DAN DA DAN",
+      "score": 83,
+      "popularity": 408082
+     },
+     "chars": [
+      "Momo Ayase",
+      "Ken Takakura"
+     ]
+    },
+    {
+     "name": "BLUE BOX",
+     "anime": "Blue Box",
+     "search": "blue box anime",
+     "q": [
+      "blue box anime edit 4k",
+      "ao no hako amv edit"
+     ],
+     "alias": [
+      "blue box",
+      "ao no hako",
+      "chinatsu"
+     ],
+     "wiki": "bluebox",
+     "anilist": {
+      "id": 170942,
+      "title": "Blue Box",
+      "score": 81,
+      "popularity": 155072
+     },
+     "chars": [
+      "Hina Chouno",
+      "Chinatsu Kano",
+      "Taiki Inomata"
+     ]
+    },
+    {
+     "name": "A SIGN OF AFFECTION",
+     "anime": "A Sign of Affection",
+     "search": "a sign of affection",
+     "q": [
+      "a sign of affection edit 4k",
+      "a sign of affection edit"
+     ],
+     "alias": [
+      "sign of affection",
+      "yubisaki"
+     ],
+     "anilist": {
+      "id": 166794,
+      "title": "A Sign of Affection",
+      "score": 81,
+      "popularity": 147975
+     },
+     "chars": [
+      "Yuki Itose",
+      "Itsuomi Nagi"
+     ]
+    },
+    {
+     "name": "SMOKING BEHIND THE SUPERMARKET",
+     "anime": "Smoking Behind the Supermarket with You",
+     "search": "smoking behind the supermarket",
+     "q": [
+      "smoking behind the supermarket edit 4k",
+      "smoking behind the supermarket edit"
+     ],
+     "alias": [
+      "smoking behind"
+     ],
+     "anilist": {
+      "id": 196187,
+      "title": "Smoking Behind the Supermarket with You",
+      "score": 81,
+      "popularity": 144723
+     },
+     "chars": [
+      "Yamada",
+      "Sasaki"
+     ]
+    },
+    {
+     "name": "MAKEINE",
+     "anime": "Makeine: Too Many Losing Heroines!",
+     "search": "makeine",
+     "q": [
+      "makeine edit 4k",
+      "makeine edit"
+     ],
+     "alias": [
+      "makeine",
+      "losing heroines",
+      "anna yanami"
+     ],
+     "anilist": {
+      "id": 171457,
+      "title": "Makeine: Too Many Losing Heroines!",
+      "score": 80,
+      "popularity": 139278
+     },
+     "chars": [
+      "Anna Yanami",
+      "Lemon Yakishio",
+      "Chika Komari",
+      "Kazuhiko Nukumizu"
+     ]
+    },
+    {
+     "name": "ROSHIDERE",
+     "anime": "Alya Sometimes Hides Her Feelings in Russian",
+     "wiki": "roshidere",
+     "search": "roshidere",
+     "q": [
+      "roshidere edit 4k",
+      "alya sometimes hides her feelings in russian amv edit"
+     ],
+     "alias": [
+      "roshidere",
+      "alya",
+      "alisa kujou"
+     ],
+     "anilist": {
+      "id": 162804,
+      "title": "Alya Sometimes Hides Her Feelings in Russian",
+      "score": 75,
+      "popularity": 214253
+     },
+     "chars": [
+      "Alisa Kujou",
+      "Masachika Kuze"
+     ],
+     "added": "2026-11-12 owner"
+    },
+    {
+     "name": "7TH TIME LOOP",
+     "anime": "7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!",
+     "search": "7th time loop",
+     "q": [
+      "7th time loop edit 4k",
+      "7th time loop edit"
+     ],
+     "alias": [
+      "7th time loop"
+     ],
+     "wiki": "7th-time-loop",
+     "anilist": {
+      "id": 168374,
+      "title": "7th Time Loop: The Villainess Enjoys a Carefree Life Married to Her Worst Enemy!",
+      "score": 75,
+      "popularity": 94773
+     },
+     "chars": [
+      "Rishe Weitzner",
+      "Arnold Hein"
+     ]
     }
    ]
   }
  },
- "refreshed": "2026-10-25"
+ "refreshed": "2026-12-24"
 }

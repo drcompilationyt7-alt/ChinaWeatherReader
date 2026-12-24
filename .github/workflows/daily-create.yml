@@ -94,6 +94,9 @@ env:
   # eligible. RANKING_FROM (repo variable, YYYY-MM-DD UTC): no ranking before that date.
   RANKING_FROM: ${{ vars.RANKING_FROM || '' }}
   RANKING_TOPIC: ${{ github.event.inputs.ranking_topic || '' }}
+  # owner 2026-12-24: rankings may run two days in a row (their weight decides); half of them are romance / couple lists
+  DAILY_REPEAT_OK: ${{ vars.DAILY_REPEAT_OK || 'ranking' }}
+  RANKING_ROMANCE_SHARE: ${{ vars.RANKING_ROMANCE_SHARE || '0.5' }}
   DAILY_FORCE_TYPE: ${{ github.event.inputs.type || '' }}
   NEWTYPE_CLI_ARGS: ${{ github.event.inputs.newtype_args || '' }}
   NEWTYPE_ENV: ${{ github.event.inputs.newtype_env || '' }}

@@ -57,6 +57,8 @@ SECTIONS = 4                 # good non-overlapping sections staged per edit (ow
 LIB_SECTIONS = 6             # library mining: every good section of a whole edit (owner 2026-10-31)
 REUSE_GAP = 8                # an edit (source) is not reused within the next 8 ranking uploads
 RANK_JITTER = float(os.environ.get('RANKING_RANK_JITTER', '1.6'))  # consensus order +- this (places, max 2 moved); 0 = off
+FAMILY = 'romance'
+FAMILY_SHARE = float(os.environ.get('RANKING_ROMANCE_SHARE') or 0.5)   # share of the ranking videos that are romance / couple lists
 TOPIC_GAP = 4                # a topic is not repeated within the next 4 ranking uploads (when another is eligible)
 PER_ENTRY_TARGET = 2         # reviewed + staged items wanted per entry (variety under the reuse gap)
 CHAR_MIN = 0.6
@@ -432,7 +434,15 @@ def choose_topic(topics=None):
     if not el:
         return None
     hist = led.get('ranking_topics_recent') or []
-    fresh = [k for k in el if k not in hist[-TOPIC_GAP:]] or el
+    # owner 2026-12-24 (the_snow0000: 34k subs from romance lists alone): the 'romance' family (topics' "family" field) takes
+    # FAMILY_SHARE of the ranking videos, spread evenly; inside the family the topic used longest ago goes first
+    fam = {k for k in el if topics[k].get('family') == FAMILY}
+    if fam and FAMILY_SHARE > 0:
+        since = next((n for n, k in enumerate(reversed(hist)) if (topics.get(k) or {}).get('family') == FAMILY), len(hist))
+        due = (since + 1) * FAMILY_SHARE >= 1.0 or len(fam) == len(el)
+        el = [k for k in el if (k in fam) == due]
+    gap = min(TOPIC_GAP, len(el) - 1)
+    fresh = [k for k in el if gap <= 0 or k not in hist[-TOPIC_GAP:]] or el
     last_used = {k: (len(hist) - 1 - hist[::-1].index(k)) if k in hist else -1 for k in fresh}
     return sorted(fresh, key=lambda k: (last_used[k], list(topics).index(k)))[0]
 
@@ -1882,7 +1892,50 @@ def past_windows(it, led):
     return [(s, s + 19.0)]
 
 
-def section_window(it, want, led, rng):
+BLANK_LUMA, BLANK_STD, BLANK_FPS = 24.0, 8.0, 10
+
+
+def blank_spans(clip):
+    """[(start, end)] in clip seconds where the picture is empty (black / white / one flat colour, at most a few words on it).
+    2026-12-24: our romance list was black for 2.2 s right after its first frame (the editor's intro) and lost a third of its
+    viewers there; the lists that did best had < 0.3 s of it."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', clip, '-an', '-vf', f'fps={BLANK_FPS},scale=64:36,format=gray', '-f', 'rawvideo', '-'],
+                       capture_output=True, timeout=120)
+    a = np.frombuffer(r.stdout, np.uint8)
+    a = a[:len(a) // 2304 * 2304].reshape(-1, 2304).astype(np.float32)
+    bad = (a.mean(1) < BLANK_LUMA) | (a.std(1) < BLANK_STD)
+    out, i = [], 0
+    while i < len(bad):
+        if not bad[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(bad) and bad[j]:
+            j += 1
+        out.append((i / BLANK_FPS, j / BLANK_FPS))
+        i = j
+    return out
+
+
+def blank_share(spans, s, e):
+    return sum(max(0.0, min(e, b) - max(s, a)) for a, b in spans) / max(0.1, e - s)
+
+
+def lit_start(spans, s, limit):
+    """the first moment from s on where a picture is on screen and stays for 1.2 s (never later than limit)"""
+    t = float(s)
+    for a, b in spans:
+        if b <= t + 0.02:
+            continue
+        if a > t + 1.2:
+            break
+        if b - a >= 0.25 or a <= t + 0.15:                # a flash inside the edit is fine, an empty opening is not
+            t = b + 0.05
+    return t if t <= limit else float(s)
+
+
+def section_window(it, want, led, rng, spans=()):
     """Where this video's section starts (owner 2026-12-12 "don't always use the same section of the clip, we can start at
     different times"): the start that overlaps the parts already shown least, then the best phrase-aligned hint."""
     ci, co = float(it['clip_in']), float(it['clip_out'])
@@ -1901,7 +1954,8 @@ def section_window(it, want, led, rng):
     def score(s):
         ov = max([max(0.0, min(s + want, b) - max(s, a)) / want for a, b in past] + [0.0])
         same = 0.5 if any(abs(s - a) < 3.0 for a, _ in past) else 0.0
-        return cands[s] - ov - same + rng.uniform(0, 0.1)
+        # an empty picture right at the start costs the viewer, inside the part it still costs a little
+        return cands[s] - ov - same - 1.5 * blank_share(spans, s, s + 1.5) - blank_share(spans, s, s + want) + rng.uniform(0, 0.1)
     s = max(sorted(cands), key=score)
     return s, s + want
 
@@ -2183,7 +2237,7 @@ def push_state(release='edit-pools-staging'):
 # ------------------------------------------------------------------ assembly (the daily job, weekly slot)
 
 def title_for(T):
-    return f'{T.get("keyword") or " ".join(T["title"]).lower()} 🔥 #{T.get("hashtag") or "anime"}'
+    return f'{T.get("keyword") or " ".join(T["title"]).lower()} {T.get("emoji") or "🔥"} #{T.get("hashtag") or "anime"}'
 
 
 def describe(T, entries):
@@ -2254,7 +2308,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
     for r in pl['rows']:
         names[r['slot'] - 1] = r['entry']['name']
-    parts, shown, entries, checks, guards = [], set(), [], [], []
+    parts, shown, entries, checks, guards, blanks = [], set(), [], [], [], []
     for r, want in zip(pl['rows'], lens):
         it, e, rank = r['item'], r['entry'], r['slot']
         shown.add(rank - 1)
@@ -2263,7 +2317,12 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
             return {'ok': False, 'reason': f'missing clip {it["file"]}'}
         ci, co = float(it['clip_in']), float(it['clip_out'])
         goal, want = want, max(LIST_SEC_MIN_S, want - max(0.0, drift))
-        s_, e_ = section_window(it, want, led, rng)
+        try:
+            spans = blank_spans(clip)
+        except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
+            log(f"{it['id']}: blank check failed: {type(ex).__name__}: {ex}")
+            spans = []
+        s_, e_ = section_window(it, want, led, rng, spans)
         if s_ > ci + 0.05:
             s_ = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
         if co - s_ > want + 0.3:
@@ -2291,13 +2350,21 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                         f"{ec['lead_in']}: part {s0:.2f}-{e0:.2f} -> {s_:.2f}-{e_:.2f} ({time.time() - t0:.1f} s)")
         except Exception as ex:  # noqa: BLE001  (a failed check never stops the video)
             log(f"{it['id']}: render guard failed: {type(ex).__name__}: {ex}")
+        s1 = lit_start(spans, s_, e_ - LIST_SEC_MIN_S)
+        if s1 > s_ + 0.02:
+            log(f"{it['id']}: empty opening skipped: {s_:.2f} -> {s1:.2f}")
+            e_, s_ = min(co, e_ + (s1 - s_)) if not (guards and guards[-1]['item'] == it['id']) else e_, s1
+        tail = next((a for a, b in spans if a < e_ and b >= e_ - 0.05 and a - s_ >= LIST_SEC_MIN_S), None)
+        if tail is not None:
+            e_ = tail                                     # ... nor ends on an empty picture
+        blanks.append({'item': it['id'], 'first_2s': round(2 * blank_share(spans, s_, s_ + 2.0), 2), 'share': round(blank_share(spans, s_, e_), 3)})
         win = {'s': s_, 'e': e_}
         drift += (e_ - s_) - goal
         png = os.path.join(work, f'ov_{rank}.png')
         RC.overlay_png(png, T['title'], names, shown, '')
         part = os.path.join(work, f'part_{rank}.mp4')
         RC.wait_ram('rendering', need=min(RC.MIN_FREE_GB, 1.0))
-        RC.render_entry(clip, win, png, part)
+        RC.render_entry(clip, win, png, part, fade_in=0.12 if parts else 0)
         parts.append(part)
         entries.append({'rank': rank, 'name': e['name'], 'source': it['source_id'], 'handle': it.get('editor_handle'),
                         'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2),
@@ -2313,7 +2380,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     res = {'ok': True, 'topic': topic, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
            'checks': checks, 'revealed': [r['slot'] for r in pl['rows']], 'reveal': pl['format'], 'slots': pl['slots'],
            'open_slots': open_slots, 'keyword': T.get('keyword'), 'hashtag': T.get('hashtag'),
-           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent}
+           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent, 'blank': blanks}
     if mark_used:
         mark(res)
     wj(os.path.splitext(out)[0] + '.result.json', res)

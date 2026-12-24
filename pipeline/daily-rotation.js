@@ -46,7 +46,10 @@ function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolS
   const last = lastType(history);
   const eligible = ['stem', ...NEW_TYPES].filter(t => weights[t] > 0 && (t === 'stem' || (poolSizes[t] || 0) >= poolMin));
   if (!eligible.length) return ['stem'];
-  let cand = eligible.filter(t => t !== last);
+  // owner 2026-12-24 (rankings do best, other types stop at the first test audience): the types in DAILY_REPEAT_OK may run
+  // on two days in a row, their weight decides
+  const repeatOk = String(process.env.DAILY_REPEAT_OK || '').split(',').map(s => s.trim());
+  let cand = eligible.filter(t => t !== last || repeatOk.includes(t));
   if (!cand.length) cand = eligible;  // only one type left: a repeat is better than no short
   // owner 2026-11-05 "i need to diversify": the type that has gone the longest without a post goes first (a cycle
   // stem -> sound -> slow-mo), weighted random only between types tied on that (DAILY_ROTATION_BALANCE=0: plain weighted)

@@ -2515,7 +2515,8 @@ def is_vertical(src):
         return False
 
 
-def render_entry(src, win, png, out, threads=4):
+def render_entry(src, win, png, out, threads=4, fade_in=0.2):
+    """fade_in 0 = the first section of the video: its first frame is the picture, never black (2026-12-24)"""
     s, dur = win['s'], win['e'] - win['s']
     fg_h = 608
     if is_vertical(src):
@@ -2524,10 +2525,11 @@ def render_entry(src, win, png, out, threads=4):
         fg, pos = f'[b]{crop}[fg];', f'{(W - VPANEL_W) // 2}:{BAND_Y}'
     else:
         fg, pos = f'[b]scale={W}:{fg_h}:force_original_aspect_ratio=increase,crop={W}:{fg_h}[fg];', f'0:{BAND_Y}'
+    fin = f'fade=t=in:st=0:d={fade_in},' if fade_in else ''
     fc = (f'[0:v]fps={FPS},split=2[a][b];'
           f'[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=22:2,eq=brightness=-0.04[bg];'
           f'{fg}'
-          f'[bg][fg]overlay={pos},fade=t=in:st=0:d=0.2,fade=t=out:st={dur - 0.15:.3f}:d=0.15[c];[c][1:v]overlay=0:0,format=yuv420p[v];'
+          f'[bg][fg]overlay={pos},{fin}fade=t=out:st={dur - 0.15:.3f}:d=0.15[c];[c][1:v]overlay=0:0,format=yuv420p[v];'
           f'[0:a]aresample=48000,afade=t=in:d=0.04,afade=t=out:st={dur - 0.12:.3f}:d=0.12,'
           f'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a2]')
     cmd = ['ffmpeg', '-v', 'error', '-y', '-threads', str(threads), '-ss', f'{s:.3f}', '-t', f'{dur:.3f}', '-i', src,
