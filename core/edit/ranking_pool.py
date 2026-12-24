@@ -844,7 +844,9 @@ TRUSTED_NOT_ANIME = re.compile(
     r'wuthering waves|weathering waves|genshin|honkai|breaking bad|walter white|heisenberg|better call saul|'
     # Minatox (added 2026-11-18): Avatar, Dune, GTA, Christmas / ski / vacation edits, a rapper edit, an AE tutorial
     r'zuko|azula|beauty of avatar|last airbender|\bdune\b|\bgta\b|\bgmv\b|christmas edit|alpine ski|vacation edit|'
-    r"\bi'?m yeat\b|tutorial|miles morales|\bjinx\b|\bekko\b", re.I)
+    r"\bi'?m yeat\b|tutorial|miles morales|\bjinx\b|\bekko\b|"
+    # Samu / Blubz / Fajium / Molten (2026-12-24)
+    r'official music video|how to make|zenless|furina|carlotta|pierro|zack & cody|clip breakdown|results|ghostbusters', re.I)
 # library shows the titles name in ways the show aliases miss (seen in the named editors' titles 2026-11-15)
 TRUSTED_ALIASES = {r'love is war': 'kaguya-sama', r'blue ?lock': 'blue lock', r'infinity castle': 'demon slayer',
                    r'\bbankai\b': 'bleach', r'\b(shinobu|giyuu?|tengen|muichiro|tokito|tanjiro|nezuko|zenitsu|inosuke|'

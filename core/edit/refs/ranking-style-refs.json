@@ -28,7 +28,11 @@
   "UCt3S_q9SK_wslTJpSrbantw": "Kimyo",
   "UCQzYYHOCqbs1zPmoeyXsuIw": "Xyuno",
   "UCbRv7bFNayyM-DZ3k0ynWCQ": "Minatox",
-  "UCTe7swvQi0UCQjvRRDakCFA": "xParagon"
+  "UCTe7swvQi0UCQjvRRDakCFA": "xParagon",
+  "UCDQEQEM857r6caNamG1_zdg": "SamuVFX",
+  "UCUZROQKH8W636R3nHwSIFdg": "Blubz",
+  "UCxJvpvmn_kInfdWcI-G85bQ": "Fajium",
+  "UC47HrJHXE6cmzLJb9CYANGA": "Molten"
  },
  "refs": [
   {
@@ -356,6 +360,50 @@
     "kind": "card",
     "lead": 0.5,
     "what": "round avatar card (green-eyed character, 'KRATOS' text) on black ~1.5 s, fading to black; then ~2 s black"
+   }
+  },
+  "UCDQEQEM857r6caNamG1_zdg": {
+   "name": "SamuVFX",
+   "handle": "@samuVFX",
+   "added": "2026-12-24",
+   "what": "owner OK 2026-12-24: romance / couple edits (ranking romance family)",
+   "tag": {
+    "kind": "card",
+    "lead": 0.3,
+    "what": "'Samu VFX SUBSCRIBE' on dark grey, ~4-5 s, or 'Edited by SamuVFX' on white daisies ~7 s; edits are 60-210 s AMVs"
+   }
+  },
+  "UCUZROQKH8W636R3nHwSIFdg": {
+   "name": "Blubz",
+   "handle": "@Blubzz",
+   "added": "2026-12-24",
+   "what": "owner OK 2026-12-24: romance / couple edits (ranking romance family)",
+   "tag": {
+    "kind": "card",
+    "lead": 0.5,
+    "what": "round red-haired avatar 'BLUBZ' on black (or a dark coloured glow with the song name), 3-5 s, zooming in"
+   }
+  },
+  "UCxJvpvmn_kInfdWcI-G85bQ": {
+   "name": "Fajium",
+   "handle": "@Fajium",
+   "added": "2026-12-24",
+   "what": "owner OK 2026-12-24: romance / couple edits (ranking romance family)",
+   "tag": {
+    "kind": "card",
+    "lead": 0.4,
+    "what": "small glowing logo on black ~2-3 s, newer: 'THANKS FOR WATCHING!' + logo + Discord card on black ~6 s; 'Outro' chapter"
+   }
+  },
+  "UC47HrJHXE6cmzLJb9CYANGA": {
+   "name": "Molten",
+   "handle": "@molten_fx",
+   "added": "2026-12-24",
+   "what": "owner OK 2026-12-24: romance / couple edits (ranking romance family)",
+   "tag": {
+    "kind": "card",
+    "lead": 0.4,
+    "what": "round avatar (white drawing or a figure with a sword) on black ~2-3 s; 'END' chapter"
    }
   }
  },
