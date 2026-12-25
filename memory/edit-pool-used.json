@@ -632,6 +632,56 @@
      16.6
     ]
    ]
+  },
+  "ranking/clip/r_L8dBITTrlH0_0": {
+   "used_at": "2026-12-25T09:40:00Z",
+   "video": "ranking_romance_school.mp4",
+   "windows": [
+    [
+     10.37,
+     20.28
+    ]
+   ]
+  },
+  "ranking/clip/r_reKf2DrVjXg_0": {
+   "used_at": "2026-12-25T09:40:00Z",
+   "video": "ranking_romance_school.mp4",
+   "windows": [
+    [
+     0.77,
+     11.93
+    ]
+   ]
+  },
+  "ranking/clip/r_A2k36JdbIms_13030": {
+   "used_at": "2026-12-25T09:40:00Z",
+   "video": "ranking_romance_school.mp4",
+   "windows": [
+    [
+     1.5,
+     11.52
+    ]
+   ]
+  },
+  "ranking/clip/r_lerZ-gcI08M_0": {
+   "used_at": "2026-12-25T09:40:00Z",
+   "video": "ranking_romance_school.mp4",
+   "windows": [
+    [
+     21.94,
+     33.83
+    ]
+   ]
+  },
+  "ranking/clip/r_UcGZ31btm_0_250": {
+   "used_at": "2026-12-25T09:40:00Z",
+   "video": "ranking_romance_school.mp4",
+   "windows": [
+    [
+     9.64,
+     19.72
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1522,8 +1572,6 @@
   ]
  },
  "ranking_recent": [
-  "_StckjDi9ak",
-  "H1Q5zPXbefU",
   "l3xGSMayfgI",
   "njcOEOKNzk8",
   "e7opqhHiVcg",
@@ -1568,7 +1616,12 @@
   "bNkJXhRqxG8",
   "0yjNKqXKH_8",
   "Ml20wRdbg7w",
-  "kocHqsJOdfc"
+  "kocHqsJOdfc",
+  "L8dBITTrlH0",
+  "reKf2DrVjXg",
+  "A2k36JdbIms",
+  "lerZ-gcI08M",
+  "UcGZ31btm_0"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1583,7 +1636,8 @@
   "cutest_couples",
   "jjk_strongest",
   "strongest_overall",
-  "naruto_strongest"
+  "naruto_strongest",
+  "romance_school"
  ],
  "ranking_lists": [
   {
@@ -1710,6 +1764,17 @@
     "NARUTO"
    ],
    "format": "top3"
+  },
+  {
+   "topic": "romance_school",
+   "entries": [
+    "MAKEINE",
+    "TOMO-CHAN IS A GIRL",
+    "MY DRESS-UP DARLING",
+    "HORIMIYA",
+    "THE FRAGRANT FLOWER"
+   ],
+   "format": "full5"
   }
  ]
 }
