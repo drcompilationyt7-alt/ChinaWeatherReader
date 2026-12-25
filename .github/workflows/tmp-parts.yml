@@ -33,7 +33,7 @@ jobs:
       - name: assemble
         run: |
           mkdir -p t
-          for x in romance_peak strongest_overall cutest_couples isekai_peak; do
+          for x in cutest_couples isekai_peak; do
             python core/edit/ranking_pool.py assemble --topic $x --out t/$x.mp4 --work t/w_$x 2>&1 | tee t/$x.log | tail -40
             python core/edit/watermark.py --in t/$x.mp4 --out t/${x}_wm.mp4 --layout ranking || true
             ffmpeg -v error -y -i t/${x}_wm.mp4 -vf "fps=1,scale=180:240,tile=15x4" -frames:v 1 t/$x.jpg || true

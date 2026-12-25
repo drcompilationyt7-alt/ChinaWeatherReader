@@ -1994,6 +1994,20 @@ def lit_start(spans, s, limit):
     return t if t <= limit else float(s)
 
 
+def around_blanks(spans, s, want, ci, co, face=None, reach=6.0):
+    """-> (start, seconds): the section near s with the fewest empty pictures (each second moved or cut costs 0.15 s of black)"""
+    best = None
+    for k in range(int(-reach * 4), int(reach * 4) + 1):
+        t = s + 0.25 * k
+        for n in {want, max(LIST_SEC_MIN_S, want * 0.85), max(LIST_SEC_MIN_S, want * 0.7)}:
+            if t < ci - 0.01 or t + n > co + 0.01 or n > want + 0.01:
+                continue
+            c = n * blank_share(spans, t, t + n) + 0.15 * abs(t - s) + 0.15 * (want - n) - (face(t) if face else 0.0)
+            if best is None or c < best[0] - 1e-6:
+                best = (c, t, n)
+    return (best[1], best[2]) if best else (s, want)
+
+
 def longest_blank(spans, s, e):
     return max([min(e, b) - max(s, a) for a, b in spans if b > s and a < e] + [0.0])
 
@@ -2428,6 +2442,8 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                 near = [s_ + 0.25 * k for k in range(-4, 7) if ci <= s_ + 0.25 * k <= co - LIST_SEC_MIN_S]
                 s_ = max(near or [s_], key=lambda t: face(t) - 0.12 * abs(t - s_) - 1.5 * blank_share(spans, t, t + 1.5))
             want = min(want, co - s_)
+            if blank_share(spans, s_, s_ + want) > 0.05:     # black / empty pictures inside: move or shorten the section a little
+                s_, want = around_blanks(spans, s_, want, ci, co, face)
             log(f"{it['id']}: good part at {good[0]:.2f} -> starts {s_:.2f}, {want:.1f} s")
         else:
             s_, e_ = section_window(it, want, led, rng, spans, face)
