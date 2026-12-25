@@ -2026,7 +2026,7 @@
    "order": "score",
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "romance anime you need to watch",
+   "keyword": "best romance anime",
    "hashtag": "romanceanime",
    "basis": "AniList average score (refresh fills it); entries are shows, any good edit of the show counts.",
    "entries": [
@@ -3771,7 +3771,7 @@
    "order": "score",
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "high school romance anime to watch",
+   "keyword": "best high school romance anime",
    "hashtag": "romanceanime",
    "emoji": "🩷",
    "family": "romance",
@@ -4304,14 +4304,14 @@
   },
   "romance_new": {
    "title": [
-    "NEW ROMANCE ANIME",
-    "TO WATCH"
+    "BEST NEW",
+    "ROMANCE ANIME"
    ],
    "kind": "anime",
    "order": "score",
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "new romance anime to watch",
+   "keyword": "best new romance anime",
    "hashtag": "romanceanime",
    "emoji": "🩷",
    "family": "romance",

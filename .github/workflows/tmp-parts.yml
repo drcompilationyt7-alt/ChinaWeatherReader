@@ -1,0 +1,64 @@
+name: tmp parts test
+on:
+  push:
+    branches: [ranking-parts-test]
+permissions:
+  contents: read
+jobs:
+  m:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      EDIT_POOL_DIR: output/edit-pools
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+      RANKING_MIN_FREE_GB: '1.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+            ~/.cache/clip_finder
+          key: meme-models-v4
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libgl1 libglib2.0-0
+          python -m pip install opencv-python-headless numpy scipy pillow psutil onnxruntime rapidocr-onnxruntime librosa soundfile
+      - run: node scripts/edit-pools-store.js pull --preset ranking
+      - name: assemble
+        run: |
+          mkdir -p t
+          for x in romance_peak strongest_overall cutest_couples isekai_peak; do
+            python core/edit/ranking_pool.py assemble --topic $x --out t/$x.mp4 --work t/w_$x 2>&1 | tee t/$x.log | tail -40
+            python core/edit/watermark.py --in t/$x.mp4 --out t/${x}_wm.mp4 --layout ranking || true
+            ffmpeg -v error -y -i t/${x}_wm.mp4 -vf "fps=1,scale=180:240,tile=15x4" -frames:v 1 t/$x.jpg || true
+            ffmpeg -v error -y -i t/${x}_wm.mp4 -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 160k t/${x}_small.mp4 || true
+          done
+          rm -rf t/w_*
+          ls -la t
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sheets
+          path: |
+            t/*.jpg
+            t/*.log
+            t/*.json
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: romance_peak, path: t/romance_peak_small.mp4, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: strongest_overall, path: t/strongest_overall_small.mp4, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cutest_couples, path: t/cutest_couples_small.mp4, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: isekai_peak, path: t/isekai_peak_small.mp4, retention-days: 7 }

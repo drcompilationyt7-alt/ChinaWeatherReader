@@ -329,6 +329,9 @@ LIST_MIN = 3
 LIST_TARGET_S = tuple(float(x) for x in (os.environ.get('RANKING_TARGET_S') or '50,57').split(','))
 LIST_SEC_MAX_S = 18.0         # one entry never takes longer than this (30 until 2026-12-24: one show for 26 s is half the video)
 LIST_SEC_MIN_S = 9.0
+BEST_PARTS = os.path.join(HERE, 'refs', 'ranking-best-parts.json')
+BEST_LEAD_S = 2.0             # a section may start this much before its good part when the list needs the seconds, never more
+WEAK_Q = 3
 
 
 FAMILY_PICKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'ranking-family-picks.json')
@@ -339,12 +342,46 @@ def family_picks(family):
     return (rj(FAMILY_PICKS, {}) or {}).get(family) if family else None
 
 
+def best_parts():
+    """{clip id: {'b': start of its best part, 's': of the second best (or None), 'q': 1..10, 'avoid': [[from, to, why]]}}, clip seconds,
+    picked by eye from ranking_moments.py sheets (owner 2026-12-25: "choose good parts of the edits, right now it is random parts")"""
+    return (rj(BEST_PARTS, {}) or {}).get('clips') or {}
+
+
+def best_window(it, led):
+    """-> (start, floor, end): where the good part starts and the span it may use, or None (not looked at yet). The best part, or
+    the second best when an earlier video showed the best one (owner 2026-12-12: not always the same section)."""
+    p = best_parts().get(it['id'])
+    ci, co = float(it['clip_in']), float(it['clip_out'])
+    if not p or p.get('b') is None:
+        return None
+    past = past_windows(it, led)
+    seen = lambda s: max([max(0.0, min(s + 11.0, b) - max(s, a)) / 11.0 for a, b in past] + [0.0])
+    starts = [float(x) for x in (p['b'], p.get('s')) if x is not None]
+    s = starts[0]
+    if len(starts) > 1 and seen(s) > 0.4 and seen(starts[1]) < seen(s) - 0.2:
+        s = starts[1]
+    s = min(max(s, ci), max(ci, co - LIST_SEC_MIN_S))
+    end = min([co] + [float(a) for a, *_ in p.get('avoid') or [] if float(a) >= s + LIST_SEC_MIN_S - 2.0])
+    floor = max([ci] + [float(b) for _, b, *_ in p.get('avoid') or [] if float(b) <= s + 0.5])
+    return max(s, floor), floor, end
+
+
+def usable_len(it, led):
+    """how long this clip can fill the screen: its good part (plus BEST_LEAD_S before it), or the whole clip"""
+    w = best_window(it, led)
+    if not w:
+        return min(LIST_SEC_MAX_S, float(it['clip_out']) - float(it['clip_in']))
+    return min(LIST_SEC_MAX_S, w[2] - max(w[1], w[0] - BEST_LEAD_S))
+
+
 def entry_clips(T, e, items, led, th=None, smap=None):
     """the reviewed sections that may show this entry now (theme, reuse gap, blocklist; strongest lists: the main-character
     rule), least recently used first, then the best"""
     th = th or topic_theme(T)
     wrong = set(family_picks('_wrong') or ())
-    items = [it for it in items if it['id'] not in wrong]
+    bp = best_parts()
+    items = [it for it in items if it['id'] not in wrong and not (bp.get(it['id']) or {}).get('no')]
     picks = family_picks(T.get('family'))
     if picks is not None:
         # reviewed by eye for this family: the clip shows exactly the entries written there (a couple needs both on screen);
@@ -360,7 +397,9 @@ def entry_clips(T, e, items, led, th=None, smap=None):
                  and float((it.get('cast_runs') or {}).get(e['name']) or 0.0) <= RUN_MAX_STRONG
                  and float((it.get('cast_gaps') or {}).get(e['name']) or 0.0) <= GAP_MAX_STRONG]
     used = led.get('items') or {}
-    return sorted(cands, key=lambda it: str((used.get(f'ranking/clip/{it["id"]}') or {}).get('used_at') or ''))
+    q = lambda it: (bp.get(it['id']) or {}).get('q') or 5             # 1..10, picked by eye (5 = not looked at yet)
+    # unused clips first, the best looking of them first; a weak clip (<= WEAK_Q: dark, blurry, unreadable) only when nothing else is left
+    return sorted(cands, key=lambda it: (q(it) <= WEAK_Q, str((used.get(f'ranking/clip/{it["id"]}') or {}).get('used_at') or ''), -q(it)))
 
 
 def plan_list(T, items, led, seed=None):
@@ -2329,7 +2368,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     seed = seed if seed is not None else f'{topic}|{time.strftime("%Y-%m-%d")}'
     rng = random.Random(f'{seed}|sections')
     total = rng.uniform(*LIST_TARGET_S)
-    cap = lambda pl: sum(min(LIST_SEC_MAX_S, float(r['item']['clip_out']) - float(r['item']['clip_in'])) for r in pl['rows'])
+    cap = lambda pl: sum(usable_len(r['item'], led) for r in pl['rows'])
     if pick:
         # a chosen list (a replacement video): 'slot=item id,...' in any order
         by_id, want = {x['id']: x for x in items}, dict(x.split('=') for x in pick.split(','))
@@ -2354,7 +2393,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     RC.idle()
     smap = shows()
     n = len(pl['rows'])
-    lens = loose_lengths([float(r['item']['clip_out']) - float(r['item']['clip_in']) for r in pl['rows']], total, rng)
+    lens = loose_lengths([usable_len(r['item'], led) for r in pl['rows']], total, rng)
     drift = 0.0                                              # scene-cut snaps so far: the next section makes up for them
     log(f"{n} sections for {total:.0f} s: " + ', '.join(f"{r['item']['id']} {x:.1f} s" for r, x in zip(pl['rows'], lens)))
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
@@ -2380,7 +2419,18 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                 face = face_opening(clip, ci, co)
             except Exception as ex:  # noqa: BLE001
                 log(f"{it['id']}: face check failed: {type(ex).__name__}: {ex}")
-        s_, e_ = section_window(it, want, led, rng, spans, face)
+        good = best_window(it, led)
+        if good:
+            s_, ci, co = good                                # everything below stays inside the span around the good part
+            if co - s_ < want:
+                s_ = max(ci, s_ - BEST_LEAD_S, co - want)
+            if face:                                         # the video's first picture: a face, close to the good part's start
+                near = [s_ + 0.25 * k for k in range(-4, 7) if ci <= s_ + 0.25 * k <= co - LIST_SEC_MIN_S]
+                s_ = max(near or [s_], key=lambda t: face(t) - 0.12 * abs(t - s_) - 1.5 * blank_share(spans, t, t + 1.5))
+            want = min(want, co - s_)
+            log(f"{it['id']}: good part at {good[0]:.2f} -> starts {s_:.2f}, {want:.1f} s")
+        else:
+            s_, e_ = section_window(it, want, led, rng, spans, face)
         if s_ > ci + 0.05:
             s2 = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
             if face is None or face(s2) >= 0.8 * face(s_):
