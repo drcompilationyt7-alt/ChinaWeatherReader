@@ -2315,6 +2315,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     """Assemble the ranking video from reviewed items only (no network). -> result dict (also written next to `out` as
     <out>.result.json) with the checks the pre-upload guard reads."""
     import ranking_compilation as RC
+    import ranking_full as RF
     topics = RT.load()
     if topic in (None, '', 'auto'):
         topic = choose_topic(topics)
@@ -2360,7 +2361,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
     for r in pl['rows']:
         names[r['slot'] - 1] = r['entry']['name']
-    parts, shown, entries, checks, guards, blanks = [], set(), [], [], [], []
+    jobs, shown, entries, checks, guards, blanks = [], set(), [], [], [], []
     for r, want in zip(pl['rows'], lens):
         it, e, rank = r['item'], r['entry'], r['slot']
         shown.add(rank - 1)
@@ -2375,7 +2376,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
             log(f"{it['id']}: blank check failed: {type(ex).__name__}: {ex}")
             spans = []
         face = None
-        if not parts:
+        if not jobs:
             try:
                 face = face_opening(clip, ci, co)
             except Exception as ex:  # noqa: BLE001
@@ -2422,12 +2423,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
         blanks.append({'item': it['id'], 'first_2s': round(2 * blank_share(spans, s_, s_ + 2.0), 2), 'share': round(blank_share(spans, s_, e_), 3)})
         win = {'s': s_, 'e': e_}
         drift += (e_ - s_) - goal
-        png = os.path.join(work, f'ov_{rank}.png')
-        RC.overlay_png(png, T['title'], names, shown, '')
-        part = os.path.join(work, f'part_{rank}.mp4')
-        RC.wait_ram('rendering', need=min(RC.MIN_FREE_GB, 1.0))
-        RC.render_entry(clip, win, png, part, fade_in=0.12 if parts else 0)
-        parts.append(part)
+        jobs.append((clip, win, rank, set(shown)))
         entries.append({'rank': rank, 'name': e['name'], 'source': it['source_id'], 'handle': it.get('editor_handle'),
                         'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2),
                         'window': [round(win['s'], 2), round(win['e'], 2)]})
@@ -2436,17 +2432,48 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                        'status': it['status'], 'char_conf': it.get('char_conf'), 'char_method': it.get('char_method'),
                        'reviewed_by': it.get('reviewed_by')})
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    RC.concat(parts, out)
+    look, look_stats = render_parts(jobs, T['title'], names, work, out, RF.next_look(led))
     desc = describe(T, entries)
     open_slots = [k for k in range(1, pl['slots'] + 1) if not names[k - 1]]
     res = {'ok': True, 'topic': topic, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
            'checks': checks, 'revealed': [r['slot'] for r in pl['rows']], 'reveal': pl['format'], 'slots': pl['slots'],
            'open_slots': open_slots, 'keyword': T.get('keyword'), 'hashtag': T.get('hashtag'),
-           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent, 'blank': blanks}
+           'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent, 'blank': blanks,
+           'look': look, 'look_stats': look_stats}
     if mark_used:
         mark(res)
     wj(os.path.splitext(out)[0] + '.result.json', res)
     return res
+
+
+def render_parts(jobs, title, names, work, out, look):
+    """Every section + the joined video, in one look (ranking_full: owner 2026-12-25, full screen, every second ranking). A
+    failed full-screen render falls back to the classic card for the whole video, never no video. -> (look, per-section stats)"""
+    import ranking_compilation as RC
+    import ranking_full as RF
+    if look == 'full':
+        try:
+            parts, stats = [], []
+            for clip, win, rank, shown in jobs:
+                part = os.path.join(work, f'part_{rank}_full.mp4')
+                RC.wait_ram('rendering', need=min(RC.MIN_FREE_GB, 1.0))
+                st = RF.render_entry(clip, win, title, names, shown, rank - 1, part, fade_in=0.12 if parts else 0)
+                log(f'full screen #{rank}: {st}')
+                parts.append(part)
+                stats.append(dict(st, rank=rank))
+            RC.concat(parts, out)
+            return 'full', stats
+        except Exception as ex:  # noqa: BLE001
+            log(f'full-screen render failed, classic look instead: {type(ex).__name__}: {ex}')
+    parts = []
+    for clip, win, rank, shown in jobs:
+        png, part = os.path.join(work, f'ov_{rank}.png'), os.path.join(work, f'part_{rank}.mp4')
+        RC.overlay_png(png, title, names, shown, '')
+        RC.wait_ram('rendering', need=min(RC.MIN_FREE_GB, 1.0))
+        RC.render_entry(clip, win, png, part, fade_in=0.12 if parts else 0)
+        parts.append(part)
+    RC.concat(parts, out)
+    return 'classic', []
 
 
 def mark(res):
@@ -2463,6 +2490,7 @@ def mark(res):
     # this topic's last lists: the next video of the topic prefers other entries (a different list each time)
     led.setdefault('ranking_lists', []).append({'topic': res['topic'], 'entries': [e['name'] for e in res['entries']],
                                                 'format': res.get('reveal')})
+    led['ranking_looks'] = (led.get('ranking_looks') or [])[-49:] + [res.get('look') or 'classic']
     led['ranking_recent'] = led['ranking_recent'][-50:]
     led['ranking_topics_recent'] = led['ranking_topics_recent'][-50:]
     led['ranking_lists'] = led['ranking_lists'][-50:]

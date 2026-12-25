@@ -506,7 +506,7 @@ async function runRanking({ outputDir } = {}) {
   const videoPath = path.join(work, `ranking_${rep.topic}.mp4`);
   // owner 2026-11-20: "you didn't put my watermark": the channel handle, burned like every other edit type (watermark.py,
   // ranking-safe positions in the clip band; EDIT_WATERMARK '' = off). A failed burn keeps the clean render, never no video.
-  const wm = await runCli([CORE('watermark.py'), '--in', out, '--out', videoPath, '--layout', 'ranking'], 20);
+  const wm = await runCli([CORE('watermark.py'), '--in', out, '--out', videoPath, '--layout', rep.look === 'full' ? 'ranking-full' : 'ranking'], 20);
   if (wm.err || !fs.existsSync(videoPath)) {
     logger.warn(`ranking: watermark pass failed (${String((wm.err && wm.err.message) || 'no file').slice(0, 120)}), posting without it`);
     fs.renameSync(out, videoPath);
@@ -535,7 +535,7 @@ async function runRanking({ outputDir } = {}) {
     categoryId: '1', playlistTitle: PLAYLIST.ranking, comment: hook, country: 'Global',
     category: 'edit-ranking', editType: 'edit', long: false, facts: { keyword: rep.keyword, topic: rep.topic },
     meme: { song: rep.topic, theme: 'anime', emoji: '🔥', clipIds: (rep.entries || []).map(e => e.source), clipChannels: (rep.entries || []).map(e => e.handle),
-      settings: { topic: rep.topic, entries: (rep.entries || []).map(e => `#${e.rank} ${e.name}`), pool: 'ranking' },
+      settings: { topic: rep.topic, entries: (rep.entries || []).map(e => `#${e.rank} ${e.name}`), pool: 'ranking', look: rep.look || 'classic' },
       onVideoTitle: null, meta: null, metaChoice: null, contentType: CT.ranking, why: 'weekly ranking', long: false, vibe: null,
       musicPoolId: null, songSection: null, rankingResult: path.join(work, 'result.json') },
     workDir: work,
