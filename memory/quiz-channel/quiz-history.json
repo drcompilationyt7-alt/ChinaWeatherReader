@@ -5267,6 +5267,94 @@
     "titleStyle": "speed",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "AiiQNWVk1Lg",
+   "url": "https://www.youtube.com/watch?v=AiiQNWVk1Lg",
+   "postedAt": "2026-12-25T09:13:04.230Z",
+   "publishAt": "2026-12-25T13:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 114017549,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "intro",
+     "used": "pool",
+     "line": "Guess the K-pop idol!",
+     "template": null,
+     "sec": 1.58
+    },
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "How well did you do? Drop your score below!",
+     "template": "How well did you do? Drop your score below!",
+     "sec": 2.3
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "Easy. Jennie!",
+     "template": null,
+     "sec": 1.03
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "It's Jackson Wang!",
+     "template": null,
+     "sec": 1.25
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "Lee Hong-bin!",
+     "template": null,
+     "sec": 0.99
+    }
+   ],
+   "titleTemplate": "idol-casual",
+   "title": "guess the kpop idol 💜 #kpop",
+   "answers": [
+    "idol:jennie#109yalz",
+    "idol:jackson wang#1geduft",
+    "idol:lee hong-bin#f7xdkd"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "none",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-pick-comment"
+   }
+  },
+  {
+   "videoId": "jcYZfBzh_eI",
+   "url": "https://www.youtube.com/watch?v=jcYZfBzh_eI",
+   "postedAt": "2026-12-25T09:19:00.525Z",
+   "publishAt": "2026-12-26T01:00:00.000Z",
+   "format": "wyr",
+   "theme": "anime",
+   "seed": 16226007,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "titleTemplate": "wyr-hard",
+   "title": "Would You Rather: Christmas Edition 🎄",
+   "answers": [
+    "wyr:attend yui's christmas party|visit a shrine with houkago tea time",
+    "wyr:spend christmas eve with miyamura|watch first sunrise with kyouko hori",
+    "wyr:visit hatsumode shrine with bocchi|share hot cocoa with nijika"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "topic",
+    "hashtagSet": "title-tag",
+    "titleStyle": "challenge",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
