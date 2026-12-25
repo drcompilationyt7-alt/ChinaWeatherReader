@@ -1,0 +1,27 @@
+name: tmp moments
+on:
+  push:
+    branches: [ranking-moments-test]
+permissions:
+  contents: read
+jobs:
+  m:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EDIT_POOL_DIR: output/edit-pools
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install opencv-python-headless numpy scipy pillow psutil onnxruntime
+      - run: node scripts/edit-pools-store.js pull --preset ranking
+      - run: python core/edit/ranking_moments.py dump --out moments
+      - uses: actions/upload-artifact@v4
+        with: { name: moments, path: moments, retention-days: 7 }
