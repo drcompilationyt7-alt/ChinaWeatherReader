@@ -348,8 +348,18 @@
    "video": "ranking_naruto_strongest.mp4"
   },
   "ranking/clip/r_a8esT_RZwEE_14160": {
-   "used_at": "2026-11-30T12:57:54Z",
-   "video": "ranking_best_waifu.mp4"
+   "used_at": "2026-12-26T09:16:18Z",
+   "video": "ranking_best_waifu.mp4",
+   "windows": [
+    [
+     1.5,
+     20.5
+    ],
+    [
+     5.75,
+     14.83
+    ]
+   ]
   },
   "ranking/clip/r_0opAd_BsqwM_5640": {
    "used_at": "2026-11-30T12:57:54Z",
@@ -370,8 +380,18 @@
    ]
   },
   "ranking/clip/r_jp5nWaL7V5Q_1580": {
-   "used_at": "2026-11-30T12:57:54Z",
-   "video": "ranking_best_waifu.mp4"
+   "used_at": "2026-12-26T09:16:18Z",
+   "video": "ranking_best_waifu.mp4",
+   "windows": [
+    [
+     1.5,
+     20.5
+    ],
+    [
+     5.43,
+     14.9
+    ]
+   ]
   },
   "ranking/clip/r_doP32YsApms_7760": {
    "used_at": "2026-11-30T12:57:54Z",
@@ -680,6 +700,36 @@
     [
      9.64,
      19.72
+    ]
+   ]
+  },
+  "ranking/clip/r_0QjWJrN9I18_5760": {
+   "used_at": "2026-12-26T09:16:18Z",
+   "video": "ranking_best_waifu.mp4",
+   "windows": [
+    [
+     3.83,
+     14.03
+    ]
+   ]
+  },
+  "ranking/clip/r_OQdu-sFsnAk_15740": {
+   "used_at": "2026-12-26T09:16:18Z",
+   "video": "ranking_best_waifu.mp4",
+   "windows": [
+    [
+     5.33,
+     16.13
+    ]
+   ]
+  },
+  "ranking/clip/r_wZMU9KdXD50_0": {
+   "used_at": "2026-12-26T09:16:18Z",
+   "video": "ranking_best_waifu.mp4",
+   "windows": [
+    [
+     4.32,
+     14.8
     ]
    ]
   }
@@ -1572,11 +1622,6 @@
   ]
  },
  "ranking_recent": [
-  "l3xGSMayfgI",
-  "njcOEOKNzk8",
-  "e7opqhHiVcg",
-  "2owfmwfXB84",
-  "HATCWr__2Dc",
   "wMb0WABzi8o",
   "km-jpcx0xRM",
   "a8esT_RZwEE",
@@ -1621,7 +1666,12 @@
   "reKf2DrVjXg",
   "A2k36JdbIms",
   "lerZ-gcI08M",
-  "UcGZ31btm_0"
+  "UcGZ31btm_0",
+  "a8esT_RZwEE",
+  "0QjWJrN9I18",
+  "OQdu-sFsnAk",
+  "jp5nWaL7V5Q",
+  "wZMU9KdXD50"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1637,7 +1687,8 @@
   "jjk_strongest",
   "strongest_overall",
   "naruto_strongest",
-  "romance_school"
+  "romance_school",
+  "best_waifu"
  ],
  "ranking_lists": [
   {
@@ -1773,6 +1824,17 @@
     "MY DRESS-UP DARLING",
     "HORIMIYA",
     "THE FRAGRANT FLOWER"
+   ],
+   "format": "full5"
+  },
+  {
+   "topic": "best_waifu",
+   "entries": [
+    "YOR",
+    "NEZUKO",
+    "MARIN",
+    "MIKASA",
+    "FRIEREN"
    ],
    "format": "full5"
   }

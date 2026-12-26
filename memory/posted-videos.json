@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=cIEJnigHxcQ",
-      "title": "blue but it's anime ✨",
-      "country": "Global",
-      "postedAt": "2026-11-25T12:46:11.263Z",
-      "videoId": "cIEJnigHxcQ",
-      "category": "edit-slowmo",
-      "titleSource": "blue (slowed)"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=j8C8-qXQln0",
       "title": "bling bang bang born (mashle opening) acapella 🎧",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "IEhCDY-5aok",
       "category": "edit-ranking",
       "titleSource": "romance_school"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fQ3afZH0RY4",
+      "title": "best anime waifu ranked by fans 🔥 #waifu",
+      "country": "Global",
+      "postedAt": "2026-12-26T09:16:18.235Z",
+      "videoId": "fQ3afZH0RY4",
+      "category": "edit-ranking",
+      "titleSource": "best_waifu"
     }
   ]
 }

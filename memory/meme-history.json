@@ -5018,6 +5018,45 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "fQ3afZH0RY4",
+   "url": "https://www.youtube.com/watch?v=fQ3afZH0RY4",
+   "postedAt": "2026-12-26T09:16:18.081Z",
+   "publishAt": "2026-12-26T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "best_waifu",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "best anime waifu ranked by fans 🔥 #waifu",
+   "clipIds": [
+    "a8esT_RZwEE",
+    "0QjWJrN9I18",
+    "OQdu-sFsnAk",
+    "jp5nWaL7V5Q",
+    "wZMU9KdXD50"
+   ],
+   "clipChannels": [
+    "@ridg.",
+    "@hawkhowl624",
+    "@SPXNGEY",
+    "@purgify.mp4",
+    "@xyunovfx"
+   ],
+   "settings": {
+    "topic": "best_waifu",
+    "entries": [
+     "#5 YOR",
+     "#4 NEZUKO",
+     "#3 MARIN",
+     "#2 MIKASA",
+     "#1 FRIEREN"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
