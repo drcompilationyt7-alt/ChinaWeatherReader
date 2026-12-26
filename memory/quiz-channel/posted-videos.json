@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=t1MIempRTN4",
-      "title": "guess the country by its shape 🔥 #geography",
-      "country": "Global",
-      "postedAt": "2026-11-25T11:30:35.015Z",
-      "videoId": "t1MIempRTN4",
-      "category": "quiz-shape",
-      "titleSource": "shape-casual",
-      "quizFormat": "shape",
-      "quizTheme": "asia"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=b4LsgIPIwwI",
       "title": "guess the anime opening or scene quiz 🎬 #anime",
       "country": "Global",
@@ -483,6 +472,28 @@
       "titleSource": "wyr-hard",
       "quizFormat": "wyr",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SOEQUlXOeog",
+      "title": "BLACKPINK and solo songs everyone knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-26T08:50:19.910Z",
+      "videoId": "SOEQUlXOeog",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-artist",
+      "quizFormat": "songlist",
+      "quizTheme": "artist_kpop_blackpink"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-rFHb9jSwpY",
+      "title": "guess the kpop idol 💜 #kpop",
+      "country": "Global",
+      "postedAt": "2026-12-26T08:53:32.404Z",
+      "videoId": "-rFHb9jSwpY",
+      "category": "quiz-idol",
+      "titleSource": "idol-casual",
+      "quizFormat": "idol",
+      "quizTheme": "kpop"
     }
   ]
 }
