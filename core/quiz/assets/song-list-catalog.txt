@@ -341,3 +341,117 @@ kpop|song|2022|2|SNEAKERS|ITZY|||
 kpop|song|2024|1|Mantra|JENNIE|||
 kpop|song|2024|2|ROCKSTAR|LISA|||
 kpop|song|2023|2|Like Crazy|Jimin|||
+jpop|song|2021|1|Odo|Ado||踊|
+jpop|song|2021|1|Gira Gira|Ado||ギラギラ|
+jpop|song|2020|2|Readymade|Ado||レディメイド|
+jpop|song|2024|2|RuLe|Ado||ルル|
+jpop|song|2020|1|Gunjo|YOASOBI||群青;gunjou|
+jpop|song|2020|2|Haruka|YOASOBI||ハルカ|
+jpop|song|2020|2|Ano Yume wo Nazotte|YOASOBI||あの夢をなぞって|
+jpop|song|2021|2|Sangenshoku|YOASOBI||三原色|
+jpop|song|2020|3|Tabun|YOASOBI||たぶん|
+jpop|song|2023|2|Biri-Biri|YOASOBI||biri biri;ビリビリ|
+jpop|song|2016|2|LOSER|Kenshi Yonezu|||
+jpop|song|2018|1|Flamingo|Kenshi Yonezu|||
+jpop|song|2019|2|Uma to Shika|Kenshi Yonezu||馬と鹿|
+jpop|song|2020|1|Kanden|Kenshi Yonezu||感電|
+jpop|song|2014|2|Eine Kleine|Kenshi Yonezu||アイネクライネ|
+jpop|song|2023|2|Spinning Globe|Kenshi Yonezu||地球儀|
+jpop|song|2021|3|Shinigami|Kenshi Yonezu||死神|
+jpop|song|2022|1|Dance Hall|Mrs. GREEN APPLE||ダンスホール|
+jpop|song|2023|1|Magic|Mrs. GREEN APPLE|||
+jpop|song|2023|1|Que Sera Sera|Mrs. GREEN APPLE||ケセラセラ|
+jpop|song|2019|2|Boku no Koto|Mrs. GREEN APPLE||僕のこと|
+jpop|song|2023|2|Loneliness|Mrs. GREEN APPLE|||
+jpop|song|2019|2|Teenager Forever|King Gnu|||
+jpop|song|2017|3|Vinyl|King Gnu|||
+jpop|song|2020|1|I LOVE...|Official HIGE DANDISM||i love|
+jpop|song|2019|2|Yesterday|Official HIGE DANDISM||イエスタデイ|
+jpop|song|2018|2|No Doubt|Official HIGE DANDISM||ノーダウト|
+jpop|song|2021|1|Kirari|Fujii Kaze||きらり|
+jpop|song|2022|1|Matsuri|Fujii Kaze||まつり|
+jpop|song|2022|2|grace|Fujii Kaze|||
+jpop|song|2020|2|Nan-Nan|Fujii Kaze||何なんw;nan nan|
+jpop|song|2023|2|Hana|Fujii Kaze||花|
+jpop|song|2024|2|Michi Teyu Ku|Fujii Kaze||満ちてゆく;overflowing|
+jpop|song|2020|1|Kaiju no Hanauta|Vaundy||怪獣の花唄|
+jpop|song|2019|2|Tokyo Flash|Vaundy||東京フラッシュ|
+jpop|song|2017|1|Dramaturgy|Eve||ドラマツルギー|
+jpop|song|2017|2|Okinimesu Mama|Eve||お気に召すまま|
+jpop|song|2017|2|Nonsense Bungaku|Eve||ナンセンス文学|
+jpop|song|2020|2|How to Eat Life|Eve||いのちの食べ方;inochi no tabekata|
+jpop|song|2018|1|Byoushinwo Kamu|ZUTOMAYO||秒針を噛む|
+jpop|song|2018|3|Humanoid|ZUTOMAYO||ヒューマノイド|
+jpop|song|2018|1|Tada Kimi ni Hare|Yorushika||ただ君に晴れ;just a sunny day for you|
+jpop|song|2017|2|Itte|Yorushika||言って;say it|
+jpop|song|2021|2|Spring Thief|Yorushika||春泥棒;haru dorobo|
+jpop|song|2018|1|Marigold|Aimyon||マリーゴールド|
+jpop|song|2017|2|Kimi wa Rock wo Kikanai|Aimyon||君はロックを聴かない|
+jpop|song|2017|2|Ai wo Tsutaetaidatoka|Aimyon||愛を伝えたいだとか|
+jpop|song|2010|1|Wherever you are|ONE OK ROCK|||
+jpop|song|2012|1|The Beginning|ONE OK ROCK|||
+jpop|song|2014|2|Mighty Long Fall|ONE OK ROCK|||
+jpop|song|2018|2|Stand Out Fit In|ONE OK ROCK|||
+jpop|song|2021|2|Renegades|ONE OK ROCK|||
+jpop|song|2016|1|KARATE|BABYMETAL|||
+jpop|song|2013|2|Megitsune|BABYMETAL||メギツネ|
+jpop|song|2019|2|PA PA YA!!|BABYMETAL||pa pa ya|
+jpop|song|2024|1|RATATATA|BABYMETAL|||
+jpop|song|2012|2|Fashion Monster|Kyary Pamyu Pamyu||ファッションモンスター|
+jpop|song|2013|2|Ninja Re Bang Bang|Kyary Pamyu Pamyu||にんじゃりばんばん|
+jpop|song|2012|2|Tsukema Tsukeru|Kyary Pamyu Pamyu||つけまつける|
+jpop|song|2012|3|Candy Candy|Kyary Pamyu Pamyu||キャンディキャンディ|
+jpop|song|2016|2|FLASH|Perfume|||
+jpop|song|2017|3|TOKYO GIRL|Perfume|||
+jpop|song|1998|1|Automatic|Hikaru Utada|||
+jpop|song|2001|2|traveling|Hikaru Utada|||
+jpop|song|2002|2|SAKURA Drops|Hikaru Utada||sakuraドロップス|
+jpop|song|2021|2|Kimi ni Muchuu|Hikaru Utada||君に夢中|
+jpop|song|2010|1|Heavy Rotation|AKB48||ヘビーローテーション|
+jpop|song|2013|1|Koisuru Fortune Cookie|AKB48||恋するフォーチュンクッキー|
+jpop|song|2011|3|Flying Get|AKB48||フライングゲット|
+jpop|song|2017|2|Influencer|Nogizaka46||インフルエンサー|
+jpop|song|2016|2|Silent Majority|Keyakizaka46||サイレントマジョリティー|
+jpop|song|2016|1|Koi|Gen Hoshino||恋|
+jpop|song|2014|2|Dragon Night|SEKAI NO OWARI|||
+jpop|song|2013|2|RPG|SEKAI NO OWARI|||
+jpop|song|2022|1|Habit|SEKAI NO OWARI|||
+jpop|song|2024|2|Nidone|Creepy Nuts||二度寝|
+jpop|song|2023|1|Tokyo Calling|ATARASHII GAKKO!|||
+jpop|song|2024|2|GOAT|Number_i|||
+jpop|song|2020|1|Dry Flower|Yuuri||ドライフラワー|
+jpop|song|2022|2|Betelgeuse|Yuuri||ベテルギウス|
+jpop|song|2020|2|Neko|DISH//||猫|
+jpop|song|2021|3|W / X / Y|Tani Yuuki||w x y|
+jpop|song|2021|2|Nandemonaiyo|Macaroni Empitsu||なんでもないよ|
+jpop|song|2021|2|Suiheisen|back number||水平線|
+jpop|song|2015|2|Christmas Song|back number||クリスマスソング|
+jpop|song|2013|3|Takane no Hanakosan|back number||高嶺の花子さん|
+jpop|song|2021|2|Cinderella Boy|Saucy Dog||シンデレラボーイ|
+jpop|song|2008|1|Kiseki|GReeeeN||キセキ|
+jpop|song|2004|2|Hana|ORANGE RANGE||花|
+jpop|song|1996|2|Cherry|Spitz||チェリー|
+jpop|song|1995|2|Robinson|Spitz||ロビンソン|
+jpop|song|1999|2|Honnou|Ringo Sheena||本能|
+jpop|song|1999|2|LOVE Machine|Morning Musume||loveマシーン;love マシーン|
+jpop|song|1998|2|HONEY|L'Arc-en-Ciel|||
+jpop|song|2001|2|ultra soul|B'z|||
+jpop|song|2015|2|Torisetsu|Kana Nishino||トリセツ|
+jpop|song|2016|2|Kataomoi|Aimer||カタオモイ|
+jpop|song|2021|2|Wasurena|Awesome City Club||勿忘|
+jpop|song|2022|1|Overdose|natori|||
+jpop|song|2023|1|Bansanka|tuki.||晩餐歌|
+jpop|song|2020|3|The Sixth Sense|Reol||第六感|
+jpop|song|2021|1|Stellar Stellar|Hoshimachi Suisei|||
+jpop|song|2024|1|BIBBIDIBA|Hoshimachi Suisei||ビビデバ|
+jpop|song|2021|3|GHOST|Hoshimachi Suisei|||
+jpop|song|2021|2|Ahoy!! Warera Houshou Kaizokudan|Houshou Marine||我ら宝鐘海賊団;ahoy|
+jpop|song|2023|1|Bishoujo Muzai Pirates|Houshou Marine||美少女無罪|
+jpop|song|2021|2|REFLECT|Gawr Gura|||
+jpop|song|2024|1|Mesmerizer|Hatsune Miku & Kasane Teto||メズマライザー|
+jpop|song|2023|1|Rabbit Hole|DECO*27||ラビットホール|
+jpop|song|2024|2|Monitoring|DECO*27||モニタリング|
+jpop|song|2021|2|Vampire|DECO*27||ヴァンパイア|
+jpop|song|2016|2|Ghost Rule|DECO*27||ゴーストルール|
+jpop|song|2020|2|KING|Kanaria|||
+jpop|song|2011|1|Senbonzakura|Hatsune Miku||千本桜|

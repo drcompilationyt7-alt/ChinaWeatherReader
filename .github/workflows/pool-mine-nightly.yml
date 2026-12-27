@@ -25,6 +25,7 @@ on:
     - cron: '30 19 * * *'
     - cron: '40 9 * * *'      # 2026-12-27: collect the long Kaggle session of the night (GitHub starts crons hours late)
     - cron: '40 13 * * *'     # again, for a session that was still running
+    - cron: '40 17 * * *'     # and once more: since 2026-12-27 two sessions finish every night
   workflow_dispatch:
     inputs:
       pool:
@@ -64,7 +65,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
         run: |
           MODE="${MODE_IN:-submit}"
-          case "$CRON" in '40 9 '*|'40 13 '*) MODE=collect ;; esac
+          case "$CRON" in '40 9 '*|'40 13 '*|'40 17 '*) MODE=collect ;; esac
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = collect ]; then
             python3 -m pip install -q --break-system-packages kaggle six
@@ -121,6 +122,19 @@ jobs:
     with:
       called: 'true'
       mode: ${{ needs.pick.outputs.mode }}
+    secrets: inherit
+
+  # 2026-12-27 (owner: "we have to download more edits ... make the nightly mining more efficient"): the edits of the approved editors need no
+  # YouTube login, so their session runs EVERY night next to the other pool's (repo variable RANKING_DAILY=off stops it)
+  ranking-too:
+    needs: pick
+    if: needs.pick.outputs.mode == 'submit' && needs.pick.outputs.pool != 'ranking' && vars.RANKING_DAILY != 'off'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ranking-pool-mine.yml
+    with:
+      called: 'true'
+      mode: submit
     secrets: inherit
 
   songs:

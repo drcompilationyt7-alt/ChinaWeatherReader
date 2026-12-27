@@ -58,6 +58,17 @@ def key(t, a):
     return k[:70]
 
 
+ARTIST_JP = {k: v.split(';') for k, v in {              # official Japanese uploads often carry only the Japanese name (2026-12-27)
+    'Kenshi Yonezu': '米津玄師', 'Aimyon': 'あいみょん', 'Yuuri': '優里', 'Fujii Kaze': '藤井風;藤井 風', 'ZUTOMAYO': 'ずっと真夜中でいいのに;zutomayo',
+    'Yorushika': 'ヨルシカ', 'Gen Hoshino': '星野源;星野 源', 'Hikaru Utada': '宇多田ヒカル;utada', 'Kana Nishino': '西野カナ', 'Ringo Sheena': '椎名林檎',
+    'Spitz': 'スピッツ', 'Macaroni Empitsu': 'マカロニえんぴつ', 'Nogizaka46': '乃木坂46;乃木坂', 'Keyakizaka46': '欅坂46;欅坂', 'Morning Musume': 'モーニング娘',
+    "L'Arc-en-Ciel": 'l arc en ciel;larc', 'Houshou Marine': '宝鐘マリン;marine', 'Hoshimachi Suisei': '星街すいせい;suisei', 'Hatsune Miku': '初音ミク;黒うさ;kurousa',
+    'Hatsune Miku & Kasane Teto': '初音ミク;重音テト;サツキ;satsuki', 'Kocchi no Kento': 'こっちのけんと', 'Kyary Pamyu Pamyu': 'きゃりーぱみゅぱみゅ',
+    'natori': 'なとり', 'GReeeeN': 'gre4n boyz;gre4n', 'Miki Matsubara': '松原みき', 'Mariya Takeuchi': '竹内まりや;竹内 まりや', 'Ado': 'ado',
+    'ATARASHII GAKKO!': '新しい学校のリーダーズ;atarashii gakko', 'PIKOTARO': 'ピコ太郎', 'DECO*27': 'deco 27;deco27', "B'z": 'b z', 'Tani Yuuki': 'たにゆうき',
+    'Perfume': 'perfume', 'Gawr Gura': 'gura'}.items()}
+
+
 def catalog():
     out = []
     for ln in open(CATALOG, encoding='utf-8'):
@@ -71,7 +82,7 @@ def catalog():
         what = {'op': 'opening', 'ed': 'ending', 'ins': 'insert song', 'film': 'movie song'}.get(kind)
         s['query'] = f'{show} {what} {t} creditless' if kind in ('op', 'ed') else f'{show} {t} {a}' if what else f'{a} {t} Official MV'
         who = [a] + re.split(r' x | feat\. | & ', a) + ([show] + SHOW_ALIAS.get(show, []) if show else [])
-        s['match'] = [[t] + al, list(dict.fromkeys(who))]
+        s['match'] = [[t] + al, list(dict.fromkeys(who + ARTIST_JP.get(a, [])))]
         out.append(s)
     return out
 

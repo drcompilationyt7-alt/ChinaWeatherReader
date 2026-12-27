@@ -187,25 +187,41 @@ def fetch_trailer(song):
     return {'video': vid, 'videoTitle': vi.get('title'), 'channel': vi.get('channel'), 'start': start}
 
 
+def fetch_redo(song):
+    """a clip that is already live, once more from the sharper upload size: the same video and the same seconds"""
+    c = song['redo']
+    ap = media._cache_path(f"songaudio:{c['video']}", '.m4a')
+    err = None if os.path.exists(ap) else media._download_audio(f"https://www.youtube.com/watch?v={c['video']}", ap, None, 240)
+    if err:
+        raise RuntimeError('download failed: ' + err)
+    return {'video': c['video'], 'videoTitle': c.get('videoTitle'), 'start': c['start']}
+
+
+# 2026-12-27 (owner: "higher quality"): the upright crop of a 1080p video is only 608 px wide; from 4K it is 1215 px
+FMT = 'bv*[height>1080][height<=2160][filesize<?1100M]/bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]'
+
+
 def fetch(song, work, k, det, haar):
-    if song.get('trailer'):
+    if song.get('redo'):
+        info = fetch_redo(song)
+    elif song.get('trailer'):
         info = fetch_trailer(song)
     else:
         out, info = media.fetch_song(song, seconds=SEG + 1.0, video=False)
         if out is None:
             raise RuntimeError(str(info))
     vt = media._fold(info.get('videoTitle'))
-    if not song.get('trailer') and any(f' {x} ' in vt for x in ('lyric', 'lyrics', 'audio', 'visualizer', 'sub', 'subs', 'romaji')):
+    if not song.get('trailer') and not song.get('redo') and any(f' {x} ' in vt for x in ('lyric', 'lyrics', 'audio', 'visualizer', 'sub', 'subs', 'romaji')):
         raise BadUpload(info['video'], 'only a lyric / audio upload: ' + str(info.get('videoTitle')))
     vid = info['video']
     if vid in BLOCK:
         raise BadUpload(vid, 'blocked upload')
     ap = media._cache_path(f'songaudio:{vid}', '.m4a')
-    start, L, bar = bars(media._decode(ap), song.get('at', info['start']))
+    start, L, bar = (song['redo'][x] for x in ('start', 'len', 'bar')) if song.get('redo') else bars(media._decode(ap), song.get('at', info['start']))
     full = os.path.join(work, f'{vid}.mp4')
     if not os.path.exists(full):
-        r = media._yt(['-f', 'bv*[height<=1080][vcodec^=avc1]/bv*[height<=1080]', '-N', '4', '-o', full, '--force-overwrites',
-                       '--merge-output-format', 'mp4', f'https://www.youtube.com/watch?v={vid}'], timeout=400)
+        r = media._yt(['-f', FMT, '-N', '4', '-o', full, '--force-overwrites',
+                       '--merge-output-format', 'mp4', f'https://www.youtube.com/watch?v={vid}'], timeout=900)
         if r.returncode != 0 or not os.path.exists(full):    # 403 / bot check on one player: ask another one
             time.sleep(8)
             r = media._yt(['-f', 'bv*[height<=1080]', '--extractor-args', 'youtube:player_client=web_safari,android_vr', '-o', full,
@@ -231,7 +247,7 @@ def fetch(song, work, k, det, haar):
          '-ac', '2', '-ar', '48000', wav])
     log(f"{song['title']} - {song['artist']}: {info.get('videoTitle')} @ {start:.2f} s, {L:.2f} s, {shots} shots, {w}x{h}")
     return {'song': song['title'], 'artist': song['artist'], 'video': vid, 'videoTitle': info.get('videoTitle'), 'start': round(start, 2),
-            'len': round(L, 3), 'bar': round(bar, 3), 'shots': shots, 'v': v, 'a': wav}
+            'len': round(L, 3), 'bar': round(bar, 3), 'shots': shots, 'h': h, 'v': v, 'a': wav}
 
 
 # ---------------------------------------------------------------- text
@@ -481,6 +497,12 @@ def cmd_mine(a):
         mix = [s for i in range(max(len(a_), len(b_))) for s in a_[2 * i:2 * i + 2] + b_[i:i + 1]]
         ks = {s['key'] for s in mix}
         todo = sea + mix + [s for s in todo if s['key'] not in ks and s['type'] != 'season']
+    if not only:
+        # one live clip after every 3 new songs again, from the 4K upload (K-pop first: it goes out most)
+        old = [{'key': s['key'], 'type': s['type'], 'kind': s['kind'], 'title': s['title'], 'artist': s['artist'], 'show': s.get('show', ''),
+                'query': '', 'redo': cl[s['key']]} for cl in [_load(SF.POOL, {'clips': {}})['clips']]
+               for s in sorted(SF.pool(), key=lambda s: s['type'] != 'kpop') if not cl[s['key']].get('h') and not s.get('trailer')]
+        todo = [x for i in range(max(len(todo) // 3 + 1, len(old))) for x in todo[3 * i:3 * i + 3] + old[i:i + 1]]
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
@@ -503,7 +525,7 @@ def cmd_mine(a):
                     raise BadUpload(r['video'], 'gate: ' + why)
                 except BadUpload as e:
                     log(f"{s['title']}: {e.vid} {e}")
-                    if t == 2:
+                    if t == 2 or s.get('redo'):
                         raise
                     BLOCK.add(e.vid)
                     s = {**s, 'query': s['query'] + ' '}  # a new cache key: search again without that upload
@@ -512,7 +534,7 @@ def cmd_mine(a):
                             os.remove(os.path.join(work, f))
             views = (media._video_info(r['video']) or {}).get('view_count') if s['type'] in ('kpop', 'jpop') else None
             streak = []
-            clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots')} | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
+            clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots', 'h')} | ({'redo': True} if s.get('redo') else {}) | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
             fails = 0
         except Exception as e:  # noqa: BLE001
             tried[s['key']] = str(e)[:160]
@@ -540,13 +562,70 @@ def cmd_mine(a):
     print(json.dumps({'ok': True, 'mined': len(clips), 'skipped': len(tried), 'min': round((time.time() - t0) / 60)}))
 
 
+def SF_POOL():
+    import song_formats as SF
+    return SF.POOL
+
+
+def go_live(a, c, st):
+    """2026-12-27 (owner: less waiting for Claude): the clips two picture models call clean (song_judge.py) and the sharper copies of live
+    clips are published at once; the rest stays in `c` and is staged for Claude's look"""
+    from concurrent.futures import ThreadPoolExecutor
+
+    import song_formats as SF
+    import song_judge as SJ
+    cat = {s['key']: s for s in SF.catalog()}
+    pool = _load(SF.POOL, {'clips': {}})
+    t0, votes = time.time(), {}
+
+    def one(k):
+        cl, p = c['clips'][k], os.path.join(a.out, k + '.mp4')
+        old = pool['clips'].get(k)
+        if cl.get('redo'):
+            return k, bool(old and old['video'] == cl['video'] and old['start'] == cl['start'])
+        s = cl.get('info') or cat.get(k)
+        if not s or old or time.time() - t0 > a.auto_min * 60:
+            return k, False
+        try:
+            ok, votes[k] = SJ.judge(SJ.sheet(p, cl['len']), s, cl)
+            return k, ok
+        except Exception as e:  # noqa: BLE001
+            log(f'judge {k}: {type(e).__name__}: {str(e)[:120]}')
+            return k, False
+    with ThreadPoolExecutor(3) as ex:
+        ok = [k for k, v in ex.map(one, list(c['clips'])) if v]
+    _save(os.path.join(a.out, 'votes.json'), votes)
+    for i in range(0, len(ok), 10):
+        _gh('release', 'upload', CLIPS, *[os.path.join(a.out, k + '.mp4') for k in ok[i:i + 10]], '--clobber')
+    up = {x['name']: x['size'] for x in json.loads(_gh('release', 'view', CLIPS, '--json', 'assets').stdout)['assets']}
+    c['auto'] = []
+    for k in ok:
+        if up.get(k + '.mp4') != os.path.getsize(os.path.join(a.out, k + '.mp4')):
+            log('not on the release, stays staged:', k)
+            continue
+        cl = c['clips'].pop(k)
+        redo = cl.pop('redo', None)
+        pool['clips'][k] = {**(pool['clips'].get(k) or {}), **cl} | ({} if redo else {'auto': time.strftime('%Y-%m-%d', time.gmtime())})
+        st['songs'][k] = {'st': 'live'}
+        c['auto'].append(k)
+    for k in [k for k, v in c['clips'].items() if v.get('redo')]:      # never for review
+        c['clips'].pop(k)
+    _save(SF.POOL, pool)
+    log(f"live by themselves: {len(c['auto'])}, for Claude: {len(c['clips'])}, judged {len(votes)} in {time.time() - t0:.0f} s")
+
+
 def cmd_stage(a):
     import tarfile
     c = _load(os.path.join(a.out, 'clips.json'), {'clips': {}, 'tried': {}})
     st = _load(a.state, {'songs': {}})
     st.setdefault('songs', {})
     day = time.strftime('%Y%m%d-%H%M', time.gmtime())
+    if a.auto:
+        go_live(a, c, st)
+    live = {k for k, v in st['songs'].items() if v.get('st') == 'live'} | set(_load(SF_POOL(), {'clips': {}})['clips'])
     for k, why in c['tried'].items():
+        if k in live:                                    # a live clip that could not be cut again stays as it is
+            continue
         if 'cookies' in why:                             # YouTube refused the login, not the song: no try is counted
             continue
         st['songs'][k] = {**st['songs'].get(k, {}), 'st': 'failed', 'why': why, 'tries': st['songs'].get(k, {}).get('tries', 0) + 1}
@@ -561,7 +640,7 @@ def cmd_stage(a):
     p = os.path.join(os.path.dirname(os.path.abspath(a.state)), STATE)
     _save(p, st)
     _gh('release', 'upload', STAGING, p, '--clobber')
-    print(json.dumps({'ok': True, 'staged': len(c['clips']), 'failed': c['tried']}, ensure_ascii=False))
+    print(json.dumps({'ok': True, 'live': c.get('auto', []), 'staged': len(c['clips']), 'failed': c['tried']}, ensure_ascii=False))
 
 
 def cmd_pull(a):
@@ -780,6 +859,8 @@ def main():
     p = sp.add_parser('stage')
     p.add_argument('--out', required=True)
     p.add_argument('--state', required=True)
+    p.add_argument('--auto', action='store_true', help='clips two picture models call clean go live at once (song_judge.py)')
+    p.add_argument('--auto-min', type=float, default=60)
     sp.add_parser('pull').add_argument('--tars', default='')
     p = sp.add_parser('import')
     p.add_argument('--reject')

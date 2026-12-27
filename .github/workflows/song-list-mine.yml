@@ -80,9 +80,36 @@ jobs:
           if-no-files-found: ignore
           compression-level: 0
           retention-days: 3
-      - name: Stage the clips
+      - name: Stage the clips (the ones two picture models call clean go live by themselves, the rest waits for Claude)
         if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          HIT_VISION_PACE_S: '1'
         run: |
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
           ls work/out | wc -l
           test -s work/out/clips.json
-          python core/quiz/song_list.py stage --out work/out --state /tmp/st/song-list-state.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python core/quiz/song_list.py stage ${{ vars.SONG_AUTO != 'off' && '--auto' || '' }} --out work/out --state /tmp/st/song-list-state.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4          # the pool list and the votes, in case the push below fails
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        with:
+          name: song-list-pool-auto
+          path: |
+            core/quiz/assets/song-list-pool.json
+            work/out/votes.json
+          if-no-files-found: ignore
+      - name: Commit the clips that went live
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        run: |
+          git config user.name Bot && git config user.email bot@users.noreply.github.com
+          git add core/quiz/assets/song-list-pool.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Song-list pool: clips of the night"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
