@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=b4LsgIPIwwI",
-      "title": "guess the anime opening or scene quiz 🎬 #anime",
-      "country": "Global",
-      "postedAt": "2026-11-26T11:19:50.186Z",
-      "videoId": "b4LsgIPIwwI",
-      "category": "quiz-scene",
-      "titleSource": "scene-llm",
-      "quizFormat": "scene",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=be-03fvqucI",
       "title": "Anime Character Quiz: Summer Festival Edition 🎆",
       "country": "Global",
@@ -494,6 +483,28 @@
       "titleSource": "idol-casual",
       "quizFormat": "idol",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=scpMABkYIjQ",
+      "title": "K-pop songs NOBODY skips 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-27T09:02:19.887Z",
+      "videoId": "scpMABkYIjQ",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-skip",
+      "quizFormat": "songlist",
+      "quizTheme": "skip_kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=oRxZTV9mRE0",
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "country": "Global",
+      "postedAt": "2026-12-27T09:05:36.900Z",
+      "videoId": "oRxZTV9mRE0",
+      "category": "quiz-character",
+      "titleSource": "char-guess",
+      "quizFormat": "character",
+      "quizTheme": "anime"
     }
   ]
 }

@@ -5439,6 +5439,84 @@
     "titleStyle": "casual",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "scpMABkYIjQ",
+   "url": "https://www.youtube.com/watch?v=scpMABkYIjQ",
+   "postedAt": "2026-12-27T09:02:19.883Z",
+   "publishAt": "2026-12-27T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "skip_kpop",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-skip",
+   "title": "K-pop songs NOBODY skips 🔥 #kpop",
+   "answers": [
+    "song:fantastic-baby-bigbang",
+    "song:butter-bts",
+    "song:love-scenario-ikon",
+    "song:tt-twice",
+    "song:gee-girls-generation",
+    "song:gangnam-style-psy",
+    "song:love-dive-ive"
+   ]
+  },
+  {
+   "videoId": "oRxZTV9mRE0",
+   "url": "https://www.youtube.com/watch?v=oRxZTV9mRE0",
+   "postedAt": "2026-12-27T09:05:36.629Z",
+   "publishAt": "2026-12-28T01:00:00.000Z",
+   "format": "character",
+   "theme": "anime",
+   "seed": 901540270,
+   "length": "quick",
+   "edition": "winter",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "Did you win? Drop your score in the comments!",
+     "template": "Did you win? Drop your score in the comments!",
+     "sec": 2.09
+    },
+    {
+     "slot": "reveal 1",
+     "used": "pool",
+     "line": "That was Frieren.",
+     "template": null,
+     "sec": 1.2
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "That was Tohru Honda.",
+     "template": null,
+     "sec": 1.47
+    },
+    {
+     "slot": "reveal 3",
+     "used": "pool",
+     "line": "Boa Hancock. Did you get it?",
+     "template": null,
+     "sec": 1.76
+    }
+   ],
+   "titleTemplate": "char-guess",
+   "title": "Guess the Anime Character (Christmas Edition) 🎄",
+   "answers": [
+    "character:frieren#v8eeny",
+    "character:tohru honda#qwxg4w",
+    "character:boa hancock#1fgabsn"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "none",
+    "hashtagSet": "title-tag",
+    "titleStyle": "keyword",
+    "descHook": "op-comment-score"
+   }
   }
  ]
 }
