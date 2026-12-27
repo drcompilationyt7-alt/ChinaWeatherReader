@@ -1,6 +1,6 @@
 """The first look at a mined song clip without Claude (2026-12-27, owner: "make the nightly mining more efficient ... then you have to
-process it to make it good"). Two vision models see frames of the finished upright clip + what it claims to be. Only a clip both
-call clean goes live by itself (song_list.py stage --auto); every other one waits for Claude's look at the sheet, nothing is thrown away.
+process it to make it good"). A vision model sees frames of the finished upright clip + what it claims to be. Only a clip it
+calls clean goes live by itself (song_list.py stage --auto); every other one waits for Claude's look at the sheet, nothing is thrown away.
 
   python core/quiz/song_judge.py calibrate --sheets DIR [--sheets DIR2] --labels labels.json --out report.json
 """
@@ -17,7 +17,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'pools'))
 import hit_vision as HV  # noqa: E402  (keys, pacing, quota handling)
 
-MODELS = HV.MODELS
+# checked 2026-12-27 on the 113 clips Claude had judged by eye: gemini-2.5-flash alone let 60 of 91 good ones through and none of the 22 bad
+# ones; gemini-3.5-flash ran out of its daily quota after ~15 clips
+MODELS = [m for m in os.environ.get('SONG_JUDGE_MODELS', 'gemini-2.5-flash').split(',') if m]
 BAR = float(os.environ.get('SONG_JUDGE_BAR', '0.8'))
 PROMPT = """You check one 8 second clip for a "songs everyone knows" YouTube Short. The picture shows {n} frames of the clip in time order (left to
 right, top to bottom), already cropped upright from the official video.
@@ -73,7 +75,7 @@ def judge(jpg, s, clip, n=8):
         votes.append({'model': m, **(v if isinstance(v, dict) else {'none': True})})
         if not good(votes[-1]):                 # one no is enough: Claude looks at it
             break
-    return len(votes) == len(MODELS) >= 2 and all(map(good, votes)), votes
+    return len(votes) == len(MODELS) >= 1 and all(map(good, votes)), votes
 
 
 def good(v):

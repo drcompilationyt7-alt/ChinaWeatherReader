@@ -342,7 +342,9 @@ def family_picks(family):
     return (rj(FAMILY_PICKS, {}) or {}).get(family) if family else None
 
 
-GOOD_PARTS = [os.environ.get('RANKING_GOOD_PARTS') == 'on']     # hand-picked starts: the list look always, the board look when switched on
+# hand-picked starts and ratings; both looks since 2026-12-27 (owner 12-25 "choose good parts ... right now it is random parts", 12-27 "higher
+# quality ... engaging"); RANKING_GOOD_PARTS=off brings the random parts back
+GOOD_PARTS = [os.environ.get('RANKING_GOOD_PARTS') != 'off']
 
 
 def best_parts():
@@ -448,6 +450,8 @@ def plan_list(T, items, led, seed=None):
             import itertools
             for combo in itertools.islice(itertools.combinations(avail, LIST_MIN), 200):
                 yield 'top3', list(combo)
+    bp, good = best_parts(), []
+    q = lambda it: (bp.get(it['id']) or {}).get('q') or 5
     for f, chosen in tries():
         chosen = sorted(chosen, key=lambda x: x[0])           # consensus order: strongest / best first
         if rng and RANK_JITTER > 0:
@@ -469,8 +473,16 @@ def plan_list(T, items, led, seed=None):
         slot_of = dict(zip(names, filled))
         rows = [{'slot': slot_of[e['name']], 'entry': e, 'item': got[e['name']]} for _, e, _ in chosen]
         rows.sort(key=lambda r: -r['slot'])                   # play order: the highest number first
-        return {'format': f, 'slots': LIST_FORMATS[f][0], 'rows': rows}
-    return None
+        plan = {'format': f, 'slots': LIST_FORMATS[f][0], 'rows': rows}
+        if not rng:
+            return plan
+        # 2026-12-27 (owner: "higher quality ... good edits that are engaging"): of the first few random lists the best looking one: no
+        # weak clip that only slipped in because its editor was free, and a strong clip opens
+        qs = [q(r['item']) for r in rows]
+        good.append((sum(x <= WEAK_Q + 1 for x in qs) + (qs[0] <= 6), -sum(qs) / len(qs) - 0.6 * len(qs), len(good), plan))      # a longer list wins a small difference
+        if len(good) >= 5:
+            break
+    return min(good)[3] if good else None
 
 
 def pick_items(T, items, led):
