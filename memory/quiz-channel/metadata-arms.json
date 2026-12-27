@@ -322,6 +322,31 @@
      "why": "emojiSet already has 8 active arms"
     }
    ]
+  },
+  {
+   "week": "2026-W52",
+   "pool": "quiz/quiz",
+   "at": "2026-12-27T08:00:46.183Z",
+   "n": 125,
+   "retired": [],
+   "added": [],
+   "rejected": [
+    {
+     "dim": "titleStyle",
+     "id": "speed-timer-focus",
+     "why": "unknown placeholder {topic}"
+    },
+    {
+     "dim": "emojiSet",
+     "id": "op-speed-stream",
+     "why": "emojiSet already has 8 active arms"
+    },
+    {
+     "dim": "descHook",
+     "id": "op-speed-score-prompt",
+     "why": "unknown placeholder {topic}"
+    }
+   ]
   }
  ],
  "pools": {
@@ -520,155 +545,155 @@
     }
    },
    "posterior": {
-    "week": "2026-W51",
-    "n": 113,
+    "week": "2026-W52",
+    "n": 125,
     "dims": {
      "titleStyle": {
       "ramp": {
-       "uses": 11,
-       "mean": 0.33,
-       "sd": 0.4
+       "uses": 12,
+       "mean": 0.32,
+       "sd": 0.39
       },
       "casual": {
-       "uses": 24,
-       "mean": 0.32,
-       "sd": 0.26
+       "uses": 31,
+       "mean": 0.31,
+       "sd": 0.23
       },
       "speed": {
        "uses": 11,
-       "mean": 0.2,
+       "mean": 0.23,
        "sd": 0.37
       },
       "challenge": {
        "uses": 11,
-       "mean": 0.08,
-       "sd": 0.39
+       "mean": 0.06,
+       "sd": 0.41
       },
       "keyword": {
-       "uses": 17,
-       "mean": 0.03,
-       "sd": 0.31
+       "uses": 19,
+       "mean": -0.06,
+       "sd": 0.3
       },
       "op-exact-search": {
        "uses": 30,
-       "mean": -0.1,
-       "sd": 0.24
+       "mean": -0.14,
+       "sd": 0.25
       },
       "llm": {
        "uses": 5,
-       "mean": -0.34,
-       "sd": 0.62
+       "mean": -0.35,
+       "sd": 0.64
       },
       "fans": {
        "uses": 4,
-       "mean": -0.48,
-       "sd": 0.66
+       "mean": -0.44,
+       "sd": 0.68
       }
      },
      "hashtagSet": {
       "title-tag": {
-       "uses": 95,
-       "mean": 0.16,
-       "sd": 0.14
+       "uses": 105,
+       "mean": 0.15,
+       "sd": 0.13
       },
       "two": {
        "uses": 9,
-       "mean": -0.36,
-       "sd": 0.51
+       "mean": -0.28,
+       "sd": 0.53
       },
       "format3": {
-       "uses": 9,
-       "mean": -0.48,
-       "sd": 0.42
+       "uses": 11,
+       "mean": -0.39,
+       "sd": 0.37
       }
      },
      "emojiSet": {
       "topic": {
-       "uses": 19,
-       "mean": 0.46,
-       "sd": 0.3
+       "uses": 22,
+       "mean": 0.42,
+       "sd": 0.28
       },
-      "op-hype-eyes": {
-       "uses": 14,
-       "mean": 0.35,
+      "op-quiz-pop": {
+       "uses": 18,
+       "mean": 0.25,
        "sd": 0.32
       },
       "op-quiz-sparks": {
        "uses": 8,
-       "mean": 0.27,
-       "sd": 0.39
+       "mean": 0.24,
+       "sd": 0.4
       },
-      "op-quiz-pop": {
+      "op-hype-eyes": {
        "uses": 16,
-       "mean": 0.19,
-       "sd": 0.33
+       "mean": 0.22,
+       "sd": 0.3
       },
       "fire": {
-       "uses": 16,
-       "mean": 0.11,
+       "uses": 17,
+       "mean": 0.14,
        "sd": 0.37
       },
       "none": {
        "uses": 15,
-       "mean": 0.02,
-       "sd": 0.33
+       "mean": 0.01,
+       "sd": 0.34
       },
       "op-topic-quiz": {
        "uses": 9,
-       "mean": -0.16,
-       "sd": 0.4
+       "mean": -0.18,
+       "sd": 0.41
       },
       "op-fire-brain": {
        "uses": 8,
-       "mean": -0.22,
-       "sd": 0.46
+       "mean": -0.23,
+       "sd": 0.47
       },
       "template": {
-       "uses": 8,
-       "mean": -0.76,
-       "sd": 0.44
+       "uses": 12,
+       "mean": -0.42,
+       "sd": 0.35
       }
      },
      "descHook": {
-      "op-pick-comment": {
-       "uses": 0,
-       "mean": 0.43,
-       "sd": 1
-      },
       "op-comment-score": {
-       "uses": 29,
-       "mean": 0.35,
-       "sd": 0.24
+       "uses": 32,
+       "mean": 0.27,
+       "sd": 0.23
       },
       "no-peek": {
-       "uses": 42,
-       "mean": 0.25,
-       "sd": 0.2
+       "uses": 50,
+       "mean": 0.23,
+       "sd": 0.19
+      },
+      "op-pick-comment": {
+       "uses": 1,
+       "mean": 0.21,
+       "sd": 0.76
       },
       "op-score-challenge": {
        "uses": 16,
        "mean": 0.06,
-       "sd": 0.32
+       "sd": 0.33
       },
       "keyword": {
        "uses": 9,
-       "mean": -0.36,
-       "sd": 0.53
+       "mean": -0.26,
+       "sd": 0.55
       },
       "op-target-comment": {
        "uses": 3,
-       "mean": -0.57,
-       "sd": 0.65
+       "mean": -0.55,
+       "sd": 0.67
       },
       "challenge": {
        "uses": 14,
        "mean": -0.62,
-       "sd": 0.37
+       "sd": 0.39
       }
      }
     }
    }
   }
  },
- "updatedAt": "2026-12-20T07:25:24.240Z"
+ "updatedAt": "2026-12-27T08:00:46.184Z"
 }
