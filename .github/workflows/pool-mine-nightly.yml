@@ -12,6 +12,8 @@ name: Pool mining (nightly, ONE pool per night, alternating, light)
 #   ranking   2026-10-25: the ranking-compilation pool mines ONE night a week (RANKING_MINE_WEEKDAY, default 2 = Wednesday; it
 #             replaces that night's pool; RANKING_MINE=off removes it): ranking-pool-mine.yml, one job, <= ~5 h, staging only.
 #   off       repository variable POOL_MINE=off (all mining). The old per-pool variables no longer matter.
+#   long      2026-12-27 (owner "make it run from a long time and then get more sources"): the evening run SUBMITS a ~10 h Kaggle CPU session
+#             and stops (no idle runner); the 09:40 / 13:40 UTC runs COLLECT it and stage the clips. quiz still runs the old way.
 #   mine      calls the pool's own workflow (slowmo-pool-mine / edit-pool-refresh / quiz-pool-mine) with called=true: the same
 #             mining, gates and STAGING as before, but one shard (k=0, n=1) with a hard time cap. The review / import flows
 #             (workflow_dispatch of those workflows, e.g. the sound import_tars mode) are unchanged.
@@ -21,10 +23,16 @@ name: Pool mining (nightly, ONE pool per night, alternating, light)
 on:
   schedule:
     - cron: '30 19 * * *'
+    - cron: '40 9 * * *'      # 2026-12-27: collect the long Kaggle session of the night (GitHub starts crons hours late)
+    - cron: '40 13 * * *'     # again, for a session that was still running
   workflow_dispatch:
     inputs:
       pool:
         description: 'Force a pool (slowmo / sound / quiz / ranking / songs); empty = tonight''s rotation'
+        required: false
+        default: ''
+      mode:
+        description: 'submit (start a ~10 h Kaggle session) / collect (stage finished sessions) / wait (the old way); empty = submit'
         required: false
         default: ''
 
@@ -39,6 +47,7 @@ jobs:
     if: vars.POOL_MINE != 'off'
     outputs:
       pool: ${{ steps.p.outputs.pool }}
+      mode: ${{ steps.p.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -48,7 +57,22 @@ jobs:
           RANKING_MINE: ${{ vars.RANKING_MINE || 'on' }}
           RANKING_MINE_WEEKDAY: ${{ vars.RANKING_MINE_WEEKDAY || '2' }}
           FORCE: ${{ inputs.pool }}
+          CRON: ${{ github.event.schedule }}
+          MODE_IN: ${{ inputs.mode }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+          GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
         run: |
+          MODE="${MODE_IN:-submit}"
+          case "$CRON" in '40 9 '*|'40 13 '*) MODE=collect ;; esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = collect ]; then
+            python3 -m pip install -q --break-system-packages kaggle six
+            POOL=$(python3 scripts/kaggle_run.py --slug any --outputs none --mode ready | tail -1)
+            echo "to collect: ${POOL:-nothing}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "pool=$POOL" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           POOL=$(python3 scripts/pool-mine-rotation.py)
           case "$FORCE" in slowmo|sound|quiz|ranking|songs) POOL="$FORCE" ;; esac
           echo "tonight: $POOL"
@@ -63,6 +87,7 @@ jobs:
     uses: ./.github/workflows/slowmo-pool-mine.yml
     with:
       called: 'true'
+      mode: ${{ needs.pick.outputs.mode }}
     secrets: inherit
 
   sound:
@@ -73,6 +98,7 @@ jobs:
     uses: ./.github/workflows/edit-pool-refresh.yml
     with:
       called: 'true'
+      mode: ${{ needs.pick.outputs.mode }}
       dry_run: 'false'
     secrets: inherit
 
@@ -94,6 +120,7 @@ jobs:
     uses: ./.github/workflows/ranking-pool-mine.yml
     with:
       called: 'true'
+      mode: ${{ needs.pick.outputs.mode }}
     secrets: inherit
 
   songs:
@@ -104,4 +131,5 @@ jobs:
     uses: ./.github/workflows/song-list-mine.yml
     with:
       called: 'true'
+      mode: ${{ needs.pick.outputs.mode }}
     secrets: inherit

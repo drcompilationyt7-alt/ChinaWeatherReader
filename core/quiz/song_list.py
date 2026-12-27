@@ -474,7 +474,7 @@ def cmd_mine(a):
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
-    det, haar, t0, clips, tried, fails = RF._face_det(), _haar(), time.time(), {}, {}, 0
+    det, haar, t0, clips, tried, fails, rests = RF._face_det(), _haar(), time.time(), {}, {}, 0, 0
     log(f'{len(sea)} season trailers, {len(thm)} theme trailers, {len(todo)} in all to mine, face model {"on" if det else "OFF"}')
     for s in todo:
         if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
@@ -511,9 +511,19 @@ def cmd_mine(a):
             if f.endswith(('.mp4', '.wav', '.json')):
                 os.remove(os.path.join(work, f))
         _save(os.path.join(a.out, 'clips.json'), {'clips': clips, 'tried': tried})
-        if fails >= 8:
-            log('YouTube refuses everything: stopping')
-            break
+        if fails >= 4:                                   # 2026-12-27: a long night waits instead of stopping (12-24: refused after 82 min)
+            rests += 1
+            if rests > 6 or time.time() - t0 > (a.budget_min - 45) * 60:
+                log('YouTube refuses everything: stopping')
+                break
+            log(f'YouTube refuses everything: a pause of 40 min ({rests})')
+            for k_ in ('download failed', 'search failed'):
+                for x in [x for x, w in tried.items() if k_ in w]:
+                    tried.pop(x)                         # not the song's fault: no try is counted
+            time.sleep(40 * 60)
+            fails = 0
+        elif a.budget_min > 200:
+            time.sleep(60)                               # spread the downloads over the night
     print(json.dumps({'ok': True, 'mined': len(clips), 'skipped': len(tried), 'min': round((time.time() - t0) / 60)}))
 
 

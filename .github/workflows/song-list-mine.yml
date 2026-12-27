@@ -7,6 +7,11 @@ name: Song-list mining (nightly rotation, staging only)
 on:
   workflow_call:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        type: string
+        required: false
+        default: ''
       called:
         type: string
         default: 'false'
@@ -15,6 +20,10 @@ on:
         default: ''
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        required: false
+        default: ''
       called:
         description: 'leave false'
         required: false
@@ -49,19 +58,21 @@ jobs:
           python -m pip install -q kaggle six numpy pillow opencv-python-headless
       - name: Mine on Kaggle
         id: mine
-        continue-on-error: true      # whatever was mined before a timeout is still staged
+        continue-on-error: ${{ inputs.mode != 'submit' }}      # whatever was mined before a timeout is still staged
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+          KAGGLE_MODE: ${{ inputs.mode }}
           K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
           K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
         run: |
-          B="${{ inputs.budget_min || '150' }}"; B=$(( B > 180 ? 180 : B ))
+          B="${{ inputs.budget_min || (inputs.mode == 'submit' && '600' || '150') }}"; B=$(( B > 180 && ${{ inputs.mode == 'submit' && 1 || 0 }} == 0 ? 180 : B ))
           python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug mine-songs --inputs /tmp/st --outputs work/out \
             --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 30)) \
             --env YT_JS_RUNTIMES=deno --env OMP_NUM_THREADS=4 --env PYTHONIOENCODING=utf-8 -- \
             "set -o pipefail; python core/quiz/song_list.py mine --out work/out --state /tmp/st/song-list-state.json --budget-min $B 2>&1 | grep -v 'rawvideo\|repeated' | tail -c 12000"
       - name: Stage the clips
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
         run: |
           ls work/out | wc -l
           test -s work/out/clips.json

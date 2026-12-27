@@ -25,6 +25,11 @@ on:
   # 2026-10-21: NO own schedule. Mining is one light nightly rotation (pool-mine-nightly.yml, called=true, ONE shard). Manual dispatch stays: dry run, calibrate, and the IMPORT mode.
   workflow_call:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        type: string
+        required: false
+        default: ''
       called:
         type: string
         default: 'false'
@@ -36,6 +41,10 @@ on:
         default: ''
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        required: false
+        default: ''
       called:
         description: 'leave false'
         required: false
@@ -117,6 +126,7 @@ jobs:
             fi
             if [ "$STAGED" -ge 4 ]; then echo "::notice::$STAGED staged sound tars wait for review: no mining tonight."; GO=false; fi
           fi
+          if [ "${{ inputs.mode }}" = "collect" ]; then GO=true; fi       # it was mined already: always stage it
           echo "go=$GO" >> $GITHUB_OUTPUT
           echo "dry=$DRY" >> $GITHUB_OUTPUT
 
@@ -225,15 +235,18 @@ jobs:
         env:
           K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
           K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
+          KAGGLE_MODE: ${{ inputs.mode }}
           BUDGET_IN: ${{ needs.plan.outputs.dry == 'true' && '60' || inputs.budget_min || '' }}
-          NQ: ${{ needs.plan.outputs.dry == 'true' && '2' || '120' }}
-          NSRC: ${{ needs.plan.outputs.dry == 'true' && '3' || '90' }}
+          NQ: ${{ needs.plan.outputs.dry == 'true' && '2' || inputs.mode == 'submit' && '300' || '120' }}
+          NSRC: ${{ needs.plan.outputs.dry == 'true' && '3' || inputs.mode == 'submit' && '270' || '90' }}
         run: |
           B=170
+          if [ "$KAGGLE_MODE" = submit ]; then B=600; fi      # nobody waits for it: a long session
           if [ -n "$BUDGET_IN" ] && [ "$BUDGET_IN" -lt "$B" ]; then B=$BUDGET_IN; fi
-          python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug mine-sound --inputs output/edit-pools --outputs work             --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 40))             --env NSH=1 --env REFRESH_PER_SOURCE=14 --env SOUND_VID_SHARD=1 --env EDIT_POOL_DIR=output/edit-pools --env EDIT_GPU=0             --env EDIT_THREADS=4 --env OMP_NUM_THREADS=4 --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/pools/clip_prefilter.py selftest > /dev/null && python core/pools/sound_refresh.py selftest > /dev/null && python core/pools/sound_refresh.py mine --no-judge --work work --shard 0/1 --budget-min $B --queries $NQ --max-sources $NSRC | tail -c 4000" || echo "::warning::kaggle mine exit $?"
+          python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug mine-sound --inputs output/edit-pools --outputs work             --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 40))             --env NSH=1 --env REFRESH_PER_SOURCE=14 --env SOUND_VID_SHARD=1 --env EDIT_POOL_DIR=output/edit-pools --env EDIT_GPU=0             --env EDIT_THREADS=4 --env OMP_NUM_THREADS=4 --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/pools/clip_prefilter.py selftest > /dev/null && python core/pools/sound_refresh.py selftest > /dev/null && python core/pools/sound_refresh.py mine --no-judge --work work --shard 0/1 --budget-min $B --queries $NQ --max-sources $NSRC | tail -c 4000; rc=\$?; rm -rf work/src; exit \$rc" || { [ "$KAGGLE_MODE" = submit ] && exit 1; echo "::warning::kaggle mine failed"; }
+          if [ "$KAGGLE_MODE" = submit ]; then exit 0; fi
           rm -rf work/src
-          python core/pools/sound_refresh.py judge --work work --budget-min 30 | tail -c 3000
+          python core/pools/sound_refresh.py judge --work work --budget-min ${{ inputs.mode == 'collect' && '90' || '30' }} | tail -c 3000
           du -sh work/out || true
       - name: Mine shard ${{ matrix.shard }} (fetch -> hit_scan -> visible-source gate -> pre-filter -> vision gate -> safety)
         if: vars.MINE_ON_KAGGLE == 'off'
@@ -260,7 +273,7 @@ jobs:
           rm -f /tmp/yt_cookies.txt
 
       - name: Upload the shard (approved minis, verdicts, strips, fetch state)
-        if: always()
+        if: always() && inputs.mode != 'submit'
         uses: actions/upload-artifact@v4
         with:
           name: sound-shard-${{ matrix.shard }}
@@ -271,7 +284,7 @@ jobs:
 
   swap:
     needs: [plan, mine]
-    if: ${{ !cancelled() && needs.plan.outputs.go == 'true' && (needs.mine.result == 'success' || needs.mine.result == 'failure') }}
+    if: ${{ !cancelled() && needs.plan.outputs.go == 'true' && inputs.mode != 'submit' && (needs.mine.result == 'success' || needs.mine.result == 'failure') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60      # hard cap; sharpening is bounded to 20 min so staging always finishes (inside the 5 h nightly)
     permissions:

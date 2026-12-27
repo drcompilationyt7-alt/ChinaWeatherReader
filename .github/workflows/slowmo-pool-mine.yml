@@ -18,6 +18,11 @@ on:
   # 2026-10-21: NO own schedule. Mining is one light nightly rotation (pool-mine-nightly.yml calls this with called=true, ONE shard, <= 5 h). Manual dispatch stays (one shard, same concurrency group).
   workflow_call:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        type: string
+        required: false
+        default: ''
       called:
         type: string
         default: 'false'
@@ -29,6 +34,10 @@ on:
         default: 'false'
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'wait (default) / submit (start the long Kaggle session and stop) / collect (stage a finished session)'
+        required: false
+        default: ''
       called:
         description: 'leave false'
         required: false
@@ -84,7 +93,7 @@ jobs:
           NEED=$(python core/pools/slowmo_grow.py need --target "${{ vars.SLOWMO_POOL_TARGET || '115' }}" | tail -1)
           GO=true
           if [ "${{ inputs.called }}" = "true" ] && [ "$NEED" != "go" ] && [ "$(date -u +%d)" != "01" ]; then GO=false; fi
-          if [ "${{ inputs.force }}" = "true" ]; then GO=true; fi
+          if [ "${{ inputs.force }}" = "true" ] || [ "${{ inputs.mode }}" = "collect" ]; then GO=true; fi
           echo "need=$NEED go=$GO"
           echo "go=$GO" >> $GITHUB_OUTPUT
 
@@ -112,6 +121,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install
+        if: inputs.mode != 'submit'
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg libgl1 libglib2.0-0 libsndfile1
           python -m pip install -U pip
@@ -139,10 +149,12 @@ jobs:
       - name: Mine on Kaggle (no cookies)
         if: vars.MINE_ON_KAGGLE != 'off'
         env:
+          KAGGLE_MODE: ${{ inputs.mode }}
           K_JAR_SPARE: ${{ secrets.YOUTUBE_COOKIES_EDIT }}
           K_JAR_MINING: ${{ secrets.YOUTUBE_COOKIES_TOPUP }}
         run: |
           B=$(( MINE_BUDGET > 225 ? 225 : MINE_BUDGET ))
+          if [ "$KAGGLE_MODE" = submit ]; then B=${{ inputs.budget_min || '600' }}; fi      # nobody waits for it: a long session
           python scripts/kaggle_run.py --cookie-env K_JAR_SPARE,K_JAR_MINING --slug mine-slowmo --inputs /tmp/st output/edit-pools --outputs work/out             --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 40))             --env NSH=1 --env SLOWMO_LIBRARY_CAP=9 --env EDIT_POOL_DIR=output/edit-pools --env EDIT_GPU=0 --env EDIT_THREADS=4             --env OMP_NUM_THREADS=4 --env SLOWMO_GROW_MIN_GB=0 --env YT_JS_RUNTIMES=deno --env PYTHONIOENCODING=utf-8 --             "set -o pipefail; python core/pools/clip_prefilter.py selftest > /dev/null && python core/pools/slowmo_grow.py mine --work work --shard 0/1 --budget-min $B --batch 8 --state /tmp/st/slowmo-grow-state.json | tail -c 3000"
           du -sh work/out || true
       - name: Mine shard ${{ matrix.shard }}
@@ -154,7 +166,7 @@ jobs:
           rm -f /tmp/yt_cookies.txt
           du -sh work/out || true
       - name: Upload the shard (candidates, sidecars, contact sheets, state)
-        if: always()
+        if: always() && inputs.mode != 'submit'
         uses: actions/upload-artifact@v4
         with:
           name: slowmo-shard-${{ matrix.shard }}
@@ -165,7 +177,7 @@ jobs:
 
   publish:
     needs: [plan, mine]
-    if: ${{ !cancelled() && needs.plan.outputs.go == 'true' }}
+    if: ${{ !cancelled() && needs.plan.outputs.go == 'true' && inputs.mode != 'submit' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

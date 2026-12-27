@@ -174,6 +174,95 @@ def status(ref):
     return (r.stdout + r.stderr).strip().splitlines()[-1:] or ['?']
 
 
+def fetch(ref, job_id, rc=3):
+    """the finished session's outputs -> the repo; returns the remote exit code"""
+    out = tempfile.mkdtemp()
+    r = run(['kaggle', 'kernels', 'output', ref, '-p', out])
+    if r.returncode:
+        log('output fetch failed:', (r.stdout + r.stderr)[-300:])
+    st = os.path.join(out, 'status.json')
+    s = json.load(open(st)) if os.path.exists(st) else {}
+    if s.get('job') != job_id:
+        # still running, or an older session's output: never restore another job's results
+        log(f'no finished output of this job (found {s.get("job")!r}): nothing restored')
+        shutil.rmtree(out, ignore_errors=True)
+        out = tempfile.mkdtemp()
+    else:
+        rc = int(s.get('rc', 3))
+        log(f'remote exit {rc} after {s.get("minutes")} min')
+    lg = os.path.join(out, 'run.log')
+    if os.path.exists(lg):
+        print(open(lg, encoding='utf-8', errors='replace').read()[-6000:])
+    res = os.path.join(out, 'result.tar')
+    if os.path.exists(res):
+        with tarfile.open(res) as t:
+            n = 0
+            for m in t.getmembers():
+                dest = ('/' + m.name[4:]) if m.name.startswith('abs/') else os.path.join(ROOT, m.name[4:])
+                if m.isdir():
+                    os.makedirs(dest, exist_ok=True)
+                    continue
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with t.extractfile(m) as src, open(dest, 'wb') as dst:
+                    shutil.copyfileobj(src, dst)
+                n += 1
+        log(f'restored {n} output files ({os.path.getsize(res) / 1e6:.0f} MB)')
+    else:
+        log('no result.tar')
+    shutil.rmtree(out, ignore_errors=True)
+    return rc
+
+
+def repo_():
+    return os.environ['GITHUB_REPOSITORY']
+
+
+def ticket_put(slug, d):
+    """2026-12-27 (owner: "make it run for a long time and get more sources"): a long session is SUBMITTED by one short GitHub job and
+    COLLECTED by another the next morning; the ticket on the job release says what to collect"""
+    p = os.path.join(tempfile.mkdtemp(), f'ticket-{slug}.json')
+    json.dump(d, open(p, 'w'))
+    r = run(['gh', 'release', 'upload', RELEASE, p, '--repo', repo_(), '--clobber'])
+    if r.returncode:
+        raise SystemExit(f'ticket upload failed: {r.stderr[:200]}')
+
+
+def ticket_get(slug):
+    d = tempfile.mkdtemp()
+    r = run(['gh', 'release', 'download', RELEASE, '--repo', repo_(), '--pattern', f'ticket-{slug}.json', '--dir', d])
+    return None if r.returncode else json.load(open(os.path.join(d, f'ticket-{slug}.json')))
+
+
+def collect(slug):
+    """-> the remote exit code; 4 = nothing to collect or still running (the ticket stays)"""
+    t = ticket_get(slug)
+    if not t:
+        log(f'no ticket for {slug}')
+        return 4
+    age = (time.time() - t['pushed']) / 3600
+    s = status(t['ref'])[0]
+    log(f"{t['ref']}: {s}, submitted {age:.1f} h ago")
+    if not any(k in s for k in ('COMPLETE', 'ERROR', 'CANCEL')) and age < 20:
+        return 4
+    rc = fetch(t['ref'], t['job_id'])
+    for a in (t['job_id'], f'ticket-{slug}.json'):
+        run(['gh', 'release', 'delete-asset', RELEASE, a, '--repo', repo_(), '--yes'])
+    return rc
+
+
+def ready():
+    """prints the pool (songs / slowmo / sound / ranking) of the oldest submitted session that has finished, or an empty line"""
+    r = run(['gh', 'release', 'view', RELEASE, '--repo', repo_(), '--json', 'assets', '--jq', '.assets[].name'])
+    ts = [ticket_get(n[7:-5]) for n in r.stdout.split() if n.startswith('ticket-')]
+    for t in sorted(filter(None, ts), key=lambda x: x['pushed']):
+        s, age = status(t['ref'])[0], (time.time() - t['pushed']) / 3600
+        log(f"{t['ref']}: {s}, submitted {age:.1f} h ago")
+        if any(k in s for k in ('COMPLETE', 'ERROR', 'CANCEL')) or age > 20:
+            print(t['slug'].replace('mine-', ''))
+            return
+    print('')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--slug', required=True)
@@ -186,8 +275,19 @@ def main():
     ap.add_argument('--queue-min', type=float, default=float(os.environ.get('KAGGLE_QUEUE_MIN') or 60),
                     help='give up when the session has not STARTED after this long (Kaggle queue)')
     ap.add_argument('--cookie-env', default='', help='comma-separated env var names holding cookie jars (one per run, rotating)')
+    ap.add_argument('--mode', default=os.environ.get('KAGGLE_MODE') or 'wait', choices=('wait', 'submit', 'collect', 'ready'))
     ap.add_argument('cmd', nargs=argparse.REMAINDER)
     a = ap.parse_args()
+    if a.mode == 'ready':
+        ready()
+        return
+    if a.mode == 'collect':
+        sys.exit(collect(a.slug))
+    if a.mode == 'submit':
+        t = ticket_get(a.slug)
+        if t and time.time() - t['pushed'] < 20 * 3600 and any(k in status(t['ref'])[0].upper() for k in ('RUNNING', 'QUEUED')):
+            log(f"{a.slug}: a session is still running, no second one")
+            sys.exit(0)
     cmd = ' '.join(a.cmd[1:] if a.cmd[:1] == ['--'] else a.cmd)
     user = os.environ['KAGGLE_USERNAME']
     ref = f'{user}/{a.slug}'
@@ -209,6 +309,10 @@ def main():
     r = run(['kaggle', 'kernels', 'push', '-p', kn])
     log('push:', (r.stdout + r.stderr).strip()[-300:])
     rc = 3
+    if a.mode == 'submit' and r.returncode == 0 and 'successfully pushed' in r.stdout + r.stderr:
+        ticket_put(a.slug, {'slug': a.slug, 'ref': ref, 'job_id': job_id, 'pushed': time.time(), 'run': os.environ.get('GITHUB_RUN_ID')})
+        log('submitted: a later run collects it (KAGGLE_MODE=collect)')
+        sys.exit(0)
     if r.returncode == 0:
         t_push = time.time()
         t_end = time.time() + a.wait_min * 60
@@ -229,40 +333,7 @@ def main():
             time.sleep(60)
         else:
             log(f'not finished after {a.wait_min:.0f} min: fetching what is there')
-        out = tempfile.mkdtemp()
-        r = run(['kaggle', 'kernels', 'output', ref, '-p', out])
-        if r.returncode:
-            log('output fetch failed:', (r.stdout + r.stderr)[-300:])
-        st = os.path.join(out, 'status.json')
-        s = json.load(open(st)) if os.path.exists(st) else {}
-        if s.get('job') != job_id:
-            # still running, or an older session's output: never restore another job's results
-            log(f'no finished output of this job (found {s.get("job")!r}): nothing restored')
-            shutil.rmtree(out, ignore_errors=True)
-            out = tempfile.mkdtemp()
-        else:
-            rc = int(s.get('rc', 3))
-            log(f'remote exit {rc} after {s.get("minutes")} min')
-        lg = os.path.join(out, 'run.log')
-        if os.path.exists(lg):
-            print(open(lg, encoding='utf-8', errors='replace').read()[-6000:])
-        res = os.path.join(out, 'result.tar')
-        if os.path.exists(res):
-            with tarfile.open(res) as t:
-                n = 0
-                for m in t.getmembers():
-                    dest = ('/' + m.name[4:]) if m.name.startswith('abs/') else os.path.join(ROOT, m.name[4:])
-                    if m.isdir():
-                        os.makedirs(dest, exist_ok=True)
-                        continue
-                    os.makedirs(os.path.dirname(dest), exist_ok=True)
-                    with t.extractfile(m) as src, open(dest, 'wb') as dst:
-                        shutil.copyfileobj(src, dst)
-                    n += 1
-            log(f'restored {n} output files ({os.path.getsize(res) / 1e6:.0f} MB)')
-        else:
-            log('no result.tar')
-        shutil.rmtree(out, ignore_errors=True)
+        rc = fetch(ref, job_id, rc)
     if url:
         run(['gh', 'release', 'delete-asset', RELEASE, name, '--repo', os.environ['GITHUB_REPOSITORY'], '--yes'])
     sys.exit(rc)
