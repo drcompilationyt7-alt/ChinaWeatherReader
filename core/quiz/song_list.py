@@ -519,9 +519,6 @@ def cmd_mine(a):
                 log('YouTube refuses everything: stopping')
                 break
             log(f'YouTube refuses everything: a pause of 40 min ({rests})')
-            for k_ in ('download failed', 'search failed'):
-                for x in [x for x, w in tried.items() if k_ in w]:
-                    tried.pop(x)                         # not the song's fault: no try is counted
             time.sleep(40 * 60)
             fails = 0
         elif a.budget_min > 200:
@@ -536,6 +533,8 @@ def cmd_stage(a):
     st.setdefault('songs', {})
     day = time.strftime('%Y%m%d-%H%M', time.gmtime())
     for k, why in c['tried'].items():
+        if 'cookies' in why:                             # YouTube refused the login, not the song: no try is counted
+            continue
         st['songs'][k] = {**st['songs'].get(k, {}), 'st': 'failed', 'why': why, 'tries': st['songs'].get(k, {}).get('tries', 0) + 1}
     if c['clips']:
         tar = f"song-cand-{day}-n{len(c['clips'])}.tar"

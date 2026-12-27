@@ -133,6 +133,15 @@ def upload_inputs(paths, name):
     return f'https://github.com/{repo}/releases/download/{RELEASE}/{name}'
 
 
+def pick_jar(jars, slug, now=None):
+    """2026-12-27: the evening mine takes the account the day's other downloads (18:00 UTC quiz prefetch, top-ups) did NOT use. The old
+    rule (date + crc of the slug) gave both the same one every day: the mine started on a worn-out login and was refused at once.
+    The 12 h shift: a mine that starts after midnight still belongs to the evening before."""
+    import datetime as _dt
+    day = ((now or _dt.datetime.now(_dt.timezone.utc)) - _dt.timedelta(hours=12)).date().toordinal()
+    return jars[(day + (1 if slug.startswith('mine-') else 0)) % len(jars)]
+
+
 def push_jar(user, names, slug=''):
     """One of the cookie jars (env vars named in `names`, picked by the run id so the accounts take turns) -> the PRIVATE
     Kaggle dataset <user>/yt-jar (cookies.txt). Never printed; the temp copy is deleted. Returns the dataset ref or None."""
@@ -142,10 +151,7 @@ def push_jar(user, names, slug=''):
         return None
     # owner 2026-11-27 "use spare and mining alternately": the jar alternates night by night, and two jobs on the same day
     # (different slugs) use different jars
-    import datetime as _dt
-    import zlib
-    k = _dt.datetime.now(_dt.timezone.utc).date().toordinal() + zlib.crc32(slug.encode())
-    pick = jars[k % len(jars)]
+    pick = pick_jar(jars, slug)
     ref = f'{user}/yt-jar'
     d = tempfile.mkdtemp()
     try:
