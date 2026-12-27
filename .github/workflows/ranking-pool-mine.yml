@@ -157,6 +157,30 @@ jobs:
             python core/edit/ranking_pool.py mine --budget-min "${{ inputs.budget_min || '255' }}" --work work --entries "$ENTRIES"               --shows "$SHOWS" --max-dl "$MAX_DL" --max-entries 12 | tail -c 4000
           fi
           rm -f /tmp/yt_cookies.txt
+      - name: Look at the new edits, clean ones go live (repository variable RANKING_AUTO=off keeps everything for the review)
+        if: ${{ !cancelled() && inputs.mode != 'submit' && vars.RANKING_AUTO != 'off' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_6: ${{ secrets.GEMINI_API_KEY_6 }}
+          GEMINI_API_KEY_7: ${{ secrets.GEMINI_API_KEY_7 }}
+          GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
+          HIT_VISION_PACE_S: '1'
+        run: |
+          S=output/edit-pools/_staged/ranking
+          [ -s "$S/clips.json" ] || { echo "nothing staged"; exit 0; }
+          mkdir -p /tmp/before && cp "$S/clips.json" "$S/state.json" core/edit/refs/ranking-best-parts.json /tmp/before/
+          if python core/edit/ranking_judge.py auto --out auto.json > auto.txt && cat auto.txt \
+             && { ! grep -q '^  LIVE' auto.txt || node scripts/edit-pools-store.js push --add --preset ranking; }; then
+            { echo '```'; cat auto.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            # not stored = not live: the edits stay candidates and wait for the review
+            echo "::warning::the automatic review did not finish, every new edit waits for the review"; cat auto.txt || true
+            cp /tmp/before/clips.json /tmp/before/state.json "$S/"; cp /tmp/before/ranking-best-parts.json core/edit/refs/
+          fi
       - name: Publish to edit-pools-staging
         if: always() && inputs.mode != 'submit'
         run: |
@@ -176,3 +200,20 @@ jobs:
           path: output/edit-pools/_staged/ranking/sheets
           if-no-files-found: ignore
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        with:
+          name: ranking-auto-review
+          path: |
+            auto.json
+            core/edit/refs/ranking-best-parts.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Commit the good parts of the clips that went live
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        run: |
+          git config user.name Bot && git config user.email bot@users.noreply.github.com
+          git add core/edit/refs/ranking-best-parts.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Ranking edits: good parts of the clips of the night"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 10; done; exit 1

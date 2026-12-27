@@ -381,6 +381,13 @@ function push() {
         throw new Error(`--add: no base tar of ${preset}/${vibe} on the release: push it once without --add`);
       }
       if (!sfOld) throw new Error(`--add: ${prefix}${STORE_FILES} missing (which media the release already has): pull the vibe, then push once without --add`);
+      // 2026-12-27: GitHub adds ranking clips by itself at night. A push from a copy older than the newest add-on would put the old
+      // manifest back and lose those clips: every add-on's name is the 'updated' time of the store-files.json it carries.
+      const mine = String((readJson(sfPath, {}).updated) || '').replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+      const newer = onRel.filter(a => { const p = parseAsset(a.name); return p && p.add && p.preset === preset && p.vibe === vibe; })
+        .map(a => (/\.add-(\d{8}-\d{6})\.tar$/.exec(a.name) || [])[1]).filter(t => t && t > mine).sort();
+      if (newer.length) throw new Error(`--add: the release has a newer add-on (${newer.pop()}) than this copy of ${preset}/${vibe} (${mine || 'unknown'}): `
+        + `pull --manifests-only --preset ${preset} first, then import again and push`);
       const missingRep = replaceList.filter(f => !media.includes(f));
       if (missingRep.length) throw new Error(`--replace: not in the manifests / not local: ${missingRep.slice(0, 4).join(', ')}`);
       const neu = media.filter(f => !known.has(f) || replaceList.includes(f));

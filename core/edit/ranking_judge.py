@@ -3,6 +3,9 @@ A vision model sees one frame per second (numbered) of the clip and says who is 
 where the best part starts: what refs/ranking-best-parts.json holds by eye.
 
   python core/edit/ranking_judge.py calibrate --n 90 --out report.json     (needs the live pool; compares with the by-eye picks)
+  python core/edit/ranking_judge.py auto --out auto.json                   (the staged edits: clean ones go into the live pool, the rest waits)
+Calibration 2026-12-27, 100 clips rated by eye (27 of them named after the wrong character on purpose): with these limits 16 pass, no
+wrong name among them, none rated under 5 by eye; about 1 good clip in 3 passes, the others wait for the review.
 """
 import argparse
 import base64
@@ -31,7 +34,6 @@ Answer JSON only:
  "quality": 1-10,                 how good the best part looks to a casual fan: 9 stunning and clear, 7 good, 5 average, 3 dark / blurry / mostly text, 1 unusable
  "problems": [...]}}              from: "ai_art", "live_action", "game", "mostly_text", "too_dark", "blurry", "credits", "nudity", "wrong_anime", "still_pictures\""""
 SEG = 10.5
-HARD = {'ai_art', 'live_action', 'game', 'nudity', 'wrong_anime', 'still_pictures'}
 
 
 def sheet(path, t0, t1, w=256, cols=6, most=36):
@@ -75,6 +77,86 @@ def shows(v, name):
     return max([float(p.get('share') or 0) for p in v.get('on_screen') or [] if isinstance(p, dict) and any(x in norm(p.get('name')).split() for x in w)] or [0.0])
 
 
+AUTO_Q, AUTO_SHARE = 6, 0.7
+SOFT = {'credits', 'blurry'}      # the credits are cut / avoided; "blurry" is said of every motion blur
+SEEN_S = 36                       # the sheet shows this many seconds: the rest of a longer edit was not looked at
+
+
+def verdict(v, it):
+    """the model's answer -> (entry for ranking-best-parts.json or None, why it waits for a person)"""
+    if not isinstance(v, dict) or v.get('quality') is None:
+        return None, 'no answer'
+    probs = set(v.get('problems') or [])
+    if probs - SOFT:
+        return None, 'problem: ' + ', '.join(sorted(probs - SOFT))
+    if not v.get('anime_ok'):
+        return None, 'other anime'
+    if float(v['quality']) < AUTO_Q:
+        return None, f"quality {v['quality']}"
+    if it.get('kind') != 'anime' and shows(v, it['entry_name']) < AUTO_SHARE:
+        return None, f"{it['entry_name']} in {shows(v, it['entry_name']):.0%} of the pictures"
+    ci, co = float(it['clip_in']), float(it['clip_out'])
+    bad = sorted([float(b[0]), float(b[1]) + 1.0] for b in v.get('bad') or [] if isinstance(b, (list, tuple)) and len(b) == 2)
+    if co - ci > SEEN_S:
+        bad.append([ci + SEEN_S, co])
+    free = lambda t: t is not None and ci <= float(t) <= co - 8.0 and not any(x < float(t) + 7.5 and y > float(t) + 0.2 for x, y in bad)
+    good = [float(t) for t in (v.get('best_start'), v.get('second_start')) if free(t)]
+    if not good:
+        return None, 'no clean part'
+    e = {'b': good[0], 's': good[1] if len(good) > 1 else None, 'q': int(float(v['quality'])), 'by': 'auto'}
+    if bad:
+        e['avoid'] = [[round(max(ci, x), 1), round(min(co, y), 1), 'auto'] for x, y in bad if min(co, y) > max(ci, x)]
+    return e, None
+
+
+def add_parts(new):
+    """entries -> refs/ranking-best-parts.json (one clip per line, sorted, as it is kept)"""
+    path = os.path.join(HERE, 'refs', 'ranking-best-parts.json')
+    d = json.load(open(path, encoding='utf-8'))
+    for k, e in new.items():
+        if (d['clips'].get(k) or {}).get('by') in (None, 'auto'):      # a pick by eye always stays
+            d['clips'][k] = e
+    j = lambda x: json.dumps(x, ensure_ascii=False)
+    body = ',\n'.join(f'{j(k)}: {j(d["clips"][k])}' for k in sorted(d['clips']))
+    head = ''.join(f'{j(k)}: {j(v)},\n' for k, v in d.items() if k != 'clips')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('{\n' + head + '"clips": {\n' + body + '\n}\n}\n')
+
+
+def auto(a):
+    from concurrent.futures import ThreadPoolExecutor
+
+    import ranking_pool as RP
+    sd = RP.staged_dir()
+    its = [x for x in RP.manifest(sd)['items'] if x.get('status') == 'staged' and os.path.exists(os.path.join(sd, x['file']))][:a.n]
+
+    def one(x):
+        try:
+            return x, judge(os.path.join(sd, x['file']), x)
+        except Exception as e:  # noqa: BLE001
+            return x, {'error': str(e)[:200]}
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(one, its))
+    rows, good = [], {}
+    for x, v in res:
+        e, why = verdict(v, x)
+        rows.append({'id': x['id'], 'name': x['entry_name'], 'title': x.get('source_title'), 'editor': x.get('editor_handle'), 'live': bool(e), 'why': why, 'v': v})
+        if e:
+            good[x['id']] = e
+    n = RP.import_items(set(good), by='auto') if good else 0      # its own end-card check may still keep one back
+    live = {x['id'] for x in RP.manifest(RP.live_dir())['items']}
+    good = {k: e for k, e in good.items() if k in live}
+    for r in rows:
+        if r['live'] and r['id'] not in good:
+            r.update(live=False, why='end card')
+    if good:
+        add_parts(good)
+    json.dump(rows, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'{len(rows)} new edits looked at: {n} go live, {len(rows) - len(good)} wait for the review')
+    for r in rows:
+        print(f"  {'LIVE ' if r['live'] else 'waits'} {r['name'][:24]:24} {str(r['title'])[:60]} {r['why'] or ''}")
+
+
 def calibrate(a):
     import random
     from concurrent.futures import ThreadPoolExecutor
@@ -110,7 +192,9 @@ def calibrate(a):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['calibrate'])
-    ap.add_argument('--n', type=int, default=90)
+    ap.add_argument('cmd', choices=['calibrate', 'auto'])
+    ap.add_argument('--n', type=int, default=None)
     ap.add_argument('--out', default='report.json')
-    calibrate(ap.parse_args())
+    a = ap.parse_args()
+    a.n = a.n or (90 if a.cmd == 'calibrate' else 400)
+    (calibrate if a.cmd == 'calibrate' else auto)(a)
