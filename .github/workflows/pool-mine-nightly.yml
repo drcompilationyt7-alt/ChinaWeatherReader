@@ -68,7 +68,7 @@ jobs:
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = collect ]; then
             python3 -m pip install -q --break-system-packages kaggle six
-            POOL=$(python3 scripts/kaggle_run.py --slug any --outputs none --mode ready | tail -1)
+            POOL=$(python3 scripts/kaggle_run.py --slug any --outputs none --mode ready | tee /dev/stderr | tail -1)
             echo "to collect: ${POOL:-nothing}" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "pool=$POOL" >> "$GITHUB_OUTPUT"
             exit 0
