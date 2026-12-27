@@ -317,3 +317,27 @@ kpop|song|2024|2|EASY|LE SSERAFIM|||
 kpop|song|2024|2|toxic till the end|ROSÉ|||
 kpop|song|2025|1|like JENNIE|JENNIE|||
 kpop|song|2025|1|JUMP|BLACKPINK||뛰어|
+kpop|song|2024|2|Armageddon|aespa|||
+kpop|song|2025|2|Dirty Work|aespa|||
+kpop|song|2023|2|ETA|NewJeans|||
+kpop|song|2024|2|How Sweet|NewJeans|||
+kpop|song|2023|2|Baddie|IVE|||
+kpop|song|2024|2|HEYA|IVE||해야|
+kpop|song|2025|2|REBEL HEART|IVE|||
+kpop|song|2024|2|CRAZY|LE SSERAFIM|||
+kpop|song|2025|2|HOT|LE SSERAFIM|||
+kpop|song|2020|2|Back Door|Stray Kids|||
+kpop|song|2021|2|Thunderous|Stray Kids||소리꾼|
+kpop|song|2022|2|CASE 143|Stray Kids|||
+kpop|song|2024|2|Chk Chk Boom|Stray Kids|||
+kpop|song|2015|2|Dumb Dumb|Red Velvet|||
+kpop|song|2016|2|Russian Roulette|Red Velvet||러시안 룰렛|
+kpop|song|2017|2|Peek-A-Boo|Red Velvet||피카부|
+kpop|song|2021|2|Queendom|Red Velvet|||
+kpop|song|2019|2|ICY|ITZY|||
+kpop|song|2020|2|Not Shy|ITZY|||
+kpop|song|2021|2|LOCO|ITZY|||
+kpop|song|2022|2|SNEAKERS|ITZY|||
+kpop|song|2024|1|Mantra|JENNIE|||
+kpop|song|2024|2|ROCKSTAR|LISA|||
+kpop|song|2023|2|Like Crazy|Jimin|||

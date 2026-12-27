@@ -41,7 +41,12 @@ SHOW_ALIAS = {'Attack on Titan': ['shingeki no kyojin'], 'Demon Slayer': ['kimet
               'Dragon Ball': ['dragonball', 'dbz'], 'Sword Art Online': ['sao'], 'Hunter x Hunter': ['hunter hunter', 'hxh']}
 # one artist's songs (solo songs of its members count) and girl / boy groups: the follow-ups of "K-pop songs EVERYONE knows"
 # (2026-12-23: 10,000 views in a day, ten times any other quiz Short)
-UNIT = {'BLACKPINK': ('BLACKPINK', 'JENNIE', 'LISA', 'JISOO', 'ROSÉ', 'ROSÉ & Bruno Mars'), 'BTS': ('BTS', 'Jung Kook', 'Jimin'), 'TWICE': ('TWICE',)}
+UNIT = {'BLACKPINK': ('BLACKPINK', 'JENNIE', 'LISA', 'JISOO', 'ROSÉ', 'ROSÉ & Bruno Mars'), 'BTS': ('BTS', 'Jung Kook', 'Jimin'), 'TWICE': ('TWICE',),
+        **{g: (g,) for g in ('aespa', 'Stray Kids', 'NewJeans', 'LE SSERAFIM', 'IVE', 'ITZY', 'Red Velvet')}}
+# generations by debut (2026-12-27: more K-pop list ideas, the owner's best format)
+GEN = {'2ND': ("Girls' Generation", 'Super Junior', 'BIGBANG', 'Wonder Girls', 'SHINee', '2NE1', 'T-ARA'),
+       '3RD': ('EXO', 'BTS', 'BLACKPINK', 'TWICE', 'Red Velvet', 'SEVENTEEN', 'iKON', 'MOMOLAND', 'MAMAMOO'),
+       '4TH': ('ITZY', 'aespa', 'IVE', 'NewJeans', 'LE SSERAFIM', '(G)I-DLE', 'Stray Kids', 'FIFTY FIFTY')}
 GIRLS = {"Girls' Generation", 'BLACKPINK', 'TWICE', 'ITZY', 'Red Velvet', 'aespa', 'IVE', 'NewJeans', 'LE SSERAFIM', '(G)I-DLE', 'FIFTY FIFTY', 'ILLIT', 'Wonder Girls',
          '2NE1', 'T-ARA', 'EXID', 'MOMOLAND', 'MAMAMOO', 'BABYMONSTER'}
 BOYS = {'Super Junior', 'BIGBANG', 'EXO', 'BTS', 'iKON', 'Stray Kids', 'SEVENTEEN', 'SHINee'}
@@ -252,10 +257,13 @@ def plans(songs, seed=1, last=None, today=None):
     for u, who in UNIT.items():
         L = sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame']))
         solo = any(s['artist'] != u for s in L[:N])
-        add(f'artist_kpop_{u.lower()}', 'artist', L, [u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag='#kpop')
+        add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag='#kpop')
     for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
         add(f'group_kpop_{g}', 'group', _distinct([s for s in kp if s['artist'] in who and s['fame'] <= 2], N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
             f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')
+    for g, who in GEN.items():
+        add(f'gen_kpop_{g.lower()}', 'gen', _distinct([s for s in kp if s['artist'] in who], N, ('artist',), 1 if g != '3RD' else 2), [f'{g} GEN', 'K-POP SONGS', 'EVERYONE KNOWS'],
+            f'{g.lower()} gen K-pop songs EVERYONE knows', tag='#kpop')
     for show in sorted({s['show'] for s in op}):
         L = sorted([s for s in op if s['show'] == show], key=lambda s: (last.get(s['key'], ''), s['fame']))[:N]
         L.sort(key=lambda s: s['year'] or 0)

@@ -431,6 +431,9 @@ def clip_gate(path, length):
     return None
 
 
+KPOP_POOL = 80        # below this many reviewed K-pop songs, the miner takes K-pop first (2026-12-27)
+
+
 def cmd_mine(a):
     import song_formats as SF
     search = media._search
@@ -462,6 +465,12 @@ def cmd_mine(a):
             for i in range(max(map(len, grp), default=0)) for g, k in zip(grp, (1, 3, 1)) for s in g[i * k:(i + 1) * k]]      # K-pop three times as fast (2026-12-24)
     first = sum(s['fame'] == 1 for s in rest)
     todo = sea + rest[:first // 2] + thm + rest[first // 2:]
+    if sum(k in have for k in (s['key'] for s in SF.catalog() if s['type'] == 'kpop')) < KPOP_POOL:       # K-pop goes out most: its songs first
+        # 2026-12-27: K-pop goes out on the quiz channel, anime openings on Zero Yen Otaku: their famous songs first, in turn
+        a_, b_ = ([s for s in todo if s['type'] == t and s['fame'] <= 2 and s['kind'] in ('song', 'op')] for t in ('kpop', 'anime'))
+        mix = [s for i in range(max(len(a_), len(b_))) for s in a_[2 * i:2 * i + 2] + b_[i:i + 1]]
+        ks = {s['key'] for s in mix}
+        todo = sea + mix + [s for s in todo if s['key'] not in ks and s['type'] != 'season']
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
@@ -608,10 +617,17 @@ def cmd_import(a):
 
 
 # ---------------------------------------------------------------- render from the pool
-WEIGHT = {'group': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+WEIGHT = {'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
 
 
-KPOP_BOOST = 2.5     # 2026-12-24: the K-pop list got 10,000 views in a day (374 likes), the Japanese one 1,800
+KPOP_BOOST = 6       # 2.5 until 2026-12-27; since then 20,200 / 10,200 / 2,900 (4 h) for K-pop lists, 2,000 Japanese, 400 season (owner: more of them)
+# 2026-12-24: the K-pop list got 10,000 views in a day (374 likes), the Japanese one 1,800
+
+
+def scoped(plans, scope):
+    """owner 2026-12-27: 'music' = the quiz channel (K-pop + Japanese songs), 'anime' = Zero Yen Otaku (openings, shows, seasons, characters)"""
+    music = lambda i: 'kpop' in i or 'jpop' in i  # noqa: E731
+    return {i: p for i, p in plans.items() if scope == 'all' or music(i) == (scope == 'music')}
 
 
 def choose(plans, hist, seed):
@@ -624,9 +640,10 @@ def choose(plans, hist, seed):
         return news[0]
     ok = {i: p for i, p in ok.items() if p['kind'] != 'season'} or ok
     lk = recent[-1] if recent else ''
+    used = {str(x).split(':', 1)[-1] for u in ups[-3:] for x in u.get('answers') or []}       # songs of the last three lists: other songs first
     fam = lambda i: 'kpop' if 'kpop' in i else 'jpop' if 'jpop' in i else 'anime'  # noqa: E731
     w = {i: WEIGHT[p['kind']] / sum(q['kind'] == p['kind'] for q in ok.values()) * (0.15 if lk and i.split('_')[0] == lk.split('_')[0] else 1)
-         * (0.5 if lk and fam(i) == fam(lk) else 1) * (KPOP_BOOST if fam(i) == 'kpop' else 1) for i, p in ok.items()}
+         * (0.5 if lk and fam(i) == fam(lk) != 'kpop' else 1) * 0.6 ** sum(s['key'] in used for s in p['songs']) * (KPOP_BOOST if fam(i) == 'kpop' else 1) for i, p in ok.items()}
     return random.Random(seed).choices(list(w), weights=list(w.values()))[0]
 
 
@@ -671,7 +688,7 @@ def cmd_render(a):
             songs += SF.refresh_dates(sea)
         except Exception as e:  # noqa: BLE001
             log('AniList does not answer, no season list today:', e)
-    plans = SF.plans(songs, a.seed, last)
+    plans = scoped(SF.plans(songs, a.seed, last), a.scope if a.plan == 'auto' else 'all')
     if not plans:
         raise SystemExit('the pool cannot make any format yet')
     pid = choose(plans, hist, a.seed) if a.plan == 'auto' else a.plan
@@ -696,7 +713,7 @@ def cmd_render(a):
         s = max(segs, key=lambda q: q['len'])
         s['len'] -= s['bar'] if 0.8 <= s.get('bar', 0) <= 3 else s['len'] * 0.2
     out = os.path.join(a.out, f'songlist-{pid}-{a.seed}.mp4')
-    total = compose(segs, plan, out)
+    total = compose(segs, plan, out, a.wm)
     bad = check_video(out, [int(round(s['len'] * FPS)) / FPS for s in segs])
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))
@@ -724,6 +741,8 @@ def main():
     p.add_argument('--reject')
     p = sp.add_parser('render')
     p.add_argument('--plan', default='auto')
+    p.add_argument('--scope', default='all', choices=('all', 'music', 'anime'))
+    p.add_argument('--wm', default='@asianpopquiz')
     p.add_argument('--out', required=True)
     p.add_argument('--history')
     p.add_argument('--seed', type=int, default=1)

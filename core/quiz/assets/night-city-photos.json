@@ -4532,6 +4532,36 @@
    "mined": "2026-12-20",
    "night": true,
    "reviewed": "2026-12-21"
+  },
+  {
+   "name": "Shanghai",
+   "iso2": "CN",
+   "difficulty": 1,
+   "landmark": "Huangpu River",
+   "file": "Huangpujiang River and Lujiazui Area at night 20150913-17.jpg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Huangpujiang_River_and_Lujiazui_Area_at_night_20150913-17.jpg/1280px-Huangpujiang_River_and_Lujiazui_Area_at_night_20150913-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "そらみみ (Soramimi, CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Huangpujiang_River_and_Lujiazui_Area_at_night_20150913-17.jpg",
+   "query": "Huangpu River (category)",
+   "dhash": "587676d6ae9e392c",
+   "mined": "2026-12-26",
+   "night": true,
+   "reviewed": "2026-12-27"
+  },
+  {
+   "name": "Singapore",
+   "iso2": "SG",
+   "difficulty": 1,
+   "landmark": "Merlion",
+   "file": "Merlion at night.JPG",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Merlion_at_night.JPG/1280px-Merlion_at_night.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Irwan Shah Bin Abdullah /, CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Merlion_at_night.JPG",
+   "query": "Merlion (search)",
+   "dhash": "609884b280c132f3",
+   "mined": "2026-12-26",
+   "night": true,
+   "reviewed": "2026-12-27"
   }
  ]
 }

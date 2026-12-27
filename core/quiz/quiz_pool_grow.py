@@ -67,12 +67,12 @@ PREFIX = 'quiz-cand-'
 STATE_ASSET = 'quiz-grow-state.json'
 REJECTS_FILE = os.path.join(ASSETS, 'quiz-pool-rejects.json')
 KEEP_DAYS = 30            # an item tried without success comes back after this many nights
-CATS = ('theme_art', 'geo', 'nightcity', 'cuisine', 'kpop_song', 'kpop_idol', 'kpop_xmas_idol', 'vtuber', 'emoji', 'trivia', 'wyr_food', 'wyr_travel')
+CATS = ('theme_art', 'geo', 'nightcity', 'cuisine', 'kpop_song', 'kpop_idol', 'kpop_xmas_idol', 'vtuber', 'emoji', 'trivia')      # wyr_food / wyr_travel out 2026-12-27 (owner)
 # nightly: light + art; BACKFILL (workflow input mode=backfill, QUIZ_MINE_SCALE=4): the light categories split over 3 jobs and
 # 3 art jobs on different themes, so the first review gets a big batch
 SHARDS = {'light': [c for c in CATS if c != 'theme_art'], 'art': ['theme_art'],
           'photos': ['geo', 'nightcity', 'cuisine'], 'people': ['kpop_idol', 'kpop_xmas_idol', 'vtuber'],
-          'llm': ['emoji', 'trivia', 'wyr_food', 'wyr_travel', 'kpop_song'],
+          'llm': ['emoji', 'trivia', 'kpop_song'],
           'art0': ['theme_art'], 'art1': ['theme_art'], 'art2': ['theme_art']}
 # owner 2026-10-21 "we have to up pool": per-night candidates, weighted to the thinnest pools (K-pop, VTuber, IRL geo / night /
 # food, theme costumes); ~40+ should survive review. x QUIZ_MINE_SCALE (backfill: 4).

@@ -1,6 +1,6 @@
 /**
  * Song-list Shorts on the quiz channel (owner 2026-12-21: loves the format, "post them and add this type of video in the pool",
- * made on GitHub without supervision). Takes the first slot of the day on SONG_LIST_DAYS (UTC weekdays, default Tue + Thu + Sat), or on
+ * made on GitHub without supervision). Takes the first slot of the day on SONG_LIST_DAYS (UTC weekdays, every day since 2026-12-27), or on
  * any day while memory/quiz-channel/songlist-queue.json still holds a ready-made video. Returns null (= the channel makes a
  * normal quiz) when it is not the day, the pool is too small, or any check of core/quiz/song_list.py fails.
  */
@@ -17,7 +17,7 @@ const REPO = process.env.GITHUB_REPOSITORY || 'drcompilationyt7-alt/ChinaWeather
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return d; } };
 
 /** 'queue' | 'pool' | null: what the song-list slot does now (pure, for tests) */
-function slot({ now = new Date(), uploads = [], queue = [], days = process.env.SONG_LIST_DAYS || '2,4,6', force = false } = {}) {
+function slot({ now = new Date(), uploads = [], queue = [], days = process.env.SONG_LIST_DAYS || '0,1,2,3,4,5,6', force = false } = {}) {
   if (String(days).trim() === 'off') return null;
   const today = now.toISOString().slice(0, 10);
   if (!force && uploads.some(u => u.format === 'songlist' && String(u.postedAt || '').startsWith(today))) return null;   // one a day at most
@@ -55,7 +55,7 @@ async function runSongList({ outputDir, now = new Date(), force = process.env.QU
     if (fs.statSync(file).size !== q.size) throw new Error(`${q.asset}: wrong size`);
     return result({ ...q, file, queueId: q.asset });
   }
-  const out = await run(learn.pythonCommand() || 'python3', [PY, 'render', '--plan', 'auto', '--out', outputDir, '--history', HISTORY, '--seed', String(Math.floor(now.getTime() / 6e4) % 1e6)], 40 * 60000);
+  const out = await run(learn.pythonCommand() || 'python3', [PY, 'render', '--plan', 'auto', '--scope', 'music', '--out', outputDir, '--history', HISTORY, '--seed', String(Math.floor(now.getTime() / 6e4) % 1e6)], 40 * 60000);
   const r = JSON.parse(out.trim().split('\n').pop());
   return result({ file: r.path, title: r.title, songs: r.songs, plan: r.plan, kind: r.kind, question: r.question, duration: r.duration });
 }
