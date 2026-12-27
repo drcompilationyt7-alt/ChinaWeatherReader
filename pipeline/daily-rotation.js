@@ -10,12 +10,13 @@
  */
 // 2026-11-19 owner ("we put it in rotation?"): RANKING is a rotation type like sound / slow-mo (was a weekly Saturday slot
 // since 2026-10-25). It needs DAILY_TYPE_WEIGHTS ranking > 0 and an eligible topic (poolSizes.ranking = eligible topics).
-const NEW_TYPES = ['sound', 'slowmo', 'ranking'];
+// 2026-12-27 owner: LIST = the song-list look of the quiz channel with anime (openings, shows, characters, awaited anime)
+const NEW_TYPES = ['sound', 'slowmo', 'ranking', 'list'];
 const WEEKLY = [];
 const ALL = ['stem', ...NEW_TYPES];
 
 function parseWeights(str = process.env.DAILY_TYPE_WEIGHTS) {
-  const w = { stem: 1, sound: 0, slowmo: 0, ranking: 0 };
+  const w = { stem: 1, sound: 0, slowmo: 0, ranking: 0, list: 0 };
   if (str) {
     for (const part of String(str).split(',')) {
       const [k, v] = part.split(':').map(s => s.trim());

@@ -409,7 +409,7 @@ class DailyRunner {
       const up = await this._uploadToYouTube({ ...result, publishAt });
       if (!up) { errors.push('upload failed'); continue; }
       try { recordUpload(result, { ...up, publishAt }); } catch (e) { logger.warn(`Meme history save failed: ${e.message}`); }
-      if (kind !== 'stem' && kind !== 'ranking' && longform.shouldRender()) {
+      if (kind !== 'stem' && kind !== 'ranking' && kind !== 'list' && longform.shouldRender()) {
         // owner 2026-11-29: the full-length version of every posted sound / slow-mo edit, with its own thumbnail, queued for
         // a week later (pipeline/longform-queue.js); the short is already uploaded, so a long failure never touches it
         // noted only: scripts/longform-render.js renders it after the memory is saved (daily-create.yml)

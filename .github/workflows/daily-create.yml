@@ -28,7 +28,7 @@ on:
         required: false
         default: 'false'
       type:
-        description: 'Meme mode: force the edit type (sound / slowmo / ranking / stem; empty = daily rotation). stem stays the fallback'
+        description: 'Meme mode: force the edit type (sound / slowmo / ranking / list / stem; empty = daily rotation). stem stays the fallback'
         required: false
         default: ''
       newtype_args:
@@ -40,7 +40,7 @@ on:
         required: false
         default: ''
       ranking_topic:
-        description: 'type=ranking: the topic key (core/edit/refs/ranking-topics.json); empty = the weekly rotation'
+        description: 'type=ranking: the topic key (core/edit/refs/ranking-topics.json); type=list: a plan (known_opening, anime_known, chars_known, ...); empty = automatic'
         required: false
         default: ''
 
@@ -87,13 +87,16 @@ env:
   # DAILY_ROTATION=off goes back to stem only.
   # 2026-10-17 owner: SOUND EDIT approved (sound_11b) -> repo variables DAILY_ROTATION=on, DAILY_TYPE_WEIGHTS=stem:1,sound:1,slowmo:0.
   # The sound render settings (sound_11b: beat remake, pinned hits, rotated layout + hint, no shake) are in pipeline/newtype-pipeline.js SOUND_ENV.
-  DAILY_ROTATION: ${{ (github.event.inputs.type == 'sound' || github.event.inputs.type == 'slowmo' || github.event.inputs.type == 'ranking') && 'on' || vars.DAILY_ROTATION || 'off' }}
+  DAILY_ROTATION: ${{ (github.event.inputs.type == 'sound' || github.event.inputs.type == 'slowmo' || github.event.inputs.type == 'ranking' || github.event.inputs.type == 'list') && 'on' || vars.DAILY_ROTATION || 'off' }}
   DAILY_TYPE_WEIGHTS: ${{ vars.DAILY_TYPE_WEIGHTS || 'stem:1,sound:1,slowmo:0' }}
   # RANKING / list compilation (pipeline/newtype-pipeline.js runRanking): a ROTATION type like sound / slow-mo since 2026-11-19
   # (owner "we put it in rotation?"; was a weekly Saturday slot) when DAILY_TYPE_WEIGHTS has ranking > 0 and a topic is
   # eligible. RANKING_FROM (repo variable, YYYY-MM-DD UTC): no ranking before that date.
   RANKING_FROM: ${{ vars.RANKING_FROM || '' }}
-  RANKING_TOPIC: ${{ github.event.inputs.ranking_topic || '' }}
+  RANKING_TOPIC: ${{ github.event.inputs.type != 'list' && github.event.inputs.ranking_topic || '' }}
+  # anime lists in the quiz channel's list look (2026-12-27); ANIME_CHARS=on adds the character lists
+  ANIME_LIST_PLAN: ${{ github.event.inputs.type == 'list' && github.event.inputs.ranking_topic || '' }}
+  ANIME_CHARS: ${{ vars.ANIME_CHARS || 'off' }}
   # owner 2026-12-24: rankings may run two days in a row (their weight decides); half of them are romance / couple lists
   DAILY_REPEAT_OK: ${{ vars.DAILY_REPEAT_OK || 'ranking' }}
   RANKING_ROMANCE_SHARE: ${{ vars.RANKING_ROMANCE_SHARE || '0.5' }}
@@ -337,7 +340,7 @@ jobs:
         run: |
           SKIP=""
           case ",${DAILY_TYPE_WEIGHTS}," in *",ranking:0,"*) SKIP=ranking ;; esac
-          if [ "${{ github.event.inputs.type }}" = "ranking" ]; then SKIP=""; fi
+          if [ "${{ github.event.inputs.type }}" = "ranking" ] || [ "${{ github.event.inputs.type }}" = "list" ]; then SKIP=""; fi
           echo "pool pull, skipping: ${SKIP:-nothing}"
           EDIT_POOLS_SKIP="$SKIP" node scripts/edit-pools-store.js pull
 

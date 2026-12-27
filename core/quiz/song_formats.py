@@ -298,6 +298,12 @@ def plans(songs, seed=1, last=None, today=None):
     add('endings', 'endings', _distinct([s for s in A if s['kind'] == 'ed'], N, ('show',)), ['ANIME ENDINGS', 'NOBODY', 'SKIPS'], 'Anime ENDINGS nobody skips', q='skip')
     add('fight', 'fight', _distinct([s for s in A if 'fight' in s['tags']], N, ('show',), 2), ['ANIME SONGS', 'THAT START', 'A FIGHT'], 'Anime songs that mean the FIGHT is starting', q='best')
     add('underrated', 'underrated', _distinct([s for s in A if 'underrated' in s['tags']], N, ('show',)), ['UNDERRATED', 'ANIME', 'OPENINGS'], 'Most UNDERRATED anime openings')
+    # owner 2026-12-27: "anime everyone knows": the openings again, but the SHOW is the name on the card
+    named = lambda L: [{**s, 'title': s['show'], 'show': '', 'artist': str(s['year'] or '')} for s in L]  # noqa: E731
+    big = _distinct([s for s in op if s['fame'] == 1], N, ('show',))
+    add('anime_known', 'anime', named(big), ['ANIME', 'EVERYONE', 'KNOWS'], 'Anime EVERYONE knows', q='seen')
+    add('anime_must', 'anime', named(_distinct([s for s in op if s['fame'] <= 2], N, ('show',))[::-1]), ['ANIME YOU', 'HAVE TO SEE', 'BEFORE 2027' if (today or dt.date.today()) < dt.date(2027, 1, 1) else 'ONCE'],
+        'Anime you HAVE to see once', q='seen')
     for g, H in (('kpop', 'K-POP VIDEOS'), ('jpop', 'JAPANESE SONGS')):
         L = sorted([s for s in songs if s['type'] == g and s.get('views')], key=lambda s: -s['views'])
         if len(L) >= 15:         # a "most viewed" claim needs a wide field, not just the seven clips we happen to have

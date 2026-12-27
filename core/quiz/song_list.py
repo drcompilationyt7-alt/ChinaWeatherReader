@@ -49,6 +49,8 @@ QUESTION = {'know': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'
             'best': ('which one is your #1?', 'WHICH ONE IS', 'YOUR #1?'),
             'watch': ('which one are you watching?', 'WHICH ONE ARE', 'YOU WATCHING?'),
             'seen': (f'how many of these {N_SONGS} have you seen?', 'HOW MANY', 'HAVE YOU SEEN?'),
+            'who': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'OUT OF {N_SONGS}?'),
+            'best_char': ('who is your #1?', 'WHO IS', 'YOUR #1?'),
             'era': ('which era is yours?', 'WHICH ERA', 'IS YOURS?'),
             'agree': ('do you agree with every year?', 'WHAT WOULD', 'YOU CHANGE?')}
 
@@ -627,10 +629,10 @@ def cmd_import(a):
 
 
 # ---------------------------------------------------------------- render from the pool
-WEIGHT = {'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+WEIGHT = {'chars': 4, 'anime': 3, 'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
 
 
-KPOP_BOOST = 6       # 2.5 until 2026-12-27; since then 20,200 / 10,200 / 2,900 (4 h) for K-pop lists, 2,000 Japanese, 400 season (owner: more of them)
+KPOP_BOOST = 3.5       # 2.5 until 2026-12-27; since then 20,200 / 10,200 / 2,900 (4 h) for K-pop lists, 2,000 Japanese, 400 season (owner: more of them)
 # 2026-12-24: the K-pop list got 10,000 views in a day (374 likes), the Japanese one 1,800
 
 
@@ -652,7 +654,8 @@ def choose(plans, hist, seed):
     lk = recent[-1] if recent else ''
     used = {str(x).split(':', 1)[-1] for u in ups[-3:] for x in u.get('answers') or []}       # songs of the last three lists: other songs first
     fam = lambda i: 'kpop' if 'kpop' in i else 'jpop' if 'jpop' in i else 'anime'  # noqa: E731
-    w = {i: WEIGHT[p['kind']] / sum(q['kind'] == p['kind'] for q in ok.values()) * (0.15 if lk and i.split('_')[0] == lk.split('_')[0] else 1)
+    late = {next((q['kind'] for i, q in plans.items() if i == r), r.split('_')[0]) for r in recent[-4:-1]}       # owner 2026-12-27: mix it, not the same Short again
+    w = {i: (0.4 if p['kind'] in late else 1) * WEIGHT[p['kind']] / sum(q['kind'] == p['kind'] for q in ok.values()) * (0.15 if lk and i.split('_')[0] == lk.split('_')[0] else 1)
          * (0.5 if lk and fam(i) == fam(lk) != 'kpop' else 1) * 0.6 ** sum(s['key'] in used for s in p['songs']) * (KPOP_BOOST if fam(i) == 'kpop' else 1) for i, p in ok.items()}
     return random.Random(seed).choices(list(w), weights=list(w.values()))[0]
 
@@ -699,6 +702,10 @@ def cmd_render(a):
         except Exception as e:  # noqa: BLE001
             log('AniList does not answer, no season list today:', e)
     plans = scoped(SF.plans(songs, a.seed, last), a.scope if a.plan == 'auto' else 'all')
+    if a.chars:                                          # Zero Yen Otaku: characters out of the edit pool
+        sys.path.insert(0, os.path.join(ROOT, 'core', 'edit'))
+        import anime_list as AL
+        plans.update(AL.plans(a.seed, last))
     if not plans:
         raise SystemExit('the pool cannot make any format yet')
     pid = choose(plans, hist, a.seed) if a.plan == 'auto' else a.plan
@@ -709,6 +716,8 @@ def cmd_render(a):
     segs = [dict(s) for s in plan['songs']]
     for s in segs:
         p = os.path.join(tmp, s['key'] + '.mp4')
+        if s.get('item'):
+            AL.cut(s, p)
         for i in range(4):
             if os.path.exists(p):
                 break
@@ -731,7 +740,7 @@ def cmd_render(a):
         os.remove(out)
         raise SystemExit('check failed: ' + '; '.join(bad))
     print(json.dumps({'ok': True, 'path': out, 'plan': pid, 'kind': plan['kind'], 'title': plan['title'], 'question': QUESTION[plan['q']][0],
-                      'duration': round(total, 2), 'songs': [{k: s[k] for k in ('key', 'title', 'artist', 'show', 'year', 'len')} | ({'when': SF.date_text(s['date'])} if s.get('date') else {}) for s in segs]}, ensure_ascii=False))
+                      'duration': round(total, 2), 'songs': [{k: s[k] for k in ('key', 'title', 'artist', 'show', 'year', 'len', 'item', 'source', 'editor', 'used', 'shape') if s.get(k) is not None} | ({'when': SF.date_text(s['date'])} if s.get('date') else {}) for s in segs]}, ensure_ascii=False))
 
 
 def main():
@@ -752,6 +761,7 @@ def main():
     p = sp.add_parser('render')
     p.add_argument('--plan', default='auto')
     p.add_argument('--scope', default='all', choices=('all', 'music', 'anime'))
+    p.add_argument('--chars', action='store_true', help='also the character lists (core/edit/anime_list.py; needs the ranking pool)')
     p.add_argument('--wm', default='@asianpopquiz')
     p.add_argument('--out', required=True)
     p.add_argument('--history')

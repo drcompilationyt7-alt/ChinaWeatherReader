@@ -25,8 +25,8 @@ const logger = new Logger('NewTypes');
 const ROOT = path.join(__dirname, '..');
 const MEM = () => path.resolve(ROOT, process.env.MEMORY_DIR || 'memory');
 const HISTORY_FILE = () => path.join(MEM(), 'meme-history.json');
-const CT = { sound: 'sound-edit', slowmo: 'slowmo-edit', ranking: 'ranking-edit' };
-const PLAYLIST = { sound: 'sound edits', slowmo: 'slow motion edits', ranking: 'anime rankings' };
+const CT = { sound: 'sound-edit', slowmo: 'slowmo-edit', ranking: 'ranking-edit', list: 'list-edit' };
+const PLAYLIST = { sound: 'sound edits', slowmo: 'slow motion edits', ranking: 'anime rankings', list: 'anime lists' };
 const VIBE_KEYWORD = { impact: 'anime sound design edit', crisp: 'anime sound design edit', summer_glow: 'anime summer slow motion edit',
   dreamy_bloom: 'anime sakura slow motion edit' };
 
@@ -65,10 +65,17 @@ function rankingTopics() {
     return (JSON.parse(out.trim().split('\n').pop()).eligible || []).length;
   } catch (e) { logger.warn(`ranking eligible: ${(e.message || '').slice(0, 120)}`); return 0; }
 }
+/** list: ready when the reviewed song pool holds at least 7 anime openings (core/quiz/song_list.py render checks the rest) */
+function listSongs() {
+  const p = readJson(path.join(ROOT, 'core', 'quiz', 'assets', 'song-list-pool.json'), {});
+  const all = Array.isArray(p) ? p : Object.values(p.songs || p.clips || p);
+  return all.length >= 30 ? all.length : 0;
+}
 function poolSizes() {
   const w = require('./daily-rotation').parseWeights();
   const wantRanking = w.ranking > 0 || process.env.DAILY_FORCE_TYPE === 'ranking';
-  return { sound: readyVibes('sound'), slowmo: readyVibes('slowmo'), ranking: wantRanking ? rankingTopics() : 0 };
+  return { sound: readyVibes('sound'), slowmo: readyVibes('slowmo'), ranking: wantRanking ? rankingTopics() : 0,
+    list: w.list > 0 || process.env.DAILY_FORCE_TYPE === 'list' ? listSongs() : 0 };
 }
 const poolMin = () => Number(process.env.NEWTYPE_POOL_MIN || 1);
 
@@ -274,6 +281,7 @@ const nextSeed = (s, k) => (Number.isFinite(Number(s)) ? Number(s) : 7) + k;
 async function runNewType({ type, outputDir, wantLong = false } = {}) {
   if (!CT[type]) throw new Error(`unknown new type "${type}"`);
   if (type === 'ranking') return runRanking({ outputDir });
+  if (type === 'list') return runList({ outputDir });
   if (type === 'sound') musicPoolFeedback();
   if (type === 'slowmo') musicPoolFeedback('slowmo');
   const cli = CORE('vibe_edit.py');
@@ -542,6 +550,52 @@ async function runRanking({ outputDir } = {}) {
   };
 }
 
+/**
+ * ANIME LIST (owner 2026-12-27: "do the same ranking as the quiz one but for anime ... anime openings everyone knows, no one skips,
+ * anime characters everyone knows, anime everyone knows, also put the most anticipated anime here"): the full-screen list of seven,
+ * core/quiz/song_list.py with the anime scope; the characters come from the reviewed edit pool (core/edit/anime_list.py), credited
+ * by handle. ANIME_CHARS=on adds the character lists; ANIME_LIST_PLAN = one plan by name (a test).
+ */
+async function runList({ outputDir } = {}) {
+  const t0 = Date.now();
+  const work = path.join(outputDir, `work-list-${t0}`);
+  fs.mkdirSync(work, { recursive: true });
+  const ups = (readJson(HISTORY_FILE(), { uploads: [] }).uploads || []).filter(u => u.contentType === CT.list);
+  const hist = path.join(work, 'history.json');
+  fs.writeFileSync(hist, JSON.stringify({ uploads: ups.map(u => ({ format: 'songlist', theme: (u.settings || {}).topic, answers: (u.settings || {}).keys || [] })) }));
+  const plan = process.env.ANIME_LIST_PLAN || 'auto';
+  const args = [path.join(ROOT, 'core', 'quiz', 'song_list.py'), 'render', '--plan', plan, '--scope', 'anime', '--wm', '@zeroyenotaku', '--out', work,
+    '--history', hist, '--seed', String(Math.floor(t0 / 6e4) % 1e6)];
+  if (process.env.ANIME_CHARS === 'on' || /^chars/.test(plan)) args.push('--chars');
+  let rep;
+  try {
+    const out = execFileSync(python(), args, { timeout: 40 * 60000, encoding: 'utf8', maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'inherit'],
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8', EDIT_POOL_DIR: poolRoot() } });
+    rep = JSON.parse(out.trim().split('\n').pop());
+  } catch (e) { throw new Error(`list: ${(e.message || '').slice(-200)}`); }
+  const chars = rep.kind === 'chars', season = /^season/.test(rep.plan);
+  const lines = rep.songs.map((s, i) => `${i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}${s.editor ? `: edit by ${s.editor}` : ''}`);
+  const q = rep.question.charAt(0).toUpperCase() + rep.question.slice(1);
+  const description = [q, '', ...lines, '', ...(chars ? ['All edits belong to their original editors; clips and songs to their rights holders.',
+    'Editors: if you want your edit removed, comment and it is taken down the same day.', ''] : []),
+  `${season ? '#anime #newanime #upcominganime' : chars ? '#anime #animeedit #animecharacters' : '#anime #animeopenings'}`].join('\n');
+  if (/https?:\/\/|www\./i.test(description)) throw new Error('list: a link in the description');
+  fs.writeFileSync(path.join(work, 'result.json'), JSON.stringify(rep, null, 1));
+  logger.success(`list: ${rep.plan} "${rep.title}" in ${Math.round((Date.now() - t0) / 1000)} s`);
+  return {
+    success: true, videoPath: rep.path, longPath: null, resultJson: path.join(work, 'result.json'), title: rep.title, description,
+    tags: season ? ['anime', 'upcoming anime', 'new anime'] : chars ? ['anime', 'anime characters', 'anime edit'] : ['anime', 'anime openings', 'anime songs'],
+    categoryId: season || chars ? '1' : '24', playlistTitle: PLAYLIST.list,
+    comment: season ? 'Which one are you watching first? 👀' : chars ? 'Who did we miss? 👀' : 'Which one did we miss? 👀', country: 'Global',
+    category: 'edit-list', editType: 'edit', long: false, facts: { keyword: rep.plan, topic: rep.plan },
+    meme: { song: rep.plan, theme: 'anime', emoji: '🔥', clipIds: rep.songs.map(s => s.source || s.key), clipChannels: rep.songs.map(s => s.editor).filter(Boolean),
+      settings: { topic: rep.plan, keys: rep.songs.map(s => `song:${s.key}`), entries: rep.songs.map(s => s.title), pool: 'list' },
+      onVideoTitle: null, meta: null, metaChoice: null, contentType: CT.list, why: 'rotation list', long: false, vibe: null,
+      musicPoolId: null, songSection: null, listResult: chars ? path.join(work, 'result.json') : null },
+    workDir: work,
+  };
+}
+
 /** "Dua Lipa - Don't Start Now (Anime Remix)"; the song's own casing, a version tag ("- Remastered", "(Official Audio)") dropped,
  * a lowercase pool name title-cased; artist missing -> "Song (Anime Remix)"; <= 100 characters (YouTube's limit) */
 function soundTitle(artist, song) {
@@ -638,6 +692,13 @@ function markUsed(result) {
         { timeout: 60000, env: { ...process.env, EDIT_POOL_DIR: poolRoot() } });
       return;
     }
+    if (result.meme && result.meme.contentType === CT.list) {
+      if (result.meme.listResult) {
+        execFileSync(python(), [CORE('anime_list.py'), 'mark', result.meme.listResult, path.basename(result.videoPath)],
+          { timeout: 60000, env: { ...process.env, EDIT_POOL_DIR: poolRoot() } });
+      }
+      return;
+    }
     if (!result.resultJson || !fs.existsSync(CORE('vibe_pool.py'))) return;
     execFileSync(python(), [CORE('vibe_pool.py'), 'mark-used', '--result', result.resultJson],
       { timeout: 60000, env: { ...process.env, EDIT_POOL_DIR: poolRoot() } });
@@ -692,4 +753,4 @@ async function renderLong({ type, songId, title, outputDir }) {
   return { longPath, thumbPath: fs.existsSync(thumbPath) ? thumbPath : null, workDir: work, durationS: rep.duration_long || null };
 }
 
-module.exports = { renderLong, guardRender, guardRanking, rankingTitle, soundTitle, runRanking, rankingTopics, runNewType, recordUpload, readyVibes, poolSizes, poolMin, poolRoot, markUsed, musicPoolFeedback, typeEnv, SOUND_ENV, SLOWMO_ENV, CT };
+module.exports = { renderLong, guardRender, guardRanking, rankingTitle, soundTitle, runRanking, runList, rankingTopics, runNewType, recordUpload, readyVibes, poolSizes, poolMin, poolRoot, markUsed, musicPoolFeedback, typeEnv, SOUND_ENV, SLOWMO_ENV, CT };
