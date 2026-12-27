@@ -1627,7 +1627,7 @@
    "order": "fans",
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "best anime waifu ranked by fans",
+   "keyword": "best anime waifu",
    "hashtag": "waifu",
    "basis": "ONE pool (owner 2026-11-19: no split copies; each video picks 3-5 of these and ranks only the picked ones). AniList favourites (quiz pool, 2026-10) high to low, except ZERO TWO pinned #1 (owner pick: 'zero two is up there', like Rimuru in the power lists). The waifu lists are opinion: the title / description say 'ranked by fans'. Minors only with modest content (the per-frame safety gate is strict for them).",
    "entries": [
@@ -3331,7 +3331,7 @@
    "order_locked": true,
    "pace": "calm",
    "reveal": "countdown",
-   "keyword": "cutest anime couples ranked by fans",
+   "keyword": "cutest anime couples",
    "hashtag": "animecouple",
    "basis": "owner 2026-11-07: a sub-romance list of COUPLES (an 'A x B' edit of both of them; the show need not be a romance, e.g. Solo Leveling). Fan-favourite pairs, order set by hand (order_locked). A section serves a couple when BOTH members hold a real share of its frames (ranking_pool.COUPLE_*).",
    "entries": [

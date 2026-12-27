@@ -93,9 +93,9 @@ const POP_TITLE_TEMPLATES = {
     { id: 'outfit-ramp', style: 'ramp', text: () => 'Anime Outfit Quiz: Easy to IMPOSSIBLE 🔥' },
   ],
   idol: [
-    { id: 'idol-guess', style: 'keyword', text: () => 'Guess the K-Pop Idol 💜' },
+    { id: 'idol-guess', style: 'keyword', text: () => 'Guess the K-Pop Idol Before It Unblurs 💜' },
     { id: 'idol-fans', style: 'fans', text: p => `K-Pop Idol Quiz: Only Real Fans Get ${n(p)}/${n(p)} 💜` },
-    { id: 'idol-casual', style: 'casual', text: () => 'guess the kpop idol 🔥' },
+    { id: 'idol-casual', style: 'casual', text: () => 'guess the kpop idol from a blurry photo 👀' },
     { id: 'idol-blur', style: 'speed', text: () => 'Name the K-Pop Idol Before It Unblurs 👀' },
     { id: 'idol-blur-kw', style: 'keyword', text: () => 'Name the K-Pop Idol Before It Unblurs 🔥' },   // 12-01: the channel's best title (3.0K)
     // owner 2026-12-03 (K-pop Christmas option 2): idols in Christmas / winter looks. 'Name the K-Pop Idol Before It Unblurs:
@@ -176,7 +176,7 @@ const POP_TITLE_TEMPLATES = {
 };
 
 const FORMAT_HASHTAG = {
-  character: '#anime #animequiz #quiz', idol: '#kpop #kpopquiz #quiz', opening: '#anime #animeopening #quiz',
+  character: '#anime #animequiz #quiz', idol: '#kpop #kpopquiz #kpopidol', opening: '#anime #animeopening #quiz',
   cityphoto: '#asia #travel #quiz', nightcity: '#asia #travel #quiz', cuisine: '#asianfood #foodquiz #quiz', vtuber: '#vtuber #hololive #quiz', duel: '#anime #wouldyourather #quiz',
   scene: '#anime #animequiz #quiz', voice: '#anime #animequiz #quiz',
   silhouette: '#anime #animequiz #quiz', eyes: '#anime #animequiz #quiz', outfit: '#anime #animequiz #quiz',

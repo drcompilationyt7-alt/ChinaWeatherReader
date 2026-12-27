@@ -2381,16 +2381,19 @@ def title_for(T):
 def describe(T, entries):
     import ranking_compilation as RC
     head = ' '.join(w if (w.isupper() and len(w) <= 3) else w.capitalize() for w in ' '.join(T['title']).split())
-    basis = {'fans': 'ranked by fans (AniList favourites)', 'score': 'ranked by AniList score',
+    # the order is ours (pinned names, places shaken by up to two): never "ranked by fans" / "by score" (2026-12-27)
+    basis = {'fans': 'our order, picked from AniList favourites', 'score': 'our order, based on AniList scores',
              'power': 'our power ranking'}.get(T.get('order'), 'our ranking')
-    lines = [f'{head} ({basis})', '']
+    lines = [f'{head} ({basis})', 'Do you agree with the order? 👇', '']
     for e in sorted(entries, key=lambda x: -x['rank']):
         h = str(e.get('handle') or '')
         who = h if h.startswith('@') else (e.get('channel') or h or 'unknown editor')
         lines.append(f'#{e["rank"]} {e["name"].title()}: edit by {who}')
     lines += ['', 'All edits belong to their original editors; clips and songs to their rights holders.',
               'Editors: if you want your edit removed, comment and it is taken down the same day.',
-              '', ' '.join(dict.fromkeys([f'#{T.get("hashtag") or "anime"}', '#anime', '#edit']))]
+              '', 'Subscribe for more anime rankings.', '',
+              ' '.join(list(dict.fromkeys([f'#{T.get("hashtag") or "anime"}', '#anime', '#animeedit'] + [t for t in (
+                  '#' + re.sub(r'[^a-z0-9]', '', e['name'].lower()) for e in entries) if 3 < len(t) < 25]))[:6])]
     text = '\n'.join(lines)
     if RC.LINK_RE.search(text):
         raise ValueError('description contains a link')

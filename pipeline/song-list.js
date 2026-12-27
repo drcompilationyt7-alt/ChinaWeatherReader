@@ -27,12 +27,10 @@ function slot({ now = new Date(), uploads = [], queue = [], days = process.env.S
 
 function result({ file, title, songs, plan, kind, question, duration, queueId }) {
   const kpop = /kpop/.test(plan), jpop = /jpop/.test(plan);
-  const names = songs.map((s, i) => `${/^(season|most_viewed)/.test(plan) ? songs.length - i : i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}`);
+  const m = require('./list-meta').listMeta({ plan, kind, title, question, songs });
   return {
     videoPath: file, title, country: 'Asia', category: 'quiz-songlist', editType: 'quiz', geminiScore: null, sourceChannel: null,
-    description: `${question.charAt(0).toUpperCase()}${question.slice(1)}\n\n${names.join('\n')}\n\n${/^season/.test(plan) ? '#anime #newanime #upcominganime' : kpop ? '#kpop #kpopsongs' : jpop ? '#jpop #japanesesongs' : '#anime #animeopenings'} #shorts`,
-    comment: /^season/.test(plan) ? 'Which one are you watching first?' : 'Which song did we miss?',
-    tags: /^season/.test(plan) ? ['anime', 'upcoming anime', 'new anime', 'anime release dates'] : kpop ? ['kpop', 'kpop songs', 'kpop quiz', 'guess the kpop song'] : jpop ? ['jpop', 'japanese songs', 'jpop songs', 'anime songs'] : ['anime', 'anime openings', 'anime songs', 'anime quiz'],
+    description: m.description, comment: m.comment, tags: m.tags,
     categoryId: '24',
     quiz: { format: 'songlist', theme: plan, seed: null, titleTemplate: `songlist-${kind}`, length: 'list', why: queueId ? 'owner-approved sample' : 'song-list day',
       topic: kpop ? 'kpop' : jpop ? 'jpop' : 'anime', iso2s: songs.map(s => `song:${s.key}`), answers: songs.map(s => (s.artist ? `${s.title} (${s.artist})` : s.title)), duration, queueId },

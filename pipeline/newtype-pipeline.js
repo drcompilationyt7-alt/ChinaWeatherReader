@@ -19,6 +19,7 @@ const fs = require('fs');
 const { execFile, execFileSync } = require('child_process');
 const { Logger } = require('../core/logger');
 const { appendDecision } = require('../core/experiment-log');
+const LM = require('./list-meta');
 const { optimizeMetadata, recordMetadataChoice, buildDescription } = require('../core/metadata');
 
 const logger = new Logger('NewTypes');
@@ -486,11 +487,12 @@ function guardRanking(rep, videoPath) {
 }
 
 /** the title: "<keyword> 🔥 #<hashtag>" (keyword first, short; core/metadata/title-style.js meme style), else the keyword alone */
-function rankingTitle(rep) {
+function rankingTitle(rep, k = 0) {
   const ts = require('../core/metadata/title-style');
   const kw = String(rep.keyword || '').trim();
-  const cands = [rep.title, `${kw} 🔥 #${rep.hashtag || 'anime'}`, `${kw} 🔥`, kw];
-  for (const c of cands) if (c && ts.check(c, 'meme', { front: [kw] }).ok) return c;
+  // the wordings of a topic take turns (pipeline/list-meta.js); any part of the keyword at the front will do ("romance anime", "anime waifu")
+  const front = [kw, kw.split(' ').slice(-2).join(' '), 'strongest', 'anime'];
+  for (const c of LM.rankingTitles(rep, k)) if (ts.check(c, 'meme', { front }).ok) return c;
   return kw.slice(0, 42);
 }
 
@@ -528,8 +530,8 @@ async function runRanking({ outputDir } = {}) {
   }
   fs.writeFileSync(path.join(work, 'result.json'), JSON.stringify({ ...rep, short: videoPath }, null, 1));
   const problems = guardRanking(rep, videoPath);
-  const title = rankingTitle(rep);
-  if (!require('../core/metadata/title-style').check(title, 'meme', { front: [rep.keyword || ''] }).ok) problems.push(`title style: "${title}"`);
+  const title = rankingTitle(rep, (readJson(HISTORY_FILE(), { uploads: [] }).uploads || []).filter(u => u.contentType === CT.ranking && (u.settings || {}).topic === rep.topic).length);
+  if (!require('../core/metadata/title-style').check(title, 'meme', { front: [rep.keyword || '', 'strongest', 'anime'] }).ok) problems.push(`title style: "${title}"`);
   if (problems.length) {
     att.result = `guard: ${problems.join('; ').slice(0, 300)}`;
     await reportAttempts('ranking', [att], false, att.result);
@@ -544,7 +546,7 @@ async function runRanking({ outputDir } = {}) {
   const hook = open.length >= 2 ? 'who are #2 and #1? 👀' : open.length === 1 ? 'who is #1? 👀' : 'agree with the order? 👀';
   return {
     success: true, videoPath, longPath: null, resultJson: path.join(work, 'result.json'), title,
-    description: rep.description, tags: [rep.keyword, rep.hashtag, 'anime', 'anime edit', 'anime ranking'].filter(Boolean),
+    description: rep.description, tags: LM.rankingTags(rep),
     categoryId: '1', playlistTitle: PLAYLIST.ranking, comment: hook, country: 'Global',
     category: 'edit-ranking', editType: 'edit', long: false, facts: { keyword: rep.keyword, topic: rep.topic },
     meme: { song: rep.topic, theme: 'anime', emoji: '🔥', clipIds: (rep.entries || []).map(e => e.source), clipChannels: (rep.entries || []).map(e => e.handle),
@@ -579,19 +581,15 @@ async function runList({ outputDir } = {}) {
     rep = JSON.parse(out.trim().split('\n').pop());
   } catch (e) { throw new Error(`list: ${(e.message || '').slice(-200)}`); }
   const chars = rep.kind === 'chars', season = /^season/.test(rep.plan);
-  const lines = rep.songs.map((s, i) => `${/^(season|most_viewed)/.test(rep.plan) ? rep.songs.length - i : i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}${s.editor ? `: edit by ${s.editor}` : ''}`);
-  const q = rep.question.charAt(0).toUpperCase() + rep.question.slice(1);
-  const description = [q, '', ...lines, '', ...(chars ? ['All edits belong to their original editors; clips and songs to their rights holders.',
-    'Editors: if you want your edit removed, comment and it is taken down the same day.', ''] : []),
-  `${season ? '#anime #newanime #upcominganime' : chars ? '#anime #animeedit #animecharacters' : '#anime #animeopenings'}`].join('\n');
+  const lm = LM.listMeta(rep), description = lm.description;
   if (/https?:\/\/|www\./i.test(description)) throw new Error('list: a link in the description');
   fs.writeFileSync(path.join(work, 'result.json'), JSON.stringify(rep, null, 1));
   logger.success(`list: ${rep.plan} "${rep.title}" in ${Math.round((Date.now() - t0) / 1000)} s`);
   return {
     success: true, videoPath: rep.path, longPath: null, resultJson: path.join(work, 'result.json'), title: rep.title, description,
-    tags: season ? ['anime', 'upcoming anime', 'new anime'] : chars ? ['anime', 'anime characters', 'anime edit'] : ['anime', 'anime openings', 'anime songs'],
+    tags: lm.tags,
     categoryId: season || chars ? '1' : '24', playlistTitle: PLAYLIST.list, playlistDescription: 'Anime lists: openings, shows, characters and the most awaited anime.',
-    comment: season ? 'Which one are you watching first? 👀' : chars ? 'Who did we miss? 👀' : 'Which one did we miss? 👀', country: 'Global',
+    comment: lm.comment, country: 'Global',
     category: 'edit-list', editType: 'edit', long: false, facts: { keyword: rep.plan, topic: rep.plan },
     meme: { song: rep.plan, theme: 'anime', emoji: '🔥', clipIds: rep.songs.map(s => s.source || s.key), clipChannels: rep.songs.map(s => s.editor).filter(Boolean),
       settings: { topic: rep.plan, keys: rep.songs.map(s => `song:${s.key}`), entries: rep.songs.map(s => s.title), pool: 'list' },
@@ -645,7 +643,7 @@ async function finishNewType(type, rep, work, videoPath, abs, t0, attempts) {
   logger.info(`Metadata: "${meta.title}"`);
   return {
     success: true, videoPath, longPath, resultJson: path.join(work, 'result.json'), title: meta.title,
-    description: buildDescription(meta), tags: meta.tags,
+    description: buildDescription(meta, 'Subscribe for more anime edits.'), tags: song ? LM.songTags(type, song, artist) : meta.tags,
     categoryId: '1', playlistTitle: PLAYLIST[type], comment: meta.comment, country: 'Global',
     category: `edit-${type}`, editType: 'edit', long: false, facts,
     meme: { song: song || rep.vibe || type, theme: 'anime', emoji: meta.emoji, clipIds: rep.clips_used || [], clipChannels: [],

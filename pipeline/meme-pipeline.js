@@ -629,7 +629,7 @@ async function runMemePipeline(opts = {}) {
 
   // metadata (core/metadata): title, on-video title, emoji, hashtags, description and comment from the
   // learned arms (Thompson sampling on our own uploads' rewards); a remake of a hit reuses the hit's arms
-  const tagsByTheme = { anime: ['anime', 'anime memes', 'anime funny moments'], kpop: ['kpop', 'kpop memes', 'kpop funny moments'],
+  const tagsByTheme = { anime: ['anime edit', 'anime', 'amv'], kpop: ['kpop edit', 'kpop', 'kpop songs'],
     japanese: ['japan', 'japanese memes', 'funny japan'], chinese: ['china', 'douyin', 'chinese memes'],
     funny: ['asian memes', 'funny asian', 'douyin'], cute: ['cute', 'cute asian', 'cute animals'] };
   const hitUpload = song.followUpOf ? history.uploads.find(u => u.videoId === song.followUpOf) : null;
@@ -665,7 +665,7 @@ async function runMemePipeline(opts = {}) {
     success: true,
     videoPath: res.path,
     title: meta.title,
-    description: buildDescription(meta, credits),  // hook (keyword first) + question, credits, 1-3 hashtags
+    description: buildDescription(meta, credits, 'Subscribe for more edits like this.'),  // hook (keyword first) + question, credits, 1-3 hashtags
     tags: meta.tags,
     categoryId: '23',
     playlistTitle: `${theme} acapella`,

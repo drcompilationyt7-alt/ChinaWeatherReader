@@ -248,13 +248,13 @@ def plans(songs, seed=1, last=None, today=None):
         L = sorted([s for s in season if (s['year'], s['season']) == (y, q)], key=lambda s: -s['pop'])[:N][::-1]
         soon = season_start(y, q) > (today or dt.date.today())
         nm = f'{q} {y}'
-        add(f"season_{'soon' if soon else 'now'}_{q.lower()}_{y}", 'season', L, ['MOST AWAITED' if soon else 'BEST NEW', 'ANIME', f'OF {nm}' if soon else 'THIS SEASON'],
-            f'Most awaited anime of {nm.capitalize()}' if soon else f'New anime to watch this season ({nm.capitalize()})', label='date', q='watch')
+        add(f"season_{'soon' if soon else 'now'}_{q.lower()}_{y}", 'season', L, ['MOST ANTICIPATED' if soon else 'BEST NEW', 'ANIME', f'OF {nm}' if soon else 'THIS SEASON'],
+            f'Most anticipated anime of {nm.capitalize()}' if soon else f'New anime to watch this season ({nm.capitalize()})', label='date', q='watch')
         for th, (nm2, v) in THEMES.items():              # one theme of the season, when it has seven
             L = sorted([s for s in season if (s['year'], s['season']) == (y, q) and th in s.get('themes', [])], key=lambda s: -s['pop'])[:N][::-1]
             low = 'overpowered MC' if th == 'overpowered' else th
-            add(f"season_{th}_{q.lower()}_{y}", 'season_theme', L, ['MOST AWAITED' if soon else 'NEW', nm2, f'ANIME OF {nm}'],
-                f"{'Most awaited' if soon else 'New'} {low.upper()} anime of {nm.capitalize()}", label='date', q='watch')
+            add(f"season_{th}_{q.lower()}_{y}", 'season_theme', L, ['MOST ANTICIPATED' if soon else 'NEW', nm2, f'ANIME OF {nm}'],
+                f"{'Most anticipated' if soon else 'New'} {low.upper()} anime of {nm.capitalize()}", label='date', q='watch')
     for th, (nm, _) in THEMES.items():
         L = sorted([s for s in themed if th in s['themes']], key=lambda s: last.get(s['key'], ''))
         add(f'theme_{th}', 'theme', L, [nm, 'ANIME', 'YOU HAVE TO WATCH'], f"{'OVERPOWERED main character' if th == 'overpowered' else nm} anime you HAVE to watch", label='year', q='seen')
@@ -268,7 +268,7 @@ def plans(songs, seed=1, last=None, today=None):
     for u, who in UNIT.items():
         L = sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame']))
         solo = any(s['artist'] != u for s in L[:N])
-        add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag='#kpop')
+        add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag=f"#{re.sub(r'[^a-z0-9]+', '', u.lower())} #kpop")
     for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
         add(f'group_kpop_{g}', 'group', _distinct([s for s in kp if s['artist'] in who and s['fame'] <= 2], N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
             f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')
@@ -318,10 +318,13 @@ def plans(songs, seed=1, last=None, today=None):
     add('anime_must', 'anime', named(_distinct(sorted([s for s in shown_ if s['fame'] <= 2], key=lambda s: s['fame'] != 2), N, ('show',))), ['ANIME YOU', 'HAVE TO SEE', 'BEFORE 2027' if (today or dt.date.today()) < dt.date(2027, 1, 1) else 'ONCE'],
         'Anime you HAVE to see once', q='seen')
     for g, H in (('kpop', 'K-POP VIDEOS'), ('jpop', 'JAPANESE SONGS')):
-        L = sorted([s for s in songs if s['type'] == g and s.get('views')], key=lambda s: -s['views'])
-        if len(L) >= 15:         # a "most viewed" claim needs a wide field, not just the seven clips we happen to have
-            add(f'most_viewed_{g}', 'most_viewed', L[:N][::-1], ['MOST VIEWED', H, 'ON YOUTUBE'], f"Most viewed {'K-pop videos' if g == 'kpop' else 'Japanese songs'} on YouTube",
-                label='views', q='best', tag=TAG[g])
+        # "over 1 BILLION views" is true for every clip in it; "most viewed on YouTube" was only the order of our own clips (until 2026-12-27)
+        for v, txt in ((1e9, '1 BILLION'), (5e8, '500 MILLION'), (1e8, '100 MILLION')):
+            L = _distinct([s for s in fresh if s['type'] == g and (s.get('views') or 0) >= v], N, ('artist',), 2)
+            if len(L) >= N:
+                add(f'most_viewed_{g}', 'most_viewed', sorted(L, key=lambda s: s['views']), [H, f'OVER {txt}', 'VIEWS'], f"{'K-pop videos' if g == 'kpop' else 'Japanese songs'} with over {txt} views",
+                    label='views', q='best', tag=TAG[g])
+                break
     return out
 
 

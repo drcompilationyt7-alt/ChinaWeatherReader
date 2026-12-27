@@ -721,7 +721,7 @@ def cmd_import(a):
 
 
 # ---------------------------------------------------------------- render from the pool
-WEIGHT = {'chars': 4, 'anime': 3, 'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 0.7}
+WEIGHT = {'chars': 4, 'anime': 3, 'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 2}
 
 
 KPOP_BOOST = 3.5       # 2.5 until 2026-12-27; since then 20,200 / 10,200 / 2,900 (4 h) for K-pop lists, 2,000 Japanese, 400 season (owner: more of them)

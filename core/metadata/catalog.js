@@ -47,7 +47,8 @@ const STEM_EDIT = {
   cta: () => 'which layer hit the hardest? 👇',
   comments: ['which layer hit the hardest? 🎧👇', 'what song should get the stems treatment next? 🔥👇',
     'vocals, drums or bass: which layer carried? ⚡👇'],
-  tags: f => ['acapella', `${lower(f.song)} acapella`, lower(f.song), f.source, f.source && `${f.source} edit`, 'stems', 'memes'],
+  tags: f => ['acapella', `${lower(f.song)} acapella`, `${lower(f.song)} vocals`, `${lower(f.song)} vocals only`, lower(f.song), f.songAnime && f.songRole && `${lower(f.songAnime)} ${f.songRole} acapella`,
+    f.artist, f.source, f.source && `${f.source} edit`],
   seeds: {
     titleStyle: [
       { id: 'kw-emoji', template: '{song} acapella {e}' },
