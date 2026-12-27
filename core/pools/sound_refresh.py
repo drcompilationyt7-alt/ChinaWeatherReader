@@ -268,6 +268,9 @@ def _judge(work, out, rep, t0, budget_min):
             v = HV.judge(p, float(m['hit_t']), m.get('tag'), tmp=os.path.join(work, 'vtmp'))
         except Exception as e:  # noqa: BLE001
             v = {'ok': False, 'why': f'vision error {str(e)[:120]}', 'votes': []}
+        if v.get('why') == 'no model answered':          # 2026-12-27: the models were down: no verdict, it is judged again
+            log(f'{name}: no model answered, left for later')
+            continue
         rec = {'vision': {k: v.get(k) for k in ('ok', 'word', 'why', 'votes', 'score', 'strict')}}
         if v.get('ok'):
             try:
@@ -298,7 +301,25 @@ def judge_work(work, budget_min=60.0):
     os.makedirs(os.path.join(out, 'strips'), exist_ok=True)
     rep = read_json(os.path.join(out, 'report.json'), {'shard': 0, 'batches': 0, 'sources': 0, 'minis': 0})
     rep['judged_on'] = 'github (minis cut on kaggle)'
+    side = read_json(os.path.join(work, 'mini.json'), {})
+
+    def open_():
+        done = read_json(os.path.join(out, 'verdicts.json'), {})
+        return [n for n in side if n not in done and os.path.isfile(os.path.join(work, 'mini', n + '.mp4'))]
     _judge(work, out, rep, t0, budget_min)
+    while open_() and (time.time() - t0) / 60 < budget_min - 6:       # the models rested (server errors): again
+        log(f'{len(open_())} minis without an answer: again in 5 min')
+        time.sleep(300)
+        _judge(work, out, rep, t0, budget_min)
+    left = open_()
+    if left:                                             # their sources are fetched and cut again another night (hit_scan.text_retry_ids)
+        p = os.path.join(work, 'fetch.json')
+        fst = read_json(p, {'seen': {}, 'queries': {}})
+        for n in left:
+            fst.setdefault('seen', {})[n.rsplit('_', 1)[0]] = 'unjudged'
+        write_json(p, fst)
+        rep['unjudged'] = len(left)
+        log(f'{len(left)} minis were not judged: their sources come again')
     return _write_shard(work, out, rep, t0)
 
 

@@ -38,9 +38,9 @@ def clips():
     wrong, led, out = set(RP.family_picks('_wrong') or ()), RP.ledger()[1], {}
     for it in RP.manifest(RP.live_dir())['items']:
         p, nm = parts.get(it['id']) or {}, it.get('entry_name')
-        if it.get('kind') != 'character' or it.get('status') != 'reviewed' or it['id'] in wrong or p.get('no') or p.get('b') is None or (p.get('q') or 5) <= 4:
+        if it.get('kind') != 'character' or it.get('status') != 'reviewed' or it['id'] in wrong or p.get('no') or p.get('b') is None or (p.get('q') or 5) <= 5:
             continue
-        if float((it.get('cast') or {}).get(nm) or 0) < 0.45:         # the name on the card must be the one on the screen
+        if float((it.get('cast') or {}).get(nm) or 0) < 0.6:         # the name on the card must be the one on the screen
             continue
         ci, co = float(it['clip_in']), float(it['clip_out'])
         past = RP.past_windows(it, led)
@@ -82,7 +82,7 @@ def plans(seed=1, last=None):
         first = pick[0]
         rest = pick[1:]
         rng.shuffle(rest)
-        out[pid] = dict(id=pid, kind='chars', songs=[first] + rest, head=head, title=f'{title} 🔥 #anime', label='rank', q='who' if kind == 'known' else 'best_char')
+        out[pid] = dict(id=pid, kind='chars', songs=[first] + rest, head=head, title=f'{title} 🔥 #anime', label='rank', wide=True, q='who' if kind == 'known' else 'best_char')
     return out
 
 
@@ -93,6 +93,13 @@ def cut(s, out):
     st, floor, end = s['win']
     t0 = min([st + 0.25 * k for k in range(-12, 13) if floor <= st + 0.25 * k <= end - SEG] or [st],
              key=lambda t: SEG * RP.blank_share(spans, t, t + SEG) + 3 * RP.blank_share(spans, t, t + 0.6) + 0.1 * abs(t - st))
+    s['shape'] = fit(src, t0, SEG + 0.3, out)
+    s['used'] = [round(t0, 2), round(t0 + SEG, 2)]
+    return out
+
+
+def fit(src, t0, dur, out):
+    """dur seconds of an edit from t0 -> 1080x1920, the whole picture kept (see the top); returns 'WxH' of the source"""
     r = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src],
                                   capture_output=True, text=True).stdout)['streams'][0]
     w, h = r['width'], r['height']
@@ -103,11 +110,31 @@ def cut(s, out):
         top = max(170, (170 + ART_H - fh) // 2) // 2 * 2
         vf = (f'split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=14,eq=brightness=-0.12,scale=1080:1920[bg];'
               f'[b]scale=1080:{ART_H - 170}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:{top}')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t0:.3f}', '-i', src, '-t', f'{SEG + 0.3:.2f}', '-filter_complex', f'[0:v]{vf},fps=30,setsar=1[v]',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t0:.3f}', '-i', src, '-t', f'{dur:.3f}', '-filter_complex', f'[0:v]{vf},fps=30,setsar=1[v]',
                     '-map', '[v]', '-map', '0:a:0', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', out], check=True)
-    s['shape'], s['used'] = f'{w}x{h}', [round(t0, 2), round(t0 + SEG, 2)]
-    return out
+    return f'{w}x{h}'
+
+
+def ranking_video(T, rows, open_slots, out, work):
+    """A ranking in the list look (owner 2026-12-27: "just like the quiz format, so the content is the same but we have the title at the
+    start and then just show the edit with a title ... try both"). rows: play order, {rank, entry, clip, s, e}; the same sections as the
+    board look. -> seconds"""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'quiz'))
+    import song_list as SL
+    segs = []
+    for r in rows:
+        p, d = os.path.join(work, f"card_{r['rank']}.mp4"), round((r['e'] - r['s']) * SL.FPS) / SL.FPS
+        fit(r['clip'], r['s'], d + 0.1, p)
+        an = r['entry'].get('anime') or ''
+        segs.append({'key': f"r{r['rank']}", 'title': r['entry']['name'], 'show': '' if T.get('kind') == 'anime' else SHOW.get(an, an), 'artist': '', 'year': None,
+                     'top': f"#{r['rank']}", 'len': d, 'v': p, 'a': p})
+    t = [str(x) for x in T['title']]
+    lst = {'songs': segs, 'wide': True, 'head': [t[0], ' '.join(t[1:]), 'RANKED'], 'label': 'rank', 'q': ('rank_open' if T.get('kind') == 'character' else 'rank_open_what') if 1 in open_slots else 'rank'}
+    total = SL.compose(segs, lst, out, '@zeroyenotaku')
+    for s in segs:
+        os.remove(s['v'])
+    return total
 
 
 def mark(songs, video):

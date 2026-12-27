@@ -140,6 +140,9 @@ def _call(model, key, parts, timeout=120):
 _COOL = {}          # (model, key) -> time until which a 429 (quota) key is skipped
 
 
+_DOWN = {}      # model -> until when it rests (server errors)
+
+
 def ask(model, parts):
     """One answer from `model`, rotating the keys on quota / server errors. None = unavailable.
     2026-10-21: a 429 puts that key on a cooldown (daily quota: the rest of the run, per-minute: 65 s) and a model whose keys are
@@ -147,6 +150,9 @@ def ask(model, parts):
     ks = keys()
     if not ks:
         raise RuntimeError('no GEMINI_API_KEY* in the environment')
+    if _DOWN.get(model, 0) > time.time():
+        return None
+    errs = 0
     for attempt in range(len(ks) * 2):
         k = ks[(attempt + hash(model)) % len(ks)]
         if (model, k) in _DEAD or _COOL.get((model, k), 0) > time.time():
@@ -168,9 +174,16 @@ def ask(model, parts):
                 daily = bool(re.search(r'per ?day|PerDay|daily', body, re.I))
                 _COOL[(model, k)] = time.time() + (6 * 3600 if daily else 65)
                 continue
-            time.sleep(min(30, 3 * (attempt + 1)))
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+            errs += e.code >= 500
+            time.sleep(min(10, 3 * (attempt + 1)))
+        except (urllib.error.URLError, TimeoutError, OSError):
+            errs += 1
             time.sleep(3)
+        except ValueError:
+            time.sleep(3)
+        if errs >= 3:                    # 2026-12-27: an overloaded model cost ~5 min per mini on 12-22 (8 of 51 judged): rest it, use the next
+            _DOWN[model] = time.time() + 300
+            return None
     return None
 
 

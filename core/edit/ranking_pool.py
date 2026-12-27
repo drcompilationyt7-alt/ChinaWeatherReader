@@ -329,6 +329,9 @@ LIST_MIN = 3
 LIST_TARGET_S = tuple(float(x) for x in (os.environ.get('RANKING_TARGET_S') or '50,57').split(','))
 LIST_SEC_MAX_S = 18.0         # one entry never takes longer than this (30 until 2026-12-24: one show for 26 s is half the video)
 LIST_SEC_MIN_S = 9.0
+BEST_PARTS = os.path.join(HERE, 'refs', 'ranking-best-parts.json')
+BEST_LEAD_S = 2.0             # a section may start this much before its good part when the list needs the seconds, never more
+WEAK_Q = 3
 
 
 FAMILY_PICKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refs', 'ranking-family-picks.json')
@@ -339,12 +342,49 @@ def family_picks(family):
     return (rj(FAMILY_PICKS, {}) or {}).get(family) if family else None
 
 
+GOOD_PARTS = [os.environ.get('RANKING_GOOD_PARTS') == 'on']     # hand-picked starts: the list look always, the board look when switched on
+
+
+def best_parts():
+    """{clip id: {'b': start of its best part, 's': of the second best (or None), 'q': 1..10, 'avoid': [[from, to, why]]}}, clip seconds,
+    picked by eye from ranking_moments.py sheets (owner 2026-12-25: "choose good parts of the edits, right now it is random parts")"""
+    return ((rj(BEST_PARTS, {}) or {}).get('clips') or {}) if GOOD_PARTS[0] else {}
+
+
+def best_window(it, led):
+    """-> (start, floor, end): where the good part starts and the span it may use, or None (not looked at yet). The best part, or
+    the second best when an earlier video showed the best one (owner 2026-12-12: not always the same section)."""
+    p = best_parts().get(it['id'])
+    ci, co = float(it['clip_in']), float(it['clip_out'])
+    if not p or p.get('b') is None:
+        return None
+    past = past_windows(it, led)
+    seen = lambda s: max([max(0.0, min(s + 11.0, b) - max(s, a)) / 11.0 for a, b in past] + [0.0])
+    starts = [float(x) for x in (p['b'], p.get('s')) if x is not None]
+    s = starts[0]
+    if len(starts) > 1 and seen(s) > 0.4 and seen(starts[1]) < seen(s) - 0.2:
+        s = starts[1]
+    s = min(max(s, ci), max(ci, co - LIST_SEC_MIN_S))
+    end = min([co] + [float(a) for a, *_ in p.get('avoid') or [] if float(a) >= s + LIST_SEC_MIN_S - 2.0])
+    floor = max([ci] + [float(b) for _, b, *_ in p.get('avoid') or [] if float(b) <= s + 0.5])
+    return max(s, floor), floor, end
+
+
+def usable_len(it, led):
+    """how long this clip can fill the screen: its good part (plus BEST_LEAD_S before it), or the whole clip"""
+    w = best_window(it, led)
+    if not w:
+        return min(LIST_SEC_MAX_S, float(it['clip_out']) - float(it['clip_in']))
+    return min(LIST_SEC_MAX_S, w[2] - max(w[1], w[0] - BEST_LEAD_S))
+
+
 def entry_clips(T, e, items, led, th=None, smap=None):
     """the reviewed sections that may show this entry now (theme, reuse gap, blocklist; strongest lists: the main-character
     rule), least recently used first, then the best"""
     th = th or topic_theme(T)
     wrong = set(family_picks('_wrong') or ())
-    items = [it for it in items if it['id'] not in wrong]
+    bp = best_parts()
+    items = [it for it in items if it['id'] not in wrong and not (bp.get(it['id']) or {}).get('no')]
     picks = family_picks(T.get('family'))
     if picks is not None:
         # reviewed by eye for this family: the clip shows exactly the entries written there (a couple needs both on screen);
@@ -360,7 +400,9 @@ def entry_clips(T, e, items, led, th=None, smap=None):
                  and float((it.get('cast_runs') or {}).get(e['name']) or 0.0) <= RUN_MAX_STRONG
                  and float((it.get('cast_gaps') or {}).get(e['name']) or 0.0) <= GAP_MAX_STRONG]
     used = led.get('items') or {}
-    return sorted(cands, key=lambda it: str((used.get(f'ranking/clip/{it["id"]}') or {}).get('used_at') or ''))
+    q = lambda it: (bp.get(it['id']) or {}).get('q') or 5             # 1..10, picked by eye (5 = not looked at yet)
+    # unused clips first, the best looking of them first; a weak clip (<= WEAK_Q: dark, blurry, unreadable) only when nothing else is left
+    return sorted(cands, key=lambda it: (q(it) <= WEAK_Q, str((used.get(f'ranking/clip/{it["id"]}') or {}).get('used_at') or ''), -q(it)))
 
 
 def plan_list(T, items, led, seed=None):
@@ -761,6 +803,22 @@ STYLE_REFS = os.path.join(HERE, 'refs', 'ranking-style-refs.json')
 _STYLE = []
 
 
+def channel_list(RC, cid, down=[0]):
+    """2026-12-27: on 11-27 and 12-23 Kaggle got an EMPTY answer for every channel and the night ended green with nothing: try again (the last
+    time without the login), say what yt-dlp said; after three dead channels one try each"""
+    a = ['--flat-playlist', '-J', '--playlist-end', '150', f'https://www.youtube.com/channel/{cid}/videos']
+    for k in range(3 if down[0] < 3 else 1):
+        if k:
+            time.sleep(45 * k)
+        RC.pace()
+        lst = json.loads(RC.ytdlp(a, no_cookies=k == 2) or '{}')
+        if lst.get('entries'):
+            down[0] = 0
+            return lst
+    down[0] += 1
+    return {}
+
+
 def style_uploads(RC):
     """Owner 2026-11-01 ('these are the type of edits I want'): the uploads of the editors of the owner's reference edits
     (refs/ranking-style-refs.json channels; flat channel lists, cached 7 days, one paced request per channel and week) are
@@ -770,8 +828,7 @@ def style_uploads(RC):
     out = []
     for cid in (rj(STYLE_REFS, {}).get('channels') or {}):
         try:
-            lst = RC._cached(f'chan_{cid}', lambda: RC.pace() or json.loads(RC.ytdlp(['--flat-playlist', '-J', '--playlist-end', '150',
-                                                                          f'https://www.youtube.com/channel/{cid}/videos']) or '{}'))
+            lst = RC._cached(f'chan_{cid}', lambda: channel_list(RC, cid))
         except Exception as ex:  # noqa: BLE001  (one channel never stops a run)
             log(f'style channel {cid}: {ex}')
             continue
@@ -1051,6 +1108,9 @@ def mine_trusted(budget_min=60, work=None, state_file=None, max_dl=4, offline=Fa
     smap = shows(RT.load())
     ents = {sk: library_entry(RC, smap, sk) for sk in smap}
     RC.PREFER.update(e['id'] for e in trusted_uploads(RC))
+    if not ids and not offline and not style_uploads(RC):
+        log('YouTube listed no upload of any editor: nothing can be mined (this is a fault, not an empty backlog)')
+        sys.exit(2)
     if ids:
         # owner 2026-11-19: videos the owner links directly (any channel, Shorts too) are kept like a named editor's
         RC.PREFER.update(ids)
@@ -1955,6 +2015,20 @@ def lit_start(spans, s, limit):
     return t if t <= limit else float(s)
 
 
+def around_blanks(spans, s, want, ci, co, face=None, reach=6.0):
+    """-> (start, seconds): the section near s with the fewest empty pictures (each second moved or cut costs 0.15 s of black)"""
+    best = None
+    for k in range(int(-reach * 4), int(reach * 4) + 1):
+        t = s + 0.25 * k
+        for n in {want, max(LIST_SEC_MIN_S, want * 0.85), max(LIST_SEC_MIN_S, want * 0.7)}:
+            if t < ci - 0.01 or t + n > co + 0.01 or n > want + 0.01:
+                continue
+            c = n * blank_share(spans, t, t + n) + 0.15 * abs(t - s) + 0.15 * (want - n) - (face(t) if face else 0.0)
+            if best is None or c < best[0] - 1e-6:
+                best = (c, t, n)
+    return (best[1], best[2]) if best else (s, want)
+
+
 def longest_blank(spans, s, e):
     return max([min(e, b) - max(s, a) for a, b in spans if b > s and a < e] + [0.0])
 
@@ -2311,10 +2385,12 @@ def describe(T, entries):
     return text
 
 
-def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
+def assemble(topic, out, work=None, mark_used=False, seed=None, pick='', look='board'):
     """Assemble the ranking video from reviewed items only (no network). -> result dict (also written next to `out` as
     <out>.result.json) with the checks the pre-upload guard reads."""
     import ranking_compilation as RC
+    if look == 'cards':
+        GOOD_PARTS[0] = True
     topics = RT.load()
     if topic in (None, '', 'auto'):
         topic = choose_topic(topics)
@@ -2329,7 +2405,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     seed = seed if seed is not None else f'{topic}|{time.strftime("%Y-%m-%d")}'
     rng = random.Random(f'{seed}|sections')
     total = rng.uniform(*LIST_TARGET_S)
-    cap = lambda pl: sum(min(LIST_SEC_MAX_S, float(r['item']['clip_out']) - float(r['item']['clip_in'])) for r in pl['rows'])
+    cap = lambda pl: sum(usable_len(r['item'], led) for r in pl['rows'])
     if pick:
         # a chosen list (a replacement video): 'slot=item id,...' in any order
         by_id, want = {x['id']: x for x in items}, dict(x.split('=') for x in pick.split(','))
@@ -2354,7 +2430,7 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
     RC.idle()
     smap = shows()
     n = len(pl['rows'])
-    lens = loose_lengths([float(r['item']['clip_out']) - float(r['item']['clip_in']) for r in pl['rows']], total, rng)
+    lens = loose_lengths([usable_len(r['item'], led) for r in pl['rows']], total, rng)
     drift = 0.0                                              # scene-cut snaps so far: the next section makes up for them
     log(f"{n} sections for {total:.0f} s: " + ', '.join(f"{r['item']['id']} {x:.1f} s" for r, x in zip(pl['rows'], lens)))
     names = [''] * pl['slots']                               # an open slot stays blank: it never stands for a name
@@ -2380,7 +2456,20 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                 face = face_opening(clip, ci, co)
             except Exception as ex:  # noqa: BLE001
                 log(f"{it['id']}: face check failed: {type(ex).__name__}: {ex}")
-        s_, e_ = section_window(it, want, led, rng, spans, face)
+        good = best_window(it, led)
+        if good:
+            s_, ci, co = good                                # everything below stays inside the span around the good part
+            if co - s_ < want:
+                s_ = max(ci, s_ - BEST_LEAD_S, co - want)
+            if face:                                         # the video's first picture: a face, close to the good part's start
+                near = [s_ + 0.25 * k for k in range(-4, 7) if ci <= s_ + 0.25 * k <= co - LIST_SEC_MIN_S]
+                s_ = max(near or [s_], key=lambda t: face(t) - 0.12 * abs(t - s_) - 1.5 * blank_share(spans, t, t + 1.5))
+            want = min(want, co - s_)
+            if blank_share(spans, s_, s_ + want) > 0.05:     # black / empty pictures inside: move or shorten the section a little
+                s_, want = around_blanks(spans, s_, want, ci, co, face)
+            log(f"{it['id']}: good part at {good[0]:.2f} -> starts {s_:.2f}, {want:.1f} s")
+        else:
+            s_, e_ = section_window(it, want, led, rng, spans, face)
         if s_ > ci + 0.05:
             s2 = max(ci, _snap(clip, s_, 0.6))               # start and end on a scene cut
             if face is None or face(s2) >= 0.8 * face(s_):
@@ -2422,12 +2511,15 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
         blanks.append({'item': it['id'], 'first_2s': round(2 * blank_share(spans, s_, s_ + 2.0), 2), 'share': round(blank_share(spans, s_, e_), 3)})
         win = {'s': s_, 'e': e_}
         drift += (e_ - s_) - goal
-        png = os.path.join(work, f'ov_{rank}.png')
-        RC.overlay_png(png, T['title'], names, shown, '')
-        part = os.path.join(work, f'part_{rank}.mp4')
         RC.wait_ram('rendering', need=min(RC.MIN_FREE_GB, 1.0))
-        RC.render_entry(clip, win, png, part, fade_in=0.12 if parts else 0)
-        parts.append(part)
+        if look == 'cards':
+            parts.append({'rank': rank, 'entry': e, 'clip': clip, 's': s_, 'e': e_})
+        else:
+            png = os.path.join(work, f'ov_{rank}.png')
+            RC.overlay_png(png, T['title'], names, shown, '')
+            part = os.path.join(work, f'part_{rank}.mp4')
+            RC.render_entry(clip, win, png, part, fade_in=0.12 if parts else 0)
+            parts.append(part)
         entries.append({'rank': rank, 'name': e['name'], 'source': it['source_id'], 'handle': it.get('editor_handle'),
                         'channel': it.get('source_channel'), 'item': it['id'], 'len': round(win['e'] - win['s'], 2),
                         'window': [round(win['s'], 2), round(win['e'], 2)]})
@@ -2436,10 +2528,14 @@ def assemble(topic, out, work=None, mark_used=False, seed=None, pick=''):
                        'status': it['status'], 'char_conf': it.get('char_conf'), 'char_method': it.get('char_method'),
                        'reviewed_by': it.get('reviewed_by')})
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    RC.concat(parts, out)
-    desc = describe(T, entries)
     open_slots = [k for k in range(1, pl['slots'] + 1) if not names[k - 1]]
-    res = {'ok': True, 'topic': topic, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
+    if look == 'cards':
+        import anime_list as AL
+        AL.ranking_video(T, parts, open_slots, out, work)
+    else:
+        RC.concat(parts, out)
+    desc = describe(T, entries)
+    res = {'ok': True, 'topic': topic, 'look': look, 'short': out, 'title': title_for(T), 'description': desc, 'entries': entries,
            'checks': checks, 'revealed': [r['slot'] for r in pl['rows']], 'reveal': pl['format'], 'slots': pl['slots'],
            'open_slots': open_slots, 'keyword': T.get('keyword'), 'hashtag': T.get('hashtag'),
            'duration_expected': round(sum(x['len'] for x in entries), 2), 'card_guard': guards, 'silent': silent, 'blank': blanks}
@@ -2518,6 +2614,7 @@ def main():
                                     'timeline', 'clean-sources', 'tail-check', 'tag-selftest'])
     ap.add_argument('--result')
     ap.add_argument('--budget-min', type=float, default=60)
+    ap.add_argument('--look', default='board', choices=('board', 'cards'), help='assemble: the ranking board, or the title first and then each edit with its name')
     ap.add_argument('--work')
     ap.add_argument('--state')
     ap.add_argument('--max-entries', type=int, default=12)
@@ -2734,7 +2831,7 @@ def main():
         el = eligible_topics()
         print(json.dumps({'eligible': el, 'next': choose_topic()}) if a.json else '\n'.join(el))
     elif a.cmd == 'assemble':
-        r = assemble(a.topic, a.out, a.work, a.mark_used, pick=a.pick)
+        r = assemble(a.topic, a.out, a.work, a.mark_used, pick=a.pick, look=a.look)
         print(json.dumps(r, ensure_ascii=False, indent=1))
         sys.exit(0 if r.get('ok') else 2)
     elif a.cmd == 'mark':

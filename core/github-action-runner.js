@@ -113,8 +113,7 @@ class DailyRunner {
       logger.success(`Uploaded: ${r.url}`);
 
       if (videoData.playlistTitle && r.videoId) {
-        await this.youtubeBridge.addToPlaylist(r.videoId, videoData.playlistTitle,
-          'A new world quiz every day from Mr. WorldWideWebster. How many can you get?');
+        await this.youtubeBridge.addToPlaylist(r.videoId, videoData.playlistTitle, videoData.playlistDescription || '');
       }
 
       // Post the full description as a comment (visible on Shorts where descriptions are often hidden)

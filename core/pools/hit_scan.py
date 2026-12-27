@@ -358,7 +358,7 @@ def fetch(work, queries=None, per_query=3, max_sources=20, budget_min=None, gate
 
 def text_retry_ids(seen):
     """seen videos rejected for burned-in text ONLY (no watermark / borders / softness reason): retried since text is per clip"""
-    return [k for k, v in (seen or {}).items() if isinstance(v, str) and v.startswith('unclean: burned-in text') and ';' not in v]
+    return [k for k, v in (seen or {}).items() if isinstance(v, str) and (v == 'unjudged' or (v.startswith('unclean: burned-in text') and ';' not in v))]
 
 
 # ------------------------------------------------------------------ scan

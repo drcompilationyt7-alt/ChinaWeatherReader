@@ -27,7 +27,7 @@ function slot({ now = new Date(), uploads = [], queue = [], days = process.env.S
 
 function result({ file, title, songs, plan, kind, question, duration, queueId }) {
   const kpop = /kpop/.test(plan), jpop = /jpop/.test(plan);
-  const names = songs.map((s, i) => `${i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}`);
+  const names = songs.map((s, i) => `${/^(season|most_viewed)/.test(plan) ? songs.length - i : i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}`);
   return {
     videoPath: file, title, country: 'Asia', category: 'quiz-songlist', editType: 'quiz', geminiScore: null, sourceChannel: null,
     description: `${question.charAt(0).toUpperCase()}${question.slice(1)}\n\n${names.join('\n')}\n\n${/^season/.test(plan) ? '#anime #newanime #upcominganime' : kpop ? '#kpop #kpopsongs' : jpop ? '#jpop #japanesesongs' : '#anime #animeopenings'} #shorts`,
@@ -45,6 +45,8 @@ function run(cmd, args, timeout) {
 }
 
 async function runSongList({ outputDir, now = new Date(), force = process.env.QUIZ_FORMAT === 'songlist' }) {
+  // a format / edition asked for by hand wins over the list
+  if ((process.env.QUIZ_FORMAT && process.env.QUIZ_FORMAT !== 'songlist') || process.env.POP_EDITION) return null;
   const items = read(QUEUE, { items: [] }).items || [];
   const what = slot({ now, uploads: read(HISTORY, { uploads: [] }).uploads, queue: items, force });
   if (!what) return null;

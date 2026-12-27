@@ -181,9 +181,13 @@ def status(ref):
 
 
 def fetch(ref, job_id, rc=3):
-    """the finished session's outputs -> the repo; returns the remote exit code"""
-    out = tempfile.mkdtemp()
-    r = run(['kaggle', 'kernels', 'output', ref, '-p', out])
+    """the finished session's outputs -> the repo; returns (the remote exit code, were this job's files restored)"""
+    out, restored = tempfile.mkdtemp(), False
+    for k in range(4):                                       # one network error must not lose a whole night
+        r = run(['kaggle', 'kernels', 'output', ref, '-p', out])
+        if r.returncode == 0 and os.path.exists(os.path.join(out, 'status.json')):
+            break
+        time.sleep(30 * (k + 1))
     if r.returncode:
         log('output fetch failed:', (r.stdout + r.stderr)[-300:])
     st = os.path.join(out, 'status.json')
@@ -212,11 +216,12 @@ def fetch(ref, job_id, rc=3):
                 with t.extractfile(m) as src, open(dest, 'wb') as dst:
                     shutil.copyfileobj(src, dst)
                 n += 1
+        restored = True
         log(f'restored {n} output files ({os.path.getsize(res) / 1e6:.0f} MB)')
     else:
         log('no result.tar')
     shutil.rmtree(out, ignore_errors=True)
-    return rc
+    return rc, restored
 
 
 def repo_():
@@ -250,7 +255,10 @@ def collect(slug):
     log(f"{t['ref']}: {s}, submitted {age:.1f} h ago")
     if not any(k in s for k in ('COMPLETE', 'ERROR', 'CANCEL')) and age < 20:
         return 4
-    rc = fetch(t['ref'], t['job_id'])
+    rc, restored = fetch(t['ref'], t['job_id'])
+    if 'COMPLETE' in s and not restored and age < 40:
+        log('the output could not be downloaded: the ticket stays, the next collect run tries again')
+        return 4
     for a in (t['job_id'], f'ticket-{slug}.json'):
         run(['gh', 'release', 'delete-asset', RELEASE, a, '--repo', repo_(), '--yes'])
     return rc
@@ -339,7 +347,7 @@ def main():
             time.sleep(60)
         else:
             log(f'not finished after {a.wait_min:.0f} min: fetching what is there')
-        rc = fetch(ref, job_id, rc)
+        rc, _ = fetch(ref, job_id, rc)
     if url:
         run(['gh', 'release', 'delete-asset', RELEASE, name, '--repo', os.environ['GITHUB_REPOSITORY'], '--yes'])
     sys.exit(rc)

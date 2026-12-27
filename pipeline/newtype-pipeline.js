@@ -501,7 +501,11 @@ async function runRanking({ outputDir } = {}) {
   const out = path.join(work, 'ranking.mp4');
   const topic = process.env.RANKING_TOPIC || 'auto';
   const att = { n: 1, song: null, seed: null, input: `topic ${topic}`, work: path.basename(work) };
-  const { err } = await runCli([CORE('ranking_pool.py'), 'assemble', '--topic', topic, '--out', out, '--work', path.join(work, 'parts')],
+  // owner 2026-12-27: "try both": the ranking board and the list look (title first, then each edit with its name) take turns
+  const past = (readJson(HISTORY_FILE(), { uploads: [] }).uploads || []).filter(u => u.contentType === CT.ranking && !u.long);
+  const lastLook = past.length ? ((past[past.length - 1].settings || {}).look || 'board') : 'board';
+  const look = ['board', 'cards'].includes(process.env.RANKING_LOOK) ? process.env.RANKING_LOOK : lastLook === 'board' ? 'cards' : 'board';
+  const { err } = await runCli([CORE('ranking_pool.py'), 'assemble', '--topic', topic, '--look', look, '--out', out, '--work', path.join(work, 'parts')],
     Number(process.env.NEWTYPE_TIMEOUT_MIN || 45), { RANKING_MIN_FREE_GB: process.env.RANKING_MIN_FREE_GB || '1.0' });
   const rep = readJson(path.join(work, 'ranking.result.json'), null);
   att.min = Math.round((Date.now() - t0) / 6000) / 10;
@@ -514,8 +518,9 @@ async function runRanking({ outputDir } = {}) {
   const videoPath = path.join(work, `ranking_${rep.topic}.mp4`);
   // owner 2026-11-20: "you didn't put my watermark": the channel handle, burned like every other edit type (watermark.py,
   // ranking-safe positions in the clip band; EDIT_WATERMARK '' = off). A failed burn keeps the clean render, never no video.
-  const wm = await runCli([CORE('watermark.py'), '--in', out, '--out', videoPath, '--layout', 'ranking'], 20);
-  if (wm.err || !fs.existsSync(videoPath)) {
+  const wm = look === 'cards' ? { err: null, own: true } : await runCli([CORE('watermark.py'), '--in', out, '--out', videoPath, '--layout', 'ranking'], 20);
+  if (wm.own) fs.renameSync(out, videoPath);           // the list look draws the handle itself
+  else if (wm.err || !fs.existsSync(videoPath)) {
     logger.warn(`ranking: watermark pass failed (${String((wm.err && wm.err.message) || 'no file').slice(0, 120)}), posting without it`);
     fs.renameSync(out, videoPath);
   } else {
@@ -543,7 +548,7 @@ async function runRanking({ outputDir } = {}) {
     categoryId: '1', playlistTitle: PLAYLIST.ranking, comment: hook, country: 'Global',
     category: 'edit-ranking', editType: 'edit', long: false, facts: { keyword: rep.keyword, topic: rep.topic },
     meme: { song: rep.topic, theme: 'anime', emoji: '🔥', clipIds: (rep.entries || []).map(e => e.source), clipChannels: (rep.entries || []).map(e => e.handle),
-      settings: { topic: rep.topic, entries: (rep.entries || []).map(e => `#${e.rank} ${e.name}`), pool: 'ranking' },
+      settings: { topic: rep.topic, look, entries: (rep.entries || []).map(e => `#${e.rank} ${e.name}`), pool: 'ranking' },
       onVideoTitle: null, meta: null, metaChoice: null, contentType: CT.ranking, why: 'weekly ranking', long: false, vibe: null,
       musicPoolId: null, songSection: null, rankingResult: path.join(work, 'result.json') },
     workDir: work,
@@ -574,7 +579,7 @@ async function runList({ outputDir } = {}) {
     rep = JSON.parse(out.trim().split('\n').pop());
   } catch (e) { throw new Error(`list: ${(e.message || '').slice(-200)}`); }
   const chars = rep.kind === 'chars', season = /^season/.test(rep.plan);
-  const lines = rep.songs.map((s, i) => `${i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}${s.editor ? `: edit by ${s.editor}` : ''}`);
+  const lines = rep.songs.map((s, i) => `${/^(season|most_viewed)/.test(rep.plan) ? rep.songs.length - i : i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}${s.editor ? `: edit by ${s.editor}` : ''}`);
   const q = rep.question.charAt(0).toUpperCase() + rep.question.slice(1);
   const description = [q, '', ...lines, '', ...(chars ? ['All edits belong to their original editors; clips and songs to their rights holders.',
     'Editors: if you want your edit removed, comment and it is taken down the same day.', ''] : []),
@@ -585,7 +590,7 @@ async function runList({ outputDir } = {}) {
   return {
     success: true, videoPath: rep.path, longPath: null, resultJson: path.join(work, 'result.json'), title: rep.title, description,
     tags: season ? ['anime', 'upcoming anime', 'new anime'] : chars ? ['anime', 'anime characters', 'anime edit'] : ['anime', 'anime openings', 'anime songs'],
-    categoryId: season || chars ? '1' : '24', playlistTitle: PLAYLIST.list,
+    categoryId: season || chars ? '1' : '24', playlistTitle: PLAYLIST.list, playlistDescription: 'Anime lists: openings, shows, characters and the most awaited anime.',
     comment: season ? 'Which one are you watching first? 👀' : chars ? 'Who did we miss? 👀' : 'Which one did we miss? 👀', country: 'Global',
     category: 'edit-list', editType: 'edit', long: false, facts: { keyword: rep.plan, topic: rep.plan },
     meme: { song: rep.plan, theme: 'anime', emoji: '🔥', clipIds: rep.songs.map(s => s.source || s.key), clipChannels: rep.songs.map(s => s.editor).filter(Boolean),

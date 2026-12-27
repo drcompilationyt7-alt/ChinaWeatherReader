@@ -28,6 +28,7 @@ import json
 import os
 import random
 import re
+import shutil
 import unicodedata
 import subprocess
 import sys
@@ -153,8 +154,11 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def ytdlp(args, timeout=600):
-    cmd = [sys.executable, '-m', 'yt_dlp', '--no-warnings', '-q', '--js-runtimes', 'node', '--cookies', COOKIES] + args
+def ytdlp(args, timeout=600, no_cookies=False):
+    cmd = [sys.executable, '-m', 'yt_dlp', '--no-warnings', '-q', '--js-runtimes', 'node' if shutil.which('node') else 'deno', '--cookies', COOKIES] + args
+    if no_cookies:
+        i = cmd.index('--cookies')
+        del cmd[i:i + 2]
     # owner 2026-11-08 "can you limit the network in downloading": the slow loop caps the download speed (yt-dlp
     # --limit-rate, e.g. 1M = 1 MB/s); searches / metadata are tiny and unaffected
     if os.environ.get('RANKING_DL_RATE'):
@@ -163,6 +167,8 @@ def ytdlp(args, timeout=600):
     r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout)
     if r.stderr and re.search(r'confirm you.re not a bot|sign in to confirm|HTTP Error 429|rate.?limit', r.stderr, re.I):
         log('yt-dlp:', r.stderr.strip()[-300:])            # the local miner's bot check reads this (back-off)
+    elif not r.stdout.strip():
+        log(f'yt-dlp: nothing (exit {r.returncode}):', r.stderr.strip()[-300:])
     return r.stdout
 
 

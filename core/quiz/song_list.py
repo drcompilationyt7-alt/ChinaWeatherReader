@@ -51,6 +51,9 @@ QUESTION = {'know': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'
             'seen': (f'how many of these {N_SONGS} have you seen?', 'HOW MANY', 'HAVE YOU SEEN?'),
             'who': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'OUT OF {N_SONGS}?'),
             'best_char': ('who is your #1?', 'WHO IS', 'YOUR #1?'),
+            'rank': ('do you agree with the order?', 'DO YOU AGREE', 'WITH #1?'),
+            'rank_open': ('who is your #1?', 'WHO IS', 'YOUR #1?'),
+            'rank_open_what': ('what is your #1?', 'WHAT IS', 'YOUR #1?'),
             'era': ('which era is yours?', 'WHICH ERA', 'IS YOURS?'),
             'agree': ('do you agree with every year?', 'WHAT WOULD', 'YOU CHANGE?')}
 
@@ -250,10 +253,11 @@ def _line(d, y, text, size, fill, max_w=940, stroke=9):
 def card_head(plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    _line(d, 730, plan['head'][0], 104, WHITE)
-    _line(d, 845, plan['head'][1], 150, ACCENT, stroke=11)
-    _line(d, 1005, plan['head'][2], 104, WHITE)
-    _line(d, 1150, QUESTION[plan['q']][0], 54, WHITE, stroke=7)
+    y = 250 if plan.get('wide') else 0                   # an uncropped edit fills y 170..1010: the words stay below it
+    _line(d, 730 + y, plan['head'][0], 104, WHITE)
+    _line(d, 845 + y, plan['head'][1], 150, ACCENT, stroke=11)
+    _line(d, 1005 + y, plan['head'][2], 104, WHITE)
+    _line(d, 1150 + y, QUESTION[plan['q']][0], 54, WHITE, stroke=7)
     return im
 
 
@@ -261,7 +265,7 @@ def card_song(k, s, plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
     n = len(plan['songs'])
-    top = {'year': str(s['year']), 'views': f'#{n - k}'}.get(plan['label'], f'#{k + 1}')
+    top = s.get('top') or {'year': str(s['year']), 'views': f'#{n - k}'}.get(plan['label'], f'#{k + 1}')
     sub = s['show'] or s['artist']                       # an anime song is known by its show
     if plan['label'] == 'views':
         v = s['views']
@@ -278,15 +282,17 @@ def card_song(k, s, plan):
         _line(d, 1312, sub, 54, (255, 214, 226), stroke=7)
         return im
     _line(d, 1185, s['title'], 92, WHITE)
-    _line(d, 1298, sub, 54, (255, 214, 226), stroke=7)
+    if sub:
+        _line(d, 1298, sub, 54, (255, 214, 226), stroke=7)
     return im
 
 
 def card_end(plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    _line(d, 760, QUESTION[plan['q']][1], 120, WHITE)
-    _line(d, 890, QUESTION[plan['q']][2], 120, ACCENT)
+    y = 330 if plan.get('wide') else 0
+    _line(d, 760 + y, QUESTION[plan['q']][1], 120, WHITE)
+    _line(d, 890 + y, QUESTION[plan['q']][2], 120, ACCENT)
     return im
 
 
@@ -344,13 +350,15 @@ def compose(segs, lst, out, wm='@asianpopquiz'):
             fr = last.copy() if fr is None else np.ascontiguousarray(fr).copy()
             last = fr.copy()
             t = i / FPS
+            left = counts[k] / FPS - t
+            ending = k == len(segs) - 1 and left < 2.6
             if k == 0 and t < HEAD:
                 blit(fr, heads, alpha=min(1.0, (HEAD - t) / 0.2), scale=pop(t + 0.12))
             else:
                 fr[:] = (fr * (1 - grad)).astype(np.uint8)
-                blit(fr, cards[k], scale=pop(t - (HEAD if k == 0 else 0)))
-            left = counts[k] / FPS - t
-            if k == len(segs) - 1 and left < 2.6:
+                if not (ending and lst.get('wide')):     # there the question takes the name's place
+                    blit(fr, cards[k], scale=pop(t - (HEAD if k == 0 else 0)))
+            if ending:
                 blit(fr, end, scale=pop(2.6 - left))
             x0, gap, y = 90, 10, 150                      # progress: one bar per song
             bw = (W - 2 * x0 - gap * (len(segs) - 1)) / len(segs)
@@ -667,6 +675,12 @@ def choose(plans, hist, seed):
     return random.Random(seed).choices(list(w), weights=list(w.values()))[0]
 
 
+def first_luma(path):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-t', '1.0', '-i', path, '-vf', 'fps=5,scale=54:96,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    a = np.frombuffer(r, np.uint8)
+    return float(a[:len(a) // 5184 * 5184].reshape(-1, 5184).mean(1).min()) if len(a) >= 5184 else 0.0
+
+
 def check_video(path, lens):
     """problems of the finished Short (empty = ok to publish)"""
     bad = []
@@ -735,6 +749,10 @@ def cmd_render(a):
                 log(f"{s['key']}: {e}")
                 time.sleep(8 * (i + 1))
         s['v'] = s['a'] = p
+    if plan['label'] == 'rank' and plan['kind'] not in ('season', 'season_theme'):      # no counting order: never open on a dark picture
+        lum = [first_luma(s['v']) for s in segs]
+        if lum[0] < 60 and max(lum) > lum[0] + 15:
+            segs.insert(0, segs.pop(lum.index(max(lum))))
     while sum(s['len'] for s in segs) > MAX_TOTAL:       # whole bars make some songs longer: the longest one loses a bar
         s = max(segs, key=lambda q: q['len'])
         s['len'] -= s['bar'] if 0.8 <= s.get('bar', 0) <= 3 else s['len'] * 0.2

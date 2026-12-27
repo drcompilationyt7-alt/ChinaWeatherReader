@@ -71,6 +71,15 @@ jobs:
             --pip "yt-dlp[default] yt-dlp-ejs deno opencv-python-headless>=5 librosa==0.11.0 onnxruntime soundfile psutil" --wait-min $((B + 30)) \
             --env YT_JS_RUNTIMES=deno --env OMP_NUM_THREADS=4 --env PYTHONIOENCODING=utf-8 -- \
             "set -o pipefail; python core/quiz/song_list.py mine --out work/out --state /tmp/st/song-list-state.json --budget-min $B 2>&1 | grep -v 'rawvideo\|repeated' | tail -c 12000"
+      - name: Keep the clips (a failed upload below must not lose the night)
+        if: ${{ !cancelled() && inputs.mode != 'submit' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-clips
+          path: work/out
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 3
       - name: Stage the clips
         if: ${{ !cancelled() && inputs.mode != 'submit' }}
         run: |
