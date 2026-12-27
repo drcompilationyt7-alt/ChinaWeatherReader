@@ -476,7 +476,7 @@ def cmd_mine(a):
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
-    det, haar, t0, clips, tried, fails, rests = RF._face_det(), _haar(), time.time(), {}, {}, 0, 0
+    det, haar, t0, clips, tried, fails, rests, streak = RF._face_det(), _haar(), time.time(), {}, {}, 0, 0, []
     log(f'{len(sea)} season trailers, {len(thm)} theme trailers, {len(todo)} in all to mine, face model {"on" if det else "OFF"}')
     for s in todo:
         if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
@@ -503,11 +503,13 @@ def cmd_mine(a):
                         if f.endswith('.json'):
                             os.remove(os.path.join(work, f))
             views = (media._video_info(r['video']) or {}).get('view_count') if s['type'] in ('kpop', 'jpop') else None
+            streak = []
             clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots')} | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
             fails = 0
         except Exception as e:  # noqa: BLE001
             tried[s['key']] = str(e)[:160]
-            fails = fails + 1 if 'download failed' in str(e) or 'search failed' in str(e) else 0
+            refused = 'download failed' in str(e) or 'search failed' in str(e)
+            fails, streak = (fails + 1, streak + [s['key']]) if refused else (0, [])
             log(f"skipped {s['title']}: {str(e)[:160]}")
         for f in os.listdir(work):                       # sources are large: gone after each song
             if f.endswith(('.mp4', '.wav', '.json')):
@@ -515,6 +517,10 @@ def cmd_mine(a):
         _save(os.path.join(a.out, 'clips.json'), {'clips': clips, 'tried': tried})
         if fails >= 4:                                   # 2026-12-27: a long night waits instead of stopping (12-24: refused after 82 min)
             rests += 1
+            for k_ in streak:                            # YouTube refused the login, not these songs: no try is counted (cmd_stage)
+                tried[k_] = 'cookies refused: ' + tried[k_]
+            streak = []
+            _save(os.path.join(a.out, 'clips.json'), {'clips': clips, 'tried': tried})
             if rests > 6 or time.time() - t0 > (a.budget_min - 45) * 60:
                 log('YouTube refuses everything: stopping')
                 break
@@ -646,7 +652,9 @@ def choose(plans, hist, seed):
     ups = [u for u in hist if u.get('format') == 'songlist']
     recent = [str(u.get('theme') or '') for u in ups]
     ok = {i: p for i, p in plans.items() if i not in recent[-12:]} or plans
-    news = [i for i, p in ok.items() if p['kind'] == 'season' and i not in recent]
+    shown = {str(x).split(':', 1)[-1] for u in ups[-5:] for x in u.get('answers') or []}
+    # the running season's list waits while its trailers were just shown as the coming season's
+    news = [i for i, p in ok.items() if p['kind'] == 'season' and i not in recent and sum(s['key'] in shown for s in p['songs']) <= 3]
     if news:                                             # season lists are news: each once, as soon as the clips are there
         return news[0]
     ok = {i: p for i, p in ok.items() if p['kind'] != 'season'} or ok
@@ -749,7 +757,7 @@ def main():
     p.add_argument('--out', required=True)
     p.add_argument('--state', default='')
     p.add_argument('--budget-min', type=float, default=120)
-    p.add_argument('--max', type=int, default=120)
+    p.add_argument('--max', type=int, default=180)       # ~9.5 MB a clip: one release file must stay under 2 GB
     p.add_argument('--only')
     p = sp.add_parser('stage')
     p.add_argument('--out', required=True)
