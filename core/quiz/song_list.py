@@ -253,7 +253,7 @@ def _line(d, y, text, size, fill, max_w=940, stroke=9):
 def card_head(plan):
     im = Image.new('RGBA', (W, H))
     d = ImageDraw.Draw(im)
-    y = 250 if plan.get('wide') else 0                   # an uncropped edit fills y 170..1010: the words stay below it
+    y = 225 if plan.get('wide') else 0                   # an uncropped edit fills y 170..1010: the words stay below it
     _line(d, 730 + y, plan['head'][0], 104, WHITE)
     _line(d, 845 + y, plan['head'][1], 150, ACCENT, stroke=11)
     _line(d, 1005 + y, plan['head'][2], 104, WHITE)

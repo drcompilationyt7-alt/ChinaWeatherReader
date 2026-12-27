@@ -382,7 +382,7 @@ def entry_clips(T, e, items, led, th=None, smap=None):
     """the reviewed sections that may show this entry now (theme, reuse gap, blocklist; strongest lists: the main-character
     rule), least recently used first, then the best"""
     th = th or topic_theme(T)
-    wrong = set(family_picks('_wrong') or ())
+    wrong = set(family_picks('_wrong') or ()) | {i for i, names in (family_picks('_not') or {}).items() if e['name'] in names}
     bp = best_parts()
     items = [it for it in items if it['id'] not in wrong and not (bp.get(it['id']) or {}).get('no')]
     picks = family_picks(T.get('family'))

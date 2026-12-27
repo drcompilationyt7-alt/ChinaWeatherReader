@@ -36,11 +36,12 @@ def clips():
     """{character: [(item, start, floor, end, quality)]}: reviewed clips whose good part was picked by eye and shows the character"""
     parts = (RP.rj(os.path.join(HERE, 'refs', 'ranking-best-parts.json'), {}) or {}).get('clips') or {}
     wrong, led, out = set(RP.family_picks('_wrong') or ()), RP.ledger()[1], {}
+    wrong_as, sure = RP.family_picks('_not') or {}, set(RP.family_picks('_sure') or ())
     for it in RP.manifest(RP.live_dir())['items']:
         p, nm = parts.get(it['id']) or {}, it.get('entry_name')
-        if it.get('kind') != 'character' or it.get('status') != 'reviewed' or it['id'] in wrong or p.get('no') or p.get('b') is None or (p.get('q') or 5) <= 5:
+        if it.get('kind') != 'character' or it.get('status') != 'reviewed' or it['id'] in wrong or nm in wrong_as.get(it['id'], ()) or p.get('no') or p.get('b') is None or (p.get('q') or 5) <= 5:
             continue
-        if float((it.get('cast') or {}).get(nm) or 0) < 0.6:         # the name on the card must be the one on the screen
+        if it['id'] not in sure and float((it.get('cast') or {}).get(nm) or 0) < 0.6:         # the name on the card must be the one on the screen
             continue
         ci, co = float(it['clip_in']), float(it['clip_out'])
         past = RP.past_windows(it, led)
