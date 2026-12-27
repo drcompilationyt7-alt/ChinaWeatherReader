@@ -45,7 +45,16 @@ if any(x.startswith('opencv') for x in JOB['pip']):
     # slow-mo source failed in nude_level, 0 shots): remove every OpenCV build, then install the pinned one
     sh([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'opencv-python', 'opencv-contrib-python', 'opencv-python-headless',
         'opencv-contrib-python-headless'])
-sh([sys.executable, '-m', 'pip', 'install', '-q'] + JOB['pip'])
+print('python', sys.version.split()[0], sys.executable, flush=True)
+if sh([sys.executable, '-m', 'pip', 'install', '-q'] + JOB['pip']).returncode:
+    # 2026-12-27: ONE package that refuses this Python (rapidocr-onnxruntime: < 3.13) cancelled the whole install, yt-dlp included:
+    # the ranking miner found nothing for a month. One by one now; a refusing one is taken without its Python limit
+    for x in JOB['pip']:
+        if sh([sys.executable, '-m', 'pip', 'install', '-q', x]).returncode:
+            print('PACKAGE FAILED:', x, '-> without its Python limit:', sh([sys.executable, '-m', 'pip', 'install', '-q', '--ignore-requires-python', x]).returncode, flush=True)
+if any(x.startswith('yt-dlp') for x in JOB['pip']) and sh([sys.executable, '-c', 'import yt_dlp; print("yt-dlp", yt_dlp.version.__version__)']).returncode:
+    json.dump({'rc': 5, 'job': JOB['job_id'], 'minutes': 0}, open(os.path.join(W, 'status.json'), 'w'))
+    sys.exit('no yt-dlp in this session: nothing can be downloaded')
 if any(x.startswith('opencv') for x in JOB['pip']):
     # 2026-12-16: a dependency (rapidocr) pulls the full opencv-python next to our headless build; both write cv2/ and the
     # mixed package lost its native part ("module 'cv2' has no attribute 'setNumThreads'", ranking 12-10): keep ONE build
@@ -64,7 +73,7 @@ if JOB['inputs_url']:
             print('inputs download', e, flush=True); time.sleep(20 * (k + 1))
     if not os.path.exists('/tmp/inputs.tar.gz'):
         # the session started after GitHub stopped waiting (the inputs are deleted then): nothing to do
-        log('inputs gone: this session started after the GitHub job gave up waiting (Kaggle queue)')
+        print('inputs gone: this session started after the GitHub job gave up waiting (Kaggle queue)')
         sys.exit(0)
     with tarfile.open('/tmp/inputs.tar.gz') as t:
         for m in t.getmembers():
@@ -295,6 +304,8 @@ def main():
     if a.mode == 'ready':
         ready()
         return
+    if a.cookie_env == 'none':
+        a.cookie_env = ''
     if a.mode == 'collect':
         sys.exit(collect(a.slug))
     if a.mode == 'submit':
