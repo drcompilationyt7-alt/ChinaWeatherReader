@@ -5057,6 +5057,39 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "QDwfNwpVbwY",
+   "url": "https://www.youtube.com/watch?v=QDwfNwpVbwY",
+   "postedAt": "2026-12-27T09:36:22.725Z",
+   "publishAt": "2026-12-27T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "romance_sad",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "saddest romance anime 💔 #romanceanime",
+   "clipIds": [
+    "byviUXN_o9M",
+    "ENRKiXFmn2Y",
+    "nMWIaYSKVnM"
+   ],
+   "clipChannels": [
+    "@xyunovfx",
+    "@Kimyo_ae",
+    "@purgify.mp4"
+   ],
+   "settings": {
+    "topic": "romance_sad",
+    "entries": [
+     "#3 THE TUNNEL TO SUMMER",
+     "#2 YOUR LIE IN APRIL",
+     "#1 A SILENT VOICE"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

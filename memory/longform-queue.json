@@ -191,7 +191,7 @@
   {
    "id": "sound-HL9ddrqNcjY",
    "type": "sound",
-   "status": "queued",
+   "status": "scheduled",
    "createdAt": "2026-12-20T10:36:06.901Z",
    "shortVideoId": "HL9ddrqNcjY",
    "shortUrl": "https://www.youtube.com/watch?v=HL9ddrqNcjY",
@@ -248,7 +248,11 @@
      "theme": "anime",
      "keyword": "anime sound design edit"
     }
-   }
+   },
+   "slotAt": "2026-12-27T16:00:00.000Z",
+   "longVideoId": "WSpPweivvbw",
+   "longUrl": "https://www.youtube.com/watch?v=WSpPweivvbw",
+   "uploadedAt": "2026-12-27T09:36:29.360Z"
   },
   {
    "id": "slowmo-7BlUhKXTs7Q",

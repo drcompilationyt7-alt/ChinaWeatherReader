@@ -732,6 +732,36 @@
      14.8
     ]
    ]
+  },
+  "ranking/clip/r_byviUXN_o9M_0": {
+   "used_at": "2026-12-27T09:36:22Z",
+   "video": "ranking_romance_sad.mp4",
+   "windows": [
+    [
+     13.83,
+     28.33
+    ]
+   ]
+  },
+  "ranking/clip/r_ENRKiXFmn2Y_0": {
+   "used_at": "2026-12-27T09:36:22Z",
+   "video": "ranking_romance_sad.mp4",
+   "windows": [
+    [
+     9.1,
+     26.93
+    ]
+   ]
+  },
+  "ranking/clip/r_nMWIaYSKVnM_0": {
+   "used_at": "2026-12-27T09:36:22Z",
+   "video": "ranking_romance_sad.mp4",
+   "windows": [
+    [
+     0.09,
+     16.66
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1622,9 +1652,6 @@
   ]
  },
  "ranking_recent": [
-  "wMb0WABzi8o",
-  "km-jpcx0xRM",
-  "a8esT_RZwEE",
   "0opAd_BsqwM",
   "XRFsFVLAHnM",
   "jp5nWaL7V5Q",
@@ -1671,7 +1698,10 @@
   "0QjWJrN9I18",
   "OQdu-sFsnAk",
   "jp5nWaL7V5Q",
-  "wZMU9KdXD50"
+  "wZMU9KdXD50",
+  "byviUXN_o9M",
+  "ENRKiXFmn2Y",
+  "nMWIaYSKVnM"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1688,7 +1718,8 @@
   "strongest_overall",
   "naruto_strongest",
   "romance_school",
-  "best_waifu"
+  "best_waifu",
+  "romance_sad"
  ],
  "ranking_lists": [
   {
@@ -1837,6 +1868,15 @@
     "FRIEREN"
    ],
    "format": "full5"
+  },
+  {
+   "topic": "romance_sad",
+   "entries": [
+    "THE TUNNEL TO SUMMER",
+    "YOUR LIE IN APRIL",
+    "A SILENT VOICE"
+   ],
+   "format": "top3"
   }
  ]
 }
