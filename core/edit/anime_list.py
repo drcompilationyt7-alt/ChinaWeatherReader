@@ -103,13 +103,13 @@ def fit(src, t0, dur, out):
     r = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', src],
                                   capture_output=True, text=True).stdout)['streams'][0]
     w, h = r['width'], r['height']
-    if h / w > 1.6:
-        vf = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920'
-    else:
-        fh = min(ART_H - 170, int(1080 * h / w))
-        top = max(170, (170 + ART_H - fh) // 2) // 2 * 2
-        vf = (f'split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=14,eq=brightness=-0.12,scale=1080:1920[bg];'
-              f'[b]scale=1080:{ART_H - 170}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:{top}')
+    # owner 2026-12-27: "keep it the same aspect ratio of the edit so we don't zoom in and cut out content": always the whole picture
+    tall = h / w > 1.6
+    bw, bh, y0 = (1080, 1920, 0) if tall else (1080, ART_H - 170, 170)
+    k = min(bw / w, bh / h)
+    fw, fh = int(w * k) // 2 * 2, int(h * k) // 2 * 2
+    vf = ('split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=sigma=14,eq=brightness=-0.12,scale=1080:1920[bg];'
+          f'[b]scale={fw}:{fh}[fg];[bg][fg]overlay=(W-w)/2:{(y0 + (bh - fh) // 2) // 2 * 2}')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t0:.3f}', '-i', src, '-t', f'{dur:.3f}', '-filter_complex', f'[0:v]{vf},fps=30,setsar=1[v]',
                     '-map', '[v]', '-map', '0:a:0', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17',
                     '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', out], check=True)
