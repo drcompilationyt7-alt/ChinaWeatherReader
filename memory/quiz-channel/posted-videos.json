@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=be-03fvqucI",
-      "title": "Anime Character Quiz: Summer Festival Edition 🎆",
-      "country": "Global",
-      "postedAt": "2026-11-27T11:12:43.878Z",
-      "videoId": "be-03fvqucI",
-      "category": "quiz-character",
-      "titleSource": "char-guess",
-      "quizFormat": "character",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=wFJ2vtC9ie0",
       "title": "guess the kpop song from emojis quiz 🔥 #kpop",
       "country": "Global",
@@ -505,6 +494,28 @@
       "titleSource": "char-guess",
       "quizFormat": "character",
       "quizTheme": "anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sN8FH9CN32w",
+      "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-28T09:59:37.544Z",
+      "videoId": "sN8FH9CN32w",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-group",
+      "quizFormat": "songlist",
+      "quizTheme": "group_kpop_girls"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HzXTLhSWlzQ",
+      "title": "Guess the anime opening before the reveal 🔥 #anime",
+      "country": "Asia",
+      "postedAt": "2026-12-28T10:00:44.574Z",
+      "videoId": "HzXTLhSWlzQ",
+      "category": "quiz-song",
+      "titleSource": "song-guess-0",
+      "quizFormat": "song",
+      "quizTheme": "opening"
     }
   ]
 }

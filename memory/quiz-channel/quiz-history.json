@@ -5517,6 +5517,46 @@
     "titleStyle": "keyword",
     "descHook": "op-comment-score"
    }
+  },
+  {
+   "videoId": "sN8FH9CN32w",
+   "url": "https://www.youtube.com/watch?v=sN8FH9CN32w",
+   "postedAt": "2026-12-28T09:59:37.541Z",
+   "publishAt": "2026-12-28T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "group_kpop_girls",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-group",
+   "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
+   "answers": [
+    "song:i-am-the-best-2ne1",
+    "song:supernova-aespa",
+    "song:as-if-it-s-your-last-blackpink",
+    "song:hype-boy-newjeans",
+    "song:i-can-t-stop-me-twice",
+    "song:after-like-ive",
+    "song:cupid-fifty-fifty"
+   ]
+  },
+  {
+   "videoId": "HzXTLhSWlzQ",
+   "url": "https://www.youtube.com/watch?v=HzXTLhSWlzQ",
+   "postedAt": "2026-12-28T10:00:44.573Z",
+   "publishAt": "2026-12-29T01:00:00.000Z",
+   "format": "song",
+   "theme": "opening",
+   "seed": null,
+   "length": "clips",
+   "hookV2": true,
+   "titleTemplate": "song-guess-0",
+   "title": "Guess the anime opening before the reveal 🔥 #anime",
+   "answers": [
+    "song:silhouette-kana-boon",
+    "song:asterisk-orange-range",
+    "song:guren-no-yumiya-linked-horizon"
+   ]
   }
  ]
 }
