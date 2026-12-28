@@ -703,7 +703,7 @@ def cmd_pull(a):
         for k, c in _load(os.path.join(d, 'clips.json'), {'clips': {}})['clips'].items():
             if c.get('info'):
                 cat[k] = c['info']
-            if k in cat:
+            if k in cat and os.path.exists(os.path.join(d, k + '.mp4')):      # the clips that went live by themselves are not in the tar
                 rows.append({'n': len(rows), 'key': k, 'dir': d, 'tar': n, 'clip': c})
     for i in range(0, len(rows), 14):                    # 2 columns x 7 rows, 6 frames of each clip
         im = Image.new('RGB', (1720, 7 * 300), (18, 18, 22))
