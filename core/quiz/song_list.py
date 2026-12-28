@@ -288,7 +288,7 @@ def card_song(k, s, plan):
         sub = f"{s['artist']} · {v / 1e9:.1f}B views" if v >= 1e9 else f"{s['artist']} · {v / 1e6:.0f}M views"
     if plan['label'] == 'date':
         import song_formats as SF
-        top, sub = f'#{n - k}', SF.date_text(s['date'])
+        top, sub = f'#{k + 1}', SF.date_text(s['date'])
     _line(d, 1080, top, 92, ACCENT)
     if d.textlength(s['title'], font=_font(60)) > 940:   # a long anime title: two lines
         import textwrap
@@ -471,7 +471,7 @@ def cmd_mine(a):
     todo = [s for s in SF.catalog() if (s['key'] in only if only else s['key'] not in have and st.get(s['key'], {}).get('st') not in ('staged', 'live', 'rejected')
                                         and st.get(s['key'], {}).get('tries', 0) < 3)]
     # the famous first, the types in turn: every night's batch opens new formats of each kind
-    todo.sort(key=lambda s: (st.get(s['key'], {}).get('tries', 0), s['fame']))
+    todo.sort(key=lambda s: (st.get(s['key'], {}).get('tries', 0), -SF.tier(s), s['fame']))     # the really big songs before everything (2026-12-28)
     if not only:
         def fresh(get):
             try:
@@ -833,10 +833,12 @@ def cmd_render(a):
             AL.cut(s, p)
         fetch_clip(s['key'], p)
         s['v'] = s['a'] = p
-    if plan['label'] == 'rank' and plan['kind'] not in ('season', 'season_theme'):      # no counting order: never open on a dark picture
-        lum = [first_luma(s['v']) for s in segs]
-        if lum[0] < 60 and max(lum) > lum[0] + 15:
-            segs.insert(0, segs.pop(lum.index(max(lum))))
+    if plan.get('hook'):      # no counting order: never open on a dark picture, but only one of the biggest four may take the first place
+        top = [0, 1, 2, len(segs) - 1]
+        lum = {i: first_luma(segs[i]['v']) for i in top}
+        b = max(top, key=lambda i: lum[i])
+        if lum[0] < 60 and lum[b] > lum[0] + 15:
+            segs[0], segs[b] = segs[b], segs[0]
     while sum(s['len'] for s in segs) > MAX_TOTAL:       # whole bars make some songs longer: the longest one loses a bar
         s = max(segs, key=lambda q: q['len'])
         s['len'] -= s['bar'] if 0.8 <= s.get('bar', 0) <= 3 else s['len'] * 0.2

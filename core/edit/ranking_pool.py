@@ -484,8 +484,10 @@ def plan_list(T, items, led, seed=None):
         # 2026-12-27 (owner: "higher quality ... good edits that are engaging"): of the first few random lists the best looking one: no
         # weak clip that only slipped in because its editor was free, and a strong clip opens
         qs = [q(r['item']) for r in rows]
-        good.append((sum(x <= WEAK_Q + 1 for x in qs) + (qs[0] <= 6), -sum(qs) / len(qs) - 0.6 * len(qs), len(good), plan))      # a longer list wins a small difference
-        if len(good) >= 5:
+        # owner 2026-12-28 ("make the very popular ones at the start"): the entry shown first is one of the two best known of the list
+        pop = [((r['entry'].get('anilist') or {}).get('favourites') or (r['entry'].get('anilist') or {}).get('popularity') or 0) for r in rows]
+        good.append((sum(x <= WEAK_Q + 1 for x in qs) + (qs[0] <= 6) + (pop[0] < sorted(pop)[-2]), -sum(qs) / len(qs) - 0.6 * len(qs), len(good), plan))      # a longer list wins a small difference
+        if len(good) >= 8:
             break
     return min(good)[3] if good else None
 

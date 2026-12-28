@@ -18,10 +18,11 @@ import ranking_pool as RP  # noqa: E402
 
 N, SEG = 7, 7.9
 ART_H = 1010                  # the picture ends above the name card (y 1080)
-GIRLS = ['ZERO TWO', 'MARIN', 'FRIEREN', 'ALYA', 'MAKIMA', 'YOR', 'NEZUKO', 'HORI', 'VIOLET', 'EMILIA', 'KAGUYA', 'MIKASA', 'REM', 'POWER']
+# best known first: the first eight open the lists
+GIRLS = ['ZERO TWO', 'MARIN', 'NEZUKO', 'MIKASA', 'FRIEREN', 'MAKIMA', 'YOR', 'REM', 'ALYA', 'EMILIA', 'POWER', 'KAGUYA', 'HORI', 'VIOLET']
 FAMOUS = ['GOJO', 'NARUTO', 'GOKU', 'LUFFY', 'SASUKE', 'ZORO', 'LEVI', 'EREN', 'ITACHI', 'SUNG JINWOO', 'RIMURU', 'SUKUNA', 'ICHIGO', 'SAITAMA', 'DENJI',
           'ZERO TWO', 'NEZUKO', 'MAKIMA', 'DEKU', 'MADARA', 'FRIEREN', 'MARIN', 'YOR', 'ALL MIGHT', 'YUJI']
-AURA = ['GOJO', 'TOJI', 'MADARA', 'SUNG JINWOO', 'RIMURU', 'SHADOW', 'ITACHI', 'LEVI', 'AIZEN', 'ZORO', 'SUKUNA', 'SHANKS', 'SASUKE', 'ICHIGO', 'YUTA']
+AURA = ['GOJO', 'TOJI', 'MADARA', 'SUNG JINWOO', 'SUKUNA', 'ITACHI', 'LEVI', 'ZORO', 'RIMURU', 'AIZEN', 'SHADOW', 'SHANKS', 'SASUKE', 'ICHIGO', 'YUTA']
 VILLAINS = ['SUKUNA', 'MADARA', 'AIZEN', 'MUZAN', 'AKAZA', 'MAKIMA', 'YHWACH', 'TOJI']
 SETS = {'chars_known': (FAMOUS, ['ANIME CHARACTERS', 'EVERYONE', 'KNOWS'], 'Anime characters EVERYONE knows', 'known'),
         'chars_girls': (GIRLS, ['ANIME GIRLS', 'EVERYONE', 'KNOWS'], 'Anime girls EVERYONE knows', 'known'),
@@ -61,6 +62,9 @@ def plans(seed=1, last=None):
         have = [n for n in names if C.get(n)]
         rng.shuffle(have)
         have.sort(key=lambda n: (last.get('who-' + n.lower().replace(' ', '-'), ''), names.index(n) >= 16))     # not shown for longest first
+        # owner 2026-12-28 ("the very popular ones at the start at least"): four of the eight best known names are always in it
+        lead = [n for n in have if n in names[:8]][:4]
+        have = lead + [n for n in have if n not in lead]
         pick, shows, eds = [], {}, set()
         for cap in (1, 2, 3):                                        # different shows first
             for n in have:
@@ -79,11 +83,9 @@ def plans(seed=1, last=None):
         if len(pick) < N:
             continue
         rng.shuffle(pick)
-        pick.sort(key=lambda x: x['q'] < 8)                          # the first picture decides: one of the best looking clips opens
-        first = pick[0]
-        rest = pick[1:]
-        rng.shuffle(rest)
-        out[pid] = dict(id=pid, kind='chars', songs=[first] + rest, head=head, title=f'{title} 🔥 #anime', label='rank', wide=True, q='who' if kind == 'known' else 'best_char')
+        big = sorted([x for x in pick if x['title'] in names[:8]], key=lambda x: x['q'] < 8)[:4]      # the first picture decides: a famous one with a good looking clip
+        rest = [x for x in pick if x not in big]
+        out[pid] = dict(id=pid, kind='chars', songs=big[:3] + rest + big[3:], hook=len(pick) > 3 and len(big) > 2, head=head, title=f'{title} 🔥 #anime', label='rank', wide=True, q='who' if kind == 'known' else 'best_char')
     return out
 
 

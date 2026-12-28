@@ -221,6 +221,42 @@ def _distinct(songs, n, by=('artist',), cap=1):
     return out
 
 
+# Owner 2026-12-28, after "Gurl nobody knows these lmao" under the girl group list (it opened with I AM THE BEST and Supernova): the very
+# popular ones come first. K-pop lists so far: opened with How You Like That / APT. / Dynamite 21,000 views, Kill This Love / BOOMBAYAH
+# 15,000, FANTASTIC BABY 4,700. HIT3 = people who do not follow the genre know it, HIT2 = every fan does; the card's title decides (also show names).
+HIT3 = set("""Gangnam Style;APT.;How You Like That;DDU-DU DDU-DU;Kill This Love;Dynamite;Butter;Boy With Luv;Cupid;Pink Venom;BOOMBAYAH;Money;Seven;JUMP;Golden;Super Shy;LALISA;SOLO;Flower;Hype Boy;What is Love?;TT
+Idol;Bling-Bang-Bang-Born;Shinunoga E-Wa;Racing into the Night;Lemon;PPAP;Usseewa;KICK BACK;NIGHT DANCER;Senbonzakura
+Blue Bird;Gurenge;unravel;Guren no Yumiya;Shinzou wo Sasageyo!;Silhouette;The Rumbling;Kaikai Kitan;SPECIALZ;A Cruel Angel's Thesis;the WORLD;We Are!;CHA-LA HEAD-CHA-LA;ReawakeR
+Naruto;One Piece;Attack on Titan;Demon Slayer;Jujutsu Kaisen;Dragon Ball;Death Note;Solo Leveling;Pokémon;Chainsaw Man;My Hero Academia;One-Punch Man""".replace('\n', ';').split(';'))
+HIT2 = set("""FANCY;OMG;LOVE DIVE;Magnetic;WANNABE;God's Menu;Next Level;BANG BANG BANG;LOVE SCENARIO
+Gee;Soda Pop;Whiplash;CHEER UP;Feel Special;like JENNIE;ANTIFRAGILE
+Show;Plastic Love;Stay With Me;New Genesis;IRIS OUT;Otonoke;Kaibutsu;Overdose;Pretender;The Brave;Hikaru Nara;crossing field;Haruka Kanata;Peace Sign;Sign;again;Cry Baby;Mixed Nuts;Tank!;departure!
+Zankyosanka;BLOODY STREAM;Ao no Sumika;Butter-Fly;Rolling star;Mesmerizer;Zenzenzense;Imagination;COLORS;LOST IN PARADISE;DAN DAN Kokoro Hikareteku
+Bleach;Hunter x Hunter;Tokyo Ghoul;SPY x FAMILY;Haikyuu!!;BLUE LOCK;Frieren;Fullmetal Alchemist: Brotherhood;Sword Art Online;DAN DA DAN;Your Name;OSHI NO KO;Neon Genesis Evangelion""".replace('\n', ';').split(';'))
+
+
+HIT3_ARTIST = ('BTS', 'BLACKPINK', 'TWICE', 'FIFTY FIFTY')         # owner 2026-12-28: "most bts and blackpink songs and fifty fifty etc are pretty big": their famous ones
+
+
+def tier(s):
+    return 3 if s['title'] in HIT3 or (s['fame'] == 1 and s['artist'] in HIT3_ARTIST) else \
+        2 if s['title'] in HIT2 or (s['type'] == 'kpop' and (s['fame'] == 1 or s['artist'] in HIT3_ARTIST)) else 0      # "big bands songs usually is known"
+
+
+def hook_order(items):
+    """the three biggest open (owner: "top big songs first, especially like everyone knows"), the fourth waits at the end, the rest gets less known in between. Among equals the
+    order of `items` stays (longest not shown first): not the same opener every day."""
+    L = sorted(items, key=lambda s: (-tier(s), -(s.get('pop') or 0), 0 if tier(s) == 3 else -(s.get('views') or 0)))
+    return L[:3] + L[4:] + L[3:4]
+
+
+def _lead(songs, n, by=('artist',), cap=1, hits=4):
+    """n songs of `songs` (freshest first), at least `hits` of them really big ones when there are any"""
+    big = _distinct([s for t in (3, 2) for s in songs if tier(s) == t], hits, by, cap)
+    ks = {s['key'] for s in big}
+    return _distinct(big + [s for s in songs if s['key'] not in ks], n, by, cap)
+
+
 def _spread(by_year, n):
     ys = sorted(by_year)
     return [ys[round(i * (len(ys) - 1) / (n - 1))] for i in range(n)]
@@ -242,42 +278,46 @@ def plans(songs, seed=1, last=None, today=None):
 
     def add(pid, kind, items, head, title, label='rank', q='know', tag='#anime'):
         if len(items) >= N and len({s['key'] for s in items[:N]}) == N:
-            out[pid] = dict(id=pid, kind=kind, songs=items[:N], head=head, title=f'{title} 🔥 {tag}', label=label, q=q)
+            fixed = label in ('date', 'views') or kind in ('evolution', 'iconic', 'each_year')       # these have an order of their own
+            if kind in ('evolution', 'iconic', 'each_year') and (tier(items[0]) < 2 or sum(tier(s) >= 2 for s in items[:3]) < 2):
+                return                                       # it would open with songs nobody knows: no such list
+            out[pid] = dict(id=pid, kind=kind, songs=items[:N] if fixed else hook_order(items[:N]), head=head, title=f'{title} 🔥 {tag}', label=label, q=q, hook=not fixed)
 
     for y, q in seasons(today):
-        L = sorted([s for s in season if (s['year'], s['season']) == (y, q)], key=lambda s: -s['pop'])[:N][::-1]
+        L = sorted([s for s in season if (s['year'], s['season']) == (y, q)], key=lambda s: -s['pop'])[:N]             # the most awaited first (a countdown until 2026-12-28)
         soon = season_start(y, q) > (today or dt.date.today())
         nm = f'{q} {y}'
         add(f"season_{'soon' if soon else 'now'}_{q.lower()}_{y}", 'season', L, ['MOST ANTICIPATED' if soon else 'BEST NEW', 'ANIME', f'OF {nm}' if soon else 'THIS SEASON'],
             f'Most anticipated anime of {nm.capitalize()}' if soon else f'New anime to watch this season ({nm.capitalize()})', label='date', q='watch')
         for th, (nm2, v) in THEMES.items():              # one theme of the season, when it has seven
-            L = sorted([s for s in season if (s['year'], s['season']) == (y, q) and th in s.get('themes', [])], key=lambda s: -s['pop'])[:N][::-1]
+            L = sorted([s for s in season if (s['year'], s['season']) == (y, q) and th in s.get('themes', [])], key=lambda s: -s['pop'])[:N]
             low = 'overpowered MC' if th == 'overpowered' else th
             add(f"season_{th}_{q.lower()}_{y}", 'season_theme', L, ['MOST ANTICIPATED' if soon else 'NEW', nm2, f'ANIME OF {nm}'],
                 f"{'Most anticipated' if soon else 'New'} {low.upper()} anime of {nm.capitalize()}", label='date', q='watch')
     for th, (nm, _) in THEMES.items():
         L = sorted([s for s in themed if th in s['themes']], key=lambda s: last.get(s['key'], ''))
+        top = [s for s in L if s in sorted(L, key=lambda s: -(s.get('pop') or 0))[:6]][:4]        # four of the six best known ones, always
+        L = top + [s for s in L if s not in top]
         add(f'theme_{th}', 'theme', L, [nm, 'ANIME', 'YOU HAVE TO WATCH'], f"{'OVERPOWERED main character' if th == 'overpowered' else nm} anime you HAVE to watch", label='year', q='seen')
     for g, (H, T, L) in G.items():
         tag = TAG.get(g, '#anime')
         big = [s for s in L if s['fame'] == 1]
         by = ('artist', 'show')
-        add(f'known_{g}', 'known', _distinct(big, N, by), [H, 'EVERYONE', 'KNOWS'], f'{T} EVERYONE knows', tag=tag)
-        add(f'skip_{g}', 'skip', _distinct([s for s in L if s['fame'] <= 2], N, by), [H, 'NOBODY', 'SKIPS'], f'{T} NOBODY skips', q='skip', tag=tag)
+        add(f'known_{g}', 'known', _lead(big, N, by), [H, 'EVERYONE', 'KNOWS'], f'{T} EVERYONE knows', tag=tag)
+        add(f'skip_{g}', 'skip', _lead([s for s in L if s['fame'] <= 2], N, by), [H, 'NOBODY', 'SKIPS'], f'{T} NOBODY skips', q='skip', tag=tag)
     kp = G['kpop'][2]
     for u, who in UNIT.items():
-        L = sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame']))
+        L = _lead(sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame'])), N, ('key',))
         solo = any(s['artist'] != u for s in L[:N])
         add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag=f"#{re.sub(r'[^a-z0-9]+', '', u.lower())} #kpop")
     for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
-        add(f'group_kpop_{g}', 'group', _distinct([s for s in kp if s['artist'] in who and s['fame'] <= 2], N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
+        add(f'group_kpop_{g}', 'group', _lead(sorted([s for s in kp if s['artist'] in who and s['fame'] <= 2], key=lambda s: s['fame']), N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
             f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')
     for g, who in GEN.items():
-        add(f'gen_kpop_{g.lower()}', 'gen', _distinct([s for s in kp if s['artist'] in who], N, ('artist',), 1 if g != '3RD' else 2), [f'{g} GEN', 'K-POP SONGS', 'EVERYONE KNOWS'],
+        add(f'gen_kpop_{g.lower()}', 'gen', _lead(sorted([s for s in kp if s['artist'] in who], key=lambda s: s['fame']), N, ('artist',), 1 if g != '3RD' else 2), [f'{g} GEN', 'K-POP SONGS', 'EVERYONE KNOWS'],
             f'{g.lower()} gen K-pop songs EVERYONE knows', tag='#kpop')
     for show in sorted({s['show'] for s in op}):
-        L = sorted([s for s in op if s['show'] == show], key=lambda s: (last.get(s['key'], ''), s['fame']))[:N]
-        L.sort(key=lambda s: s['year'] or 0)
+        L = _lead([s for s in op if s['show'] == show], N, ('key',))
         nm = "JoJo" if show.startswith('JoJo') else show
         slug = re.sub(r'\W+', '_', nm.lower()).strip('_')
         big = sum(s['fame'] == 1 for s in L) >= 3            # "everyone knows" only where that is true
@@ -286,7 +326,7 @@ def plans(songs, seed=1, last=None, today=None):
     for g, H, T, L in (('opening', 'ANIME OPENINGS', 'anime openings', op), ('kpop', 'K-POP', 'K-pop', G['kpop'][2]),
                        ('jpop', 'JAPANESE MUSIC', 'Japanese music', [s for s in fresh if s['type'] == 'jpop'])):
         by = {}
-        for s in sorted(L, key=lambda s: (last.get(s['key'], ''), s['fame'])):
+        for s in sorted(L, key=lambda s: (-tier(s), last.get(s['key'], ''), s['fame'])):      # the big song of each year
             if s['year']:
                 by.setdefault(s['year'], []).append(s)
         tag = TAG.get(g, '#anime')
@@ -303,19 +343,19 @@ def plans(songs, seed=1, last=None, today=None):
                         f"The best {'anime opening' if g == 'opening' else 'K-pop song' if g == 'kpop' else 'Japanese song'} of each year ({ys[0]} - {y})",
                         label='year', q='agree', tag=tag)
         for y, L2 in by.items():
-            add(f'year_{g}_{y}', 'year', _distinct(L2, N, ('show',) if g == 'opening' else ('artist',)), ['THE BEST', H, f'OF {y}'],
+            add(f'year_{g}_{y}', 'year', _lead(L2, N, ('show',) if g == 'opening' else ('artist',)), ['THE BEST', H, f'OF {y}'],
                 f"The best {'anime openings' if g == 'opening' else 'K-pop songs' if g == 'kpop' else 'Japanese songs'} of {y}", q='best', tag=tag)
     A = [s for s in fresh if s['type'] == 'anime']
-    add('endings', 'endings', _distinct([s for s in A if s['kind'] == 'ed'], N, ('show',)), ['ANIME ENDINGS', 'NOBODY', 'SKIPS'], 'Anime ENDINGS nobody skips', q='skip')
-    add('fight', 'fight', _distinct([s for s in A if 'fight' in s['tags']], N, ('show',), 2), ['ANIME SONGS', 'THAT START', 'A FIGHT'], 'Anime songs that mean the FIGHT is starting', q='best')
+    add('endings', 'endings', _lead([s for s in A if s['kind'] == 'ed'], N, ('show',)), ['ANIME ENDINGS', 'NOBODY', 'SKIPS'], 'Anime ENDINGS nobody skips', q='skip')
+    add('fight', 'fight', _lead([s for s in A if 'fight' in s['tags']], N, ('show',), 2), ['ANIME SONGS', 'THAT START', 'A FIGHT'], 'Anime songs that mean the FIGHT is starting', q='best')
     add('underrated', 'underrated', _distinct([s for s in A if 'underrated' in s['tags']], N, ('show',)), ['UNDERRATED', 'ANIME', 'OPENINGS'], 'Most UNDERRATED anime openings')
     # owner 2026-12-27: "anime everyone knows": the openings again, but the SHOW is the name on the card
     NAME = {'JUJUTSU KAISEN': 'Jujutsu Kaisen', 'ONE PIECE': 'One Piece', 'Naruto Shippuden': 'Naruto'}
     shown_ = [{**s, 'show': NAME.get(s['show'], s['show'])} for s in op]     # Naruto and Shippuden are one anime here
     named = lambda L: [{**s, 'title': s['show'], 'show': '', 'artist': ''} for s in L]  # noqa: E731
-    big = _distinct([s for s in shown_ if s['fame'] == 1], N, ('show',))
-    add('anime_known', 'anime', named(big), ['ANIME', 'EVERYONE', 'KNOWS'], 'Anime EVERYONE knows', q='seen')
-    add('anime_must', 'anime', named(_distinct(sorted([s for s in shown_ if s['fame'] <= 2], key=lambda s: s['fame'] != 2), N, ('show',))), ['ANIME YOU', 'HAVE TO SEE', 'BEFORE 2027' if (today or dt.date.today()) < dt.date(2027, 1, 1) else 'ONCE'],
+    big = _lead(named([s for s in shown_ if s['fame'] == 1]), N, ('title',))
+    add('anime_known', 'anime', big, ['ANIME', 'EVERYONE', 'KNOWS'], 'Anime EVERYONE knows', q='seen')
+    add('anime_must', 'anime', _lead(named([s for s in shown_ if s['fame'] <= 2]), N, ('title',)), ['ANIME YOU', 'HAVE TO SEE', 'BEFORE 2027' if (today or dt.date.today()) < dt.date(2027, 1, 1) else 'ONCE'],
         'Anime you HAVE to see once', q='seen')
     for g, H in (('kpop', 'K-POP VIDEOS'), ('jpop', 'JAPANESE SONGS')):
         # "over 1 BILLION views" is true for every clip in it; "most viewed on YouTube" was only the order of our own clips (until 2026-12-27)

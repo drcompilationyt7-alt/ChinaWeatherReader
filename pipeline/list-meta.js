@@ -36,7 +36,7 @@ function listMeta(r) {
   const kpop = /kpop/.test(plan), jpop = /jpop/.test(plan), chars = kind === 'chars', season = /^season/.test(plan), show = /^show_/.test(plan);
   const shows = kind === 'anime' || kind === 'theme' || season;                      // the names on the cards are shows, not songs
   const theme = (/^(?:theme|season)_(romance|action|isekai|fantasy|overpowered)/.exec(plan) || [])[1];
-  const down = /^(season|most_viewed)/.test(plan);
+  const down = /^most_viewed/.test(plan);
   const head = String(r.title).replace(/#[\p{L}\p{N}_]+/gu, '').replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim();
   const lines = songs.map((s, i) => `${down ? songs.length - i : i + 1}. ${s.title}${s.show || s.artist ? ` - ${s.show || s.artist}` : ''}${s.when ? ` (${s.when})` : ''}${s.editor ? `: edit by ${s.editor}` : ''}`);
   const titles = songs.map(s => s.title), artists = ranked(songs.flatMap(s => String(s.artist || '').split(/ & | x (?=[A-Z])|, /))), from = ranked(songs.map(s => short(s.show))), names = titles.map(short);
