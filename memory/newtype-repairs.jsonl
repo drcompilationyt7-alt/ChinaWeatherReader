@@ -76,3 +76,4 @@
 {"at":"2026-12-26T09:16:15.365Z","type":"ranking","ok":true,"posted":false,"reason":null,"dryRun":false,"attempts":[{"n":1,"song":null,"seed":null,"input":"topic auto","work":"work-ranking-1798276350948","min":2.4,"result":"PASS (guard)"}]}
 {"at":"2026-12-27T09:36:19.894Z","type":"ranking","ok":true,"posted":false,"reason":null,"dryRun":false,"attempts":[{"n":1,"song":null,"seed":null,"input":"topic auto","work":"work-ranking-1798364046034","min":1.4,"result":"PASS (guard)"}]}
 {"at":"2026-12-27T23:24:59.053Z","type":"ranking","ok":true,"posted":false,"reason":null,"dryRun":true,"attempts":[{"n":1,"song":null,"seed":null,"input":"topic best_waifu","work":"work-ranking-1798413769598","min":2.1,"result":"PASS (guard)"}]}
+{"at":"2026-12-28T00:00:15.599Z","type":"ranking","ok":true,"posted":false,"reason":null,"dryRun":true,"attempts":[{"n":1,"song":null,"seed":null,"input":"topic jjk_strongest","work":"work-ranking-1798415819619","min":3.2,"result":"PASS (guard)"}]}
