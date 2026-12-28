@@ -44,6 +44,8 @@ const lastType = history => {
  */
 function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolSizes = {}, poolMin = 1, rng = Math.random, enabled = process.env.DAILY_ROTATION === 'on' } = {}) {
   if (!enabled) return ['stem'];
+  // owner 2026-12-28: rankings and anime lists both keep going out, the one that does better more often
+  weights = require('./style-share').balanceTypes(weights, (history && history.uploads) || []);
   const last = lastType(history);
   const eligible = ['stem', ...NEW_TYPES].filter(t => weights[t] > 0 && (t === 'stem' || (poolSizes[t] || 0) >= poolMin));
   if (!eligible.length) return ['stem'];

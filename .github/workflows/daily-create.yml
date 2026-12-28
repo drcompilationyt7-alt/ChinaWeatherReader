@@ -97,7 +97,7 @@ env:
   # anime lists in the quiz channel's list look (2026-12-27); ANIME_CHARS=on adds the character lists
   ANIME_LIST_PLAN: ${{ github.event.inputs.type == 'list' && github.event.inputs.ranking_topic || '' }}
   ANIME_CHARS: ${{ vars.ANIME_CHARS || 'off' }}
-  # ranking look: board / cards; empty = in turn (owner 2026-12-27 "try both")
+  # ranking look: board / cards; empty = both, the better one more often (pipeline/style-share.js, owner 2026-12-28)
   RANKING_LOOK: ${{ vars.RANKING_LOOK || '' }}
   # owner 2026-12-24: rankings may run two days in a row (their weight decides); half of them are romance / couple lists
   DAILY_REPEAT_OK: ${{ vars.DAILY_REPEAT_OK || 'ranking' }}

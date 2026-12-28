@@ -503,10 +503,11 @@ async function runRanking({ outputDir } = {}) {
   const out = path.join(work, 'ranking.mp4');
   const topic = process.env.RANKING_TOPIC || 'auto';
   const att = { n: 1, song: null, seed: null, input: `topic ${topic}`, work: path.basename(work) };
-  // owner 2026-12-27: "try both": the ranking board and the list look (title first, then each edit with its name) take turns
-  const past = (readJson(HISTORY_FILE(), { uploads: [] }).uploads || []).filter(u => u.contentType === CT.ranking && !u.long);
-  const lastLook = past.length ? ((past[past.length - 1].settings || {}).look || 'board') : 'board';
-  const look = ['board', 'cards'].includes(process.env.RANKING_LOOK) ? process.env.RANKING_LOOK : lastLook === 'board' ? 'cards' : 'board';
+  // owner 2026-12-27: "try both": the ranking board and the list look (title first, then each edit with its name); 12-28:
+  // both keep going out, the one that does better more often (pipeline/style-share.js)
+  const next = require('./style-share').nextLook(readJson(HISTORY_FILE(), { uploads: [] }).uploads || []);
+  const look = ['board', 'cards'].includes(process.env.RANKING_LOOK) ? process.env.RANKING_LOOK : next.look;
+  logger.info(`ranking look: ${look} (share of the cards ${Math.round(next.share.cards * 100)} %, scored posts ${JSON.stringify(next.n)})`);
   const { err } = await runCli([CORE('ranking_pool.py'), 'assemble', '--topic', topic, '--look', look, '--out', out, '--work', path.join(work, 'parts')],
     Number(process.env.NEWTYPE_TIMEOUT_MIN || 45), { RANKING_MIN_FREE_GB: process.env.RANKING_MIN_FREE_GB || '1.0' });
   const rep = readJson(path.join(work, 'ranking.result.json'), null);
