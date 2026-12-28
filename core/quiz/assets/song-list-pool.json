@@ -1182,6 +1182,792 @@
    "len": 7.802,
    "bar": 1.95,
    "shots": 41
+  },
+  "season-2027-winter-219548": {
+   "video": "gpmQFJ8Rvh8",
+   "videoTitle": "TVアニメ『スピリットサークル』第2弾PV｜2026年12月27日18:00より第1話～第7話を一挙放送・配信　第8話以降は2027年1月より順次放送・配信",
+   "start": 49.69,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 8,
+   "info": {
+    "key": "season-2027-winter-219548",
+    "type": "season",
+    "kind": "trailer",
+    "year": 2027,
+    "season": "WINTER",
+    "fame": 1,
+    "title": "Spirit Circle",
+    "artist": "",
+    "show": "",
+    "tags": [],
+    "trailer": "gpmQFJ8Rvh8",
+    "anilist": 219548,
+    "pop": 9401,
+    "date": {
+     "year": 2026,
+     "month": 12,
+     "day": 27
+    },
+    "themes": [
+     "action"
+    ]
+   },
+   "auto": "2026-12-28"
+  },
+  "omg-newjeans": {
+   "video": "sVTy_wmn5SU",
+   "videoTitle": "NewJeans (뉴진스) 'OMG' Official MV (Performance ver.1)",
+   "start": 46.35,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 5,
+   "views": 445199535,
+   "auto": "2026-12-28"
+  },
+  "unforgiven-le-sserafim": {
+   "video": "UBURTj20HXI",
+   "videoTitle": "LE SSERAFIM (르세라핌) 'UNFORGIVEN (feat. Nile Rodgers)' OFFICIAL M/V",
+   "start": 101.24,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 12,
+   "views": 154640321,
+   "auto": "2026-12-28"
+  },
+  "who-jimin": {
+   "video": "Av9DvtlJ9_M",
+   "videoTitle": "지민 (Jimin) 'Who' Official MV",
+   "start": 112.14,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 17,
+   "views": 191126595,
+   "auto": "2026-12-28"
+  },
+  "jump-blackpink": {
+   "video": "CgCVZdcKcqY",
+   "videoTitle": "BLACKPINK - ‘뛰어(JUMP)’ M/V",
+   "start": 42.55,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 15,
+   "views": 462723142,
+   "auto": "2026-12-28"
+  },
+  "mantra-jennie": {
+   "video": "bB3-CUMERIU",
+   "videoTitle": "JENNIE - Mantra (Official Video)",
+   "start": 9.71,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 14,
+   "views": 264652169,
+   "auto": "2026-12-28"
+  },
+  "black-rover-vickeblanka": {
+   "video": "vsmNw9MioMQ",
+   "videoTitle": "Black Clover Opening 3- Black Rover| Creditless",
+   "start": 65.54,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 17,
+   "auto": "2026-12-28"
+  },
+  "lalisa-lisa": {
+   "video": "awkkyBH2zEo",
+   "videoTitle": "LISA - 'LALISA' M/V",
+   "start": 147.07,
+   "len": 7.895,
+   "bar": 1.579,
+   "shots": 32,
+   "views": 788680587,
+   "auto": "2026-12-28"
+  },
+  "growl-exo": {
+   "video": "I3dezFzsNss",
+   "videoTitle": "EXO 엑소 '으르렁 (Growl)' MV (Korean Ver.)",
+   "start": 6.15,
+   "len": 8.081,
+   "bar": 2.694,
+   "shots": 14,
+   "views": 357466996,
+   "auto": "2026-12-28"
+  },
+  "spring-day-bts": {
+   "video": "xEeFrLSkMm8",
+   "videoTitle": "BTS (방탄소년단) '봄날 (Spring Day)' Official MV",
+   "start": 85.27,
+   "len": 8.916,
+   "bar": 2.229,
+   "shots": 3,
+   "views": 583557699,
+   "auto": "2026-12-28"
+  },
+  "gashina-sunmi": {
+   "video": "ur0hCdne2-s",
+   "videoTitle": "[MV] SUNMI(선미) _ Gashina(가시나)",
+   "start": 95.25,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 20,
+   "views": 187574645,
+   "auto": "2026-12-28"
+  },
+  "what-is-love-twice": {
+   "video": "i0p1bmr0EmE",
+   "videoTitle": "TWICE \"What is Love?\" M/V",
+   "start": 105.29,
+   "len": 8.359,
+   "bar": 1.393,
+   "shots": 38,
+   "views": 966751758,
+   "auto": "2026-12-28"
+  },
+  "fancy-twice": {
+   "video": "kOHB85vDuow",
+   "videoTitle": "TWICE \"FANCY\" M/V",
+   "start": 59.21,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 18,
+   "views": 710621740,
+   "auto": "2026-12-28"
+  },
+  "dalla-dalla-itzy": {
+   "video": "pNfTK39k55U",
+   "videoTitle": "ITZY \"달라달라(DALLA DALLA)\" M/V @ITZY",
+   "start": 106.79,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 17,
+   "views": 338630830,
+   "auto": "2026-12-28"
+  },
+  "wannabe-itzy": {
+   "video": "fE2h3lGlOsk",
+   "videoTitle": "ITZY \"WANNABE\" M/V @ITZY",
+   "start": 19.58,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 38,
+   "views": 594994366,
+   "auto": "2026-12-28"
+  },
+  "the-world-nightmare": {
+   "video": "ovLLbymWjks",
+   "videoTitle": "Death Note - Opening 1 - \"the WORLD\" (Nightmare) | 4K 60FPS",
+   "start": 45.24,
+   "len": 7.523,
+   "bar": 2.508,
+   "shots": 34,
+   "auto": "2026-12-28"
+  },
+  "god-s-menu-stray-kids": {
+   "video": "TQTlCHxyuu8",
+   "videoTitle": "Stray Kids \"神메뉴(God's Menu)\" M/V",
+   "start": 80.53,
+   "len": 8.916,
+   "bar": 1.486,
+   "shots": 16,
+   "views": 586116314,
+   "auto": "2026-12-28"
+  },
+  "next-level-aespa": {
+   "video": "4TWR90KJl84",
+   "videoTitle": "aespa 에스파 'Next Level' MV",
+   "start": 141.79,
+   "len": 7.802,
+   "bar": 2.601,
+   "shots": 28,
+   "views": 328831403,
+   "auto": "2026-12-28"
+  },
+  "colors-flow": {
+   "video": "pPC35AL30GI",
+   "videoTitle": "Code Geass: Lelouch of the Rebellion Opening 1 Remastered - COLORS [4K | Creditless]",
+   "start": 58.37,
+   "len": 8.824,
+   "bar": 1.765,
+   "shots": 35,
+   "auto": "2026-12-28"
+  },
+  "antifragile-le-sserafim": {
+   "video": "pyf8cbqyfPs",
+   "videoTitle": "LE SSERAFIM (르세라핌) 'ANTIFRAGILE' OFFICIAL M/V",
+   "start": 64.73,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 43,
+   "views": 290367175,
+   "auto": "2026-12-28"
+  },
+  "maniac-stray-kids": {
+   "video": "OvioeS1ZZ7o",
+   "videoTitle": "Stray Kids \"MANIAC\" M/V",
+   "start": 57.13,
+   "len": 8.081,
+   "bar": 2.694,
+   "shots": 15,
+   "views": 365124444,
+   "auto": "2026-12-28"
+  },
+  "tomboy-g-i-dle": {
+   "video": "Jh4QFaPmdss",
+   "videoTitle": "(G)I-DLE - 'TOMBOY' Official Music Video",
+   "start": 59.59,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 8,
+   "views": 408847199,
+   "auto": "2026-12-28"
+  },
+  "i-am-ive": {
+   "video": "6ZUIwj3FgUY",
+   "videoTitle": "IVE 아이브 'I AM' MV",
+   "start": 51.67,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 24,
+   "views": 417739695,
+   "auto": "2026-12-28"
+  },
+  "super-seventeen": {
+   "video": "-GQg25oP0S4",
+   "videoTitle": "SEVENTEEN (세븐틴) '손오공' Official MV",
+   "start": 31.91,
+   "len": 7.802,
+   "bar": 1.3,
+   "shots": 15,
+   "views": 311829347,
+   "auto": "2026-12-28"
+  },
+  "magnetic-illit": {
+   "video": "Vk5-c_v4gMU",
+   "videoTitle": "ILLIT (아일릿) ‘Magnetic’ Official MV",
+   "start": 41.61,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 9,
+   "views": 388495353,
+   "auto": "2026-12-28"
+  },
+  "whiplash-aespa": {
+   "video": "jWQx2f-CErU",
+   "videoTitle": "aespa 에스파 'Whiplash' MV",
+   "start": 150.99,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 5,
+   "views": 337808511,
+   "auto": "2026-12-28"
+  },
+  "butter-fly-koji-wada": {
+   "video": "Z-Z3JVrU7v4",
+   "videoTitle": "Digimon Adventure Opening Remastered - Butter-Fly [4K | Creditless]",
+   "start": 73.88,
+   "len": 8.916,
+   "bar": 1.486,
+   "shots": 12,
+   "auto": "2026-12-28"
+  },
+  "ring-ding-dong-shinee": {
+   "video": "roughtzsCDI",
+   "videoTitle": "SHINee 샤이니 'Ring Ding Dong' MV",
+   "start": 9.75,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 8,
+   "views": 197491105,
+   "auto": "2026-12-28"
+  },
+  "roly-poly-t-ara": {
+   "video": "fpBt3aMROos",
+   "videoTitle": "T-ARA - ROLY POLY (Official Video)",
+   "start": 198.57,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 21,
+   "views": 78796,
+   "auto": "2026-12-28"
+  },
+  "i-got-a-boy-girls-generation": {
+   "video": "wq7ftOZBy0E",
+   "videoTitle": "Girls' Generation 소녀시대 'I GOT A BOY' MV",
+   "start": 124.87,
+   "len": 7.523,
+   "bar": 2.508,
+   "shots": 11,
+   "views": 281699127,
+   "auto": "2026-12-28"
+  },
+  "red-flavor-red-velvet": {
+   "video": "WyiIGEHQP8o",
+   "videoTitle": "Red Velvet 레드벨벳 '빨간 맛 (Red Flavor)' MV",
+   "start": 64.01,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 15,
+   "views": 216354806,
+   "auto": "2026-12-28"
+  },
+  "bad-boy-red-velvet": {
+   "video": "J_CFBjAyPWE",
+   "videoTitle": "Red Velvet 레드벨벳 'Bad Boy' MV",
+   "start": 53.19,
+   "len": 7.895,
+   "bar": 1.579,
+   "shots": 12,
+   "views": 455023555,
+   "auto": "2026-12-28"
+  },
+  "love-shot-exo": {
+   "video": "pSudEWBAYRE",
+   "videoTitle": "EXO 엑소 'Love Shot' MV",
+   "start": 48.28,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 14,
+   "views": 684178620,
+   "auto": "2026-12-28"
+  },
+  "hip-mamamoo": {
+   "video": "KhTeiaCezwM",
+   "videoTitle": "[MV] MAMAMOO (마마무) - HIP",
+   "start": 96.83,
+   "len": 8.824,
+   "bar": 1.765,
+   "shots": 17,
+   "views": 472054443,
+   "auto": "2026-12-28"
+  },
+  "cry-baby-official-hige-dandism": {
+   "video": "2qbHikwRimU",
+   "videoTitle": "TV Anime \"Tokyo Revengers\" Creditless Opening | OFFICIAL HIGE DANDISM: \"Cry Baby\"",
+   "start": 42.96,
+   "len": 7.245,
+   "bar": 2.415,
+   "shots": 15,
+   "auto": "2026-12-28"
+  },
+  "on-bts": {
+   "video": "mPVDGOVjRQ0",
+   "videoTitle": "BTS (방탄소년단) 'ON' Official MV",
+   "start": 266.4,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 10,
+   "views": 356638643,
+   "auto": "2026-12-28"
+  },
+  "any-song-zico": {
+   "video": "UdyjeUwPz_E",
+   "videoTitle": "ZICO - Any song Official Music Video",
+   "start": 9.88,
+   "len": 8.916,
+   "bar": 2.229,
+   "shots": 8,
+   "views": 12086910,
+   "auto": "2026-12-28"
+  },
+  "eight-iu": {
+   "video": "TgOu00Mf3kI",
+   "videoTitle": "[MV] IU(아이유) _ eight(에잇) (Prod.&Feat. SUGA of BTS)",
+   "start": 97.59,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 5,
+   "views": 196571192,
+   "auto": "2026-12-28"
+  },
+  "on-the-ground-ros": {
+   "video": "CKZvWhCqx1s",
+   "videoTitle": "ROSÉ - 'On The Ground' M/V",
+   "start": 154.73,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 3,
+   "views": 395923584,
+   "auto": "2026-12-28"
+  },
+  "eleven-ive": {
+   "video": "7tkbzxa8MFQ",
+   "videoTitle": "[MV] IVE(아이브) _ ELEVEN",
+   "start": 143.36,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 19,
+   "views": 13435839,
+   "auto": "2026-12-28"
+  },
+  "savage-aespa": {
+   "video": "WPdWvnAAurg",
+   "videoTitle": "aespa 에스파 'Savage' MV",
+   "start": 7.75,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 18,
+   "views": 285089500,
+   "auto": "2026-12-28"
+  },
+  "idol-yoasobi": {
+   "video": "Q4TuZdZyOqI",
+   "videoTitle": "Oshi No Ko Opening [4K] [Creditless] [60FPS] || Idol - by YOASOBI ||",
+   "start": 33.01,
+   "len": 8.545,
+   "bar": 2.136,
+   "shots": 11,
+   "auto": "2026-12-28"
+  },
+  "celebrity-iu": {
+   "video": "0-q1KafFCLU",
+   "videoTitle": "[MV] IU(아이유) _ Celebrity",
+   "start": 59.87,
+   "len": 7.245,
+   "bar": 2.415,
+   "shots": 14,
+   "views": 199641125,
+   "auto": "2026-12-28"
+  },
+  "attention-newjeans": {
+   "video": "x8RIixqumUc",
+   "videoTitle": "NewJeans (뉴진스) 'Attention' Official MV (Performance ver.)",
+   "start": 60.5,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 19,
+   "views": 102520563,
+   "auto": "2026-12-28"
+  },
+  "the-brave-yoasobi": {
+   "video": "QoGM9hCxr4k",
+   "videoTitle": "\"Frieren:Beyond the Journey's End\" Non-telop Openning movie/OP theme:\"YUSHA(Brave)\" YOASOBI",
+   "start": 67.85,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 7,
+   "auto": "2026-12-28"
+  },
+  "nxde-g-i-dle": {
+   "video": "fCO7f0SmrDc",
+   "videoTitle": "(G)I-DLE - 'Nxde' Official Music Video",
+   "start": 5.68,
+   "len": 8.824,
+   "bar": 1.765,
+   "shots": 19,
+   "views": 420364714,
+   "auto": "2026-12-28"
+  },
+  "perfect-night-le-sserafim": {
+   "video": "hLvWy2b857I",
+   "videoTitle": "LE SSERAFIM (르세라핌) 'Perfect Night' OFFICIAL M/V with OVERWATCH 2",
+   "start": 43.86,
+   "len": 8.824,
+   "bar": 1.765,
+   "shots": 12,
+   "views": 155253858,
+   "auto": "2026-12-28"
+  },
+  "spicy-aespa": {
+   "video": "Os_heh8vPfs",
+   "videoTitle": "aespa 에스파 'Spicy' MV",
+   "start": 40.8,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 23,
+   "views": 194417429,
+   "auto": "2026-12-28"
+  },
+  "drama-aespa": {
+   "video": "D8VEhcPeSlc",
+   "videoTitle": "aespa 에스파 'Drama' MV",
+   "start": 56.89,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 10,
+   "views": 323683460,
+   "auto": "2026-12-28"
+  },
+  "s-class-stray-kids": {
+   "video": "JsOOis4bBFg",
+   "videoTitle": "Stray Kids \"특(S-Class)\" M/V",
+   "start": 57.47,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 19,
+   "views": 328329044,
+   "auto": "2026-12-28"
+  },
+  "reawaker-lisa": {
+   "video": "etxYrOHTghU",
+   "videoTitle": "Solo Leveling SEASON 2 OPENING - 『ReawakeR』LiSA (Feat. Felix - Stray Kids) | 4K UHD | Creditless",
+   "start": 56.99,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 44,
+   "auto": "2026-12-28"
+  },
+  "lalalala-stray-kids": {
+   "video": "dBDkYofMUs4",
+   "videoTitle": "Stray Kids \"락 (樂) (LALALALA)\" M/V",
+   "start": 65.77,
+   "len": 8.638,
+   "bar": 2.879,
+   "shots": 16,
+   "views": 375726101,
+   "auto": "2026-12-28"
+  },
+  "sheesh-babymonster": {
+   "video": "2wA_b6YHjqQ",
+   "videoTitle": "BABYMONSTER - ‘SHEESH’ M/V",
+   "start": 39.16,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 19,
+   "views": 430527232,
+   "auto": "2026-12-28"
+  },
+  "toxic-till-the-end-ros": {
+   "video": "eA0lHNZ1KCA",
+   "videoTitle": "ROSÉ - toxic till the end (OFFICIAL MUSIC VIDEO)",
+   "start": 93.82,
+   "len": 8.545,
+   "bar": 2.136,
+   "shots": 28,
+   "views": 148112361,
+   "auto": "2026-12-28"
+  },
+  "armageddon-aespa": {
+   "video": "nFYwcndNuOY",
+   "videoTitle": "aespa 에스파 'Armageddon' MV",
+   "start": 42.72,
+   "len": 7.802,
+   "bar": 2.601,
+   "shots": 16,
+   "views": 189454412,
+   "auto": "2026-12-28"
+  },
+  "dirty-work-aespa": {
+   "video": "M2WTUoy4y6E",
+   "videoTitle": "aespa 에스파 'Dirty Work' MV",
+   "start": 153.86,
+   "len": 8.452,
+   "bar": 1.207,
+   "shots": 6,
+   "views": 103049031,
+   "auto": "2026-12-28"
+  },
+  "eta-newjeans": {
+   "video": "jOTfBlKSQYY",
+   "videoTitle": "NewJeans (뉴진스) 'ETA' Official MV",
+   "start": 84.43,
+   "len": 8.824,
+   "bar": 1.765,
+   "shots": 11,
+   "views": 124220128,
+   "auto": "2026-12-28"
+  },
+  "zankyosanka-aimer": {
+   "video": "AgT4BtXggQQ",
+   "videoTitle": "Demon Slayer - Zankyosanka | 4K | Creditless |",
+   "start": 60.59,
+   "len": 8.359,
+   "bar": 1.393,
+   "shots": 34,
+   "auto": "2026-12-28"
+  },
+  "how-sweet-newjeans": {
+   "video": "Q3K0TOvTOno",
+   "videoTitle": "NewJeans (뉴진스) 'How Sweet' Official MV",
+   "start": 55.97,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 13,
+   "views": 84269867,
+   "auto": "2026-12-28"
+  },
+  "baddie-ive": {
+   "video": "Da4P2uT4mVc",
+   "videoTitle": "IVE 아이브 'Baddie' MV",
+   "start": 59.02,
+   "len": 8.916,
+   "bar": 1.486,
+   "shots": 33,
+   "views": 70534648,
+   "auto": "2026-12-28"
+  },
+  "heya-ive": {
+   "video": "07EzMbVH3QE",
+   "videoTitle": "IVE 아이브 '해야 (HEYA)' MV",
+   "start": 43.78,
+   "len": 7.802,
+   "bar": 2.601,
+   "shots": 10,
+   "views": 108335113,
+   "auto": "2026-12-28"
+  },
+  "rebel-heart-ive": {
+   "video": "g36q0ZLvygQ",
+   "videoTitle": "IVE 아이브 'REBEL HEART' MV",
+   "start": 34.91,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 9,
+   "views": 78503241,
+   "auto": "2026-12-28"
+  },
+  "crazy-le-sserafim": {
+   "video": "n6B5gQXlB-0",
+   "videoTitle": "LE SSERAFIM (르세라핌) 'CRAZY' OFFICIAL MV",
+   "start": 34.17,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 10,
+   "views": 247025513,
+   "auto": "2026-12-28"
+  },
+  "hot-le-sserafim": {
+   "video": "r9AEGPB6qIU",
+   "videoTitle": "LE SSERAFIM (르세라핌) 'HOT' OFFICIAL MV",
+   "start": 140.25,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 4,
+   "views": 85504227,
+   "auto": "2026-12-28"
+  },
+  "back-door-stray-kids": {
+   "video": "X-uJtV8ScYk",
+   "videoTitle": "Stray Kids \"Back Door\" M/V",
+   "start": 63.04,
+   "len": 8.916,
+   "bar": 2.229,
+   "shots": 11,
+   "views": 417590087,
+   "auto": "2026-12-28"
+  },
+  "thunderous-stray-kids": {
+   "video": "EaswWiwMVs8",
+   "videoTitle": "Stray Kids \"소리꾼(Thunderous)\" M/V",
+   "start": 55.66,
+   "len": 8.359,
+   "bar": 2.786,
+   "shots": 27,
+   "views": 461929640,
+   "auto": "2026-12-28"
+  },
+  "case-143-stray-kids": {
+   "video": "jYSlpC6Ud2A",
+   "videoTitle": "Stray Kids \"CASE 143\" M/V",
+   "start": 50.65,
+   "len": 8.452,
+   "bar": 1.207,
+   "shots": 15,
+   "views": 257019653,
+   "auto": "2026-12-28"
+  },
+  "chk-chk-boom-stray-kids": {
+   "video": "0P0aQreFs8w",
+   "videoTitle": "Stray Kids \"Chk Chk Boom\" M/V",
+   "start": 66.04,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 16,
+   "auto": "2026-12-28"
+  },
+  "loco-itzy": {
+   "video": "MjCZfZfucEc",
+   "videoTitle": "ITZY “LOCO” M/V @ITZY",
+   "start": 53.55,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 27,
+   "views": 276037923,
+   "auto": "2026-12-28"
+  },
+  "sneakers-itzy": {
+   "video": "Hbb5GPxXF1w",
+   "videoTitle": "ITZY “SNEAKERS” M/V @ITZY",
+   "start": 48.27,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 15,
+   "views": 157048027,
+   "auto": "2026-12-28"
+  },
+  "rockstar-lisa": {
+   "video": "hbcGx4MGUMg",
+   "videoTitle": "LISA - ROCKSTAR (Official Music Video)",
+   "start": 5.24,
+   "len": 8.591,
+   "bar": 3.437,
+   "shots": 12,
+   "views": 425756979,
+   "auto": "2026-12-28"
+  },
+  "like-crazy-jimin": {
+   "video": "nOI67IDlNMQ",
+   "videoTitle": "지민 (Jimin) 'Like Crazy' Official MV",
+   "start": 87.97,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 13,
+   "views": 194845172,
+   "auto": "2026-12-28"
+  },
+  "believe-folder5": {
+   "video": "ZMDIHzJDCGE",
+   "videoTitle": "One Piece OP 2 - Believe | 4K-24FPS | Creditless",
+   "start": 70.52,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 33,
+   "auto": "2026-12-28"
+  },
+  "share-the-world-tvxq": {
+   "video": "0OYSBO727FI",
+   "videoTitle": "One Piece OP 11 - Share the World | 4K-24FPS | Creditless",
+   "start": 123.38,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 24,
+   "auto": "2026-12-28"
+  },
+  "we-go-hiroshi-kitadani": {
+   "video": "cPPeFqhAaxI",
+   "videoTitle": "One Piece OP 15 - We go! | 4K-24FPS | Creditless",
+   "start": 125.12,
+   "len": 8.359,
+   "bar": 1.393,
+   "shots": 17,
+   "auto": "2026-12-28"
+  },
+  "wake-up-aaa": {
+   "video": "CKKk6ra0XMc",
+   "videoTitle": "One Piece OP 17 - Wake up! | 4K-24FPS | Creditless",
+   "start": 98.7,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 19,
+   "auto": "2026-12-28"
+  },
+  "hard-knock-days-generations": {
+   "video": "-yAfPPtofLM",
+   "videoTitle": "One Piece OP 18 - Hard Knock Days | 4K-24FPS | Creditless",
+   "start": 23.56,
+   "len": 7.802,
+   "bar": 2.601,
+   "shots": 6,
+   "auto": "2026-12-28"
+  },
+  "over-the-top-hiroshi-kitadani": {
+   "video": "5s4BAf92IQ0",
+   "videoTitle": "One Piece OP 22 - OVER THE TOP | 4K-24FPS | Creditless",
+   "start": 104.18,
+   "len": 9.102,
+   "bar": 2.276,
+   "shots": 51,
+   "auto": "2026-12-28"
   }
  }
 }
