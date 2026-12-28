@@ -64,7 +64,7 @@ env:
   # NOT deleted: their code stays; add them back here (or the repo variable QUIZ_FORMATS) once improved. Opening and voice
   # stay on (owner 11-28: "opening I like, voice I like"), at their low weights. Full list: song,voice,character,idol,opening,scene,duel,cityphoto,vtuber,emoji,trivia,wyr,city,flag,shape,
   # silhouette,eyes,outfit,nightcity,cuisine
-  QUIZ_FORMATS: ${{ vars.QUIZ_FORMATS || 'song,voice,character,idol,opening,scene,cityphoto,vtuber,emoji,trivia,flag,shape,silhouette,eyes,outfit,nightcity,cuisine' }}
+  QUIZ_FORMATS: ${{ vars.QUIZ_FORMATS || 'voice,character,idol,opening,scene,cityphoto,vtuber,emoji,trivia,flag,shape,silhouette,eyes,outfit,nightcity,cuisine' }}
   QUIZ_THEME: asia
   QUIZ_NEW_POOL_MIN: ${{ vars.QUIZ_NEW_POOL_MIN || '15' }}   # set the repo variable to 999 to keep nightcity / cuisine off
   QUIZ_REUSE_GAP: ${{ vars.QUIZ_REUSE_GAP || '8' }}         # uploads before an item may come back
@@ -100,6 +100,7 @@ env:
   KOKORO_PITCH: "0"     # owner 12-04: no pitch shift / time stretch (they made it glitchy)
   KOKORO_SPEED: "1.0"   # owner 12-04: 100 % speed
   KOKORO_DIR: /home/runner/.cache/kokoro
+  SONG_GUESS_EVERY: ${{ vars.SONG_GUESS_EVERY || '3' }}   # 2026-12-27: every third normal quiz is "What song is this?" from the reviewed clips (core/quiz/song_guess.py; off = never). The old 'song' format needs YouTube, so it is out of QUIZ_FORMATS
   SONG_LIST_DAYS: ${{ vars.SONG_LIST_DAYS || '0,1,2,3,4,5,6' }}   # every day since 2026-12-27 (owner: more of them); UTC weekdays whose first short is a song list (off = never)
   QUIZ_FORMAT: ${{ github.event.inputs.format }}
   POP_EDITION: ${{ github.event.inputs.edition }}

@@ -82,6 +82,24 @@ function listMeta(r) {
   return { description: [head, ask, '', ...lines, '', ...(chars ? [...RIGHTS, ''] : []), sub, '', hash].join('\n'), tags, comment };
 }
 
+/** "What song is this?" (core/quiz/song_guess.py). The answers are named in the description only below the question, never in title or hashtags. */
+const GUESS_TITLES = {
+  kpop: five => [five ? 'Guess the K-pop song in 5 seconds 🔥' : 'Guess the K-pop song before the reveal 🔥', 'What K-pop song is this? 👀', 'Can you name these 3 K-pop songs? 🎧'],
+  opening: five => [five ? 'Guess the anime opening in 5 seconds 🔥' : 'Guess the anime opening before the reveal 🔥', 'What anime opening is this? 👀', 'Can you name these 3 anime openings? 🎧'],
+  jpop: five => [five ? 'Guess the Japanese song in 5 seconds 🔥' : 'Guess the Japanese song before the reveal 🔥', 'What Japanese song is this? 👀', 'Can you name these 3 Japanese songs? 🎧'],
+};
+function guessMeta(r, k = 0) {
+  const t = GUESS_TITLES[r.kind](r.five), n = r.songs.length, open = r.kind === 'opening';
+  const names = r.songs.map((s, i) => `${i + 1}. ${s.title} - ${open ? `${s.show} (${s.artist})` : s.artist}`);
+  const base = { kpop: ['kpop', 'kpopquiz', 'guessthesong'], opening: ['anime', 'animequiz', 'animeopening'], jpop: ['jpop', 'japanesesongs', 'guessthesong'] }[r.kind];
+  const words = { kpop: ['guess the kpop song', 'kpop quiz', 'guess the song', 'kpop song quiz', 'kpop songs', 'kpop game', 'kpop'],
+    opening: ['guess the anime opening', 'anime opening quiz', 'anime quiz', 'guess the anime', 'anime openings', 'anime songs', 'anime'],
+    jpop: ['guess the japanese song', 'japanese song quiz', 'guess the song', 'japanese songs', 'jpop quiz', 'jpop'] }[r.kind];
+  return { title: `${t[k % t.length]} ${r.tag}`, comment: `How many of the ${n} did you get? 👇`,
+    description: [`How many of these ${n} ${r.what}s can you name? Comment your score 👇`, '', 'Subscribe for a new quiz or song list every day.', '', 'Answers (no peeking!):', ...names, '', hashtags(base, [])].join('\n'),
+    tags: hiddenTags(words, r.songs.map(s => (open ? `${short(s.show)} opening` : s.artist)), r.songs.map(s => s.title)) };
+}
+
 const NAME = { jjk: 'JJK', mha: 'MHA' };
 const cap = s => s.split(' ').map(w => NAME[w] || (/^(on|of|the|and)$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 /** the title candidates of a ranking, the one for this video first (k = how often the topic was posted: the wordings take turns).
@@ -119,4 +137,4 @@ function songTags(type, song, artist, more = []) {
     : hiddenTags([`${s} anime edit`, 'anime sound edit', `${s} edit`, `${s} amv`, a, 'anime sound effects edit', 'anime edit', 'amv', s, artist], more);
 }
 
-module.exports = { listMeta, rankingTitles, rankingTags, songTags, hiddenTags, RIGHTS };
+module.exports = { listMeta, guessMeta, GUESS_TITLES, rankingTitles, rankingTags, songTags, hiddenTags, RIGHTS };

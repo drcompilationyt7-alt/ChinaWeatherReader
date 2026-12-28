@@ -101,7 +101,7 @@ function blockedFormats(uploads, { now = Date.now(), noRepeatDays = 3, geoEvery 
  */
 function plan({ formats, uploads, available, rng = Math.random, now = Date.now(), noRepeatDays = 3, geoEvery = 7, weak = new Set() }) {
   // 2026-12-27: the daily K-pop / J-pop song list has its own slot; counted here it pushed every idol quiz out
-  const recent = uploads.filter(u => u.format !== 'songlist').slice(-WINDOW);
+  const recent = uploads.filter(u => u.format !== 'songlist' && !(u.format === 'song' && u.length === 'clips')).slice(-WINDOW);   // the clip song quiz has its own turn too
   const famShare = shares(recent.map(u => familyOf(u.format)), Object.keys(FAMILY_TARGET));
   const topShare = shares(recent.map(u => bucketOf(u.format, u.theme)), Object.keys(TOPIC_TARGET));
   const blocked = blockedFormats(uploads, { now, noRepeatDays, geoEvery, geoCapOn: true });

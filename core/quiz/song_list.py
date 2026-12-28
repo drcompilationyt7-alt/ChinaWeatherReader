@@ -784,8 +784,21 @@ def check_video(path, lens):
     return bad
 
 
-def cmd_render(a):
+def fetch_clip(key, p):
+    """a reviewed clip from our release, four tries"""
     import urllib.request
+    for i in range(4):
+        if os.path.exists(p):
+            return
+        try:
+            urllib.request.urlretrieve(f'https://github.com/{REPO}/releases/download/{CLIPS}/{key}.mp4', p + '.part')
+            os.replace(p + '.part', p)
+        except OSError as e:
+            log(f'{key}: {e}')
+            time.sleep(8 * (i + 1))
+
+
+def cmd_render(a):
     import song_formats as SF
     hist = _load(a.history, {'uploads': []}).get('uploads', []) if a.history else []
     last = {}
@@ -818,15 +831,7 @@ def cmd_render(a):
         p = os.path.join(tmp, s['key'] + '.mp4')
         if s.get('item'):
             AL.cut(s, p)
-        for i in range(4):
-            if os.path.exists(p):
-                break
-            try:
-                urllib.request.urlretrieve(f"https://github.com/{REPO}/releases/download/{CLIPS}/{s['key']}.mp4", p + '.part')
-                os.replace(p + '.part', p)
-            except OSError as e:
-                log(f"{s['key']}: {e}")
-                time.sleep(8 * (i + 1))
+        fetch_clip(s['key'], p)
         s['v'] = s['a'] = p
     if plan['label'] == 'rank' and plan['kind'] not in ('season', 'season_theme'):      # no counting order: never open on a dark picture
         lum = [first_luma(s['v']) for s in segs]

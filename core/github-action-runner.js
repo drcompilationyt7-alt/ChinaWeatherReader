@@ -284,6 +284,13 @@ class DailyRunner {
           logger.warn(`Song list skipped, a quiz instead: ${(e.message || '').substring(0, 200)}`);
         }
       }
+      if (!result) {   // "What song is this?" from the reviewed clips, every third normal quiz (pipeline/song-list.js)
+        try {
+          result = await songList.runSongGuess({ outputDir: outDir });
+        } catch (e) {
+          logger.warn(`Song guess skipped, another quiz instead: ${(e.message || '').substring(0, 200)}`);
+        }
+      }
       for (let attempt = 1; attempt <= 2 && !result; attempt++) {
         try {
           result = await runWorldQuizPipeline({ outputDir: outDir });
