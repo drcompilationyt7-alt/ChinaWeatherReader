@@ -1,7 +1,7 @@
 {
  "_about": "Owner reference edits (2026-11-01: \"these are the type of edits I want\"): short 4K [Edit/AMV] edits, the ideal section is the build-up into the drop. ranking_pool.style_uploads() mines these editors' uploads first.",
  "channels": {
-  "UCOpysDvVVeTP3wcPQBlolbw": "Flimzy :)",
+  "UCOpysDvVVeTP3wcPQBlolbw": "Flimzys",
   "UCuA2fRNfEHLCDvNIuenJt3w": "albidzn",
   "UCYwZCOq83lSY7ANjE2KTeuw": "PJUNKIE集",
   "UCGccyB3fjBwEJDYxnA1ubBA": "Aniechi",
@@ -23,7 +23,7 @@
   "UCS9AjQuxYRw2wonYifLIdaw": "JelllySenpaaai",
   "UCKQ62wQ4OqAGza3qhyWOIlw": "Zyper",
   "UCcg-vbIijpf5YBDRATxMaDQ": "godproamv",
-  "UCxKYkY9dQEphPyanndv0YlA": "XENOZ",
+  "UCxKYkY9dQEphPyanndv0YlA": "XenozEdit",
   "UC8wAEj6bTJVAQ0V4ZDN38pA": "Mila",
   "UCt3S_q9SK_wslTJpSrbantw": "Kimyo",
   "UCQzYYHOCqbs1zPmoeyXsuIw": "Xyuno",
@@ -32,7 +32,9 @@
   "UCDQEQEM857r6caNamG1_zdg": "SamuVFX",
   "UCUZROQKH8W636R3nHwSIFdg": "Blubz",
   "UCxJvpvmn_kInfdWcI-G85bQ": "Fajium",
-  "UC47HrJHXE6cmzLJb9CYANGA": "Molten"
+  "UC47HrJHXE6cmzLJb9CYANGA": "Molten",
+  "UCkCpnYYwDQnD1lkUeH9VCJg": "ridg.",
+  "UCxY0v3OtUS6bgerxsG4DRZA": "Jemartob"
  },
  "refs": [
   {
@@ -405,6 +407,70 @@
     "lead": 0.4,
     "what": "round avatar (white drawing or a figure with a sword) on black ~2-3 s; 'END' chapter"
    }
+  },
+  "UCOpysDvVVeTP3wcPQBlolbw": {
+   "name": "Flimzys",
+   "handle": "@Flimzys",
+   "added": "2026-12-27",
+   "what": "owner OK 2026-12-27 (found by Claude, \"sure, just now find any good quality edit and add\"): ~76 clean 4K edits, JJK / Chainsaw Man / Solo Leveling / Naruto / romance",
+   "tag": {
+    "kind": "card",
+    "lead": 0.4,
+    "what": "round red-haired avatar on black, then a small arrow logo, 2-4 s"
+   },
+   "skip": [
+    "tOHpwWdtsL8"
+   ]
+  },
+  "UCkCpnYYwDQnD1lkUeH9VCJg": {
+   "name": "ridg.",
+   "handle": "@ridg.",
+   "added": "2026-12-27",
+   "what": "owner OK 2026-12-27 (found by Claude, \"sure, just now find any good quality edit and add\"): ~90 edits, girls / couples / Demon Slayer / Dandadan",
+   "tag": {
+    "kind": "card",
+    "lead": 0.5,
+    "what": "glowing 'R' ring on black or dark purple 3-5 s, then small star logos"
+   },
+   "skip": [
+    "RIilfZeDX0Q",
+    "0l-YYqAANuM",
+    "74jiBY2jvIE",
+    "lUDMbaGe8yo"
+   ]
+  },
+  "UCxY0v3OtUS6bgerxsG4DRZA": {
+   "name": "Jemartob",
+   "handle": "@Jemartob.",
+   "added": "2026-12-27",
+   "what": "owner OK 2026-12-27 (found by Claude, \"sure, just now find any good quality edit and add\"): 4K One Piece / Naruto / Haikyuu edits; half the uploads are films (skipped by title)",
+   "tag": {
+    "kind": "black",
+    "what": "small white text on black ~3 s, or a fade to black"
+   }
+  },
+  "UCxKYkY9dQEphPyanndv0YlA": {
+   "name": "XenozEdit",
+   "handle": "@XenozEdit",
+   "added": "2026-12-27",
+   "what": "owner OK 2026-12-27 (found by Claude, \"sure, just now find any good quality edit and add\"): ~95 edits, JJK / Solo Leveling / romance / Naruto",
+   "tag": {
+    "kind": "card",
+    "lead": 0.3,
+    "what": "small glowing star on black ~1.5 s, then black (or black only)"
+   },
+   "skip": [
+    "UPQHfvDzey0",
+    "1_LM33xRsNI",
+    "jHcKvv1pyw0",
+    "UAWDswvoNoo",
+    "yzgza9VbDKw",
+    "csv6PuwA-vQ",
+    "QvVfQd2lpxI",
+    "OyDQj1VhlL4",
+    "Gq3lWZJq30M",
+    "RSVFgE35Uek"
+   ]
   }
  },
  "_trusted_tag_about": "Owner 2026-11-17 'keep the whole edit, just try to not get the tag in': each named editor's tag profile (core/edit/ranking_compilation.py trusted_tag). kind card = template frames in refs/trusted_tags/<channel>.npy (ranking_pool.py tag-template --channel C --video V --s <card start>), cut 'lead' s before the detected card; black = trailing black only; a new editor without a profile: the last 2.5 s."
