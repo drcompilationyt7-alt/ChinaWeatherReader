@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=1bARQblOx1I",
-      "title": "LE SSERAFIM - ANTIFRAGILE (Anime Remix)",
-      "country": "Global",
-      "postedAt": "2026-11-27T12:21:36.858Z",
-      "videoId": "1bARQblOx1I",
-      "category": "edit-sound",
-      "titleSource": "ANTIFRAGILE"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=8dyjN3AcRAY",
       "title": "strongest naruto characters 🔥 #naruto",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "QDwfNwpVbwY",
       "category": "edit-ranking",
       "titleSource": "romance_sad"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SVIDXQK6REE",
+      "title": "Most anticipated anime of Winter 2027 🔥 #anime",
+      "country": "Global",
+      "postedAt": "2026-12-28T10:36:30.783Z",
+      "videoId": "SVIDXQK6REE",
+      "category": "edit-list",
+      "titleSource": "season_soon_winter_2027"
     }
   ]
 }

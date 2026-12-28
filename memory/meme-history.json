@@ -5090,6 +5090,52 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "SVIDXQK6REE",
+   "url": "https://www.youtube.com/watch?v=SVIDXQK6REE",
+   "postedAt": "2026-12-28T10:36:30.779Z",
+   "publishAt": "2026-12-28T12:00:00.000Z",
+   "contentType": "list-edit",
+   "song": "season_soon_winter_2027",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Most anticipated anime of Winter 2027 🔥 #anime",
+   "clipIds": [
+    "season-2027-winter-181951",
+    "season-2027-winter-204747",
+    "season-2027-winter-197620",
+    "season-2027-winter-171630",
+    "season-2027-winter-169579",
+    "season-2027-winter-204363",
+    "season-2027-winter-189323"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "topic": "season_soon_winter_2027",
+    "keys": [
+     "song:season-2027-winter-181951",
+     "song:season-2027-winter-204747",
+     "song:season-2027-winter-197620",
+     "song:season-2027-winter-171630",
+     "song:season-2027-winter-169579",
+     "song:season-2027-winter-204363",
+     "song:season-2027-winter-189323"
+    ],
+    "entries": [
+     "Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2",
+     "One Punch Man Season 3 Part 2",
+     "Sekiro: No Defeat",
+     "THE ONE PIECE",
+     "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
+     "SAKAMOTO DAYS Season 2",
+     "Shangri-La Frontier Season 3"
+    ],
+    "pool": "list"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
