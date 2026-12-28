@@ -44,6 +44,40 @@ STAGING, CLIPS, STATE = 'edit-pools-staging', 'song-list-clips', 'song-list-stat
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'drcompilationyt7-alt/ChinaWeatherReader'
 # uploads never to be used: 7aMOurgDB-o burnt-in subtitles, pmanD_s7G3U staff credits on screen, JuYeHPFR3f0 480p fan slideshow
 BLOCK = {'7aMOurgDB-o', 'pmanD_s7G3U', 'JuYeHPFR3f0'}
+# 2026-12-28: KICK BACK came from a Star Wars edit, Gurenge from Helluva Boss, Golden from a street dance: other pictures under the right song
+FAN = re.compile(r' (paint version|in public|dance performance by|dance video|star wars|helluva ?boss|hazbin|ava|animation vs|minecraft|roblox|lego|sonic|'
+                 r'undertale|subtitles|lyrics|soundtrack|full audio|all three versions|memory archive|openings combined|all openings|openings|comparison|vs|recreated|recreation|redraw|reanimated|low budget|ai) ')
+OPENING = re.compile(r' (opening|openings|op ?\d*|ncop ?\d*|creditless|textless|non ?telop|non credit|tv size)\b|オープニング|ノンクレジット|ノンテロップ')
+
+
+# hand-picked uploads without credits / subtitles whose title does not name the song, so the search cannot take them (2026-12-28)
+PIN = {('unravel', 'Tokyo Ghoul'): 'gjD_x4222Q8', ("A Cruel Angel's Thesis", 'Neon Genesis Evangelion'): 'WWWTWgyYYAk',
+       ('Mixed Nuts', 'SPY x FAMILY'): 'EzGs8Tm_C2g', ('THE DAY', 'My Hero Academia'): 'wqzY2-ha_Ig', ('Peace Sign', 'My Hero Academia'): 'Pu8Aszf62Lc',
+       ('My Soul, Your Beats!', 'Angel Beats!'): '-zdQGK-JiRA', ('Gurenge', 'Demon Slayer'): 'YkJvHe3KK2c', ('Otonoke', 'DAN DA DAN'): 'rl2AsWx8BA4',
+       ('CHA-LA HEAD-CHA-LA', 'Dragon Ball'): 'b16RIXxUQT4', ('Golden', ''): 'hohuFW0zQUw'}
+
+
+def pinned(song):
+    v = PIN.get((song.get('title'), song.get('show') or ''))
+    return [{'id': v, 'title': f"{song['title']} {song['artist']} opening", 'duration': 90}] if v and v not in BLOCK else []
+
+
+def usable(e, song, last=False):
+    """may this search result be used for the song? For an anime opening it has to be the opening itself, not the band's own video
+    (allowed on the last try only)"""
+    t = str(e.get('title') or '')
+    f = media._fold(t)
+    if FAN.search(f) and not FAN.search(media._fold(f"{song['title']} {song['artist']} {song.get('show', '')}")):
+        return False
+    if song.get('kind') != 'op':
+        return True
+    if re.search(r' by .+\(.*\bop(ening)? ?\d*\W*\)', t, re.I):       # "<another show> Anime Opening | KICK BACK by ... (Chainsaw Man Op1)"
+        return False
+    if re.search(r'full ?[『「]| music video ', t + f, re.I) and not last:         # a still picture with the whole song / the band
+        return False
+    return last or bool(OPENING.search(f))
+
+
 QUESTION = {'know': (f'how many of these {N_SONGS} do you know?', 'HOW MANY', f'OUT OF {N_SONGS}?'),
             'skip': ('which one do you never skip?', 'WHICH ONE DO', 'YOU NEVER SKIP?'),
             'best': ('which one is your #1?', 'WHICH ONE IS', 'YOUR #1?'),
@@ -463,8 +497,9 @@ KPOP_POOL = 80        # below this many reviewed K-pop songs, the miner takes K-
 def cmd_mine(a):
     import song_formats as SF
     search = media._search
-    media._search = lambda q, n=6: [e for e in search(q, n) if e.get('id') not in BLOCK]
-    st = _load(a.state, {}).get('songs', {})
+    st, cur = _load(a.state, {}).get('songs', {}), {}
+    media._search = lambda q, n=6: pinned(cur) or [e for e in search(q, n) if e.get('id') not in BLOCK
+                                    and (not cur or usable(e, cur, st.get(cur['key'], {}).get('tries', 0) >= 2))]
     BLOCK.update(v for x in st.values() for v in x.get('block', []))      # uploads turned down in a review
     have = {s['key'] for s in SF.pool()}
     only = set(filter(None, (a.only or '').split(',')))
@@ -498,6 +533,9 @@ def cmd_mine(a):
         ks = {s['key'] for s in mix}
         todo = sea + mix + [s for s in todo if s['key'] not in ks and s['type'] != 'season']
     if not only:
+        big = [s for s in todo if s['kind'] != 'trailer' and SF.tier(s) == 3]     # the songs everyone knows open every list: they come first
+        ks = {s['key'] for s in big}
+        todo = big + [s for s in todo if s['key'] not in ks]
         # one live clip after every 3 new songs again, from the 4K upload (K-pop first: it goes out most)
         old = [{'key': s['key'], 'type': s['type'], 'kind': s['kind'], 'title': s['title'], 'artist': s['artist'], 'show': s.get('show', ''),
                 'query': '', 'redo': cl[s['key']]} for cl in [_load(SF.POOL, {'clips': {}})['clips']]
@@ -511,6 +549,8 @@ def cmd_mine(a):
     for s in todo:
         if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
             break
+        cur.clear()
+        cur.update(s)
         try:
             for t in range(3):                           # a bad upload is blocked and the next one tried
                 try:
