@@ -2100,6 +2100,8 @@ def evaluate(res, entry, others, judge, seg_len, pace_kind='action', max_pass=3,
         lo, hi = tg['lead_in'], tg['start']
         if hi - lo < 6.0:
             lo, hi = 0.0, tg['start']
+        if res.get('_use'):                      # refs/ranking-picks.json: only the seconds that were looked at and found good
+            lo, hi = max(lo, float(res['_use'][0])), min(hi, float(res['_use'][1]))
     else:
         # owner 2026-12-03 "every ranking clip must have the editor's END credit removed", for EVERY editor: no window
         # (nor its stored margin, see stage_item) reaches the end card; an intro name card is skipped the same way

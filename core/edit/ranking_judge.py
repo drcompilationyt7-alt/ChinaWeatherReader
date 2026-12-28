@@ -78,6 +78,7 @@ def shows(v, name):
 
 
 AUTO_Q, AUTO_SHARE = 6, 0.7
+PICK_SHARE = 0.35                 # a hand-picked edit (refs/ranking-picks.json) was already looked at for this character
 SOFT = {'credits', 'blurry'}      # the credits are cut / avoided; "blurry" is said of every motion blur
 SEEN_S = 36                       # the sheet shows this many seconds: the rest of a longer edit was not looked at
 
@@ -93,7 +94,7 @@ def verdict(v, it):
         return None, 'other anime'
     if float(v['quality']) < AUTO_Q:
         return None, f"quality {v['quality']}"
-    if it.get('kind') != 'anime' and shows(v, it['entry_name']) < AUTO_SHARE:
+    if it.get('kind') != 'anime' and shows(v, it['entry_name']) < (PICK_SHARE if it.get('pick_names') else AUTO_SHARE):
         return None, f"{it['entry_name']} in {shows(v, it['entry_name']):.0%} of the pictures"
     ci, co = float(it['clip_in']), float(it['clip_out'])
     bad = sorted([float(b[0]), float(b[1]) + 1.0] for b in v.get('bad') or [] if isinstance(b, (list, tuple)) and len(b) == 2)

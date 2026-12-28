@@ -387,7 +387,12 @@ def entry_clips(T, e, items, led, th=None, smap=None):
     wrong = set(family_picks('_wrong') or ()) | {i for i, names in (family_picks('_not') or {}).items() if e['name'] in names}
     bp = best_parts()
     items = [it for it in items if it['id'] not in wrong and not (bp.get(it['id']) or {}).get('no')]
+    # a hand-picked edit (refs/ranking-picks.json) stands for the entries it was picked for: no theme / cast measure on top
+    items = [dict(it, serves=[entry_key(e)], themes=None, theme=th, cast={}, cast_runs={}, cast_gaps={})
+             if e['name'] in (it.get('pick_names') or ()) else it for it in items]
     picks = family_picks(T.get('family'))
+    if picks is not None:
+        picks = {**{it['id']: it['pick_names'] for it in items if it.get('pick_names')}, **picks}
     if picks is not None:
         # reviewed by eye for this family: the clip shows exactly the entries written there (a couple needs both on screen);
         # a clip not looked at yet may stand for its show, never for a couple
@@ -1067,7 +1072,7 @@ def classify_trusted(title, RC, smap, ents, _split=True):
     return None, None, 'unknown'
 
 
-def stage_sections(res, show, sk, skey, cast, sd, RC, man, flags):
+def stage_sections(res, show, sk, skey, cast, sd, RC, man, flags, pick=None):
     """stage every passed window of an evaluated edit (library tags: serves / themes / cast) -> (staged ids, marks)"""
     staged, marks = [], []
     for w in sorted(res.get('passed') or [res['window']], key=lambda w: w['s']):
@@ -1076,6 +1081,10 @@ def stage_sections(res, show, sk, skey, cast, sd, RC, man, flags):
         extra = {'show': sk, 'lib': True, 'themes': w.get('themes') or [], 'cast': w.get('cast') or {},
                  'cast_runs': w.get('cast_runs') or {}, 'cast_gaps': w.get('cast_gaps') or {},
                  'serves': [entry_key(c) for c in mains] + [skey], **flags}
+        if pick:                                # looked at by hand: it stands for these entries, whatever the title or the cast says
+            e = pick[0]
+            extra.update(pick_names=[x['name'] for x in pick],
+                         serves=list(dict.fromkeys([entry_key(x) for x in pick] + extra['serves'])))
         kept = [x for x in (res.get('kept_mark'), 'name' if (w.get('name_kept') or res.get('name_kept')) else None) if x]
         if kept:
             extra['kept_marks'] = kept
@@ -1099,15 +1108,19 @@ def stage_sections(res, show, sk, skey, cast, sd, RC, man, flags):
 def pick_backlog(st, RC, smap, ents):
     """single good edits of editors we do not follow (refs/ranking-picks.json, each one looked at before it was listed;
     owner 2026-12-27: "just now find any good quality edit and add") -> the ones not decided yet, first in the queue"""
+    ent = {e['name']: e for T in RT.load().values() for e in T['entries']}
     out = []
     for v, p in (rj(PICKS, {}).get('picks') or {}).items():
-        if st['sources'].get(v):
+        es = [ent[n] for n in p.get('entries') or [] if n in ent]
+        was = st['sources'].get(v) or {}         # an older search may have dropped it for a soft reason: it gets its turn as a pick
+        if not es or was.get('status') in ('staged', 'reviewed', 'rejected') or (was.get('status') == 'gate_reject' and was.get('trusted')):
             continue
-        sk, an, why = classify_trusted(p.get('title'), RC, smap, ents)
-        if not (sk or an):                       # the title names no show ('OHMAMI'): the list says who is in it
-            sk, an, why = classify_trusted(p.get('entry'), RC, smap, ents)
+        an = es[0].get('anime')
+        sk = RC.show_key(an)
+        if sk not in smap:
+            sk = classify_trusted(an, RC, smap, ents)[0]      # 'Re:ZERO -Starting Life ...-'
         out.append({'id': v, 'title': p.get('title'), 'channel_id': p.get('channel_id'), 'channel': p.get('channel'),
-                    '_show': sk, '_anime': an, '_why': 'pick' if why in SKIP_WHY else why, '_pick': True})
+                    '_show': sk if sk in smap else None, '_anime': None if sk in smap else an, '_why': 'pick', '_pick': es, '_use': p.get('use')})
     return out
 
 
@@ -1221,6 +1234,7 @@ def mine_trusted(budget_min=60, work=None, state_file=None, max_dl=4, offline=Fa
         summary['downloaded'] += 1
         res = RC.text_gate(path, info)          # cached OCR; a mark never drops a named editor's edit
         res['_info'] = info
+        res['_use'] = e.get('_use')             # a hand-picked edit: only these seconds of it
         res['rights'] = ({'type': 'owner_link', 'age_days': None, 'reason': 'owner 2026-11-19: the owner linked this video'} if ids else
                          {'type': 'picked_edit', 'age_days': None, 'reason': 'owner 2026-12-27: any good quality edit, hand-picked'}
                          if e.get('_pick') else
@@ -1241,7 +1255,7 @@ def mine_trusted(budget_min=60, work=None, state_file=None, max_dl=4, offline=Fa
             flags = {'trusted_editor': True, 'approved_editor': True}
             if e['_why'] == 'unknown':
                 flags['check_anime'] = True     # the title names no anime we know: the review confirms it is anime
-            staged, marks = stage_sections(res, show, sk, skey, cast, sd, RC, man, flags)
+            staged, marks = stage_sections(res, show, sk, skey, cast, sd, RC, man, flags, e.get('_pick'))
             if not staged:
                 why = 'window_mark' if marks else 'staging'
         _rm(res.get('path'))
