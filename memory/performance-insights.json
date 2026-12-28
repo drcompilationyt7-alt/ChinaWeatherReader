@@ -1,28 +1,36 @@
 {
-  "updatedAt": "2026-12-27T23:56:57.599Z",
+  "updatedAt": "2026-12-28T00:09:13.987Z",
   "channel": {
     "title": "Zero Yen Otaku",
     "subscribers": 68,
     "totalViews": 87487,
     "totalVideos": 101
   },
-  "sampleSize": 98,
+  "sampleSize": 99,
   "reliable": true,
-  "globalMeanScore": 51.3,
-  "typicalScore": 25.8,
+  "globalMeanScore": 60.5,
+  "typicalScore": 26.7,
   "topTitles": [
+    {
+      "videoId": "fQ3afZH0RY4",
+      "title": "best anime waifu ranked by fans 🔥 #waifu",
+      "views": 1332,
+      "score": 960.2,
+      "country": "Global",
+      "ageDays": 1.5
+    },
     {
       "videoId": "uE_BnIWtCfw",
       "title": "strongest naruto characters 🔥 #naruto",
       "views": 1234,
-      "score": 214.2,
+      "score": 213.7,
       "country": "Global",
       "ageDays": 3.5
     },
     {
       "videoId": "ObGBSWEq7w8",
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
-      "views": 2436,
+      "views": 2435,
       "score": 196.5,
       "country": null,
       "ageDays": 34.5
@@ -47,7 +55,7 @@
       "videoId": "IEhCDY-5aok",
       "title": "high school romance anime to watch 🩷 #romanceanime",
       "views": 203,
-      "score": 132.7,
+      "score": 132.3,
       "country": "Global",
       "ageDays": 2.5
     },
@@ -60,14 +68,6 @@
       "ageDays": 18.2
     },
     {
-      "videoId": "7BlUhKXTs7Q",
-      "title": "ocean eyes (slowed) but every frame is anime ✨",
-      "views": 644,
-      "score": 126.6,
-      "country": "Global",
-      "ageDays": 4.5
-    },
-    {
       "videoId": "Bw95121fb80",
       "title": "montero anime edit sound design 🗿",
       "views": 1142,
@@ -76,20 +76,20 @@
       "ageDays": 52.5
     },
     {
+      "videoId": "7BlUhKXTs7Q",
+      "title": "ocean eyes (slowed) but every frame is anime ✨",
+      "views": 643,
+      "score": 126.2,
+      "country": "Global",
+      "ageDays": 4.5
+    },
+    {
       "videoId": "bX7DiNYiQxQ",
       "title": "bling bang bang born acapella 🎧",
       "views": 1587,
       "score": 119.2,
       "country": null,
       "ageDays": 53.5
-    },
-    {
-      "videoId": "OP4oWjr6juI",
-      "title": "yoru ni kakeru acapella but the beat drops 🎶",
-      "views": 1064,
-      "score": 114.9,
-      "country": null,
-      "ageDays": 63.5
     }
   ],
   "bottomTitles": [
@@ -138,26 +138,26 @@
     {
       "name": "short (<= 40 chars)",
       "n": 53,
-      "lift": 1.09
+      "lift": 1.01
     },
     {
       "name": "has emoji",
-      "n": 90,
-      "lift": 0.35
+      "n": 91,
+      "lift": 0.37
     }
   ],
   "countries": {
     "Global": {
-      "n": 28,
-      "meanScore": 76.6,
+      "n": 29,
+      "meanScore": 107,
       "weight": 1.6
     }
   },
   "channels": {},
   "categories": {
     "edit-ranking": {
-      "n": 11,
-      "meanScore": 89.3,
+      "n": 12,
+      "meanScore": 161.8,
       "weight": 1.6
     },
     "edit-sound": {
@@ -167,12 +167,12 @@
     },
     "edit-slowmo": {
       "n": 5,
-      "meanScore": 77.4,
+      "meanScore": 77.3,
       "weight": 1.6
     },
     "meme-japanese": {
       "n": 1,
-      "meanScore": 107.7,
+      "meanScore": 107.5,
       "weight": 1
     },
     "meme-kpop": {
@@ -183,14 +183,18 @@
     "meme-anime": {
       "n": 4,
       "meanScore": 39.9,
-      "weight": 1.22
+      "weight": 1.19
     }
   },
   "eggs": {},
   "history": [
     {
+      "title": "best anime waifu ranked by fans 🔥 #waifu",
+      "score": 6.868
+    },
+    {
       "title": "strongest naruto characters 🔥 #naruto",
-      "score": 5.372
+      "score": 5.369
     },
     {
       "title": "Ed Sheeran - Shape of You (Anime Remix)",
@@ -206,19 +210,19 @@
     },
     {
       "title": "high school romance anime to watch 🩷 #romanceanime",
-      "score": 4.896
+      "score": 4.893
     },
     {
       "title": "best isekai anime 🔥 #isekai",
       "score": 4.869
     },
     {
-      "title": "ocean eyes (slowed) but every frame is anime ✨",
-      "score": 4.849
-    },
-    {
       "title": "montero anime edit sound design 🗿",
       "score": 4.847
+    },
+    {
+      "title": "ocean eyes (slowed) but every frame is anime ✨",
+      "score": 4.845
     },
     {
       "title": "bling bang bang born acapella 🎧",
@@ -230,7 +234,7 @@
     },
     {
       "title": "odoriko acapella but the beat drops ⚡",
-      "score": 4.688
+      "score": 4.687
     },
     {
       "title": "havana anime edit sound design 🗿",
@@ -238,7 +242,7 @@
     },
     {
       "title": "strongest anime characters 🔥 #anime",
-      "score": 4.641
+      "score": 4.639
     },
     {
       "title": "bling bang bang born (mashle opening) acapella 🎧",
@@ -274,7 +278,7 @@
     },
     {
       "title": "Adele - Rolling in the Deep (Anime Remix)",
-      "score": 4.409
+      "score": 4.408
     },
     {
       "title": "soda pop acapella but the beat drops ⚡",
@@ -282,11 +286,11 @@
     },
     {
       "title": "cutest anime couples ranked by fans 🔥 #animecouple",
-      "score": 4.285
+      "score": 4.284
     },
     {
       "title": "strongest jjk characters 🔥 #jujutsukaisen",
-      "score": 4.277
+      "score": 4.276
     },
     {
       "title": "show acapella but the beat drops 🔥",
@@ -294,7 +298,7 @@
     },
     {
       "title": "Dua Lipa - Levitating (Anime Remix)",
-      "score": 4.18
+      "score": 4.179
     },
     {
       "title": "anime sound design edit goes insane on believer 🔥",
@@ -334,7 +338,7 @@
     },
     {
       "title": "perfect (slowed) but every frame is anime ✨",
-      "score": 4.029
+      "score": 4.028
     },
     {
       "title": "how you like that acapella but the beat drops 🗿",
@@ -374,7 +378,7 @@
     },
     {
       "title": "funniest anime 🔥 #anime",
-      "score": 3.897
+      "score": 3.896
     },
     {
       "title": "soda pop acapella saja boys 🎧🎶",
@@ -474,7 +478,7 @@
     },
     {
       "title": "sorairo days (gurren lagann opening) acapella but the beat drops 🎧",
-      "score": 2.903
+      "score": 2.895
     },
     {
       "title": "ditto but it's anime ✨ #anime",
@@ -581,6 +585,6 @@
       "score": 0.069
     }
   ],
-  "promptSummary": "Based on 98 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 25.8/day):\nTitles that performed BEST for us:\n  - \"strongest naruto characters 🔥 #naruto\" (1,234 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,436 views, unknown)\n  - \"Lil Nas X - Montero (Anime Remix)\" (2,007 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,915 views, unknown)\n  - \"high school romance anime to watch 🩷 #romanceanime\" (203 views, Global)\n  - \"best isekai anime 🔥 #isekai\" (2,817 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that UNDER-perform: has emoji (x0.35)",
-  "summaryLine": "Best recent: \"strongest naruto characters 🔥 #naruto\" (1,234 views, 214.2/day) — typical short 25.8/day over 98 shorts"
+  "promptSummary": "Based on 99 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 26.7/day):\nTitles that performed BEST for us:\n  - \"best anime waifu ranked by fans 🔥 #waifu\" (1,332 views, Global)\n  - \"strongest naruto characters 🔥 #naruto\" (1,234 views, Global)\n  - \"Ed Sheeran - Shape of You (Anime Remix)\" (2,435 views, unknown)\n  - \"Lil Nas X - Montero (Anime Remix)\" (2,007 views, Global)\n  - \"strongest jjk characters 🔥 #jujutsukaisen\" (2,915 views, unknown)\n  - \"high school romance anime to watch 🩷 #romanceanime\" (203 views, Global)\nTitles that performed WORST for us:\n  - \"shinunoga e-wa acapella stem build fujii kaze edit ✨🔥\" (1 views)\n  - \"iro kousui acapella (horimiya edit) 🔥 #horimiya\" (5 views)\n  - \"super shy acapella 🗿 #newjeans\" (6 views)\nPatterns that UNDER-perform: has emoji (x0.37)",
+  "summaryLine": "Best recent: \"best anime waifu ranked by fans 🔥 #waifu\" (1,332 views, 960.2/day) — typical short 26.7/day over 99 shorts"
 }
