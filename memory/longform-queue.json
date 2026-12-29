@@ -314,6 +314,68 @@
      "keyword": "anime summer slow motion edit"
     }
    }
+  },
+  {
+   "id": "sound-QTio1bVptWI",
+   "type": "sound",
+   "status": "queued",
+   "createdAt": "2026-12-29T13:07:50.833Z",
+   "shortVideoId": "QTio1bVptWI",
+   "shortUrl": "https://www.youtube.com/watch?v=QTio1bVptWI",
+   "shortTitle": "AC/DC - Thunderstruck (Anime Remix)",
+   "shortPublishAt": "2026-12-29T12:00:00.000Z",
+   "dueAt": "2027-01-05T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "sound-QTio1bVptWI.mp4",
+    "thumb": "sound-QTio1bVptWI.jpg"
+   },
+   "title": "AC/DC - Thunderstruck (Anime Remix, Extended)",
+   "description": "anime sound design edit on thunderstruck by ac/dc 🔥\n\nrate this edit 1-10 👇\n\nThe longer version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#anime #animeedit",
+   "tags": [
+    "anime sound design edit",
+    "anime",
+    "Thunderstruck",
+    "AC/DC",
+    "anime edit",
+    "edit",
+    "amv",
+    "sound design anime edit",
+    "anime sound design",
+    "anime thunderstruck",
+    "thunderstruck anime edit"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/sound-long",
+    "arms": {
+     "contentType": "sound-long",
+     "emojiSet": "fire",
+     "hashtagSet": "niche3",
+     "titleStyle": "artist-remix",
+     "ovStyle": "ov-song",
+     "descHook": "kw-line",
+     "titlePattern": "anime sound design edit {e}"
+    },
+    "modes": {
+     "titleStyle": "thompson",
+     "ovStyle": "thompson",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "thompson"
+    },
+    "title": "AC/DC - Thunderstruck (Anime Remix, Extended)",
+    "onVideoTitle": "anime x thunderstruck",
+    "titleSource": "fixed",
+    "templateId": null,
+    "facts": {
+     "song": "Thunderstruck",
+     "artist": "AC/DC",
+     "theme": "anime",
+     "keyword": "anime sound design edit"
+    }
+   }
   }
  ]
 }
