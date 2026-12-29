@@ -1,0 +1,57 @@
+name: Ranking review (preview parts / import)
+
+# 2026-12-29 (owner: "review the edits", little home internet): the staged edits stay on GitHub. "parts" = pictures of the chosen ~10 s of each
+# good edit (artifact); "import" puts the good ones live. The decisions are a file in core/edit/refs/reviews.
+on:
+  workflow_dispatch:
+    inputs:
+      action: { type: choice, options: [parts, import], default: parts }
+      file: { description: "decision file in core/edit/refs/reviews", required: true }
+
+concurrency: { group: ranking-review, cancel-in-progress: false }
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      EDIT_POOL_DIR: output/edit-pools
+      GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+      PYTHONIOENCODING: utf-8
+      EDIT_GPU: '0'
+      FILE: core/edit/refs/reviews/${{ inputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg libgl1 libglib2.0-0 >/dev/null
+          python -m pip install -q "opencv-python-headless>=5" numpy scipy pillow psutil onnxruntime rapidocr-onnxruntime
+          python -m json.tool "$FILE" >/dev/null
+      - name: Staged edits + the live list
+        run: |
+          node scripts/edit-pools-store.js pull --manifests-only --preset ranking
+          python core/edit/ranking_pool.py pull-staged
+      - name: Preview the chosen parts
+        if: inputs.action == 'parts'
+        run: python core/edit/ranking_review.py parts --file "$FILE" --out strips
+      - uses: actions/upload-artifact@v4
+        if: inputs.action == 'parts'
+        with: { name: ranking-parts, path: strips, retention-days: 7 }
+      - name: Import
+        if: inputs.action == 'import'
+        run: |
+          python core/edit/ranking_review.py import --file "$FILE" | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/edit-pools-store.js push --add --preset ranking
+          python core/edit/ranking_pool.py push-state
+          python core/edit/ranking_pool.py eligible | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name Bot && git config user.email bot@users.noreply.github.com
+          git add core/edit/refs/ranking-best-parts.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Ranking edits: good parts of the reviewed clips"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 10; done; exit 1
