@@ -1,85 +1,68 @@
 {
- "at": "2026-12-20T10:10:57.839Z",
+ "at": "2026-12-29T12:03:28.581Z",
  "type": "sound",
  "ok": false,
  "posted": true,
- "reason": "attempts used up; MUST PUBLISH: attempt 3 (score 9.74)",
+ "reason": "attempts used up; MUST PUBLISH: attempt 1 (score 9.67)",
  "dryRun": false,
  "attempts": [
   {
    "n": 1,
    "song": "ac_dc_thunderstruck",
-   "seed": 56714,
+   "seed": 38976,
    "input": "first",
-   "work": "work-sound-1797756714268",
-   "min": 33.3,
-   "overall": 9.73,
+   "work": "work-sound-1798538976527",
+   "min": 45.8,
+   "overall": 9.67,
    "failed": {
-    "6_vertical_framing_quality": 7.8
+    "6_vertical_framing_quality": 7.9
    },
    "result": "NOT PASS",
    "next": "new_song"
   },
   {
    "n": 2,
-   "song": "imagine_dragons_believer",
-   "seed": 56925,
+   "song": "ed_sheeran_shape_of_you",
+   "seed": 39187,
    "input": "new_song",
-   "work": "work-sound-1797758714066",
-   "min": 15.7,
-   "overall": 9.63,
+   "work": "work-sound-1798541726114",
+   "min": 16.9,
+   "overall": 9.54,
    "failed": {
-    "5_density_no_dead": 7.7,
-    "6_vertical_framing_quality": 7.2
+    "5_density_no_dead": 7.3,
+    "6_vertical_framing_quality": 7.4
    },
    "result": "NOT PASS",
    "next": "new_song"
   },
   {
    "n": 3,
-   "song": "adele_rolling_in_the_deep",
-   "seed": 57136,
+   "song": "justin_bieber_sorry",
+   "seed": 39398,
    "input": "new_song",
-   "work": "work-sound-1797759658538",
-   "min": 9.1,
-   "overall": 9.74,
-   "failed": {
-    "6_vertical_framing_quality": 7
-   },
-   "result": "NOT PASS",
+   "work": "work-sound-1798542741456",
+   "min": 10.1,
+   "result": "render failed: too_short: 28.8 s (< 8.5 s) / hold 0.314 s (> 0.15 s) with 31 fresh clips",
    "next": "new_song"
   },
   {
    "n": 4,
-   "song": "dua_lipa_don_t_start_now",
-   "seed": 57347,
+   "song": "michael_jackson_billie_jean",
+   "seed": 39609,
    "input": "new_song",
-   "work": "work-sound-1797760204110",
-   "min": 3.9,
-   "overall": 9.42,
-   "failed": {
-    "6_vertical_framing_quality": 6.9,
-    "16_drum_onsets_recreated": 6.4
-   },
-   "result": "NOT PASS",
+   "work": "work-sound-1798543350164",
+   "min": 20,
+   "result": "render failed: too_short: 22.5 s (< 8.5 s) / hold 0.601 s (> 0.15 s) with 34 fresh clips",
    "next": "new_song"
   },
   {
    "n": 5,
-   "song": "michael_jackson_billie_jean",
-   "seed": 57558,
+   "song": "the_weeknd_blinding_lights",
+   "seed": 39820,
    "input": "new_song",
-   "work": "work-sound-1797760440382",
-   "min": 17,
-   "overall": 8.52,
-   "failed": {
-    "5_density_no_dead": 7.3,
-    "6_vertical_framing_quality": 7.4,
-    "14_every_shot_a_clear_cause": 0.7,
-    "20_song_level_constant": 2.6,
-    "9_overall_vs_ref": 3.2
-   },
-   "result": "NOT PASS",
+   "work": "work-sound-1798544550809",
+   "min": 21,
+   "result": "render failed: too_short: 22.5 s (< 8.5 s) / hold 0.445 s (> 0.15 s) with 32 fresh clips",
    "next": "new_song"
   }
  ]

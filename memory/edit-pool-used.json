@@ -762,6 +762,11 @@
      16.66
     ]
    ]
+  },
+  "sound/impact/sound/ac_dc_thunderstruck": {
+   "used_at": "2026-12-29T12:03:36Z",
+   "video": "sound-impact-short.mp4",
+   "role": "short"
   }
  },
  "moments": {},
@@ -1266,6 +1271,60 @@
      "c_utLWiscq8d4_35350",
      "c_tx49TtGjyv8_21800",
      "c_DQ6WAHp7R-o_154219"
+    ]
+   },
+   {
+    "at": "2026-12-29T12:03:36Z",
+    "video": "sound-impact-short.mp4",
+    "role": "short",
+    "clips": [
+     "c_MWEQ-6iQSUM_57129",
+     "c_4TJNIquRzAc_80322",
+     "c_O2JRxaMNK_c_28850",
+     "c_krc6M4vPx28_36300",
+     "c_lDzXBSxAxKw_53147",
+     "c_z1In_sZL7xg_155531",
+     "c_ZxLt6OTBcuo_86569",
+     "c_utLWiscq8d4_35350",
+     "c_zUiJ3TahSqE_28681",
+     "c_4j1TyN4nLZA_59982",
+     "c_P8j50ByEd7w_29601",
+     "c_upIsOnCMthw_152245",
+     "c_SH9HRJFl0oM_66147",
+     "c_O2JRxaMNK_c_80566",
+     "c_4TJNIquRzAc_132863",
+     "c_43Tn1OiBGt4_95263",
+     "c_mBpBTRnhDl0_115884",
+     "c_J3kytewub_Y_352052",
+     "c_RTDeuS24k2s_771",
+     "c_BOKrwNqPoY8_55559",
+     "c_OcbcJ4Urg5k_528463",
+     "c_MnELmsLLEwY_17629",
+     "c_zAYMK_djbns_4030",
+     "c_zv5lApSubRw_357242",
+     "c_BTNEyBRynJQ_84746",
+     "c_mBpBTRnhDl0_192447",
+     "c_xT66YPk0Q5w_366354",
+     "c_KbjmnBu7scU_45969",
+     "c_FCANUP9Xo3U_73604",
+     "c_5yCCTdiI_bo_96497",
+     "c_vqoTfI03qdM_330727",
+     "c_xT66YPk0Q5w_201106",
+     "c_5yCCTdiI_bo_159497",
+     "c_A7ZZTRzKd9c_81832",
+     "c_cd7fEl_Bnw0_108305",
+     "c_P8j50ByEd7w_37150",
+     "c_Ipr0YNnwlXA_40900",
+     "c_K39jx5VkIPw_790875",
+     "c_IvlTzGeBmHE_115630",
+     "c_biPUhMQn8Qw_161771",
+     "c_Ei37mjbcqGQ_4952",
+     "c_ZaJlKP4sjj0_183630",
+     "c_UQvmIq570dE_34185",
+     "c_T8Z-AgkwL3g_66322",
+     "c_ZxLt6OTBcuo_126573",
+     "c_EsUbAFAOXE8_119363",
+     "c_qMg3Jqoxksg_186135"
     ]
    }
   ],

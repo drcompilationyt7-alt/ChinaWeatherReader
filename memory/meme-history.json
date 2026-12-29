@@ -4516,7 +4516,8 @@
    "songSection": [
     11.036,
     38.984
-   ]
+   ],
+   "musicPerf": 4.07
   },
   {
    "videoId": "Omgr6DBJktg",
@@ -4804,7 +4805,8 @@
    "songSection": [
     100.801,
     130.501
-   ]
+   ],
+   "musicPerf": 4.247
   },
   {
    "videoId": "Pw03IbDCI2k",
@@ -5136,6 +5138,96 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "QTio1bVptWI",
+   "url": "https://www.youtube.com/watch?v=QTio1bVptWI",
+   "postedAt": "2026-12-29T12:03:36.859Z",
+   "publishAt": "2026-12-29T12:00:00.000Z",
+   "contentType": "sound-edit",
+   "song": "Thunderstruck",
+   "theme": "anime",
+   "emoji": "⚡,⚡",
+   "title": "AC/DC - Thunderstruck (Anime Remix)",
+   "clipIds": [
+    "c_43Tn1OiBGt4_95263",
+    "c_4TJNIquRzAc_132863",
+    "c_4TJNIquRzAc_80322",
+    "c_4j1TyN4nLZA_59982",
+    "c_5yCCTdiI_bo_159497",
+    "c_5yCCTdiI_bo_96497",
+    "c_A7ZZTRzKd9c_81832",
+    "c_BOKrwNqPoY8_55559",
+    "c_BTNEyBRynJQ_84746",
+    "c_Ei37mjbcqGQ_4952",
+    "c_EsUbAFAOXE8_119363",
+    "c_FCANUP9Xo3U_73604",
+    "c_Ipr0YNnwlXA_40900",
+    "c_IvlTzGeBmHE_115630",
+    "c_J3kytewub_Y_352052",
+    "c_K39jx5VkIPw_790875",
+    "c_KbjmnBu7scU_45969",
+    "c_MWEQ-6iQSUM_57129",
+    "c_MnELmsLLEwY_17629",
+    "c_O2JRxaMNK_c_28850",
+    "c_O2JRxaMNK_c_80566",
+    "c_OcbcJ4Urg5k_528463",
+    "c_P8j50ByEd7w_29601",
+    "c_P8j50ByEd7w_37150",
+    "c_RTDeuS24k2s_771",
+    "c_SH9HRJFl0oM_66147",
+    "c_T8Z-AgkwL3g_66322",
+    "c_UQvmIq570dE_34185",
+    "c_ZaJlKP4sjj0_183630",
+    "c_ZxLt6OTBcuo_126573",
+    "c_ZxLt6OTBcuo_86569",
+    "c_biPUhMQn8Qw_161771",
+    "c_cd7fEl_Bnw0_108305",
+    "c_krc6M4vPx28_36300",
+    "c_lDzXBSxAxKw_53147",
+    "c_mBpBTRnhDl0_115884",
+    "c_mBpBTRnhDl0_192447",
+    "c_qMg3Jqoxksg_186135",
+    "c_upIsOnCMthw_152245",
+    "c_utLWiscq8d4_35350",
+    "c_vqoTfI03qdM_330727",
+    "c_xT66YPk0Q5w_201106",
+    "c_xT66YPk0Q5w_366354",
+    "c_z1In_sZL7xg_155531",
+    "c_zAYMK_djbns_4030",
+    "c_zUiJ3TahSqE_28681",
+    "c_zv5lApSubRw_357242"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "vibe": "impact",
+    "duration": 28.833,
+    "pool": "sound",
+    "render_s": {
+     "short": 2614.9,
+     "watermark_short": 75.5,
+     "total": 2690.4
+    },
+    "attempts": 5,
+    "layout": "upright"
+   },
+   "onVideoTitle": "thunderstruck sfx edit",
+   "meta": {
+    "contentType": "sound-edit",
+    "emojiSet": "spark",
+    "hashtagSet": "niche3",
+    "titleStyle": "artist-remix",
+    "ovStyle": "op-ov-song-sfx-short",
+    "descHook": "kw-line",
+    "titlePattern": "{song} anime edit sound design {e}",
+    "titleMode": "mimic"
+   },
+   "vibe": "impact",
+   "musicPoolId": "ac_dc_thunderstruck",
+   "songSection": [
+    165.006,
+    193.811
+   ]
   }
  ]
 }

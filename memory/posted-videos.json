@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=8dyjN3AcRAY",
-      "title": "strongest naruto characters 🔥 #naruto",
-      "country": "Global",
-      "postedAt": "2026-11-28T11:00:55.005Z",
-      "videoId": "8dyjN3AcRAY",
-      "category": "edit-ranking",
-      "titleSource": "naruto_strongest"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=a4tf-_dgxvk",
       "title": "golden hour anime edit 💿",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "SVIDXQK6REE",
       "category": "edit-list",
       "titleSource": "season_soon_winter_2027"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QTio1bVptWI",
+      "title": "AC/DC - Thunderstruck (Anime Remix)",
+      "country": "Global",
+      "postedAt": "2026-12-29T12:03:37.267Z",
+      "videoId": "QTio1bVptWI",
+      "category": "edit-sound",
+      "titleSource": "Thunderstruck"
     }
   ]
 }
