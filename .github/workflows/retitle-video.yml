@@ -1,0 +1,54 @@
+name: Rename one quiz video
+# Manual only, on the owner's request. Changes the title of a single ASIAN POP QUIZ video; the exact current title must match, or nothing
+# happens. Description, tags, category and the publish time stay as they are.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id: { description: "YouTube video id", required: true }
+      title: { description: "Exact current title (safety check)", required: true }
+      new_title: { description: "New title", required: true }
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CID: ${{ secrets.QUIZ_YOUTUBE_CLIENT_ID }}
+      CSEC: ${{ secrets.QUIZ_YOUTUBE_CLIENT_SECRET }}
+      REF: ${{ secrets.QUIZ_YOUTUBE_REFRESH_TOKEN }}
+      VID: ${{ inputs.video_id }}
+      TITLE: ${{ inputs.title }}
+      NEW: ${{ inputs.new_title }}
+      PYTHONIOENCODING: utf8
+    steps:
+      - shell: python
+        run: |
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          E = os.environ
+          def call(url, data=None, tok=None, method=None, js=False):
+              h = {"Authorization": "Bearer " + tok} if tok else {}
+              if js: h["Content-Type"] = "application/json"
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=60) as f:
+                      return json.loads(f.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  sys.exit(f"HTTP {e.code}: {e.read().decode()[:500]}")
+          tok = call("https://oauth2.googleapis.com/token", urllib.parse.urlencode({"client_id": E["CID"], "client_secret": E["CSEC"],
+              "refresh_token": E["REF"], "grant_type": "refresh_token"}).encode())["access_token"]
+          A = "https://www.googleapis.com/youtube/v3/"
+          look = lambda: call(A + "videos?" + urllib.parse.urlencode({"part": "snippet,status", "id": E["VID"]}), tok=tok)["items"]
+          me = call(A + "channels?part=id&mine=true", tok=tok)["items"][0]["id"]
+          v = look()
+          if not v: sys.exit("video not found")
+          s, new = v[0]["snippet"], E["NEW"].strip()
+          print("before:", s["title"], "|", v[0]["status"].get("privacyStatus"), v[0]["status"].get("publishAt"))
+          if s["channelId"] != me: sys.exit("not this channel's video")
+          if s["title"].strip() != E["TITLE"].strip(): sys.exit("title does not match, nothing changed")
+          if not 5 <= len(new) <= 100: sys.exit("bad new title")
+          keep = {k: s[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in s}
+          call(A + "videos?part=snippet", json.dumps({"id": E["VID"], "snippet": {**keep, "title": new}}).encode(), tok, "PUT", True)
+          w = look()[0]
+          print("after:", w["snippet"]["title"], "|", w["status"].get("privacyStatus"), w["status"].get("publishAt"))
+          print("rest unchanged:", all(w["snippet"].get(k) == x for k, x in keep.items()))
+          print("tags:", w["snippet"].get("tags")); print(w["snippet"]["description"])
