@@ -36,6 +36,9 @@ import reframe as RF  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 SEG, N_SONGS, MAX_TOTAL = 8.2, 7, 58.4
+# 2026-12-28 (owner: "continue from the song when you reveal, not go back to the start"): a clip file runs on after its list part ('len')
+# up to 'full' seconds, whole bars: ~5 s to guess + ~10 s of reveal for song_guess.py. The lists only ever use the first 'len' seconds.
+FULL = 16.6
 FONT = os.path.join(HERE, 'assets', 'fonts', 'LilitaOne-Regular.ttf')
 ACCENT, WHITE, INK = (255, 92, 138), (255, 255, 255), (18, 14, 26)
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -122,6 +125,13 @@ def bars(a, start):
         n = int(round(SEG / P))
         L = n * P
     return max(0.0, float(b[i]) - 0.03), L, bar
+
+
+def long_len(L, bar, start, dur):
+    """the list part + as many whole bars as fit in FULL and in the song (its last 1.5 s are a fade or a logo); 0 = no room"""
+    step = bar if 0.8 <= bar <= 3.3 else 0.5
+    n = int((min(FULL, dur - 1.5 - start) - L) / step + 1e-6)
+    return round(L + n * step, 3) if n > 0 and L + n * step >= 12 else 0
 
 
 def _haar():
@@ -251,7 +261,10 @@ def fetch(song, work, k, det, haar):
     if vid in BLOCK:
         raise BadUpload(vid, 'blocked upload')
     ap = media._cache_path(f'songaudio:{vid}', '.m4a')
-    start, L, bar = (song['redo'][x] for x in ('start', 'len', 'bar')) if song.get('redo') else bars(media._decode(ap), song.get('at', info['start']))
+    pcm = media._decode(ap)
+    start, L, bar = (song['redo'][x] for x in ('start', 'len', 'bar')) if song.get('redo') else bars(pcm, song.get('at', info['start']))
+    full_len = 0 if song.get('trailer') else long_len(L, bar, start, len(pcm) / media.SR)
+    T = full_len or L
     full = os.path.join(work, f'{vid}.mp4')
     if not os.path.exists(full):
         r = media._yt(['-f', FMT, '-N', '4', '-o', full, '--force-overwrites',
@@ -266,7 +279,7 @@ def fetch(song, work, k, det, haar):
     w, h = media.probe_size(full)
     if h < 700 and w < 1200:
         raise BadUpload(vid, f'only {w}x{h}')
-    run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{start:.3f}', '-i', full, '-t', f'{L:.3f}', '-an', '-r', str(FPS), '-c:v', 'libx264',
+    run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{start:.3f}', '-i', full, '-t', f'{T:.3f}', '-an', '-r', str(FPS), '-c:v', 'libx264',
          '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', raw])
     box = media.pillarbox(raw, w, h)
     if box:                                              # black bars around the picture: cut them off
@@ -275,13 +288,13 @@ def fetch(song, work, k, det, haar):
              '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', tmp])
         os.replace(tmp, raw)
     v = os.path.join(work, f'{k}_v.mp4')
-    shots = vertical(raw, v, L, det, haar)
+    shots = vertical(raw, v, T, det, haar)
     wav = os.path.join(work, f'{k}.wav')
-    run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{start:.3f}', '-i', ap, '-t', f'{L:.3f}', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{start:.3f}', '-i', ap, '-t', f'{T:.3f}', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
          '-ac', '2', '-ar', '48000', wav])
-    log(f"{song['title']} - {song['artist']}: {info.get('videoTitle')} @ {start:.2f} s, {L:.2f} s, {shots} shots, {w}x{h}")
+    log(f"{song['title']} - {song['artist']}: {info.get('videoTitle')} @ {start:.2f} s, {L:.2f} s (long {full_len}), {shots} shots, {w}x{h}")
     return {'song': song['title'], 'artist': song['artist'], 'video': vid, 'videoTitle': info.get('videoTitle'), 'start': round(start, 2),
-            'len': round(L, 3), 'bar': round(bar, 3), 'shots': shots, 'h': h, 'v': v, 'a': wav}
+            'len': round(L, 3), 'bar': round(bar, 3), 'shots': shots, 'h': h, 'v': v, 'a': wav} | ({'full': full_len} if full_len else {})
 
 
 # ---------------------------------------------------------------- text
@@ -458,9 +471,9 @@ def _save(p, o):
     os.replace(p + '.tmp', p)
 
 
-def _sample(path, n=24):
-    """n small grey frames spread over a clip"""
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'fps=6,scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
+def _sample(path, n=24, t0=0.0, dur=None):
+    """n small grey frames spread over a clip (or dur seconds of it from t0)"""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', path] + (['-t', f'{dur:.3f}'] if dur else []) + ['-vf', 'fps=6,scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True)
     f = np.frombuffer(r.stdout, np.uint8)
     f = f[:len(f) // (108 * 192) * 108 * 192].reshape(-1, 192, 108).astype(np.float32)
     return f[np.linspace(0, len(f) - 1, min(n, len(f))).astype(int)] if len(f) else f
@@ -473,9 +486,9 @@ def _rms_db(path, t0=0.0, dur=None):
     return 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9) if len(y) else -120.0
 
 
-def clip_gate(path, length):
-    """the reason a mined clip is no good, or None"""
-    f = _sample(path)
+def clip_gate(path, length, t0=0.0):
+    """the reason a mined clip (its seconds t0 .. t0 + length) is no good, or None"""
+    f = _sample(path, t0=t0, dur=length)
     if len(f) < 20:
         return 'unreadable video'
     flat = float((f.std(axis=(1, 2)) < 9).mean())
@@ -483,15 +496,23 @@ def clip_gate(path, length):
         return f'black / blank on {flat:.0%} of the frames'
     if float(np.abs(np.diff(f, axis=0)).mean()) < 2.0:
         return 'a still picture'
-    db = _rms_db(path)
+    db = _rms_db(path, t0, length)
     if db < -26:
         return f'too quiet ({db:.0f} dB)'
-    if not SEG - 2.2 <= length <= SEG + 1.4:
+    if not t0 and not SEG - 2.2 <= length <= SEG + 1.4:
         return f'length {length:.1f} s'
     return None
 
 
 KPOP_POOL = 80        # below this many reviewed K-pop songs, the miner takes K-pop first (2026-12-27)
+
+
+def guess_first(songs):
+    """the famous openings, K-pop and Japanese songs in turn (what song_guess.py asks for), then the others, K-pop first"""
+    g = [[s for s in songs if s['fame'] == 1 and s['type'] == t and s['kind'] in ('op', 'song')] for t in ('anime', 'kpop', 'jpop')]
+    out = [s for i in range(max(map(len, g))) for q in g for s in q[i:i + 1]]
+    ks = {s['key'] for s in out}
+    return out + sorted((s for s in songs if s['key'] not in ks), key=lambda s: s['type'] != 'kpop')
 
 
 def cmd_mine(a):
@@ -536,18 +557,20 @@ def cmd_mine(a):
         big = [s for s in todo if s['kind'] != 'trailer' and SF.tier(s) == 3]     # the songs everyone knows open every list: they come first
         ks = {s['key'] for s in big}
         todo = big + [s for s in todo if s['key'] not in ks]
-        # one live clip after every 3 new songs again, from the 4K upload (K-pop first: it goes out most)
+        # one live clip after every new song again, from the 4K upload and with the long part; the famous ones the guess quiz takes first,
+        # openings and K-pop in turn (2026-12-28; one after every 3 new songs before)
         old = [{'key': s['key'], 'type': s['type'], 'kind': s['kind'], 'title': s['title'], 'artist': s['artist'], 'show': s.get('show', ''),
                 'query': '', 'redo': cl[s['key']]} for cl in [_load(SF.POOL, {'clips': {}})['clips']]
-               for s in sorted(SF.pool(), key=lambda s: s['type'] != 'kpop') if not cl[s['key']].get('h') and not s.get('trailer')]
-        todo = [x for i in range(max(len(todo) // 3 + 1, len(old))) for x in todo[3 * i:3 * i + 3] + old[i:i + 1]]
+               for s in guess_first(SF.pool()) if not cl[s['key']].get('h') and not s.get('trailer')]
+        todo = [x for i in range(max(len(todo), len(old))) for x in todo[i:i + 1] + old[i:i + 1]]
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, '..', 'song-work')
     os.makedirs(work, exist_ok=True)
     det, haar, t0, clips, tried, fails, rests, streak = RF._face_det(), _haar(), time.time(), {}, {}, 0, 0, []
     log(f'{len(sea)} season trailers, {len(thm)} theme trailers, {len(todo)} in all to mine, face model {"on" if det else "OFF"}')
     for s in todo:
-        if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max:
+        size = sum(os.path.getsize(os.path.join(a.out, k + '.mp4')) for k in clips)
+        if time.time() - t0 > a.budget_min * 60 or len(clips) >= a.max or size > 1.85e9:       # one release file must stay under 2 GB
             break
         cur.clear()
         cur.update(s)
@@ -560,6 +583,10 @@ def cmd_mine(a):
                          '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out])
                     why = clip_gate(out, r['len'])
                     if not why:
+                        tail = r.get('full') and clip_gate(out, r['full'] - r['len'], r['len'])
+                        if tail:                         # the lists can still use the clip
+                            log(f"{s['title']}: no long part: {tail}")
+                            r.pop('full')
                         break
                     os.remove(out)
                     raise BadUpload(r['video'], 'gate: ' + why)
@@ -574,7 +601,7 @@ def cmd_mine(a):
                             os.remove(os.path.join(work, f))
             views = (media._video_info(r['video']) or {}).get('view_count') if s['type'] in ('kpop', 'jpop') else None
             streak = []
-            clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots', 'h')} | ({'redo': True} if s.get('redo') else {}) | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
+            clips[s['key']] = {k: r[k] for k in ('video', 'videoTitle', 'start', 'len', 'bar', 'shots', 'h', 'full') if k in r} | ({'redo': True} if s.get('redo') else {}) | ({'views': views} if views else {}) | ({'info': s} if s.get('trailer') else {})
             fails = 0
         except Exception as e:  # noqa: BLE001
             tried[s['key']] = str(e)[:160]
@@ -618,16 +645,33 @@ def go_live(a, c, st):
     pool = _load(SF.POOL, {'clips': {}})
     t0, votes = time.time(), {}
 
+    def whole(k, s, cl, p):
+        """the clip is clean from the first to the last second of the long part"""
+        try:
+            ok, votes[k + ' long'] = SJ.judge(SJ.sheet(p, cl['full'], 12), s, cl, 12, sec=cl['full'])
+            return ok
+        except Exception as e:  # noqa: BLE001
+            log(f'judge {k} long: {type(e).__name__}: {str(e)[:120]}')
+            return False
+
     def one(k):
         cl, p = c['clips'][k], os.path.join(a.out, k + '.mp4')
         old = pool['clips'].get(k)
-        if cl.get('redo'):
-            return k, bool(old and old['video'] == cl['video'] and old['start'] == cl['start'])
         s = cl.get('info') or cat.get(k)
+        if cl.get('redo'):                               # its list part was reviewed long ago; only the long part is new
+            if cl.get('full') and not (s and time.time() - t0 < a.auto_min * 60 and whole(k, s, cl, p)):
+                if (votes.get(k + ' long') or [{'none': True}])[-1].get('none'):       # nobody looked at the long part: Claude does
+                    return k, False
+                cl.pop('full')
+            return k, bool(old and old['video'] == cl['video'] and old['start'] == cl['start'])
         if not s or old or time.time() - t0 > a.auto_min * 60:
             return k, False
+        if cl.get('full') and whole(k, s, cl, p):
+            return k, True
         try:
-            ok, votes[k] = SJ.judge(SJ.sheet(p, cl['len']), s, cl)
+            ok, votes[k] = SJ.judge(SJ.sheet(p, cl['len']), s, cl, sec=cl['len'])
+            if ok:                                       # clean, but not all of the long part
+                cl.pop('full', None)
             return k, ok
         except Exception as e:  # noqa: BLE001
             log(f'judge {k}: {type(e).__name__}: {str(e)[:120]}')
@@ -645,13 +689,13 @@ def go_live(a, c, st):
             continue
         cl = c['clips'].pop(k)
         redo = cl.pop('redo', None)
-        pool['clips'][k] = {**(pool['clips'].get(k) or {}), **cl} | ({} if redo else {'auto': time.strftime('%Y-%m-%d', time.gmtime())})
+        pool['clips'][k] = {**{x: y for x, y in (pool['clips'].get(k) or {}).items() if x != 'full'}, **cl} | ({} if redo else {'auto': time.strftime('%Y-%m-%d', time.gmtime())})
         st['songs'][k] = {'st': 'live'}
         c['auto'].append(k)
-    for k in [k for k, v in c['clips'].items() if v.get('redo')]:      # never for review
+    for k in [k for k, v in c['clips'].items() if v.get('redo') and not v.get('full')]:      # nothing new to review
         c['clips'].pop(k)
     _save(SF.POOL, pool)
-    log(f"live by themselves: {len(c['auto'])}, for Claude: {len(c['clips'])}, judged {len(votes)} in {time.time() - t0:.0f} s")
+    log(f"live by themselves: {len(c['auto'])} ({sum(bool(pool['clips'][k].get('full')) for k in c['auto'])} with the long part), for Claude: {len(c['clips'])}, judged {len(votes)} in {time.time() - t0:.0f} s")
 
 
 def cmd_stage(a):
@@ -705,18 +749,21 @@ def cmd_pull(a):
                 cat[k] = c['info']
             if k in cat and os.path.exists(os.path.join(d, k + '.mp4')):      # the clips that went live by themselves are not in the tar
                 rows.append({'n': len(rows), 'key': k, 'dir': d, 'tar': n, 'clip': c})
-    for i in range(0, len(rows), 14):                    # 2 columns x 7 rows, 6 frames of each clip
+    longs = [r for r in rows if r['clip'].get('full')]
+    for kind, part, i in [('songs', rows, i) for i in range(0, len(rows), 14)] + [('tails', longs, i) for i in range(0, len(longs), 14)]:
+        # 2 columns x 7 rows, 6 frames of each clip; tails_*.jpg: the long part after it (bad there only: import --short KEY)
         im = Image.new('RGB', (1720, 7 * 300), (18, 18, 22))
         dr = ImageDraw.Draw(im)
-        for j, r in enumerate(rows[i:i + 14]):
+        for j, r in enumerate(part[i:i + 14]):
+            t0, tl = (r['clip']['len'], r['clip']['full'] - r['clip']['len']) if kind == 'tails' else (0.0, r['clip']['len'])
             x, y, s = j % 2 * 860, j // 2 * 300, cat[r['key']]
             for q in range(6):
-                f = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f"{r['clip']['len'] * (q + 0.4) / 6:.2f}", '-i', os.path.join(r['dir'], r['key'] + '.mp4'),
+                f = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t0 + tl * (q + 0.4) / 6:.2f}', '-i', os.path.join(r['dir'], r['key'] + '.mp4'),
                                     '-frames:v', '1', '-vf', 'scale=140:249', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
                 if len(f) == 140 * 249 * 3:
                     im.paste(Image.frombytes('RGB', (140, 249), f), (x + q * 142, y + 26))
             dr.text((x + 4, y + 2), f"{r['n']}. {s['title']} - {s['show'] or s['artist']} {s['year'] or ''}", font=ImageFont.truetype(FONT, 20), fill=(255, 230, 90))
-        im.save(os.path.join(rv, f'songs_{i // 14:02d}.jpg'), quality=88)
+        im.save(os.path.join(rv, f'{kind}_{i // 14:02d}.jpg'), quality=88)
     _save(os.path.join(rv, 'index.json'), rows)
     with open(os.path.join(rv, 'index.txt'), 'w', encoding='utf-8') as f:
         for r in rows:
@@ -731,6 +778,7 @@ def cmd_import(a):
     rej = {x.strip() for x in (a.reject or '').split(',') if x.strip()}      # numbers of the sheet or song keys
     rej = {r['n'] for r in rows if str(r['n']) in rej or r['key'] in rej}
     keep = [r for r in rows if r['n'] not in rej]
+    short = {x.strip() for x in (a.short or '').split(',')}                  # good, but not after the list part
     _gh('release', 'view', CLIPS, ok=True).returncode and _gh('release', 'create', CLIPS, '--title', 'Song-list clips (reviewed)', '--notes',
                                                               'Reviewed clips of the song-list Shorts (core/quiz/song_list.py).', '--prerelease')
     for i in range(0, len(keep), 10):
@@ -742,6 +790,9 @@ def cmd_import(a):
     for r in rows:
         if r['n'] in rej:
             old = st['songs'].get(r['key'], {})
+            if r['clip'].get('redo'):                    # a new cut of a live clip: the live one stays
+                st['songs'][r['key']] = {'st': 'live'}
+                continue
             if r['clip'].get('info'):                    # a trailer: there is no better one
                 st['songs'][r['key']] = {'st': 'rejected'}
             else:                                        # a song: the miner tries again with another upload
@@ -749,7 +800,7 @@ def cmd_import(a):
             continue
         if up.get(r['key'] + '.mp4') != os.path.getsize(os.path.join(r['dir'], r['key'] + '.mp4')):
             raise SystemExit('not on the release, nothing deleted: ' + r['key'])
-        pool['clips'][r['key']] = r['clip']
+        pool['clips'][r['key']] = {x: y for x, y in r['clip'].items() if x != 'redo' and (x != 'full' or r['key'] not in short)}
         st['songs'][r['key']] = {'st': 'live'}
     _save(SF.POOL, pool)
     _save(os.path.join(WORK, STATE), st)
@@ -911,6 +962,7 @@ def main():
     sp.add_parser('pull').add_argument('--tars', default='')
     p = sp.add_parser('import')
     p.add_argument('--reject')
+    p.add_argument('--short', default='', help='song keys whose long part is no good (the clip itself is)')
     p = sp.add_parser('render')
     p.add_argument('--plan', default='auto')
     p.add_argument('--scope', default='all', choices=('all', 'music', 'anime'))

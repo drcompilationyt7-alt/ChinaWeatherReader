@@ -18,6 +18,10 @@ on:
         description: 'import: numbers or song keys to reject, comma separated'
         required: false
         default: ''
+      short:
+        description: 'import: song keys whose long part (tails_*.jpg) is no good, comma separated'
+        required: false
+        default: ''
 
 concurrency:
   group: song-list-review
@@ -34,6 +38,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       TARS: ${{ inputs.tars }}
       REJECT: ${{ inputs.reject }}
+      SHORT: ${{ inputs.short }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,7 +60,7 @@ jobs:
       - name: Import
         if: inputs.action == 'import'
         run: |
-          python core/quiz/song_list.py import --reject "$REJECT" | tee -a "$GITHUB_STEP_SUMMARY"
+          python core/quiz/song_list.py import --reject "$REJECT" --short "$SHORT" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4          # a copy of the pool list, in case the push below fails
         if: inputs.action == 'import'
         with:

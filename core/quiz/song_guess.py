@@ -2,8 +2,9 @@
 or guess the vtuber ... don't do just all ranking"). The old song quiz needed a YouTube download at render time, which GitHub cannot do;
 the song-list clips (~8 s of the best-known part, whole bars, picture reviewed) are already on our release.
 
-A round: about 5 s of the song over a hidden (strongly blurred) picture with a countdown, then the song starts again ON THE BEAT with the
-clear music video / opening and its name. Three rounds (owner 2026-12-06: always 3), the easiest first.
+A round: about 5 s of the song over a hidden (strongly blurred) picture with a countdown, then the song simply PLAYS ON (owner 2026-12-28:
+"continue from the song when you reveal, not go back to the start") and, on a bar, the clear music video / opening and its name appear.
+Clips with a long part ('full', ~16 s) give ~5 s + ~10 s; the older ~8 s clips about 4 s + 4 s until the miner has cut them again. Three rounds (owner 2026-12-06: always 3), the easiest first.
 
   python core/quiz/song_guess.py --kind auto|kpop|opening|jpop --out DIR [--history FILE] [--seed N] [--clips DIR]     one JSON line
 """
@@ -24,7 +25,7 @@ import song_formats as SF  # noqa: E402
 import song_list as SL  # noqa: E402
 
 W, H, FPS = SL.W, SL.H, SL.FPS
-ROUNDS, GUESS_S = 3, 5.0
+ROUNDS, GUESS_S, REVEAL_S = 3, 5.0, 10.0      # both numbers are the owner's (2026-11-13)
 KIND = {'kpop': dict(w=3, ask=('WHAT K-POP', 'SONG IS THIS?'), what='K-pop song', tag='#kpop', take=lambda s: s['type'] == 'kpop'),
         'opening': dict(w=2, ask=('WHAT ANIME', 'IS THIS FROM?'), what='anime opening', tag='#anime', take=lambda s: s['type'] == 'anime' and s['kind'] == 'op'),
         'jpop': dict(w=1, ask=('WHAT JAPANESE', 'SONG IS THIS?'), what='Japanese song', tag='#jpop', take=lambda s: s['type'] == 'jpop')}
@@ -40,18 +41,24 @@ def pick(kind, songs, uploads, rng):
     L = [s for s in songs if KIND[kind]['take'](s) and s['fame'] == 1]
     rng.shuffle(L)
     n = len(uploads)
-    L.sort(key=lambda s: 0 if s['key'] not in last else 1 + max(0, 20 - (n - last[s['key']])))       # never used, then older than 20 posts, then the oldest
+    rest = lambda s: 0 if s['key'] not in last else 1 + max(0, 20 - (n - last[s['key']]))  # noqa: E731  (never used, then older than 20 posts, then the oldest)
+    L.sort(key=lambda s: rest(s) + (0 if s.get('full') else 10))       # a long clip that rested 11 posts goes before a new short one
     out = SF._distinct(L, ROUNDS, ('artist', 'show'))
     return sorted(out, key=lambda s: -(s.get('views') or 0)) if len(out) == ROUNDS else None
 
 
-def guess_len(s):
-    """whole bars nearest to GUESS_S, so the restart falls on the beat"""
-    b = float(s.get('bar') or 0)
-    if not 0.8 <= b <= 3.2:
-        return GUESS_S
-    n = max(1, round(GUESS_S / b))
-    return min(n * b, s['len'] - 0.5) if 4.0 <= n * b <= 6.0 else GUESS_S
+def split(s):
+    """(seconds to guess, seconds of reveal): one uncut run of the song, the reveal on a bar"""
+    b, total = float(s.get('bar') or 0), float(s.get('full') or s['len'])
+    step = b if 0.8 <= b <= 3.3 else 0.5
+    want = GUESS_S if total >= 12 else total / 2                    # a short clip is shared evenly: the answer needs its time too
+    g = max(1, int(want / step + 0.501)) * step      # a tie goes to the longer one (2 s bars: 6 s, not 4)
+    if not (4.0 <= g <= 6.0 if total >= 12 else 3.2 <= g <= total - 3.2):
+        g = want
+    r = total - g
+    if r > REVEAL_S + 1:
+        r = max(1, round(REVEAL_S / step)) * step
+    return g, min(r, total - g)
 
 
 def card(lines):
@@ -86,10 +93,10 @@ def compose(segs, kind, out, wm):
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     lens = []
     for k, s in enumerate(segs):
-        ng, nr = int(round(s['g'] * FPS)), int(round(s['len'] * FPS))
+        ng, nr = int(round(s['g'] * FPS)), int(round(s['r'] * FPS))
         lens.append((ng / FPS, nr / FPS))
+        it, last = SL.RF._frames(s['v'], W, H), None      # one run for both parts
         for part, n in (('guess', ng), ('answer', nr)):
-            it, last = SL.RF._frames(s['v'], W, H), None
             for i in range(n):
                 fr = next(it, None)
                 fr = last.copy() if fr is None else np.ascontiguousarray(fr).copy()
@@ -127,10 +134,9 @@ def compose(segs, kind, out, wm):
         inputs += ['-i', s['v']]
         g, r = lens[k]
         fo = 0.5 if k == len(segs) - 1 else 0.06
-        parts.append(f'[{k + 1}:a]asplit=2[x{k}][y{k}];[x{k}]apad,atrim=0:{g:.4f},afade=t=in:d=0.03,afade=t=out:st={g - 0.02:.4f}:d=0.02[g{k}];'
-                     f'[y{k}]apad,atrim=0:{r:.4f},afade=t=in:d=0.01,afade=t=out:st={r - fo:.4f}:d={fo}[r{k}]')
-        lab += f'[g{k}][r{k}]'
-    SL.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp] + inputs + ['-filter_complex', ';'.join(parts) + ';' + lab + f'concat=n={2 * len(segs)}:v=0:a=1[a]',
+        parts.append(f'[{k + 1}:a]apad,atrim=0:{g + r:.4f},afade=t=in:d=0.03,afade=t=out:st={g + r - fo:.4f}:d={fo}[a{k}]')
+        lab += f'[a{k}]'
+    SL.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp] + inputs + ['-filter_complex', ';'.join(parts) + ';' + lab + f'concat=n={len(segs)}:v=0:a=1[a]',
            '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '224k', '-movflags', '+faststart', out])
     os.remove(tmp)
     return lens
@@ -140,7 +146,7 @@ def check(path, lens):
     """problems of the finished Short (empty = ok to publish)"""
     r = json.loads(SL.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', path]).stdout)
     dur, kinds, bad, t = float(r['format']['duration']), {x['codec_type']: x for x in r['streams']}, [], 0.0
-    if not 30 <= dur < 59 or abs(dur - sum(map(sum, lens))) > 0.4:
+    if not 20 <= dur < 59 or abs(dur - sum(map(sum, lens))) > 0.4:
         bad.append(f'duration {dur:.1f} s')
     if 'audio' not in kinds or (kinds.get('video', {}).get('width'), kinds.get('video', {}).get('height')) != (W, H):
         bad.append('streams')
@@ -188,7 +194,8 @@ def main():
         p = os.path.join(a.clips or a.out, s['key'] + '.mp4')
         if not os.path.exists(p):
             SL.fetch_clip(s['key'], p)
-        segs.append({**s, 'v': p, 'g': guess_len(s)})
+        g, r = split(s)
+        segs.append({**s, 'v': p, 'g': g, 'r': r})
     out = os.path.join(a.out, f'songguess-{kind}-{a.seed}.mp4')
     lens = compose(segs, kind, out, a.wm)
     bad = check(out, lens)

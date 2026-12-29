@@ -21,7 +21,7 @@ import hit_vision as HV  # noqa: E402  (keys, pacing, quota handling)
 # ones; gemini-3.5-flash ran out of its daily quota after ~15 clips
 MODELS = [m for m in os.environ.get('SONG_JUDGE_MODELS', 'gemini-2.5-flash').split(',') if m]
 BAR = float(os.environ.get('SONG_JUDGE_BAR', '0.8'))
-PROMPT = """You check one 8 second clip for a "songs everyone knows" YouTube Short. The picture shows {n} frames of the clip in time order (left to
+PROMPT = """You check one {sec} second clip for a "songs everyone knows" YouTube Short. The picture shows {n} frames of the clip in time order (left to
 right, top to bottom), already cropped upright from the official video.
 It must be: {what}
 The upload it was taken from is titled: "{up}"
@@ -64,10 +64,10 @@ def sheet(path, dur, n=8, w=234, h=416):
     return b.getvalue()
 
 
-def judge(jpg, s, clip, n=8):
+def judge(jpg, s, clip, n=8, sec=8):
     """-> (goes live by itself?, the votes)"""
     what, up, rule = meta(s, clip)
-    parts = [{'text': PROMPT.format(n=n, what=what, up=up, rule=RULE[rule])},
+    parts = [{'text': PROMPT.format(n=n, sec=round(sec), what=what, up=up, rule=RULE[rule])},
              {'inlineData': {'mimeType': 'image/jpeg', 'data': base64.b64encode(jpg).decode()}}]
     votes = []
     for m in MODELS:
