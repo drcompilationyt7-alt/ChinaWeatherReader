@@ -67,6 +67,15 @@ const SPARES = { opening: [2, 3, 2, 3, 1], scene: [3, 3, 2, 3, 1], voice: [3, 2,
   trivia: [2, 1, 3, 2] };   // trivia: a question whose reveal picture cannot be fetched is dropped (owner 2026-10-21)
 const SONG_TOPICS = { kpop: ['kpop'], anime: ['anime'], mixed: ['kpop', 'anime', 'jpop', 'cpop'] };
 const RAMPS = { 3: [1, 2, 3], 4: [1, 2, 2, 3], 5: [1, 1, 2, 2, 3] };
+// 2026-12-29 (owner: "try to make it K-pop easy"): K-pop quizzes have no hard round, and idols are ones casual fans know (Xiyeon, Lee Hong-bin,
+// Kwon So-hyun were the third round every time)
+const EASY_RAMPS = { 3: [1, 1, 2], 4: [1, 1, 2, 2], 5: [1, 1, 2, 2, 2] };
+const IDOL_RAMPS = { 3: [1, 2, 2], 4: [1, 2, 2, 2], 5: [1, 1, 2, 2, 2] };
+const IDOL_KNOWN = new Set(['Jang Won-young', 'An Yu-jin', 'Leeseo', 'Kim Chae-won', 'Sakura', 'Huh Yun-jin', 'Hong Eun-chae', 'Irene', 'Seulgi', 'Wendy', 'Joy', 'Yeri',
+  'Yeji', 'Ryujin', 'Chaeryeong', 'Lia', 'Shin Yu-na', 'S.Coups', 'Jeonghan', 'Mingyu', 'Wonwoo', 'Hoshi', 'Woozi', 'Seungkwan', 'Joshua Hong', 'Cho Mi-yeon', 'Minnie',
+  'Song Yuqi', 'Shuhua', 'Choi Siwon', 'Hani', 'Felix', 'Han Jisung', 'Mark Lee', 'Lee Tae-yong', 'Jaehyun', 'Ten', 'BamBam', 'Kang Daniel', 'Nancy', 'Nichkhun', 'Soobin', 'Yeonjun', 'Lay']);
+const IDOL_RARE = new Set(['Lu Han', 'Park Bom', 'Sunny', 'Yuri', 'Sooyoung', 'Xiumin']);   // level 2 in the snapshot, but casual fans do not know them
+const kpopTopic = t => t === 'kpop' || t === 'kpop song';
 // duel questions (mirrors core/quiz/render_pop.py): neutral ones fit any pair, the rest need both characters 16+
 const DUEL_NEUTRAL = ['Who would you trust to protect you?', 'Who wins in a fight?', "Who's the better teacher?",
   'Who would you rather go on an adventure with?'];
@@ -78,8 +87,8 @@ const SCENE_SKIP = ['Bakemonogatari', 'Kakegurui', "DON'T TOY WITH ME, MISS NAGA
   "Miss Kobayashi's Dragon Maid", 'Cyberpunk: Edgerunners', 'The Quintessential Quintuplets', 'Nisekoi', 'Monogatari'];
 
 const TOPICS = {
-  emoji: ['anime', 'kpop song'],
-  trivia: ['kpop', 'anime', 'vtubers', 'cdrama', 'cities', 'food'],
+  emoji: ['kpop song'],
+  trivia: ['kpop', 'vtubers', 'cdrama', 'cities', 'food'],
   wyr: ['anime', 'kpop', 'food', 'cities'],
   city: ['CN', 'JP', 'KR'],
   character: ['anime'], silhouette: ['anime'], eyes: ['anime'], outfit: ['anime'], idol: ['kpop'], opening: ['anime'],
@@ -90,8 +99,8 @@ const TOPIC_WEIGHTS = {
   character: { anime: 1 }, silhouette: { anime: 1 }, eyes: { anime: 1 }, outfit: { anime: 1 }, idol: { kpop: 1 }, opening: { anime: 1 },
   cityphoto: { asia: 1 }, nightcity: { asia: 1 }, cuisine: { food: 1 }, vtuber: { vtubers: 1 }, scene: { anime: 1 }, voice: { anime: 1 }, duel: { anime: 1 },
   song: { kpop: 0.4, anime: 0.35, mixed: 0.25 },
-  emoji: { anime: 0.6, 'kpop song': 0.4 },
-  trivia: { kpop: 0.3, anime: 0.2, vtubers: 0.2, cdrama: 0.05, cities: 0.15, food: 0.1 },
+  emoji: { 'kpop song': 1 },   // 2026-12-29 owner: the quiz channel is K-pop first
+  trivia: { kpop: 0.7, vtubers: 0.1, cities: 0.1, food: 0.1 },
   wyr: { anime: 0.4, kpop: 0.25, food: 0.2, cities: 0.15 },
   city: { CN: 0.45, JP: 0.35, KR: 0.2 },
 };
@@ -313,6 +322,13 @@ function seasonSongOk(th, it) {
 }
 
 const mmdd = d => `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** 2026-12-29: a Christmas question never lands in a normal quiz after Christmas (by its edition, or by its words: a few carry no edition) */
+const XMAS_WORDS = /christmas|santa|miracles in december|first snow|december .*single|winter single|jingle|snowman|sing for you/i;
+function offSeason(i, now = new Date()) {
+  const th = i.edition && (loadThemes().themes || {})[i.edition];
+  if (th && th.window) return !inWindow(th, now);
+  return !(mmdd(now) >= '12-01' && mmdd(now) <= '12-26') && XMAS_WORDS.test([i.question, i.answer, i.q].filter(x => typeof x === 'string').join(' '));
+}
 const inWindow = (th, now) => !!th.window && th.window[0] <= mmdd(now) && mmdd(now) <= th.window[1];
 
 /** Does the theme have enough material for this format right now? */
@@ -434,6 +450,7 @@ function loadBank() {
       const fpath = file === 'character-extras.json' ? EXTRAS_FILE : path.join(ROOT, 'core', 'quiz', 'assets', file);
       const data = JSON.parse(fs.readFileSync(fpath, 'utf8'))[field] || [];
       bank[fmt] = mediaPool(fmt, data).map(x => ({ ...x, topic: fmt === 'song' ? x.type : TOPICS[fmt][0] }));
+      if (fmt === 'idol') bank.idol = bank.idol.map(x => ({ ...x, difficulty: IDOL_KNOWN.has(x.name) ? 2 : IDOL_RARE.has(x.name) ? 3 : x.difficulty }));
     } catch { bank[fmt] = []; }
   }
   bank.generated = (mem.items) || { emoji: [], trivia: [], wyr: [] };
@@ -484,7 +501,7 @@ function topicFresh(fmt, topic, bank = loadBank()) {
   if (fmt === 'trivia') return triviaFresh(bank, topic);
   const items = bank[fmt] || [];
   if (fmt === 'song') return items.filter(i => (SONG_TOPICS[topic] || SONG_TOPICS.mixed).includes(i.type) && isFresh(bank, fmt, i)).length;
-  if (fmt === 'emoji') return items.filter(i => i.topic === topic && !i.edition && isFresh(bank, fmt, i)).length;
+  if (fmt === 'emoji') return items.filter(i => i.topic === topic && !i.edition && !offSeason(i) && isFresh(bank, fmt, i)).length;
   if (fmt === 'wyr') return items.filter(i => i.topic === topic && !i.edition && i.pick && isFresh(bank, fmt, i)).length;
   if (fmt === 'duel') return Infinity;   // pairs of the character snapshot: plenty of combinations
   return items.filter(i => isFresh(bank, fmt, i)).length;
@@ -492,7 +509,7 @@ function topicFresh(fmt, topic, bank = loadBank()) {
 
 /** Fresh trivia items of a topic that have a reveal picture query. */
 function triviaFresh(bank, topic, edition = null) {
-  return (bank.trivia || []).filter(i => i.topic === topic && (!edition || i.edition === edition) && hasRevealImage(i) && isFresh(bank, 'trivia', i)).length;
+  return (bank.trivia || []).filter(i => i.topic === topic && (edition ? i.edition === edition : !offSeason(i)) && hasRevealImage(i) && isFresh(bank, 'trivia', i)).length;
 }
 
 /** The time of the REUSE_GAP-th most recent upload in the used log (every upload marks its items with one timestamp). */
@@ -793,14 +810,16 @@ async function buildPopPlan(fmt, { topic = null, rounds = null, edition = null }
   }
   // songs: a K-pop or anime quiz draws from its type, the mixed one from all (K-pop, anime, J-pop, C-pop)
   const inTopic = i => (fmt === 'song' ? (SONG_TOPICS[topic] || SONG_TOPICS.mixed).includes(i.type)
-    : i.topic === topic && (!th || i.edition === th.id) && (fmt !== 'trivia' || hasRevealImage(i)) && (!th || fmt !== 'emoji' || seasonSongOk(th, i)));
+    : i.topic === topic && (th ? i.edition === th.id : !offSeason(i)) && (fmt !== 'trivia' || hasRevealImage(i)) && (!th || fmt !== 'emoji' || seasonSongOk(th, i)));
   const fresh = () => bank[fmt].filter(i => inTopic(i) && isFresh(bank, fmt, i));
   // would you rather: the generator keeps up with picks + photos; older items without a pick don't count
   const usable = fmt === 'wyr' ? () => fresh().filter(i => i.pick) : fresh;
   if (ONDEMAND.includes(fmt) && !['city', ...Object.keys(MEDIA)].includes(fmt) && usable().length < n + 4) {
     try { await generate(bank, fmt, topic, 12, th); } catch (e) { logger.warn(`Generation failed: ${(e.message || '').slice(0, 100)}`); }
   }
-  const pool = fresh();   // everything not shown in the last REUSE_GAP uploads; pools rotate instead of running out
+  let pool = fresh();   // everything not shown in the last REUSE_GAP uploads; pools rotate instead of running out
+  const easy = kpopTopic(topic) && fmt !== 'wyr';
+  if (easy) { const known = pool.filter(i => (i.difficulty || 2) <= 2); if (known.length >= n + 2) pool = known; }
   const chosen = [];
   // clips can fail to download: plan spare candidates, the renderer keeps n of them (a spare replaces a
   // failed round of the same difficulty, so the easy-to-hard ramp holds)
@@ -817,7 +836,8 @@ async function buildPopPlan(fmt, { topic = null, rounds = null, edition = null }
       }
     }
   } else {
-    const ramp = [...(RAMPS[n] || RAMPS[5]), ...spareLevels];
+    const ramps = easy ? (fmt === 'idol' ? IDOL_RAMPS : EASY_RAMPS) : RAMPS;
+    const ramp = [...(ramps[n] || ramps[5]), ...(easy ? spareLevels.map(d => Math.min(d, 2)) : spareLevels)];
     for (const d of ramp) {
       // scene: never two seasons of one show in a quiz
       const any = pool.filter(i => !chosen.includes(i) && (fmt !== 'scene' || !chosen.some(c => sameSeries(i.title, c.title)))

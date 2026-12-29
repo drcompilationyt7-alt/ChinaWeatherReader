@@ -18,11 +18,14 @@ const FAMILY_TARGET = { quiz: 0.90, wyr: 0.06, duel: 0.04 };
 // the bucket won the deficit draw almost every day and the run fell back to a random format (the 9-view opening, an
 // outfit quiz). Fixed the same night: the 68 portraits are committed copies (core/quiz/assets/pop2/mirror, used first by
 // media.fetch_image), so VTuber is back at 14 % (owner: "vtuber have a lot of fans"). QUIZ_VTUBER_TARGET=0 turns it off.
-const VTUBER_TARGET = Number(process.env.QUIZ_VTUBER_TARGET || 0.14);
+const VTUBER_TARGET = Number(process.env.QUIZ_VTUBER_TARGET || 0.12);
 // 2026-11-12: culture 0.18 -> 0.12 (its fallback is text trivia, median 298 views) to anime, the strongest topic
-const TOPIC_TARGET = { anime: 0.39 - VTUBER_TARGET / 2, kpop: 0.29 - VTUBER_TARGET / 2, vtuber: VTUBER_TARGET, geo: 0.22, culture: 0.10 };
+// 2026-12-29 (owner: "focus on K-pop in the quiz one ... just a few Japanese, move most of the anime stuff to the edit channel"): K-pop
+// lists 5,000 - 21,000 views and idol quizzes 1,000 - 3,400 against ~1,000 for the anime ones. anime was 0.32, kpop 0.22, geo 0.22, culture 0.10
+const TOPIC_TARGET = { anime: 0.06, kpop: 0.80 - VTUBER_TARGET, vtuber: VTUBER_TARGET, geo: 0.10, culture: 0.04 };
 const WINDOW = 14;
 const CAP = 0.4;
+const capOf = k => Math.max(CAP, TOPIC_TARGET[k] + 0.2);   // the main topic may go above the cap
 
 const GEO_FORMATS = ['flag', 'shape', 'capital', 'bigger', 'crowd', 'city', 'cityphoto', 'nightcity'];   // the geo topic bucket
 const GEO_CAPPED = ['flag', 'shape', 'capital', 'bigger', 'crowd', 'city', 'nightcity'];   // at most 1 in GEO_EVERY uploads (as before; + nightcity)
@@ -34,9 +37,9 @@ const SERVES = {
   city: { geo: null }, cityphoto: { geo: 'asia' }, nightcity: { geo: 'asia' }, flag: { geo: null }, shape: { geo: null },
   capital: { geo: null }, bigger: { geo: null }, crowd: { geo: null },
   cuisine: { culture: 'food' },
-  emoji: { anime: 'anime', kpop: 'kpop song' },
+  emoji: { kpop: 'kpop song' },
   song: { anime: 'anime', kpop: 'kpop' },
-  trivia: { anime: 'anime', kpop: 'kpop', vtuber: 'vtubers', geo: 'cities', culture: ['food', 'cdrama'] },
+  trivia: { kpop: 'kpop', vtuber: 'vtubers', geo: 'cities', culture: ['food', 'cdrama'] },
   wyr: { anime: 'anime', kpop: 'kpop', culture: 'food', geo: 'cities' },
 };
 const familyOf = f => (f === 'wyr' ? 'wyr' : f === 'duel' ? 'duel' : 'quiz');
@@ -67,7 +70,7 @@ function shares(list, keys) {
 
 /** Deficit weights: target x (1 + 4 x (target - share)), never below 10 % of the target; at the cap: 0. */
 function deficitWeights(target, share, keys, cap = 1) {
-  return keys.map(k => [k, share[k] >= cap ? 0 : target[k] * Math.max(0.1, 1 + 4 * (target[k] - share[k]))]);
+  return keys.map(k => [k, share[k] >= (typeof cap === 'function' ? cap(k) : cap) ? 0 : target[k] * Math.max(0.1, 1 + 4 * (target[k] - share[k]))]);
 }
 
 function pickWeighted(pairs, rng) {
@@ -117,7 +120,7 @@ function plan({ formats, uploads, available, rng = Math.random, now = Date.now()
   if (!options.length) return { family: null, bucket: null, candidates: [], famShare, topShare, why: 'nothing available' };
   const fams = Object.keys(FAMILY_TARGET).filter(k => options.some(o => o.family === k));
   // a family that could only serve topics already at the cap (duel = anime only) is held back while another family can run
-  const openFam = k => options.some(o => o.family === k && topShare[o.bucket] < CAP);
+  const openFam = k => options.some(o => o.family === k && topShare[o.bucket] < capOf(o.bucket));
   const anyOpen = fams.some(openFam);
   const family = pickWeighted(deficitWeights(FAMILY_TARGET, famShare, fams).map(([k, w]) => [k, anyOpen && !openFam(k) ? 0 : w]), rng);
   const inFam = options.filter(o => o.family === family);
@@ -125,7 +128,7 @@ function plan({ formats, uploads, available, rng = Math.random, now = Date.now()
   // 2026-11-12: a topic whose only formats right now are weak ones (e.g. VTuber trivia while the VTuber quiz is on its
   // no-repeat days) mostly yields its turn: those fallbacks were 12 % of the uploads at ~300 views
   const allWeak = k => inFam.filter(o => o.bucket === k).every(o => weak.has(o.format));
-  const bucket = pickWeighted(deficitWeights(TOPIC_TARGET, topShare, buckets, CAP).map(([k, w]) => [k, allWeak(k) ? w * 0.15 : w]), rng);
+  const bucket = pickWeighted(deficitWeights(TOPIC_TARGET, topShare, buckets, capOf).map(([k, w]) => [k, allWeak(k) ? w * 0.15 : w]), rng);
   const candidates = inFam.filter(o => o.bucket === bucket);
   const pct = o => Object.entries(o).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(' ');
   return { family, bucket, candidates, famShare, topShare,

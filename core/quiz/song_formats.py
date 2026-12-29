@@ -228,7 +228,7 @@ HIT3 = set("""Gangnam Style;APT.;How You Like That;DDU-DU DDU-DU;Kill This Love;
 Idol;Bling-Bang-Bang-Born;Shinunoga E-Wa;Racing into the Night;Lemon;PPAP;Usseewa;KICK BACK;NIGHT DANCER;Senbonzakura
 Blue Bird;Gurenge;unravel;Guren no Yumiya;Shinzou wo Sasageyo!;Silhouette;The Rumbling;Kaikai Kitan;SPECIALZ;A Cruel Angel's Thesis;the WORLD;We Are!;CHA-LA HEAD-CHA-LA;ReawakeR
 Naruto;One Piece;Attack on Titan;Demon Slayer;Jujutsu Kaisen;Dragon Ball;Death Note;Solo Leveling;Pokémon;Chainsaw Man;My Hero Academia;One-Punch Man""".replace('\n', ';').split(';'))
-HIT2 = set("""FANCY;OMG;LOVE DIVE;Magnetic;WANNABE;God's Menu;Next Level;BANG BANG BANG;LOVE SCENARIO
+HIT2 = set("""Growl;Ring Ding Dong;I AM;ELEVEN;Savage;FANCY;OMG;LOVE DIVE;Magnetic;WANNABE;God's Menu;Next Level;BANG BANG BANG;LOVE SCENARIO
 Gee;Soda Pop;Whiplash;CHEER UP;Feel Special;like JENNIE;ANTIFRAGILE
 Show;Plastic Love;Stay With Me;New Genesis;IRIS OUT;Otonoke;Kaibutsu;Overdose;Pretender;The Brave;Hikaru Nara;crossing field;Haruka Kanata;Peace Sign;Sign;again;Cry Baby;Mixed Nuts;Tank!;departure!
 Zankyosanka;BLOODY STREAM;Ao no Sumika;Butter-Fly;Rolling star;Mesmerizer;Zenzenzense;Imagination;COLORS;LOST IN PARADISE;DAN DAN Kokoro Hikareteku
@@ -236,6 +236,12 @@ Bleach;Hunter x Hunter;Tokyo Ghoul;SPY x FAMILY;Haikyuu!!;BLUE LOCK;Frieren;Full
 
 
 HIT3_ARTIST = ('BTS', 'BLACKPINK', 'TWICE', 'FIFTY FIFTY')         # owner 2026-12-28: "most bts and blackpink songs and fifty fifty etc are pretty big": their famous ones
+
+# owner 2026-12-29: "add these ranking songs but for anime openings or anime topics" (Zero Yen Otaku, instead of the stem edits)
+SHONEN = ('Naruto', 'Naruto Shippuden', 'Bleach', 'ONE PIECE', 'Dragon Ball', 'JUJUTSU KAISEN', 'Demon Slayer', 'Attack on Titan', 'Black Clover', 'Tokyo Revengers', "JoJo's Bizarre Adventure",
+          'My Hero Academia', 'Hunter x Hunter', 'Chainsaw Man', 'Fullmetal Alchemist: Brotherhood', 'Haikyuu!!', 'BLUE LOCK', 'MASHLE', 'Death Note')
+HYPE = ('Guren no Yumiya', 'Shinzou wo Sasageyo!', 'The Rumbling', 'SPECIALZ', 'Kaikai Kitan', 'ReawakeR', 'Silhouette', 'BLOODY STREAM', 'Zankyosanka', 'crossing field', 'unravel', 'KICK BACK',
+        'Bling-Bang-Bang-Born', 'Imagination', 'COLORS', 'Haruka Kanata', 'Cry Baby', 'Peace Sign', 'again', 'OVER THE TOP')
 
 
 def tier(s):
@@ -250,8 +256,15 @@ def hook_order(items):
     return L[:3] + L[4:] + L[3:4]
 
 
+# owner 2026-12-29 on the 21,000-view K-pop list ("this disagreement was good"): its comments are people who know every song but one ("never heard LOVE DIVE")
+# and people who miss one ("where is Wrap Me In Plastic"). So a K-pop list is six songs everyone knows plus ONE people argue about.
+KPOP_HITS = 6
+
+
 def _lead(songs, n, by=('artist',), cap=1, hits=4):
     """n songs of `songs` (freshest first), at least `hits` of them really big ones when there are any"""
+    if songs and songs[0]['type'] == 'kpop':
+        hits = KPOP_HITS
     big = _distinct([s for t in (3, 2) for s in songs if tier(s) == t], hits, by, cap)
     ks = {s['key'] for s in big}
     return _distinct(big + [s for s in songs if s['key'] not in ks], n, by, cap)
@@ -305,11 +318,23 @@ def plans(songs, seed=1, last=None, today=None):
         by = ('artist', 'show')
         add(f'known_{g}', 'known', _lead(big, N, by), [H, 'EVERYONE', 'KNOWS'], f'{T} EVERYONE knows', tag=tag)
         add(f'skip_{g}', 'skip', _lead([s for s in L if s['fame'] <= 2], N, by), [H, 'NOBODY', 'SKIPS'], f'{T} NOBODY skips', q='skip', tag=tag)
+    for pid, who, head, T, q in (
+            ('childhood', lambda s: (s['year'] or 9999) <= 2010, ['ANIME OPENINGS', 'FROM YOUR', 'CHILDHOOD'], 'Anime openings from your CHILDHOOD', 'know'),
+            ('newgen', lambda s: (s['year'] or 0) >= 2019, ['NEW GEN', 'ANIME OPENINGS', 'EVERYONE KNOWS'], 'New gen anime openings EVERYONE knows', 'know'),
+            ('2010s', lambda s: 2010 <= (s['year'] or 0) <= 2019, ['2010s', 'ANIME OPENINGS', 'NOBODY SKIPS'], '2010s anime openings NOBODY skips', 'skip'),
+            ('shonen', lambda s: s['show'] in SHONEN, ['SHONEN', 'ANIME OPENINGS', 'NOBODY SKIPS'], 'SHONEN anime openings NOBODY skips', 'skip'),
+            ('chills', lambda s: s['title'] in HYPE, ['ANIME OPENINGS', 'THAT GIVE YOU', 'CHILLS'], 'Anime openings that give you CHILLS', 'best'),
+            ('goat', lambda s: tier(s) == 3, ['THE GREATEST', 'ANIME OPENINGS', 'OF ALL TIME'], 'The GREATEST anime openings of all time', 'best')):
+        L = _lead([s for s in op if who(s)], N, ('show',))                 # one per show, two where that gives no list
+        add(f'opening_{pid}', 'topic', L if len(L) >= N else _lead([s for s in op if who(s)], N, ('show',), 2), head, T, q=q)
     kp = G['kpop'][2]
     for u, who in UNIT.items():
         L = _lead(sorted([s for s in kp if s['artist'] in who], key=lambda s: (last.get(s['key'], ''), s['artist'] != u, s['fame'])), N, ('key',))
         solo = any(s['artist'] != u for s in L[:N])
-        add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, 'AND SOLO SONGS' if solo else 'SONGS', 'EVERYONE KNOWS'], f"{u} {'and solo ' if solo else ''}songs everyone knows", tag=f"#{re.sub(r'[^a-z0-9]+', '', u.lower())} #kpop")
+        big = sum(tier(s) >= 2 for s in L[:N]) >= 4             # else only fans know them ("Gurl nobody knows these"): then it asks for the favourite
+        what = 'and solo songs' if solo else 'songs'
+        add(f"artist_kpop_{re.sub(r'[^a-z0-9]+', '', u.lower())}", 'artist', L, [u.upper() if len(u) > 5 else u, what.upper(), 'EVERYONE KNOWS'] if big else ['THE BEST', u.upper() if len(u) > 5 else u, what.upper()],
+            f'{u} {what} everyone knows' if big else f'The best {u} {what}', q='know' if big else 'best', tag=f"#{re.sub(r'[^a-z0-9]+', '', u.lower())} #kpop")
     for g, who, H in (('girls', GIRLS, 'GIRL GROUP'), ('boys', BOYS, 'BOY GROUP')):
         add(f'group_kpop_{g}', 'group', _lead(sorted([s for s in kp if s['artist'] in who and s['fame'] <= 2], key=lambda s: s['fame']), N, ('artist',)), [f'K-POP {H}', 'SONGS', 'EVERYONE KNOWS'],
             f'K-pop {H.lower()} songs EVERYONE knows', tag='#kpop')

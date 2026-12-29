@@ -1,12 +1,14 @@
 name: Daily Shorts Creation (Gemini-First)
 
 on:
-  # Zero Yen Otaku: one meme short a day, published at 12:00 UTC. The render starts ~9 h early
-  # (GitHub can start scheduled runs late); 07:47 and the external 06:22 trigger are backups that
-  # do nothing once today's short is up.
+  # Zero Yen Otaku: TWO shorts a day since 2026-12-29 (owner: "posting twice a day like quiz"), 12:00 and 23:00 UTC (7 AM / 6 PM New York).
+  # Every start makes ONE: the first one of the day, then the second one; GitHub starts scheduled runs hours late, so there are four
+  # chances a day and a start does nothing once both are up.
   schedule:
     - cron: '47 2 * * *'
     - cron: '47 7 * * *'
+    - cron: '47 12 * * *'
+    - cron: '47 16 * * *'
   workflow_dispatch:
     inputs:
       country:
@@ -70,6 +72,8 @@ env:
   GH_PAT: ${{ secrets.GH_PAT }}
   PRIVATE: "true"
   PUBLISH_HOUR_UTC: "12"
+  EDIT_PER_DAY: ${{ vars.EDIT_PER_DAY || '2' }}          # shorts a day (repo variable; 1 = like before)
+  EDIT_SECOND_HOUR_UTC: ${{ vars.EDIT_SECOND_HOUR_UTC || '23' }}
   # pause = no upload; meme = "<song> acapella" meme shorts (this channel's new
   # format, switch the default to 'meme' once the samples are approved);
   # quiz = World Quiz shorts; daily = the old clip re-upload pipeline
@@ -148,19 +152,24 @@ jobs:
           token: ${{ secrets.GH_PAT || github.token }}
           fetch-depth: 0
 
-      - name: One short a day
+      - name: Two shorts a day, one per start
         if: env.CONTENT_MODE == 'meme' && github.event.inputs.dry_run != 'true'
         run: |
-          if node -e "const h=require('./memory/meme-history.json'); const d=new Date().toISOString().slice(0,10); process.exit((h.uploads||[]).some(u=>String(u.postedAt||'').startsWith(d))?0:1)" 2>/dev/null; then
-            echo "Today's meme short is already uploaded; nothing to do."
+          N=$(node -e "const h=require('./memory/meme-history.json'); const d=new Date().toISOString().slice(0,10); console.log((h.uploads||[]).filter(u=>!u.long&&String(u.postedAt||'').startsWith(d)).length)" 2>/dev/null || echo 0)
+          echo "Shorts already up today: $N of $EDIT_PER_DAY"
+          echo "EDIT_SLOT=$N" >> $GITHUB_ENV
+          if [ "$N" -ge "$EDIT_PER_DAY" ]; then
+            echo "Today is done; nothing to do."
             echo "CONTENT_MODE=pause" >> $GITHUB_ENV
           fi
+          # the repair loop's clock: the first short is due at noon, the second one (or a late first one) in the evening
+          if [ "$N" -ge 1 ] || [ "$(date -u +%-H)" -ge 12 ]; then echo "NEWTYPE_DEADLINE_UTC=20:30" >> $GITHUB_ENV; fi
           # 2026-10-21: a prebuilt video (memory/prebuilt-queue.json, upload-prebuilt.yml) owns its date, done or not, so a late
           # prebuilt cron never races this run; only the last daily run (07:47, UTC hour >= 7) posts the normal short as the
           # fallback when today's prebuilt is still not done. FAKE_TODAY / FAKE_HOUR = tests.
-          PB=$(node -e "const fs=require('fs');let q={items:[]};try{q=JSON.parse(fs.readFileSync('memory/prebuilt-queue.json','utf8'))}catch(e){};const d=process.env.FAKE_TODAY||new Date().toISOString().slice(0,10);const h=Number(process.env.FAKE_HOUR||new Date().getUTCHours());const e=(q.items||[]).find(x=>x.date===d);console.log(!e?'none':e.done?'done':h>=7?'fallback':'wait')" 2>/dev/null || echo none)
+          PB=$(node -e "const fs=require('fs');let q={items:[]};try{q=JSON.parse(fs.readFileSync('memory/prebuilt-queue.json','utf8'))}catch(e){};const d=process.env.FAKE_TODAY||new Date().toISOString().slice(0,10);const h=Number(process.env.FAKE_HOUR||new Date().getUTCHours());const e=(q.items||[]).find(x=>x.date===d);console.log(!e||e.done?'none':h>=7?'fallback':'wait')" 2>/dev/null || echo none)
           case "$PB" in
-            done|wait) echo "Today belongs to a prebuilt video ($PB): the daily run skips."; echo "CONTENT_MODE=pause" >> $GITHUB_ENV ;;
+            wait) echo "Today belongs to a prebuilt video ($PB): the daily run skips."; echo "CONTENT_MODE=pause" >> $GITHUB_ENV ;;
             fallback) echo "::warning::Today's prebuilt video is still not posted at the last daily run: posting the normal daily short." ;;
           esac
 
@@ -328,7 +337,9 @@ jobs:
           if [ -n "${{ github.event.inputs.publishAt }}" ]; then
             echo "PUBLISH_AT=${{ github.event.inputs.publishAt }}" >> $GITHUB_ENV
           else
-            H=$(node scripts/publish-hour.js); echo "publish hour today: $H UTC (scripts/publish-hour.js; weekly time test to 12-19)"
+            H=$(node scripts/publish-hour.js)
+            if [ "${EDIT_SLOT:-0}" -ge 1 ]; then H=$EDIT_SECOND_HOUR_UTC; fi
+            echo "publish hour today: $H UTC (scripts/publish-hour.js; weekly time test to 12-19)"
             echo "PUBLISH_AT=$(date -u -d "today ${H}:00:00" +%Y-%m-%dT%H:%M:%SZ)" >> $GITHUB_ENV
           fi
 

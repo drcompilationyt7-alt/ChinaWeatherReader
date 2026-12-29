@@ -336,8 +336,10 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
     const sameTopic = (a, b) => a === b || (a === 'kpop song' && b === 'jpop song');
     const fitOf = (c, ed) => opts.find(o => o.edition === ed && o.format === c.format && (!c.topic || sameTopic(c.topic, o.topic) || c.format === 'duel'));
     let found = false;
+    // 2026-12-29 (owner: K-pop first here): only a K-pop edition is pushed through; an anime one runs when the balancer drew a format it fits
+    const pushed = ed => opts.some(o => o.edition === ed && /kpop/.test(String(o.topic)));
     for (const ed of order) {
-      for (let i = 0; i < 12 && !found; i++) {
+      for (let i = 0; i < (pushed(ed) ? 12 : 1) && !found; i++) {
         const seasonal = b.candidates.filter(c => fitOf(c, ed)).map(c => ({ ...c, topic: fitOf(c, ed).topic, edition: ed }));
         if (seasonal.length) { b.candidates = seasonal; b.why = `${b.why}; seasonal ${ed} due`; found = true; break; }
         const nb = planB();
@@ -347,8 +349,9 @@ function pickBalanced(stats, history, { available = poolAvailability(), rng = Ma
     }
     // 2026-12-01: the first Christmas day went out as a K-pop idol quiz (12 re-draws all landed on k-pop / geo): the
     // seasonal edition wins over the balancer, candidates built from the first theme's own formats and topic
-    const forced = order.length ? opts.filter(o => o.edition === order[0]) : [];
-    if (!found && forced.length) { b.candidates = forced.map(o => ({ ...o })); b.why = `${b.why}; seasonal ${order[0]} due (forced)`; }
+    const first = order.find(pushed);
+    const forced = first ? opts.filter(o => o.edition === first) : [];
+    if (!found && forced.length) { b.candidates = forced.map(o => ({ ...o })); b.why = `${b.why}; seasonal ${first} due (forced)`; }
   }
   const scored = percentileRewards(scoredQuizUploads(stats, history));
   const meanReward = f => { const r = scored.filter(u => u.format === f); return r.length ? r.reduce((a, u) => a + u.reward, 0) / r.length : 0.5; };
@@ -434,7 +437,7 @@ const DROPPED_TITLE = /only.*get|\d+\/\d+/i;
 function titleOptions(plan) {
   const noHard = !hasHardRound(plan);
   const edId = plan.edition && (plan.edition.id || plan.edition);
-  let all = TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && /-ramp$/.test(t.id)) && (!t.edition || t.edition === edId));
+  let all = TITLE_TEMPLATES[plan.format].filter(t => (!t.when || t.when(plan)) && !(noHard && (/-ramp$/.test(t.id) || (typeof t.text === 'function' && /gets hard/i.test(t.text(plan))))) && (!t.edition || t.edition === edId));
   // an edition with its own written titles (kpop_xmas, owner 2026-12-01) uses only those
   if (all.some(t => t.edition)) all = all.filter(t => t.edition);
   if (process.env.QUIZ_TITLE_FANS === '1') return all;
@@ -654,6 +657,8 @@ async function runWorldQuizPipeline(opts = {}) {
   const forcedFormat = opts.format || process.env.QUIZ_FORMAT;
   const lastFormat = (history.uploads[history.uploads.length - 1] || {}).format;
   let hit = !forcedFormat && Math.random() < 0.2 ? findHit(stats, history) : null;
+  // 2026-12-29: the quiz channel is K-pop first, a hit of the anime formats is not repeated here
+  if (hit && FORMATS.some(isPop) && balancer.bucketOf(hit.format, hit.theme) === 'anime') hit = null;
   if (hit && (hit.format === lastFormat || blockedFormats(history).has(hit.format)) && FORMATS.length > 1) hit = null;  // follow-ups obey the no-repeat / geography caps
   let format, why, theme, length, balancedTopic = null, balancedEdition = null;
   if (hit && FORMATS.includes(hit.format)) {
@@ -707,7 +712,7 @@ async function runWorldQuizPipeline(opts = {}) {
       const pool = FORMATS.filter(f => isPop(f) && f !== format && !blocked.has(f) && freshCount(f) >= guard.requiredRounds(f, length, LENGTHS));
       const others = [];
       while (pool.length && others.length < 3) {
-        const w = pool.map(f => FALLBACK_WEIGHTS[f] || 0.1);
+        const w = pool.map(f => (FALLBACK_WEIGHTS[f] || 0.1) * (balancer.SERVES[f] && balancer.SERVES[f].kpop ? 3 : balancer.bucketOf(f) === 'anime' ? 0.3 : 1));
         let x = Math.random() * w.reduce((a, b) => a + b, 0);
         const k = Math.max(0, w.findIndex(v => (x -= v) <= 0));
         others.push(pool.splice(k, 1)[0]);

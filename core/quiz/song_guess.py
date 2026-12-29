@@ -26,8 +26,9 @@ import song_list as SL  # noqa: E402
 
 W, H, FPS = SL.W, SL.H, SL.FPS
 ROUNDS, GUESS_S, REVEAL_S = 3, 5.0, 10.0      # both numbers are the owner's (2026-11-13)
-KIND = {'kpop': dict(w=3, ask=('WHAT K-POP', 'SONG IS THIS?'), what='K-pop song', tag='#kpop', take=lambda s: s['type'] == 'kpop'),
-        'opening': dict(w=2, ask=('WHAT ANIME', 'IS THIS FROM?'), what='anime opening', tag='#anime', take=lambda s: s['type'] == 'anime' and s['kind'] == 'op'),
+# w = the auto draw of the quiz channel (owner 2026-12-29: K-pop first, a few Japanese); the anime openings go out on Zero Yen Otaku
+KIND = {'kpop': dict(w=5, ask=('WHAT K-POP', 'SONG IS THIS?'), what='K-pop song', tag='#kpop', take=lambda s: s['type'] == 'kpop'),
+        'opening': dict(w=0, ask=('WHAT ANIME', 'IS THIS FROM?'), what='anime opening', tag='#anime', take=lambda s: s['type'] == 'anime' and s['kind'] == 'op'),
         'jpop': dict(w=1, ask=('WHAT JAPANESE', 'SONG IS THIS?'), what='Japanese song', tag='#jpop', take=lambda s: s['type'] == 'jpop')}
 
 
@@ -183,8 +184,8 @@ def main():
     can = {k: p for k in KIND if (p := pick(k, songs, ups, rng))}
     kind = a.kind
     if kind == 'auto':
-        prev = next((u.get('theme') for u in reversed(ups) if u.get('format') == 'song'), None)          # never the same kind twice in a row
-        ks = [k for k in can if k != prev] or list(can)
+        prev = next((u.get('theme') for u in reversed(ups) if u.get('format') == 'song'), None)          # only K-pop twice in a row
+        ks = [k for k in can if KIND[k]['w'] and (k != prev or k == 'kpop')]
         kind = rng.choices(ks, weights=[KIND[k]['w'] for k in ks])[0] if ks else None
     if kind not in can:
         raise SystemExit(f'not enough clips for a {a.kind} guess quiz')

@@ -564,6 +564,27 @@ async function runRanking({ outputDir } = {}) {
  * core/quiz/song_list.py with the anime scope; the characters come from the reviewed edit pool (core/edit/anime_list.py), credited
  * by handle. ANIME_CHARS=on adds the character lists; ANIME_LIST_PLAN = one plan by name (a test).
  */
+/** the guess quiz of core/quiz/song_guess.py with anime openings (three famous ones, the song plays on at the reveal) */
+function runOpeningGuess({ work, hist, t0, k }) {
+  const out = execFileSync(python(), [path.join(ROOT, 'core', 'quiz', 'song_guess.py'), '--kind', 'opening', '--wm', '@zeroyenotaku', '--out', work, '--history', hist,
+    '--seed', String(Math.floor(t0 / 6e4) % 1e6)], { timeout: 25 * 60000, encoding: 'utf8', maxBuffer: 32e6, stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  const rep = JSON.parse(out.trim().split('\n').pop());
+  if (!rep.ok || !rep.path || !fs.existsSync(rep.path)) throw new Error('opening guess: no video');
+  const m = LM.guessMeta(rep, k);
+  if (/https?:\/\/|www\./i.test(m.description)) throw new Error('opening guess: a link in the description');
+  fs.writeFileSync(path.join(work, 'result.json'), JSON.stringify(rep, null, 1));
+  logger.success(`list: guess_opening "${m.title}" in ${Math.round((Date.now() - t0) / 1000)} s`);
+  return {
+    success: true, videoPath: rep.path, longPath: null, resultJson: path.join(work, 'result.json'), title: m.title, description: m.description, tags: m.tags,
+    categoryId: '24', playlistTitle: PLAYLIST.list, playlistDescription: 'Anime lists: openings, shows, characters and the most awaited anime.', comment: m.comment, country: 'Global',
+    category: 'edit-list', editType: 'edit', long: false, facts: { keyword: 'guess_opening', topic: 'guess_opening' },
+    meme: { song: 'guess_opening', theme: 'anime', emoji: '🔥', clipIds: rep.songs.map(s => s.key), clipChannels: [],
+      settings: { topic: 'guess_opening', keys: rep.songs.map(s => `song:${s.key}`), entries: rep.songs.map(s => s.title), pool: 'list' },
+      onVideoTitle: null, meta: null, metaChoice: null, contentType: CT.list, why: 'rotation list', long: false, vibe: null, musicPoolId: null, songSection: null, listResult: null },
+    workDir: work,
+  };
+}
+
 async function runList({ outputDir } = {}) {
   const t0 = Date.now();
   const work = path.join(outputDir, `work-list-${t0}`);
@@ -572,6 +593,11 @@ async function runList({ outputDir } = {}) {
   const hist = path.join(work, 'history.json');
   fs.writeFileSync(hist, JSON.stringify({ uploads: ups.map(u => ({ format: 'songlist', theme: (u.settings || {}).topic, answers: (u.settings || {}).keys || [] })) }));
   const plan = process.env.ANIME_LIST_PLAN || 'auto';
+  // 2026-12-29 (owner: the anime things move from the quiz channel to this one): every third list is "What anime is this opening from?"
+  if (plan === 'guess' || (plan === 'auto' && process.env.ANIME_GUESS !== 'off' && !ups.slice(-2).some(u => (u.settings || {}).topic === 'guess_opening'))) {
+    try { return runOpeningGuess({ work, hist, t0, k: ups.filter(u => (u.settings || {}).topic === 'guess_opening').length }); }
+    catch (e) { if (plan === 'guess') throw e; logger.warn(`opening guess failed, a normal list instead: ${(e.message || '').slice(-200)}`); }
+  }
   const args = [path.join(ROOT, 'core', 'quiz', 'song_list.py'), 'render', '--plan', plan, '--scope', 'anime', '--wm', '@zeroyenotaku', '--out', work,
     '--history', hist, '--seed', String(Math.floor(t0 / 6e4) % 1e6)];
   if (process.env.ANIME_CHARS === 'on' || /^chars/.test(plan)) args.push('--chars');

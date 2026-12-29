@@ -225,7 +225,7 @@ function popPlaylist(p) {
   if (p.format === 'opening') return 'Guess the Anime Opening';
   if (p.format === 'wyr') return 'Would You Rather: Asia Edition';
   if (p.format === 'city') return 'Guess the City From the Map';
-  if (p.format === 'emoji') return p.topic === 'anime' ? 'Guess the Anime From Emojis' : 'Guess the K-Pop Song From Emojis';
+  if (p.format === 'emoji') return p.topic === 'anime' ? 'Guess the Anime From Emojis' : p.topic === 'jpop song' ? 'Guess the Japanese Song From Emojis' : 'Guess the K-Pop Song From Emojis';
   return `${TOPIC_LABEL[p.topic] || 'Asian Pop'} Quiz`;
 }
 
@@ -312,6 +312,7 @@ function popKeyword(p) {
   const label = TOPIC_LABEL[p.topic] || 'Asian Pop';
   switch (p.format) {
     case 'emoji': return p.topic === 'anime' ? k('guess the anime from emojis', 'Guess the Anime From Emojis', ['anime', 'otaku'], '🎬')
+      : p.topic === 'jpop song' ? k('guess the japanese song from emojis', 'Guess the Japanese Song From Emojis', ['japanese', 'jpop', 'j-pop'], '🎶')   // 12-29: Japanese songs were titled "kpop song"
       : k('guess the kpop song from emojis', 'Guess the K-Pop Song From Emojis', ['kpop', 'k-pop'], '🎶');
     case 'trivia': return k(`${label.toLowerCase()} quiz`, `${label} Quiz`, ['quiz', label.toLowerCase()], '🧠');
     case 'wyr': return k('would you rather', 'Would You Rather', ['would you rather'], '🤔');

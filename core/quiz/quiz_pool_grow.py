@@ -143,7 +143,7 @@ VTUBER_NAMES = [
 ]
 # would-you-rather pairs the LLM may write about (topic in pop-bank: food / cities)
 WYR_TOPIC = {'wyr_food': 'food', 'wyr_travel': 'cities'}
-TRIVIA_TOPICS = {'kpop': 3, 'vtubers': 3, 'food': 3, 'cities': 3, 'anime': 2}
+TRIVIA_TOPICS = {'kpop': 8, 'vtubers': 3, 'food': 1, 'cities': 1}      # 2026-12-29: K-pop first (was 3 / 3 / 3 / 3, anime 2)
 
 
 def log(*a):
@@ -880,7 +880,7 @@ def llm_spec(cats, st, seen):
     season_only = os.environ.get('QUIZ_MINE_SEASON_ONLY') == '1'
     if 'emoji' in cats:
         if not season_only:
-            jobs += [{'fmt': 'emoji', 'topic': 'anime', 'n': 6}, {'fmt': 'emoji', 'topic': 'kpop song', 'n': 6}]
+            jobs += [{'fmt': 'emoji', 'topic': 'kpop song', 'n': 12}]       # 2026-12-29: no anime emojis on the quiz channel any more
         eds = [t for t in season_editions() if 'emoji' in ((themes.get(t) or {}).get('formats') or [])][:4]
         # 2026-11-13: the year-round themes (maid, festival, beach, glasses, villains ...) had no emoji items, so their
         # editions never ran; one of them per night, in rotation (day of the year)

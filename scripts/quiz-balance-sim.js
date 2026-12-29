@@ -31,7 +31,7 @@ for (const f of ['quiz-history.json', 'pop-bank.json', 'performance-stats.json']
 Object.assign(process.env, {
   MEMORY_DIR: tmp, POP_NEW_FORMATS: '1', QUIZ_LLM: flags.has('--llm') ? 'on' : 'off', QUIZ_THEME: 'asia',
   ...(flags.has('--llm') ? { GEMINI_API_KEY: process.env.GEMINI_API_KEY || 'sim' } : {}),
-  QUIZ_FORMATS: 'song,voice,character,idol,opening,scene,duel,cityphoto,vtuber,emoji,trivia,wyr,city,flag,shape,silhouette,eyes,outfit,nightcity,cuisine',
+  QUIZ_FORMATS: process.env.QUIZ_FORMATS || 'voice,character,idol,opening,scene,cityphoto,vtuber,emoji,trivia,flag,shape,silhouette,eyes,outfit,nightcity,cuisine',
 });
 const wq = require('../pipeline/world-quiz-pipeline');
 const { loadStats } = require('../core/performance-tracker');
@@ -79,7 +79,7 @@ function take(f, t, now, idx) {
 let now = Date.now();
 const sim = [];
 for (let k = 0; k < days * 2; k++) {
-  now += (k % 2 === 0 ? 15 : 9) * 3600000;   // 12:00 and 21:00 UTC
+  now += (Number(process.env.QUIZ_SIM_STEP_H) || (k % 2 === 0 ? 15 : 9)) * 3600000;   // 12:00 and 21:00 UTC (QUIZ_SIM_STEP_H=36: beside the daily song list and the song guess)
   const p = wq.pickFormat(stats, history, null, { available: available(now, k), rng, now });
   const u = { format: p.format, theme: p.topic || 'asia', postedAt: new Date(now).toISOString(), publishAt: new Date(now).toISOString(), sim: true };
   history.uploads.push(u);

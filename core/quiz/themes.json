@@ -432,7 +432,7 @@
    "age_rule": "any",
    "window": [
     "12-01",
-    "12-31"
+    "12-26"
    ],
    "formats": [
     "emoji",

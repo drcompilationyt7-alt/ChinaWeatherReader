@@ -504,7 +504,7 @@ def clip_gate(path, length, t0=0.0):
     return None
 
 
-KPOP_POOL = 80        # below this many reviewed K-pop songs, the miner takes K-pop first (2026-12-27)
+KPOP_POOL = 220       # (80 until 2026-12-29: the quiz channel is K-pop first now) below this many reviewed K-pop songs, the miner takes K-pop first (2026-12-27)
 
 
 def guess_first(songs):
@@ -812,7 +812,7 @@ def cmd_import(a):
 
 
 # ---------------------------------------------------------------- render from the pool
-WEIGHT = {'chars': 4, 'anime': 3, 'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 2}
+WEIGHT = {'chars': 4, 'topic': 5, 'anime': 3, 'group': 3, 'gen': 3, 'artist': 3, 'season': 3, 'season_theme': 2.5, 'theme': 2.5, 'known': 3, 'skip': 3, 'show': 2.5, 'iconic': 1, 'endings': 1, 'fight': 1, 'underrated': 1, 'year': 1, 'each_year': 0.8, 'evolution': 0.7, 'most_viewed': 2}
 
 
 KPOP_BOOST = 3.5       # 2.5 until 2026-12-27; since then 20,200 / 10,200 / 2,900 (4 h) for K-pop lists, 2,000 Japanese, 400 season (owner: more of them)
@@ -829,13 +829,15 @@ def choose(plans, hist, seed):
     """weighted by what works on the reference channel; no plan again within 12 uploads, no kind twice in a row, topics in turn"""
     ups = [u for u in hist if u.get('format') == 'songlist']
     recent = [str(u.get('theme') or '') for u in ups]
-    ok = {i: p for i, p in plans.items() if i not in recent[-12:]} or plans
+    ok = {i: p for i, p in plans.items() if i not in (recent if p['kind'].startswith('season') else recent[-12:])} or plans      # a season list goes out once
     shown = {str(x).split(':', 1)[-1] for u in ups[-5:] for x in u.get('answers') or []}
     # the running season's list waits while its trailers were just shown as the coming season's
     news = [i for i, p in ok.items() if p['kind'] == 'season' and i not in recent and sum(s['key'] in shown for s in p['songs']) <= 3]
     if news:                                             # season lists are news: each once, as soon as the clips are there
         return news[0]
     ok = {i: p for i, p in ok.items() if p['kind'] != 'season'} or ok
+    if any('jpop' in r for r in recent[-6:]) and any('kpop' in i for i in ok):       # owner 2026-12-29: just a few Japanese, one list a week at most
+        ok = {i: p for i, p in ok.items() if 'jpop' not in i} or ok
     lk = recent[-1] if recent else ''
     used = {str(x).split(':', 1)[-1] for u in ups[-3:] for x in u.get('answers') or []}       # songs of the last three lists: other songs first
     fam = lambda i: 'kpop' if 'kpop' in i else 'jpop' if 'jpop' in i else 'anime'  # noqa: E731

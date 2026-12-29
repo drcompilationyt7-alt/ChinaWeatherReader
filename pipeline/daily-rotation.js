@@ -42,17 +42,31 @@ const lastType = history => {
  * @returns {string[]} the types to try, in order: a weighted random first pick, then the remaining eligible new
  * types, and 'stem' always last (the fallback).
  */
-function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolSizes = {}, poolMin = 1, rng = Math.random, enabled = process.env.DAILY_ROTATION === 'on' } = {}) {
+function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolSizes = {}, poolMin = 1, rng = Math.random, now = Date.now(), enabled = process.env.DAILY_ROTATION === 'on' } = {}) {
   if (!enabled) return ['stem'];
   // owner 2026-12-28: rankings and anime lists both keep going out, the one that does better more often
   weights = require('./style-share').balanceTypes(weights, (history && history.uploads) || []);
-  const last = lastType(history);
   const eligible = ['stem', ...NEW_TYPES].filter(t => weights[t] > 0 && (t === 'stem' || (poolSizes[t] || 0) >= poolMin));
+  // 2026-12-29 (owner: "remove the stem edit ... add these ranking songs but for anime openings or topics"): with stem:0 the anime list is
+  // the fallback (~10 min, own clips), then a ranking; a start that makes nothing is made up for by the next one of the day
+  if (!(weights.stem > 0) && (weights.list > 0 || weights.ranking > 0)) {
+    const first = eligible.length ? dailyOrder.pick({ history, weights, eligible, rng, now }) : [];
+    return [...new Set([...first, 'list', 'ranking'])].filter(t => weights[t] > 0);
+  }
   if (!eligible.length) return ['stem'];
+  return dailyOrder.pick({ history, weights, eligible, rng, now });
+}
+
+/** the due type first (weighted round robin), then the others */
+dailyOrder.pick = function pickOrder({ history, weights, eligible, rng, now }) {
+  const last = lastType(history);
   // owner 2026-12-24 (rankings do best, other types stop at the first test audience): the types in DAILY_REPEAT_OK may run
   // on two days in a row, their weight decides
   const repeatOk = String(process.env.DAILY_REPEAT_OK || '').split(',').map(s => s.trim());
-  let cand = eligible.filter(t => t !== last || repeatOk.includes(t));
+  // 2026-12-29 (two shorts a day): never the same type twice on one day
+  const lastUp = ((history && history.uploads) || []).filter(u => !u.long).slice(-1)[0];
+  const sameDay = !!lastUp && String(lastUp.postedAt || '').slice(0, 10) === new Date(now).toISOString().slice(0, 10);
+  let cand = eligible.filter(t => t !== last || (repeatOk.includes(t) && !sameDay));
   if (!cand.length) cand = eligible;  // only one type left: a repeat is better than no short
   // owner 2026-11-05 "i need to diversify": the type that has gone the longest without a post goes first (a cycle
   // stem -> sound -> slow-mo), weighted random only between types tied on that (DAILY_ROTATION_BALANCE=0: plain weighted)
@@ -82,7 +96,7 @@ function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolS
     const pick = [...cand];
     for (const t of eligible) if (!pick.includes(t)) pick.push(t);
     const f = pick[0];
-    return [f, ...pick.slice(1).filter(t => t !== 'stem'), ...(f === 'stem' ? [] : ['stem'])];
+    return [f, ...pick.slice(1).filter(t => t !== 'stem'), ...(f === 'stem' || !eligible.includes('stem') ? [] : ['stem'])];
   }
   const pick = [];
   const left = [...cand];
@@ -94,10 +108,12 @@ function dailyOrder({ history = { uploads: [] }, weights = parseWeights(), poolS
   }
   // the type we avoided (if eligible) and stem come after as fallbacks
   for (const t of eligible) if (!pick.includes(t)) pick.push(t);
-  if (!pick.includes('stem')) pick.push('stem');
   // stem is the final fallback unless it was the weighted first pick
   const first = pick[0];
-  return [first, ...pick.slice(1).filter(t => t !== 'stem'), ...(first === 'stem' ? [] : ['stem'])];
-}
+  return [first, ...pick.slice(1).filter(t => t !== 'stem'), ...(first === 'stem' || !eligible.includes('stem') ? [] : ['stem'])];
+};
 
-module.exports = { dailyOrder, parseWeights, lastType, typeOf, rankingDue, NEW_TYPES, WEEKLY, ALL };
+/** what is made when the day's type fails: the stem edit while it is on, else the anime list */
+const fallback = () => { const w = parseWeights(); return w.stem > 0 || !(w.list > 0) ? 'stem' : 'list'; };
+
+module.exports = { dailyOrder, fallback, parseWeights, lastType, typeOf, rankingDue, NEW_TYPES, WEEKLY, ALL };

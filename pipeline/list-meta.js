@@ -60,9 +60,9 @@ function listMeta(r) {
     hash = hashtags(['anime', 'animetowatch', theme && `${theme}anime`].filter(Boolean), names);
     tags = hiddenTags([head.toLowerCase(), theme && `best ${theme} anime`, theme && `${theme} anime`, 'popular anime', 'best anime', 'anime to watch', 'anime recommendations', 'must watch anime'], names);
   } else if (kpop) {
-    const unit = kind === 'artist' ? head.split(/ (?:and solo )?songs /i)[0] : null;
-    [ask, sub, comment] = [unit ? `How many of these ${n} do you know? Which ${unit} song is missing? 👇` : /NOBODY skips/.test(head) ? 'Which one do you never skip? 👇' : `How many of these ${n} do you know? Comment your score 👇`,
-      'Subscribe for more K-pop lists.', unit ? `Which ${unit} song did we miss?` : 'Which song did we miss?'];
+    const unit = kind === 'artist' ? head.replace(/^The best /, '').split(/ (?:and solo )?songs\b/i)[0] : null, best = /^The best /.test(head);
+    [ask, sub, comment] = [unit && best ? `Which one is your #1? Which ${unit} song is missing? 👇` : unit ? `How many of these ${n} do you know? Which ${unit} song is missing? 👇` : /NOBODY skips/.test(head) ? 'Which one do you never skip? 👇' : `How many of these ${n} do you know? Comment your score 👇`,
+      'Subscribe for more K-pop lists.', unit ? `Which ${unit} song did we miss? 👀` : /EVERYONE knows/.test(head) ? 'Which one does NOT belong here, and which one did we miss? 👀' : 'Which song did we miss? 👀'];   // 2026-12-29: the disagreement is what people comment on
     hash = hashtags(unit ? [slug(unit), 'kpop', 'kpopsongs'] : ['kpop', 'kpopsongs'], artists);
     tags = hiddenTags(unit ? [`${unit} songs`, `${unit} popular songs`, `best ${unit} songs`, unit] : [], [unit ? null : head, 'kpop songs', 'popular kpop songs', 'kpop songs everyone knows', 'best kpop songs', 'kpop playlist', 'kpop'],
       unit ? artists : artists.map(a => `${a} songs`), titles);
@@ -74,7 +74,7 @@ function listMeta(r) {
   } else {
     const what = kind === 'endings' ? 'ending' : /opening|^show_|underrated/.test(plan) ? 'opening' : 'song';   // an "anime songs" list also holds film songs
     const s0 = show ? head.replace(/^The best /, '').replace(/ openings.*$/i, '') : null;
-    [ask, sub, comment] = ['Which one do you never skip? 👇', 'Subscribe for more anime lists.', 'Which one did we miss? 👀'];
+    [ask, sub, comment] = ['Which one do you never skip? 👇', 'Subscribe for more anime lists.', /EVERYONE knows|GREATEST/.test(head) ? 'Which one does NOT belong here, and which one did we miss? 👀' : 'Which one did we miss? 👀'];
     hash = hashtags([s0 && slug(s0), 'anime', what !== 'song' && `anime${what}`, 'animesongs'].filter(Boolean), s0 ? [] : from);
     tags = hiddenTags(s0 ? [`${s0} openings`, `best ${s0} openings`, `${s0} opening`, s0] : [head], [`anime ${what}s`, `best anime ${what}s`, `popular anime ${what}s`, 'anime songs', 'japanese songs'],
       s0 ? artists : from.map(f => `${f} ${what}`), titles);
@@ -96,7 +96,7 @@ function guessMeta(r, k = 0) {
     opening: ['guess the anime opening', 'anime opening quiz', 'anime quiz', 'guess the anime', 'anime openings', 'anime songs', 'anime'],
     jpop: ['guess the japanese song', 'japanese song quiz', 'guess the song', 'japanese songs', 'jpop quiz', 'jpop'] }[r.kind];
   return { title: `${t[k % t.length]} ${r.tag}`, comment: `How many of the ${n} did you get? 👇`,
-    description: [`How many of these ${n} ${r.what}s can you name? Comment your score 👇`, '', 'Subscribe for a new quiz or song list every day.', '', 'Answers (no peeking!):', ...names, '', hashtags(base, [])].join('\n'),
+    description: [`How many of these ${n} ${r.what}s can you name? Comment your score 👇`, '', open ? 'Subscribe for more anime quizzes and lists.' : 'Subscribe for a new quiz or song list every day.', '', 'Answers (no peeking!):', ...names, '', hashtags(base, [])].join('\n'),
     tags: hiddenTags(words, r.songs.map(s => (open ? `${short(s.show)} opening` : s.artist)), r.songs.map(s => s.title)) };
 }
 
