@@ -5228,6 +5228,46 @@
     165.006,
     193.811
    ]
+  },
+  {
+   "videoId": "yRKITCuBWsE",
+   "url": "https://www.youtube.com/watch?v=yRKITCuBWsE",
+   "postedAt": "2026-12-29T16:06:01.071Z",
+   "publishAt": "2026-12-29T23:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "action_peak",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Action anime you need to watch 🔥 #anime",
+   "clipIds": [
+    "9kiVleVf09w",
+    "JMUnmL7U4-A",
+    "lrf4uY7urYY",
+    "cGET-1L-8JA",
+    "UIvCJDkt1Z4"
+   ],
+   "clipChannels": [
+    "@Kimyo_ae",
+    "@MinatoxVFX",
+    "@purgify.mp4",
+    "@xParagonEditz",
+    "@Mila.edit243"
+   ],
+   "settings": {
+    "topic": "action_peak",
+    "look": "cards",
+    "entries": [
+     "#5 CHAINSAW MAN",
+     "#4 VINLAND SAGA",
+     "#3 DEMON SLAYER",
+     "#2 ATTACK ON TITAN",
+     "#1 JUJUTSU KAISEN"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

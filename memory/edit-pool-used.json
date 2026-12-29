@@ -767,6 +767,56 @@
    "used_at": "2026-12-29T12:03:36Z",
    "video": "sound-impact-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_9kiVleVf09w_6480": {
+   "used_at": "2026-12-29T16:06:01Z",
+   "video": "ranking_action_peak.mp4",
+   "windows": [
+    [
+     2.23,
+     12.71
+    ]
+   ]
+  },
+  "ranking/clip/r_JMUnmL7U4-A_250": {
+   "used_at": "2026-12-29T16:06:01Z",
+   "video": "ranking_action_peak.mp4",
+   "windows": [
+    [
+     21,
+     31.5
+    ]
+   ]
+  },
+  "ranking/clip/r_lrf4uY7urYY_0": {
+   "used_at": "2026-12-29T16:06:01Z",
+   "video": "ranking_action_peak.mp4",
+   "windows": [
+    [
+     6.13,
+     16.77
+    ]
+   ]
+  },
+  "ranking/clip/r_cGET-1L-8JA_250": {
+   "used_at": "2026-12-29T16:06:01Z",
+   "video": "ranking_action_peak.mp4",
+   "windows": [
+    [
+     33.73,
+     45.03
+    ]
+   ]
+  },
+  "ranking/clip/r_UIvCJDkt1Z4_0": {
+   "used_at": "2026-12-29T16:06:01Z",
+   "video": "ranking_action_peak.mp4",
+   "windows": [
+    [
+     27,
+     38.7
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1711,11 +1761,6 @@
   ]
  },
  "ranking_recent": [
-  "0opAd_BsqwM",
-  "XRFsFVLAHnM",
-  "jp5nWaL7V5Q",
-  "doP32YsApms",
-  "9vQ2eD3F33s",
   "HO-RzJ45FRM",
   "lkQJ55asXtE",
   "j5Yo6vtbaDg",
@@ -1760,7 +1805,12 @@
   "wZMU9KdXD50",
   "byviUXN_o9M",
   "ENRKiXFmn2Y",
-  "nMWIaYSKVnM"
+  "nMWIaYSKVnM",
+  "9kiVleVf09w",
+  "JMUnmL7U4-A",
+  "lrf4uY7urYY",
+  "cGET-1L-8JA",
+  "UIvCJDkt1Z4"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1778,7 +1828,8 @@
   "naruto_strongest",
   "romance_school",
   "best_waifu",
-  "romance_sad"
+  "romance_sad",
+  "action_peak"
  ],
  "ranking_lists": [
   {
@@ -1936,6 +1987,17 @@
     "A SILENT VOICE"
    ],
    "format": "top3"
+  },
+  {
+   "topic": "action_peak",
+   "entries": [
+    "CHAINSAW MAN",
+    "VINLAND SAGA",
+    "DEMON SLAYER",
+    "ATTACK ON TITAN",
+    "JUJUTSU KAISEN"
+   ],
+   "format": "full5"
   }
  ]
 }

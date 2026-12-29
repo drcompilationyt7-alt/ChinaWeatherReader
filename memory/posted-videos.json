@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=a4tf-_dgxvk",
-      "title": "golden hour anime edit 💿",
-      "country": "Global",
-      "postedAt": "2026-11-29T12:08:07.132Z",
-      "videoId": "a4tf-_dgxvk",
-      "category": "edit-slowmo",
-      "titleSource": "Golden Hour"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=E2sRguiaJao",
       "title": "best anime waifu ranked by fans 🔥 #waifu",
       "country": "Global",
@@ -278,6 +269,15 @@
       "videoId": "QTio1bVptWI",
       "category": "edit-sound",
       "titleSource": "Thunderstruck"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yRKITCuBWsE",
+      "title": "Action anime you need to watch 🔥 #anime",
+      "country": "Global",
+      "postedAt": "2026-12-29T16:06:01.206Z",
+      "videoId": "yRKITCuBWsE",
+      "category": "edit-ranking",
+      "titleSource": "action_peak"
     }
   ]
 }
