@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=wFJ2vtC9ie0",
-      "title": "guess the kpop song from emojis quiz 🔥 #kpop",
-      "country": "Global",
-      "postedAt": "2026-11-28T10:43:39.483Z",
-      "videoId": "wFJ2vtC9ie0",
-      "category": "quiz-emoji",
-      "titleSource": "emoji-llm",
-      "quizFormat": "emoji",
-      "quizTheme": "kpop song"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=zl0Rdfc2eDo",
       "title": "guess the anime character by outfit ⚡ #anime",
       "country": "Global",
@@ -516,6 +505,28 @@
       "titleSource": "song-guess-0",
       "quizFormat": "song",
       "quizTheme": "opening"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ldgc4SYu9ZM",
+      "title": "3rd gen K-pop songs EVERYONE knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-29T09:48:01.241Z",
+      "videoId": "ldgc4SYu9ZM",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-gen",
+      "quizFormat": "songlist",
+      "quizTheme": "gen_kpop_3rd"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=s8ZhK3yCNtk",
+      "title": "guess the kpop song from emojis winter 🎶 #quiz",
+      "country": "Global",
+      "postedAt": "2026-12-29T09:51:59.208Z",
+      "videoId": "s8ZhK3yCNtk",
+      "category": "quiz-emoji",
+      "titleSource": "emoji-llm",
+      "quizFormat": "emoji",
+      "quizTheme": "jpop song"
     }
   ]
 }

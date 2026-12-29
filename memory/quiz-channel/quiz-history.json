@@ -5557,6 +5557,54 @@
     "song:asterisk-orange-range",
     "song:guren-no-yumiya-linked-horizon"
    ]
+  },
+  {
+   "videoId": "ldgc4SYu9ZM",
+   "url": "https://www.youtube.com/watch?v=ldgc4SYu9ZM",
+   "postedAt": "2026-12-29T09:48:01.237Z",
+   "publishAt": "2026-12-29T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "gen_kpop_3rd",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-gen",
+   "title": "3rd gen K-pop songs EVERYONE knows 🔥 #kpop",
+   "answers": [
+    "song:permission-to-dance-bts",
+    "song:fake-love-bts",
+    "song:jump-blackpink",
+    "song:whistle-blackpink",
+    "song:feel-special-twice",
+    "song:love-scenario-ikon",
+    "song:cheer-up-twice"
+   ]
+  },
+  {
+   "videoId": "s8ZhK3yCNtk",
+   "url": "https://www.youtube.com/watch?v=s8ZhK3yCNtk",
+   "postedAt": "2026-12-29T09:51:58.951Z",
+   "publishAt": "2026-12-30T01:00:00.000Z",
+   "format": "emoji",
+   "theme": "jpop song",
+   "seed": 959015358,
+   "length": "quick",
+   "edition": "jpop_xmas",
+   "hookV2": true,
+   "titleTemplate": "emoji-llm",
+   "title": "guess the kpop song from emojis winter 🎶 #quiz",
+   "answers": [
+    "emoji:christmas song (back number)",
+    "emoji:koibito ga santa claus (yumi matsutoya)",
+    "emoji:winter fall (l'arc~en~ciel)"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "template",
+    "hashtagSet": "title-tag",
+    "titleStyle": "op-exact-search",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
