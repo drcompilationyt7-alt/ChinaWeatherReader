@@ -5605,6 +5605,69 @@
     "titleStyle": "op-exact-search",
     "descHook": "no-peek"
    }
+  },
+  {
+   "videoId": "9uHaZWFoMX4",
+   "url": "https://www.youtube.com/watch?v=9uHaZWFoMX4",
+   "postedAt": "2026-12-30T09:32:52.155Z",
+   "publishAt": "2026-12-30T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "artist_kpop_bts",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-artist",
+   "title": "BTS and solo songs everyone knows 🔥 #bts #kpop",
+   "answers": [
+    "song:boy-with-luv-bts",
+    "song:dna-bts",
+    "song:mic-drop-bts",
+    "song:seven-jung-kook",
+    "song:dynamite-bts",
+    "song:on-bts",
+    "song:idol-bts"
+   ]
+  },
+  {
+   "videoId": "Yh8OIqPtrMA",
+   "url": "https://www.youtube.com/watch?v=Yh8OIqPtrMA",
+   "postedAt": "2026-12-30T09:37:20.159Z",
+   "publishAt": "2026-12-31T01:00:00.000Z",
+   "format": "idol",
+   "theme": "kpop",
+   "seed": 113538972,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "Drop your final score in the comments below!",
+     "template": "Drop your final score in the comments below!",
+     "sec": 2.47
+    },
+    {
+     "slot": "reveal 2",
+     "used": "pool",
+     "line": "Danielle. Did you get it?",
+     "template": null,
+     "sec": 1.4
+    }
+   ],
+   "titleTemplate": "idol-casual",
+   "title": "guess the kpop idol from a blurry photo 🔥 #kpop",
+   "answers": [
+    "idol:suga#xukmri",
+    "idol:danielle#1iaghn7",
+    "idol:minnie#qh4bu6"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "fire",
+    "hashtagSet": "title-tag",
+    "titleStyle": "casual",
+    "descHook": "op-pick-comment"
+   }
   }
  ]
 }
