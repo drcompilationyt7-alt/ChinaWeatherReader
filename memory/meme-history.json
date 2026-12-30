@@ -5268,6 +5268,40 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "lF6dDvGlG38",
+   "url": "https://www.youtube.com/watch?v=lF6dDvGlG38",
+   "postedAt": "2026-12-30T10:02:35.092Z",
+   "publishAt": "2026-12-30T12:00:00.000Z",
+   "contentType": "list-edit",
+   "song": "guess_opening",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Guess the anime opening before the reveal 🔥 #anime",
+   "clipIds": [
+    "cry-baby-official-hige-dandism",
+    "reawaker-lisa",
+    "haruka-kanata-asian-kung-fu-generation"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "topic": "guess_opening",
+    "keys": [
+     "song:cry-baby-official-hige-dandism",
+     "song:reawaker-lisa",
+     "song:haruka-kanata-asian-kung-fu-generation"
+    ],
+    "entries": [
+     "Cry Baby",
+     "ReawakeR",
+     "Haruka Kanata"
+    ],
+    "pool": "list"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
