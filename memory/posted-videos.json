@@ -1,15 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=E2sRguiaJao",
-      "title": "best anime waifu ranked by fans 🔥 #waifu",
-      "country": "Global",
-      "postedAt": "2026-11-30T12:57:54.404Z",
-      "videoId": "E2sRguiaJao",
-      "category": "edit-ranking",
-      "titleSource": "best_waifu"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=d_HRMQ5ia34",
       "title": "highest acapella (the eminence in shadow opening) 🗿",
       "country": "Global",
@@ -287,6 +278,15 @@
       "videoId": "lF6dDvGlG38",
       "category": "edit-list",
       "titleSource": "guess_opening"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=T3IXDL8G47Q",
+      "title": "young and beautiful (slowed) but every frame is anime ✨",
+      "country": "Global",
+      "postedAt": "2026-12-30T18:22:17.719Z",
+      "videoId": "T3IXDL8G47Q",
+      "category": "edit-slowmo",
+      "titleSource": "Young and Beautiful"
     }
   ]
 }
