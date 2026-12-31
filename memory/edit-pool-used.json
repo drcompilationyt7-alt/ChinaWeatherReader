@@ -822,6 +822,46 @@
    "used_at": "2026-12-30T18:22:17Z",
    "video": "slowmo-summer_glow-short.mp4",
    "role": "short"
+  },
+  "ranking/clip/r_RNWO4T70sQE_0": {
+   "used_at": "2026-12-31T10:03:46Z",
+   "video": "ranking_romance_new.mp4",
+   "windows": [
+    [
+     7.73,
+     21.63
+    ]
+   ]
+  },
+  "ranking/clip/r_F5FwME1l4K4_0": {
+   "used_at": "2026-12-31T10:03:46Z",
+   "video": "ranking_romance_new.mp4",
+   "windows": [
+    [
+     4.08,
+     17.7
+    ]
+   ]
+  },
+  "ranking/clip/r_zWbTKJMevd0_39000": {
+   "used_at": "2026-12-31T10:03:46Z",
+   "video": "ranking_romance_new.mp4",
+   "windows": [
+    [
+     7.37,
+     17.3
+    ]
+   ]
+  },
+  "ranking/clip/r_NM7JSgoE-JQ_0": {
+   "used_at": "2026-12-31T10:03:46Z",
+   "video": "ranking_romance_new.mp4",
+   "windows": [
+    [
+     7,
+     21.23
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1799,10 +1839,6 @@
   ]
  },
  "ranking_recent": [
-  "HO-RzJ45FRM",
-  "lkQJ55asXtE",
-  "j5Yo6vtbaDg",
-  "_NStkus7b5E",
   "RUmbKz26g58",
   "_vbopT2iFFQ",
   "pT7ZJ_iYVzQ",
@@ -1848,7 +1884,11 @@
   "JMUnmL7U4-A",
   "lrf4uY7urYY",
   "cGET-1L-8JA",
-  "UIvCJDkt1Z4"
+  "UIvCJDkt1Z4",
+  "RNWO4T70sQE",
+  "F5FwME1l4K4",
+  "zWbTKJMevd0",
+  "NM7JSgoE-JQ"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1867,7 +1907,8 @@
   "romance_school",
   "best_waifu",
   "romance_sad",
-  "action_peak"
+  "action_peak",
+  "romance_new"
  ],
  "ranking_lists": [
   {
@@ -2036,6 +2077,16 @@
     "JUJUTSU KAISEN"
    ],
    "format": "full5"
+  },
+  {
+   "topic": "romance_new",
+   "entries": [
+    "ROSHIDERE",
+    "MAKEINE",
+    "BLUE BOX",
+    "A SIGN OF AFFECTION"
+   ],
+   "format": "open1"
   }
  ]
 }

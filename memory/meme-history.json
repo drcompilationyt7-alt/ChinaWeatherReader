@@ -5372,6 +5372,43 @@
     161.17,
     202.12
    ]
+  },
+  {
+   "videoId": "SR0DZ9IMz1U",
+   "url": "https://www.youtube.com/watch?v=SR0DZ9IMz1U",
+   "postedAt": "2026-12-31T10:03:46.647Z",
+   "publishAt": "2026-12-31T12:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "romance_new",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Best romance anime since 2024 🩷 #romanceanime",
+   "clipIds": [
+    "RNWO4T70sQE",
+    "F5FwME1l4K4",
+    "zWbTKJMevd0",
+    "NM7JSgoE-JQ"
+   ],
+   "clipChannels": [
+    "@xyunovfx",
+    "@xParagonEditz",
+    "@Blubzz",
+    "@purgify.mp4"
+   ],
+   "settings": {
+    "topic": "romance_new",
+    "look": "board",
+    "entries": [
+     "#5 ROSHIDERE",
+     "#4 MAKEINE",
+     "#3 BLUE BOX",
+     "#2 A SIGN OF AFFECTION"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
