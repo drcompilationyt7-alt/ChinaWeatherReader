@@ -5409,6 +5409,52 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "rxMtETmVuHk",
+   "url": "https://www.youtube.com/watch?v=rxMtETmVuHk",
+   "postedAt": "2026-12-31T15:52:22.049Z",
+   "publishAt": "2026-12-31T23:00:00.000Z",
+   "contentType": "list-edit",
+   "song": "known_anime",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Anime songs EVERYONE knows 🔥 #anime",
+   "clipIds": [
+    "silhouette-kana-boon",
+    "guren-no-yumiya-linked-horizon",
+    "the-world-nightmare",
+    "black-rover-vickeblanka",
+    "go-flow",
+    "ranbu-no-melody-sid",
+    "bling-bang-bang-born-creepy-nuts"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "topic": "known_anime",
+    "keys": [
+     "song:silhouette-kana-boon",
+     "song:guren-no-yumiya-linked-horizon",
+     "song:the-world-nightmare",
+     "song:black-rover-vickeblanka",
+     "song:go-flow",
+     "song:ranbu-no-melody-sid",
+     "song:bling-bang-bang-born-creepy-nuts"
+    ],
+    "entries": [
+     "Silhouette",
+     "Guren no Yumiya",
+     "the WORLD",
+     "Black Rover",
+     "GO!!!",
+     "Ranbu no Melody",
+     "Bling-Bang-Bang-Born"
+    ],
+    "pool": "list"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
