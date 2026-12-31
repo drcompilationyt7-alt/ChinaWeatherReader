@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=d7jwXwE6qL0",
-      "title": "Would You Rather: Asian Cities Edition 🔥 #asia",
-      "country": "Global",
-      "postedAt": "2026-11-30T12:03:31.497Z",
-      "videoId": "d7jwXwE6qL0",
-      "category": "quiz-wyr",
-      "titleSource": "wyr-edition",
-      "quizFormat": "wyr",
-      "quizTheme": "cities"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=67gIasGaKFk",
       "title": "Guess the K-Pop Idol 🤯 #kpop",
       "country": "Global",
@@ -537,6 +526,28 @@
       "category": "quiz-idol",
       "titleSource": "idol-casual",
       "quizFormat": "idol",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pDLmll5OLC8",
+      "title": "4th gen K-pop songs EVERYONE knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-31T09:37:02.784Z",
+      "videoId": "pDLmll5OLC8",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-gen",
+      "quizFormat": "songlist",
+      "quizTheme": "gen_kpop_4th"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6X56pNSeqEQ",
+      "title": "Guess the K-pop song before the reveal 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2026-12-31T09:37:43.685Z",
+      "videoId": "6X56pNSeqEQ",
+      "category": "quiz-song",
+      "titleSource": "song-guess-0",
+      "quizFormat": "song",
       "quizTheme": "kpop"
     }
   ]

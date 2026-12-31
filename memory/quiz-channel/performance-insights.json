@@ -1,79 +1,87 @@
 {
-  "updatedAt": "2026-12-30T09:31:18.655Z",
+  "updatedAt": "2026-12-31T09:35:20.558Z",
   "channel": {
     "title": "ASIAN POP QUIZ",
-    "subscribers": 104,
-    "totalViews": 172871,
-    "totalVideos": 145
+    "subscribers": 118,
+    "totalViews": 178493,
+    "totalVideos": 147
   },
-  "sampleSize": 142,
+  "sampleSize": 144,
   "reliable": true,
-  "globalMeanScore": 130.3,
-  "typicalScore": 42.4,
+  "globalMeanScore": 124.4,
+  "typicalScore": 42.9,
   "topTitles": [
     {
       "videoId": "SOEQUlXOeog",
       "title": "BLACKPINK and solo songs everyone knows 🔥 #kpop",
-      "views": 16099,
-      "score": 3336.9,
+      "views": 16536,
+      "score": 2716.7,
       "country": "Asia",
-      "ageDays": 3.9
+      "ageDays": 4.9
     },
     {
       "videoId": "qthIHdarOFU",
       "title": "K-pop songs EVERYONE knows 🔥 #kpop",
-      "views": 22119,
-      "score": 2765.1,
+      "views": 22350,
+      "score": 2416.5,
       "country": "Asia",
-      "ageDays": 6.9
+      "ageDays": 7.9
     },
     {
-      "videoId": "sN8FH9CN32w",
-      "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
-      "views": 3613,
-      "score": 2063.9,
+      "videoId": "ldgc4SYu9ZM",
+      "title": "3rd gen K-pop songs EVERYONE knows 🔥 #kpop",
+      "views": 3269,
+      "score": 1839.9,
       "country": "Asia",
       "ageDays": 1.9
     },
     {
       "videoId": "scpMABkYIjQ",
       "title": "K-pop songs NOBODY skips 🔥 #kpop",
-      "views": 5313,
-      "score": 1341.5,
+      "views": 5552,
+      "score": 1066.1,
+      "country": "Asia",
+      "ageDays": 3.9
+    },
+    {
+      "videoId": "sN8FH9CN32w",
+      "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
+      "views": 3967,
+      "score": 988.3,
       "country": "Asia",
       "ageDays": 2.9
     },
     {
       "videoId": "j2jhUw_gUdU",
       "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
-      "views": 3409,
-      "score": 676.4,
+      "views": 3421,
+      "score": 572.2,
       "country": "Global",
-      "ageDays": 5.4
+      "ageDays": 6.4
+    },
+    {
+      "videoId": "HzXTLhSWlzQ",
+      "title": "Guess the anime opening before the reveal 🔥 #anime",
+      "views": 947,
+      "score": 300.6,
+      "country": "Asia",
+      "ageDays": 2.4
     },
     {
       "videoId": "oRxZTV9mRE0",
       "title": "Guess the Anime Character (Christmas Edition) 🎄",
-      "views": 987,
-      "score": 327,
-      "country": "Global",
-      "ageDays": 2.4
-    },
-    {
-      "videoId": "-rFHb9jSwpY",
-      "title": "guess the kpop idol 💜 #kpop",
-      "views": 1024,
-      "score": 297.2,
+      "views": 991,
+      "score": 233.4,
       "country": "Global",
       "ageDays": 3.4
     },
     {
-      "videoId": "AiiQNWVk1Lg",
+      "videoId": "-rFHb9jSwpY",
       "title": "guess the kpop idol 💜 #kpop",
-      "views": 1166,
-      "score": 236.7,
+      "views": 1034,
+      "score": 230.4,
       "country": "Global",
-      "ageDays": 4.9
+      "ageDays": 4.4
     },
     {
       "videoId": "cweN0o4RoXg",
@@ -81,15 +89,7 @@
       "views": 3041,
       "score": 226.6,
       "country": null,
-      "ageDays": 45.9
-    },
-    {
-      "videoId": "6Stw3tuoWQI",
-      "title": "Japanese songs EVERYONE knows 🔥 #jpop",
-      "views": 1991,
-      "score": 198.6,
-      "country": "Asia",
-      "ageDays": 7.9
+      "ageDays": 46.9
     }
   ],
   "bottomTitles": [
@@ -99,7 +99,7 @@
       "views": 12,
       "score": 0.4,
       "country": null,
-      "ageDays": 49.6
+      "ageDays": 50.6
     },
     {
       "videoId": "vkEIwQ8ojLg",
@@ -107,7 +107,7 @@
       "views": 22,
       "score": 0.7,
       "country": null,
-      "ageDays": 64.9
+      "ageDays": 65.9
     },
     {
       "videoId": "rx_Ww50Zb3c",
@@ -115,7 +115,7 @@
       "views": 41,
       "score": 0.7,
       "country": null,
-      "ageDays": 37.6
+      "ageDays": 38.6
     },
     {
       "videoId": "aqIJfCd0aIk",
@@ -123,7 +123,7 @@
       "views": 15,
       "score": 0.9,
       "country": null,
-      "ageDays": 93.9
+      "ageDays": 94.9
     },
     {
       "videoId": "tHRevFmjmCQ",
@@ -131,103 +131,108 @@
       "views": 16,
       "score": 1.3,
       "country": null,
-      "ageDays": 62.5
+      "ageDays": 63.5
     }
   ],
   "titlePatterns": [
     {
       "name": "ALL CAPS word",
-      "n": 14,
+      "n": 15,
       "lift": 3
     },
     {
       "name": "has emoji",
-      "n": 130,
-      "lift": 2.31
+      "n": 132,
+      "lift": 2.33
     },
     {
       "name": "short (<= 40 chars)",
       "n": 53,
-      "lift": 1.15
+      "lift": 1.07
     },
     {
       "name": "question",
       "n": 14,
-      "lift": 0.57
+      "lift": 0.56
     },
     {
       "name": "mentions place",
       "n": 22,
-      "lift": 0.54
+      "lift": 0.53
     },
     {
       "name": "has number",
-      "n": 25,
+      "n": 26,
       "lift": 0.33
     }
   ],
   "countries": {
     "Asia": {
-      "n": 6,
-      "meanScore": 1621.9,
+      "n": 8,
+      "meanScore": 1190.8,
       "weight": 1.6
     },
     "Global": {
-      "n": 39,
-      "meanScore": 98.9,
-      "weight": 1.36
+      "n": 38,
+      "meanScore": 89.5,
+      "weight": 1.26
     }
   },
   "channels": {},
   "categories": {
     "quiz-songlist": {
-      "n": 6,
-      "meanScore": 1621.9,
+      "n": 7,
+      "meanScore": 1318,
       "weight": 1.6
     },
     "quiz-idol": {
       "n": 11,
-      "meanScore": 180.9,
+      "meanScore": 161,
       "weight": 1.6
+    },
+    "quiz-song": {
+      "n": 1,
+      "meanScore": 300.6,
+      "weight": 1
     },
     "quiz-character": {
       "n": 5,
-      "meanScore": 136.8,
+      "meanScore": 113.9,
       "weight": 1.6
     },
     "quiz-shape": {
       "n": 2,
-      "meanScore": 110.3,
+      "meanScore": 110.2,
       "weight": 1
     },
     "quiz-vtuber": {
       "n": 1,
-      "meanScore": 112.3,
+      "meanScore": 102.8,
       "weight": 1
     },
     "quiz-emoji": {
       "n": 6,
-      "meanScore": 38.4,
-      "weight": 0.69
+      "meanScore": 35.3,
+      "weight": 0.66
     },
     "quiz-silhouette": {
       "n": 5,
-      "meanScore": 48.5,
-      "weight": 1.01
+      "meanScore": 46.9,
+      "weight": 0.98
     },
     "quiz-outfit": {
-      "n": 4,
-      "meanScore": 69.3,
-      "weight": 1.31
+      "n": 3,
+      "meanScore": 67.2,
+      "weight": 1.24
     },
     "quiz-wyr": {
       "n": 4,
-      "meanScore": 21.6,
-      "weight": 0.62
+      "meanScore": 19.3,
+      "weight": 0.6
     },
     "quiz-trivia": {
       "n": 1,
-      "meanScore": 13.4,
+      "meanScore": 12,
       "weight": 1
     }
   },
@@ -235,47 +240,55 @@
   "history": [
     {
       "title": "BLACKPINK and solo songs everyone knows 🔥 #kpop",
-      "score": 8.113
+      "score": 7.908
     },
     {
       "title": "K-pop songs EVERYONE knows 🔥 #kpop",
-      "score": 7.925
+      "score": 7.791
     },
     {
-      "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
-      "score": 7.633
+      "title": "3rd gen K-pop songs EVERYONE knows 🔥 #kpop",
+      "score": 7.518
     },
     {
       "title": "K-pop songs NOBODY skips 🔥 #kpop",
-      "score": 7.202
+      "score": 6.973
+    },
+    {
+      "title": "K-pop girl group songs EVERYONE knows 🔥 #kpop",
+      "score": 6.897
     },
     {
       "title": "Name the K-Pop Idol Before It Unblurs 💜 #kpop",
-      "score": 6.518
+      "score": 6.351
+    },
+    {
+      "title": "Guess the anime opening before the reveal 🔥 #anime",
+      "score": 5.709
     },
     {
       "title": "Guess the Anime Character (Christmas Edition) 🎄",
-      "score": 5.793
+      "score": 5.457
     },
     {
       "title": "guess the kpop idol 💜 #kpop",
-      "score": 5.698
-    },
-    {
-      "title": "guess the kpop idol 💜 #kpop",
-      "score": 5.471
+      "score": 5.444
     },
     {
       "title": "Name the K-Pop Idol Before It Unblurs 🔥 #kpop",
       "score": 5.427
     },
     {
-      "title": "Japanese songs EVERYONE knows 🔥 #jpop",
-      "score": 5.296
+      "title": "guess the kpop idol 💜 #kpop",
+      "score": 5.289
     },
     {
       "title": "Guess the K-Pop Idol 🤯 #kpop",
-      "score": 5.197
+      "score": 5.198
+    },
+    {
+      "title": "Japanese songs EVERYONE knows 🔥 #jpop",
+      "score": 5.179
     },
     {
       "title": "guess the country by its shape 🔥 #geography",
@@ -291,11 +304,11 @@
     },
     {
       "title": "guess the kpop idol 💜 #kpop",
-      "score": 4.798
+      "score": 4.788
     },
     {
       "title": "Name the Country From Its Outline 🧠 #geography",
-      "score": 4.749
+      "score": 4.748
     },
     {
       "title": "Can You Recognize These 3 Countries? 🔥 #geography",
@@ -304,10 +317,6 @@
     {
       "title": "guess the kpop song from emojis quiz 🎶 #kpop",
       "score": 4.732
-    },
-    {
-      "title": "guess the vtuber 👀 #vtuber",
-      "score": 4.73
     },
     {
       "title": "guess the kpop song from emojis ⚡ #kpop",
@@ -322,12 +331,12 @@
       "score": 4.673
     },
     {
-      "title": "Guess the Anime Character (Christmas Edition) 🎄",
-      "score": 4.659
-    },
-    {
       "title": "Name the Country From Its Outline 🤯 #geography",
       "score": 4.653
+    },
+    {
+      "title": "guess the vtuber 👀 #vtuber",
+      "score": 4.642
     },
     {
       "title": "guess the kpop idol quiz #kpop",
@@ -362,16 +371,12 @@
       "score": 4.556
     },
     {
-      "title": "guess the kpop christmas song from emojis 🎄 #kpop",
-      "score": 4.538
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "score": 4.515
     },
     {
       "title": "Guess the Anime Character (Maid Cafe Edition) ☕",
       "score": 4.494
-    },
-    {
-      "title": "guess the kpop idol 💜 #kpop",
-      "score": 4.452
     },
     {
       "title": "Guess the Anime Character (Christmas Edition) 🎄",
@@ -380,6 +385,10 @@
     {
       "title": "guess the kpop idol (christmas edition) 🎄 #kpop",
       "score": 4.449
+    },
+    {
+      "title": "guess the kpop christmas song from emojis 🎄 #kpop",
+      "score": 4.428
     },
     {
       "title": "guess the kpop idol without pausing 💜 #kpop",
@@ -396,6 +405,10 @@
     {
       "title": "Guess the K-Pop Song in 3 Seconds 👀 #kpop",
       "score": 4.379
+    },
+    {
+      "title": "guess the kpop idol 💜 #kpop",
+      "score": 4.377
     },
     {
       "title": "Anime Outfit Quiz: Christmas Edition 🎄",
@@ -427,7 +440,7 @@
     },
     {
       "title": "VTuber Quiz: Easy to IMPOSSIBLE 🦊 #vtuber",
-      "score": 4.323
+      "score": 4.324
     },
     {
       "title": "Country Shape Quiz: Easy to IMPOSSIBLE 🔥 #geography",
@@ -447,10 +460,6 @@
     },
     {
       "title": "Guess the Country by Its Shape 🗺️ #geography",
-      "score": 4.28
-    },
-    {
-      "title": "Guess the Anime Character (Christmas Edition) 🎄",
       "score": 4.28
     },
     {
@@ -494,6 +503,10 @@
       "score": 4.191
     },
     {
+      "title": "Guess the Anime Character (Christmas Edition) 🎄",
+      "score": 4.189
+    },
+    {
       "title": "asian food quiz: can you get 3/3 💜 #asianfood",
       "score": 4.17
     },
@@ -510,20 +523,16 @@
       "score": 4.147
     },
     {
-      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
-      "score": 4.141
-    },
-    {
       "title": "guess the city photo quiz asia #asia",
       "score": 4.094
     },
     {
-      "title": "Anime Outfit Quiz: Christmas Edition 🎄",
-      "score": 4.076
-    },
-    {
       "title": "guess the dish name asian food 🍜 #asianfood",
       "score": 4.074
+    },
+    {
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
+      "score": 4.045
     },
     {
       "title": "guess the city name: asia photo quiz 🧠 #asia",
@@ -532,6 +541,10 @@
     {
       "title": "Anime Eyes Quiz: Glasses Edition 👓",
       "score": 4.018
+    },
+    {
+      "title": "Anime Outfit Quiz: Christmas Edition 🎄",
+      "score": 3.996
     },
     {
       "title": "How Well Do You Know Chinese Movies?",
@@ -546,10 +559,6 @@
       "score": 3.931
     },
     {
-      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
-      "score": 3.928
-    },
-    {
       "title": "Anime Emoji Quiz: Easy to IMPOSSIBLE 🔥",
       "score": 3.923
     },
@@ -558,12 +567,12 @@
       "score": 3.908
     },
     {
-      "title": "The Hardest Would You Rather #asianfood",
+      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
       "score": 3.882
     },
     {
-      "title": "Guess the K-Pop Song From Emojis 🎶",
-      "score": 3.88
+      "title": "The Hardest Would You Rather #asianfood",
+      "score": 3.882
     },
     {
       "title": "would you rather (food edition) 🧠 #asianfood",
@@ -578,8 +587,8 @@
       "score": 3.791
     },
     {
-      "title": "Would You Rather: Christmas Edition 🎄",
-      "score": 3.781
+      "title": "Guess the K-Pop Song From Emojis 🎶",
+      "score": 3.756
     },
     {
       "title": "guess the anime from emojis 🎬 #anime",
@@ -594,12 +603,16 @@
       "score": 3.695
     },
     {
-      "title": "Guess the K-Pop Song From Emojis 🎶",
-      "score": 3.66
-    },
-    {
       "title": "Name the Anime Character From Their Shadow ⚡",
       "score": 3.648
+    },
+    {
+      "title": "Would You Rather: Christmas Edition 🎄",
+      "score": 3.588
+    },
+    {
+      "title": "Guess the K-Pop Song From Emojis 🎶",
+      "score": 3.577
     },
     {
       "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
@@ -630,10 +643,6 @@
       "score": 3.329
     },
     {
-      "title": "Most awaited anime of Winter 2027 🔥 #anime",
-      "score": 3.279
-    },
-    {
       "title": "Guess the Anime Song: Can You Name All 3? 👀",
       "score": 3.237
     },
@@ -646,12 +655,16 @@
       "score": 3.22
     },
     {
-      "title": "Would You Rather: K-Pop Christmas Edition 🎄 #kpop",
-      "score": 3.193
-    },
-    {
       "title": "guess the anime character by voice 🎧",
       "score": 3.165
+    },
+    {
+      "title": "Most awaited anime of Winter 2027 🔥 #anime",
+      "score": 3.132
+    },
+    {
+      "title": "Would You Rather: K-Pop Christmas Edition 🎄 #kpop",
+      "score": 3.118
     },
     {
       "title": "Only Real Otakus Get 3/3 🎶 #anime",
@@ -686,16 +699,16 @@
       "score": 2.762
     },
     {
-      "title": "Anime Quiz: Christmas Edition 🎄",
-      "score": 2.666
-    },
-    {
       "title": "would you rather (kpop christmas edition) 🎄 #kpop",
       "score": 2.646
     },
     {
       "title": "How Well Do You Know Asian Food? 👀 #asianfood",
       "score": 2.636
+    },
+    {
+      "title": "Anime Quiz: Christmas Edition 🎄",
+      "score": 2.566
     },
     {
       "title": "Can You Name These Anime Outfits? 🧠 #anime",
@@ -714,16 +727,16 @@
       "score": 2.396
     },
     {
-      "title": "Guess the K-Pop Idol 🔥 #kpop",
-      "score": 2.229
-    },
-    {
       "title": "guess the kpop song quiz: 3/3 challenge 🎶 #kpop",
       "score": 2.217
     },
     {
       "title": "guess the kpop song from emojis 🎶",
       "score": 2.179
+    },
+    {
+      "title": "Guess the K-Pop Idol 🔥 #kpop",
+      "score": 2.139
     },
     {
       "title": "Guess the Anime Opening in 3 Seconds 🧠 #anime",
@@ -751,7 +764,7 @@
     },
     {
       "title": "She Quit Her TV Job Before the Internship Began | An Exciting Offer S7 EP1",
-      "score": 1.705
+      "score": 1.726
     },
     {
       "title": "Who Would You Pick? Anime Edition ⚔️",
@@ -771,7 +784,7 @@
     },
     {
       "title": "The Guest Started Interviewing Him | An Exciting Offer S7 EP3",
-      "score": 1.018
+      "score": 1.014
     },
     {
       "title": "asia city quiz: ice festival capital bund 🧠 #asia",
@@ -802,6 +815,6 @@
       "score": 0.358
     }
   ],
-  "promptSummary": "Based on 142 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 42.4/day):\nTitles that performed BEST for us:\n  - \"BLACKPINK and solo songs everyone knows 🔥 #kpop\" (16,099 views, Asia)\n  - \"K-pop songs EVERYONE knows 🔥 #kpop\" (22,119 views, Asia)\n  - \"K-pop girl group songs EVERYONE knows 🔥 #kpop\" (3,613 views, Asia)\n  - \"K-pop songs NOBODY skips 🔥 #kpop\" (5,313 views, Asia)\n  - \"Name the K-Pop Idol Before It Unblurs 💜 #kpop\" (3,409 views, Global)\n  - \"Guess the Anime Character (Christmas Edition) 🎄\" (987 views, Global)\nTitles that performed WORST for us:\n  - \"chinese map quiz: can you name 3/3? 🎧 #china\" (12 views)\n  - \"Would You Rather: Maid Cafe Edition ☕\" (22 views)\n  - \"Two Go Home on Day One | An Exciting Offer S7 EP2\" (41 views)\nPatterns that WORK for this channel: ALL CAPS word (x3), has emoji (x2.31), short (<= 40 chars) (x1.15)\nPatterns that UNDER-perform: question (x0.57), mentions place (x0.54), has number (x0.33)\nBest performing countries: Asia (x1.6, 6 shorts), Global (x1.36, 39 shorts); weakest: Asia (x1.6), Global (x1.36)",
-  "summaryLine": "Best recent: \"BLACKPINK and solo songs everyone knows 🔥 #kpop\" (16,099 views, 3336.9/day) — typical short 42.4/day over 142 shorts"
+  "promptSummary": "Based on 144 of our own recent shorts (score = views per day in the first 2 weeks, typical short gets 42.9/day):\nTitles that performed BEST for us:\n  - \"BLACKPINK and solo songs everyone knows 🔥 #kpop\" (16,536 views, Asia)\n  - \"K-pop songs EVERYONE knows 🔥 #kpop\" (22,350 views, Asia)\n  - \"3rd gen K-pop songs EVERYONE knows 🔥 #kpop\" (3,269 views, Asia)\n  - \"K-pop songs NOBODY skips 🔥 #kpop\" (5,552 views, Asia)\n  - \"K-pop girl group songs EVERYONE knows 🔥 #kpop\" (3,967 views, Asia)\n  - \"Name the K-Pop Idol Before It Unblurs 💜 #kpop\" (3,421 views, Global)\nTitles that performed WORST for us:\n  - \"chinese map quiz: can you name 3/3? 🎧 #china\" (12 views)\n  - \"Would You Rather: Maid Cafe Edition ☕\" (22 views)\n  - \"Two Go Home on Day One | An Exciting Offer S7 EP2\" (41 views)\nPatterns that WORK for this channel: ALL CAPS word (x3), has emoji (x2.33)\nPatterns that UNDER-perform: question (x0.56), mentions place (x0.53), has number (x0.33)\nBest performing countries: Asia (x1.6, 8 shorts), Global (x1.26, 38 shorts); weakest: Asia (x1.6), Global (x1.26)",
+  "summaryLine": "Best recent: \"BLACKPINK and solo songs everyone knows 🔥 #kpop\" (16,536 views, 2716.7/day) — typical short 42.9/day over 144 shorts"
 }

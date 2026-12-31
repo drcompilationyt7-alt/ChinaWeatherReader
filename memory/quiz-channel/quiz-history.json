@@ -5668,6 +5668,46 @@
     "titleStyle": "casual",
     "descHook": "op-pick-comment"
    }
+  },
+  {
+   "videoId": "pDLmll5OLC8",
+   "url": "https://www.youtube.com/watch?v=pDLmll5OLC8",
+   "postedAt": "2026-12-31T09:37:02.780Z",
+   "publishAt": "2026-12-31T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "gen_kpop_4th",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-gen",
+   "title": "4th gen K-pop songs EVERYONE knows 🔥 #kpop",
+   "answers": [
+    "song:super-shy-newjeans",
+    "song:cupid-fifty-fifty",
+    "song:wannabe-itzy",
+    "song:supernova-aespa",
+    "song:unforgiven-le-sserafim",
+    "song:maniac-stray-kids",
+    "song:love-dive-ive"
+   ]
+  },
+  {
+   "videoId": "6X56pNSeqEQ",
+   "url": "https://www.youtube.com/watch?v=6X56pNSeqEQ",
+   "postedAt": "2026-12-31T09:37:43.683Z",
+   "publishAt": "2027-01-01T01:00:00.000Z",
+   "format": "song",
+   "theme": "kpop",
+   "seed": null,
+   "length": "clips",
+   "hookV2": true,
+   "titleTemplate": "song-guess-0",
+   "title": "Guess the K-pop song before the reveal 🔥 #kpop",
+   "answers": [
+    "song:like-jennie-jennie",
+    "song:standing-next-to-you-jung-kook",
+    "song:ditto-newjeans"
+   ]
   }
  ]
 }
