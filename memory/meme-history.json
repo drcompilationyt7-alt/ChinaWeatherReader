@@ -5533,6 +5533,43 @@
     167.345,
     199.182
    ]
+  },
+  {
+   "videoId": "__N9wCBBUeI",
+   "url": "https://www.youtube.com/watch?v=__N9wCBBUeI",
+   "postedAt": "2027-01-01T16:14:52.958Z",
+   "publishAt": "2027-01-01T23:00:00.000Z",
+   "contentType": "ranking-edit",
+   "song": "one_piece_strongest",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Strongest One Piece characters, ranked 🔥 #onepiece",
+   "clipIds": [
+    "Hd1PdF9YCqI",
+    "O0SOLYyD-dw",
+    "zwA3BXqHp9A",
+    "Wm3hvCKIuus"
+   ],
+   "clipChannels": [
+    "@Molob",
+    "@lohaxx",
+    "@GOJO",
+    "@primalkzae"
+   ],
+   "settings": {
+    "topic": "one_piece_strongest",
+    "look": "cards",
+    "entries": [
+     "#5 ZORO",
+     "#4 MIHAWK",
+     "#3 LUFFY",
+     "#2 SHANKS"
+    ],
+    "pool": "ranking"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }

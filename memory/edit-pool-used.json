@@ -862,6 +862,46 @@
      21.23
     ]
    ]
+  },
+  "ranking/clip/r_Hd1PdF9YCqI_9000": {
+   "used_at": "2027-01-01T16:14:53Z",
+   "video": "ranking_one_piece_strongest.mp4",
+   "windows": [
+    [
+     1.5,
+     13
+    ]
+   ]
+  },
+  "ranking/clip/r_O0SOLYyD-dw_2000": {
+   "used_at": "2027-01-01T16:14:53Z",
+   "video": "ranking_one_piece_strongest.mp4",
+   "windows": [
+    [
+     10,
+     19.5
+    ]
+   ]
+  },
+  "ranking/clip/r_zwA3BXqHp9A_1860": {
+   "used_at": "2027-01-01T16:14:53Z",
+   "video": "ranking_one_piece_strongest.mp4",
+   "windows": [
+    [
+     2.13,
+     13.83
+    ]
+   ]
+  },
+  "ranking/clip/r_Wm3hvCKIuus_0": {
+   "used_at": "2027-01-01T16:14:53Z",
+   "video": "ranking_one_piece_strongest.mp4",
+   "windows": [
+    [
+     8.43,
+     19
+    ]
+   ]
   }
  },
  "moments": {},
@@ -1881,10 +1921,6 @@
   ]
  },
  "ranking_recent": [
-  "RUmbKz26g58",
-  "_vbopT2iFFQ",
-  "pT7ZJ_iYVzQ",
-  "8uOWcT-iNMQ",
   "cl6fuZpeDo8",
   "NpDHWqNW2oI",
   "hMZpKQrFlI4",
@@ -1930,7 +1966,11 @@
   "RNWO4T70sQE",
   "F5FwME1l4K4",
   "zWbTKJMevd0",
-  "NM7JSgoE-JQ"
+  "NM7JSgoE-JQ",
+  "Hd1PdF9YCqI",
+  "O0SOLYyD-dw",
+  "zwA3BXqHp9A",
+  "Wm3hvCKIuus"
  ],
  "ranking_topics_recent": [
   "jjk_strongest",
@@ -1950,7 +1990,8 @@
   "best_waifu",
   "romance_sad",
   "action_peak",
-  "romance_new"
+  "romance_new",
+  "one_piece_strongest"
  ],
  "ranking_lists": [
   {
@@ -2127,6 +2168,16 @@
     "MAKEINE",
     "BLUE BOX",
     "A SIGN OF AFFECTION"
+   ],
+   "format": "open1"
+  },
+  {
+   "topic": "one_piece_strongest",
+   "entries": [
+    "ZORO",
+    "MIHAWK",
+    "LUFFY",
+    "SHANKS"
    ],
    "format": "open1"
   }
