@@ -1,23 +1,3 @@
 {
- "items": [
-  {
-   "type": "sound",
-   "songId": "tones_and_i_dance_monkey",
-   "title": "Tones and I - Dance Monkey (Anime Remix)",
-   "contentType": "sound-edit",
-   "categoryId": "1",
-   "facts": {
-    "keyword": "anime sound design edit",
-    "vibe": "impact",
-    "song": "Dance Monkey",
-    "artist": "Tones and I",
-    "source": null,
-    "theme": "anime"
-   },
-   "shortVideoId": "jeG29wzn5mk",
-   "shortUrl": "https://www.youtube.com/watch?v=jeG29wzn5mk",
-   "publishAt": "2027-01-01T12:00:00.000Z",
-   "at": "2027-01-01T12:02:56.957Z"
-  }
- ]
+ "items": []
 }

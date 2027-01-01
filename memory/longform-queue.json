@@ -376,6 +376,68 @@
      "keyword": "anime sound design edit"
     }
    }
+  },
+  {
+   "id": "sound-jeG29wzn5mk",
+   "type": "sound",
+   "status": "queued",
+   "createdAt": "2027-01-01T12:34:36.916Z",
+   "shortVideoId": "jeG29wzn5mk",
+   "shortUrl": "https://www.youtube.com/watch?v=jeG29wzn5mk",
+   "shortTitle": "Tones and I - Dance Monkey (Anime Remix)",
+   "shortPublishAt": "2027-01-01T12:00:00.000Z",
+   "dueAt": "2027-01-08T16:00:00.000Z",
+   "asset": {
+    "store": "release:longform-queue",
+    "name": "sound-jeG29wzn5mk.mp4",
+    "thumb": "sound-jeG29wzn5mk.jpg"
+   },
+   "title": "Tones and I - Dance Monkey (Anime Remix, Extended)",
+   "description": "anime sound design edit syncs every hit and bass drop of dance monkey to clean anime cuts full version 🎶\n\nrate this edit 1-10 👇\n\nThe longer version of one of our Shorts.\n\nMore edits every day on this channel.\n\n#anime #animeedit",
+   "tags": [
+    "anime sound design edit",
+    "anime",
+    "Dance Monkey",
+    "Tones and I",
+    "anime edit",
+    "edit",
+    "amv",
+    "sound design anime edit",
+    "anime sound design",
+    "anime dance monkey",
+    "anime amv dance monkey"
+   ],
+   "categoryId": "1",
+   "playlistTitle": "full edits",
+   "metaChoice": {
+    "pool": "meme/sound-long",
+    "arms": {
+     "contentType": "sound-long",
+     "emojiSet": "fire",
+     "hashtagSet": "minimal",
+     "titleStyle": "artist-remix",
+     "ovStyle": "ov-llm",
+     "descHook": "llm-line",
+     "titlePattern": "anime sound design edit | {song} {e}"
+    },
+    "modes": {
+     "titleStyle": "thompson",
+     "ovStyle": "thompson",
+     "hashtagSet": "thompson",
+     "emojiSet": "thompson",
+     "descHook": "explore"
+    },
+    "title": "Tones and I - Dance Monkey (Anime Remix, Extended)",
+    "onVideoTitle": "anime sound design edit",
+    "titleSource": "fixed",
+    "templateId": null,
+    "facts": {
+     "song": "Dance Monkey",
+     "artist": "Tones and I",
+     "theme": "anime",
+     "keyword": "anime sound design edit"
+    }
+   }
   }
  ]
 }
