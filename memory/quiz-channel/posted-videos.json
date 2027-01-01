@@ -1,28 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=67gIasGaKFk",
-      "title": "Guess the K-Pop Idol 🤯 #kpop",
-      "country": "Global",
-      "postedAt": "2026-12-01T15:37:33.757Z",
-      "videoId": "67gIasGaKFk",
-      "category": "quiz-idol",
-      "titleSource": "idol-guess",
-      "quizFormat": "idol",
-      "quizTheme": "kpop"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=aEFCIVT9rQw",
-      "title": "Anime Silhouette Quiz: Christmas Edition 🎄",
-      "country": "Global",
-      "postedAt": "2026-12-02T04:47:15.470Z",
-      "videoId": "aEFCIVT9rQw",
-      "category": "quiz-silhouette",
-      "titleSource": "sil-guess",
-      "quizFormat": "silhouette",
-      "quizTheme": "anime"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=9MjBkgWFBdE",
       "title": "guess the kpop song from emojis 🤯 #kpop",
       "country": "Global",
@@ -548,6 +526,28 @@
       "category": "quiz-song",
       "titleSource": "song-guess-0",
       "quizFormat": "song",
+      "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yslOl08MCKs",
+      "title": "K-pop boy group songs EVERYONE knows 🔥 #kpop",
+      "country": "Asia",
+      "postedAt": "2027-01-01T09:58:10.247Z",
+      "videoId": "yslOl08MCKs",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-group",
+      "quizFormat": "songlist",
+      "quizTheme": "group_kpop_boys"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=L3H-JiSwoiU",
+      "title": "How Well Do You Know K-Pop? ⚡ #kpop",
+      "country": "Global",
+      "postedAt": "2027-01-01T10:02:20.023Z",
+      "videoId": "L3H-JiSwoiU",
+      "category": "quiz-trivia",
+      "titleSource": "trivia-howwell",
+      "quizFormat": "trivia",
       "quizTheme": "kpop"
     }
   ]

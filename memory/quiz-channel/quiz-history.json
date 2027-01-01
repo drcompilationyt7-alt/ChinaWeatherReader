@@ -5708,6 +5708,62 @@
     "song:standing-next-to-you-jung-kook",
     "song:ditto-newjeans"
    ]
+  },
+  {
+   "videoId": "yslOl08MCKs",
+   "url": "https://www.youtube.com/watch?v=yslOl08MCKs",
+   "postedAt": "2027-01-01T09:58:10.244Z",
+   "publishAt": "2027-01-01T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "group_kpop_boys",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-group",
+   "title": "K-pop boy group songs EVERYONE knows 🔥 #kpop",
+   "answers": [
+    "song:butter-bts",
+    "song:bang-bang-bang-bigbang",
+    "song:love-scenario-ikon",
+    "song:growl-exo",
+    "song:ring-ding-dong-shinee",
+    "song:super-seventeen",
+    "song:god-s-menu-stray-kids"
+   ]
+  },
+  {
+   "videoId": "L3H-JiSwoiU",
+   "url": "https://www.youtube.com/watch?v=L3H-JiSwoiU",
+   "postedAt": "2027-01-01T10:02:19.839Z",
+   "publishAt": "2027-01-02T01:00:00.000Z",
+   "format": "trivia",
+   "theme": "kpop",
+   "seed": 696909918,
+   "length": "quick",
+   "hookV2": true,
+   "aiLines": [
+    {
+     "slot": "outro",
+     "used": "ai",
+     "line": "Comment your score below!",
+     "template": "Comment your score below!",
+     "sec": 1.55
+    }
+   ],
+   "titleTemplate": "trivia-howwell",
+   "title": "How Well Do You Know K-Pop? ⚡ #kpop",
+   "answers": [
+    "trivia:which group released the hit song 'ddu-du ddu-du'?",
+    "trivia:which group released the viral hit 'cheer up'?",
+    "trivia:which k-pop group released \"ring ding dong\" in 2009?"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-quiz-sparks",
+    "hashtagSet": "title-tag",
+    "titleStyle": "challenge",
+    "descHook": "op-score-challenge"
+   }
   }
  ]
 }
