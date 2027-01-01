@@ -488,7 +488,8 @@
    "start": 73.6,
    "len": 8.824,
    "bar": 1.765,
-   "shots": 9
+   "shots": 24,
+   "h": 720
   },
   "plastic-love-mariya-takeuchi": {
    "video": "T_lC2O1oIew",
@@ -496,8 +497,10 @@
    "start": 123.44,
    "len": 8.127,
    "bar": 2.322,
-   "shots": 6,
-   "views": 82550907
+   "shots": 9,
+   "views": 83044906,
+   "h": 1080,
+   "full": 15.093
   },
   "blue-bird-ikimono-gakari": {
    "video": "nrWXbgg325s",
@@ -505,7 +508,9 @@
    "start": 73.77,
    "len": 7.895,
    "bar": 1.579,
-   "shots": 4
+   "shots": 4,
+   "h": 2160,
+   "full": 15.79
   },
   "gangnam-style-psy": {
    "video": "9bZkp7q19f0",
@@ -513,8 +518,10 @@
    "start": 70.92,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 3,
-   "views": 6176556508
+   "shots": 9,
+   "views": 6192232432,
+   "h": 1080,
+   "full": 14.862
   },
   "first-love-hikaru-utada": {
    "video": "GcpsTmDO9k0",
@@ -522,8 +529,9 @@
    "start": 156.4,
    "len": 8.081,
    "bar": 2.694,
-   "shots": 8,
-   "views": 23154451
+   "shots": 23,
+   "views": 23492908,
+   "h": 2160
   },
   "fantastic-baby-bigbang": {
    "video": "AAbokV76tkU",
@@ -531,8 +539,10 @@
    "start": 72.01,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 23,
-   "views": 683651312
+   "shots": 41,
+   "views": 684709908,
+   "h": 1080,
+   "full": 14.862
   },
   "ponponpon-kyary-pamyu-pamyu": {
    "video": "yzC4hFK5P3g",
@@ -540,8 +550,10 @@
    "start": 42.01,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 12,
-   "views": 215349458
+   "shots": 20,
+   "views": 215523676,
+   "h": 1080,
+   "full": 14.862
   },
   "silhouette-kana-boon": {
    "video": "Lno1b9OwD20",
@@ -549,7 +561,9 @@
    "start": 65.78,
    "len": 7.802,
    "bar": 2.601,
-   "shots": 24
+   "shots": 33,
+   "h": 1920,
+   "full": 15.605
   },
   "bang-bang-bang-bigbang": {
    "video": "2ips2mM7Zqw",
@@ -557,8 +571,10 @@
    "start": 59.78,
    "len": 8.824,
    "bar": 1.765,
-   "shots": 16,
-   "views": 866898986
+   "shots": 30,
+   "views": 868850379,
+   "h": 1080,
+   "full": 15.884
   },
   "ppap-pikotaro": {
    "video": "Ct6BUPvE2sM",
@@ -566,8 +582,9 @@
    "start": 92.36,
    "len": 8.824,
    "bar": 1.765,
-   "shots": 4,
-   "views": 518189637
+   "shots": 10,
+   "views": 518719506,
+   "h": 1080
   },
   "boombayah-blackpink": {
    "video": "bwmSjveL3Lc",
@@ -575,8 +592,10 @@
    "start": 19.39,
    "len": 7.802,
    "bar": 1.95,
-   "shots": 15,
-   "views": 1913865041
+   "shots": 39,
+   "views": 1915960693,
+   "h": 1080,
+   "full": 15.602
   },
   "uchiage-hanabi-daoko-x-kenshi-yonezu": {
    "video": "UUxhE_uyunE",
@@ -584,8 +603,10 @@
    "start": 71.41,
    "len": 7.523,
    "bar": 2.508,
-   "shots": 7,
-   "views": 3172570
+   "shots": 16,
+   "views": 3174204,
+   "h": 1080,
+   "full": 15.047
   },
   "new-genesis-ado": {
    "video": "1FliVTcX8bQ",
@@ -601,8 +622,10 @@
    "start": 45.59,
    "len": 8.359,
    "bar": 1.393,
-   "shots": 17,
-   "views": 609617566
+   "shots": 24,
+   "views": 610209432,
+   "h": 1080,
+   "full": 15.324
   },
   "lemon-kenshi-yonezu": {
    "video": "SX_ViT4Ra7k",
@@ -610,8 +633,10 @@
    "start": 68.55,
    "len": 8.359,
    "bar": 2.786,
-   "shots": 3,
-   "views": 1008383793
+   "shots": 4,
+   "views": 1009946708,
+   "h": 1080,
+   "full": 13.931
   },
   "asterisk-orange-range": {
    "video": "GH0zZgI205s",
@@ -619,7 +644,8 @@
    "start": 61.79,
    "len": 7.802,
    "bar": 1.95,
-   "shots": 15
+   "shots": 26,
+   "h": 1080
   },
   "tt-twice": {
    "video": "ePpPVE-GGJw",
@@ -627,8 +653,10 @@
    "start": 125.95,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 5,
-   "views": 723276636
+   "shots": 11,
+   "views": 723661073,
+   "h": 1080,
+   "full": 14.862
   },
   "racing-into-the-night-yoasobi": {
    "video": "QdnVT22LBBs",
@@ -636,8 +664,9 @@
    "start": 207.28,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 19,
-   "views": 19694575
+   "shots": 41,
+   "views": 19718690,
+   "h": 2160
   },
   "rolling-star-yui": {
    "video": "PSDIaaRC3jc",
@@ -645,7 +674,8 @@
    "start": 84.42,
    "len": 8.916,
    "bar": 1.486,
-   "shots": 23
+   "shots": 23,
+   "h": 1080
   },
   "ddu-du-ddu-du-blackpink": {
    "video": "IHNzOHi8sJs",
@@ -653,8 +683,10 @@
    "start": 77.74,
    "len": 8.359,
    "bar": 1.672,
-   "shots": 17,
-   "views": 2425588686
+   "shots": 26,
+   "views": 2427430909,
+   "h": 1080,
+   "full": 15.047
   },
   "pretender-official-hige-dandism": {
    "video": "TQ8WlA2GXbk",
@@ -671,7 +703,9 @@
    "start": 48.5,
    "len": 7.523,
    "bar": 2.508,
-   "shots": 27
+   "shots": 37,
+   "h": 1080,
+   "full": 15.047
   },
   "love-scenario-ikon": {
    "video": "vecSVX1QYbQ",
@@ -679,8 +713,10 @@
    "start": 6.34,
    "len": 8.173,
    "bar": 2.043,
-   "shots": 8,
-   "views": 770903116
+   "shots": 10,
+   "views": 772743447,
+   "h": 1080,
+   "full": 16.345
   },
   "hakujitsu-king-gnu": {
    "video": "ony539T074w",
@@ -714,8 +750,9 @@
    "start": 144.19,
    "len": 9.195,
    "bar": 3.065,
-   "shots": 2,
-   "views": 162725774
+   "shots": 1,
+   "views": 163695050,
+   "h": 2160
   },
   "boy-with-luv-bts": {
    "video": "XsX3ATc3FbA",
@@ -723,8 +760,10 @@
    "start": 78.48,
    "len": 8.173,
    "bar": 2.043,
-   "shots": 3,
-   "views": 1983722775
+   "shots": 8,
+   "views": 1987402771,
+   "h": 1080,
+   "full": 16.345
   },
   "usseewa-ado": {
    "video": "Qp3b-RXtz4w",
@@ -732,8 +771,9 @@
    "start": 50.48,
    "len": 8.081,
    "bar": 2.694,
-   "shots": 8,
-   "views": 435832567
+   "shots": 11,
+   "views": 437226362,
+   "h": 1080
   },
   "the-rumbling-sim": {
    "video": "ai_6atTopTE",
@@ -749,8 +789,10 @@
    "start": 73.8,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 16,
-   "views": 2261060730
+   "shots": 30,
+   "views": 2263432351,
+   "h": 1080,
+   "full": 14.862
   },
   "night-dancer-imase": {
    "video": "kagoEGKHZvU",
@@ -758,8 +800,10 @@
    "start": 71.93,
    "len": 8.173,
    "bar": 2.043,
-   "shots": 6,
-   "views": 392271971
+   "shots": 14,
+   "views": 394673485,
+   "h": 2160,
+   "full": 16.345
   },
   "kaikai-kitan-eve": {
    "video": "GwaRztMaoY0",
@@ -767,7 +811,8 @@
    "start": 59.64,
    "len": 7.802,
    "bar": 2.601,
-   "shots": 10
+   "shots": 21,
+   "h": 1080
   },
   "dynamite-bts": {
    "video": "gdZLi9oWNZg",
@@ -775,8 +820,10 @@
    "start": 154.29,
    "len": 8.545,
    "bar": 2.136,
-   "shots": 14,
-   "views": 2182382696
+   "shots": 22,
+   "views": 2187332259,
+   "h": 1080,
+   "full": 14.953
   },
   "show-ado": {
    "video": "pgXpM4l_MwI",
@@ -784,8 +831,9 @@
    "start": 66.44,
    "len": 8.824,
    "bar": 1.765,
-   "shots": 12,
-   "views": 285695196
+   "shots": 14,
+   "views": 286539206,
+   "h": 1080
   },
   "ao-no-sumika-tatsuya-kitani": {
    "video": "1zzoHDaqVEE",
@@ -801,8 +849,10 @@
    "start": 41.86,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 32,
-   "views": 1386389064
+   "shots": 63,
+   "views": 1387090741,
+   "h": 2160,
+   "full": 14.862
   },
   "specialz-king-gnu": {
    "video": "5yb2N3pnztU",
@@ -810,7 +860,9 @@
    "start": 50.85,
    "len": 8.173,
    "bar": 2.043,
-   "shots": 40
+   "shots": 57,
+   "h": 2160,
+   "full": 16.345
   },
   "butter-bts": {
    "video": "WMweEpGlu_U",
@@ -818,8 +870,10 @@
    "start": 11.13,
    "len": 8.545,
    "bar": 2.136,
-   "shots": 10,
-   "views": 1128308666
+   "shots": 17,
+   "views": 1130820854,
+   "h": 1080,
+   "full": 14.953
   },
   "lost-in-paradise-ali": {
    "video": "6riDJMI-Y8U",
@@ -835,8 +889,9 @@
    "start": 144.2,
    "len": 8.359,
    "bar": 1.672,
-   "shots": 14,
-   "views": 26615
+   "shots": 28,
+   "views": 27680,
+   "h": 1080
   },
   "love-dive-ive": {
    "video": "Y8JFxS1HlDo",
@@ -844,8 +899,10 @@
    "start": 42.24,
    "len": 8.173,
    "bar": 2.043,
-   "shots": 20,
-   "views": 345325192
+   "shots": 37,
+   "views": 345995700,
+   "h": 2160,
+   "full": 16.345
   },
   "pink-venom-blackpink": {
    "video": "gQlMMD8auMs",
@@ -853,8 +910,10 @@
    "start": 54.07,
    "len": 8.081,
    "bar": 2.694,
-   "shots": 25,
-   "views": 1122508361
+   "shots": 44,
+   "views": 1125001834,
+   "h": 2160,
+   "full": 16.163
   },
   "theme-21355": {
    "video": "vFfXjuVA1Jk",
@@ -1005,7 +1064,9 @@
    "start": 32.45,
    "len": 7.43,
    "bar": 1.858,
-   "shots": 20
+   "shots": 24,
+   "h": 2160,
+   "full": 14.862
   },
   "supernova-aespa": {
    "video": "phuiiNCxRMg",
@@ -1031,7 +1092,9 @@
    "start": 20.05,
    "len": 7.802,
    "bar": 2.601,
-   "shots": 38
+   "shots": 51,
+   "h": 1080,
+   "full": 15.605
   },
   "whistle-blackpink": {
    "video": "dISNgvVpWlo",
@@ -1066,7 +1129,9 @@
    "start": 55.38,
    "len": 8.081,
    "bar": 2.694,
-   "shots": 37
+   "shots": 44,
+   "h": 1080,
+   "full": 16.163
   },
   "mic-drop-bts": {
    "video": "WEkt5v666yU",
@@ -1146,7 +1211,8 @@
    "start": 92.2,
    "len": 8.824,
    "bar": 1.765,
-   "shots": 24
+   "shots": 40,
+   "h": 1080
   },
   "after-like-ive": {
    "video": "jKbWN9qgeiY",
@@ -1773,8 +1839,10 @@
    "start": 60.59,
    "len": 8.359,
    "bar": 1.393,
-   "shots": 34,
-   "auto": "2026-12-28"
+   "shots": 55,
+   "auto": "2026-12-28",
+   "h": 1074,
+   "full": 15.324
   },
   "how-sweet-newjeans": {
    "video": "Q3K0TOvTOno",
@@ -2087,7 +2155,8 @@
    "start": 125.86,
    "len": 8.545,
    "bar": 2.136,
-   "shots": 17
+   "shots": 18,
+   "h": 2160
   },
   "not-shy-itzy": {
    "video": "wTowEKjDGkU",
@@ -2117,6 +2186,253 @@
    "full": 14.954,
    "views": 129269076,
    "auto": "2026-12-31"
+  },
+  "kick-back-kenshi-yonezu": {
+   "video": "8ORn-s7wGFk",
+   "videoTitle": "[4K] Chainsaw Man – Opening 1 \"KICK BACK\" (Creditless)",
+   "start": 45.74,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 40,
+   "h": 2160,
+   "full": 15.093,
+   "auto": "2027-01-01"
+  },
+  "gurenge-lisa": {
+   "video": "YkJvHe3KK2c",
+   "videoTitle": "Gurenge LiSA opening",
+   "start": 79.36,
+   "len": 8.916,
+   "bar": 2.229,
+   "shots": 31,
+   "h": 2160,
+   "auto": "2027-01-01"
+  },
+  "senbonzakura-hatsune-miku": {
+   "video": "shs0rAiwsGQ",
+   "videoTitle": "「ＭＶ」　千本桜　WhiteFlame feat 初音ミク",
+   "start": 32.83,
+   "len": 7.895,
+   "bar": 1.579,
+   "shots": 66,
+   "h": 720,
+   "views": 89639359,
+   "auto": "2027-01-01"
+  },
+  "playing-with-fire-blackpink": {
+   "video": "9pdj4iJD08s",
+   "videoTitle": "BLACKPINK - '불장난 (PLAYING WITH FIRE)' M/V",
+   "start": 12.8,
+   "len": 7.523,
+   "bar": 2.508,
+   "shots": 21,
+   "h": 1080,
+   "full": 15.047,
+   "views": 989704255,
+   "auto": "2027-01-01"
+  },
+  "blood-sweat-tears-bts": {
+   "video": "hmE9f-TEutc",
+   "videoTitle": "BTS (방탄소년단) '피 땀 눈물 (Blood Sweat & Tears)' Official MV",
+   "start": 58.25,
+   "len": 7.802,
+   "bar": 1.3,
+   "shots": 15,
+   "h": 1080,
+   "full": 15.604,
+   "views": 1056687677,
+   "auto": "2027-01-01"
+  },
+  "loser-bigbang": {
+   "video": "1CTced9CMMk",
+   "videoTitle": "BIGBANG - LOSER M/V",
+   "start": 90.78,
+   "len": 7.802,
+   "bar": 1.3,
+   "shots": 13,
+   "h": 1080,
+   "full": 15.604,
+   "views": 311741213,
+   "auto": "2027-01-01"
+  },
+  "very-nice-seventeen": {
+   "video": "J-wFp43XOrA",
+   "videoTitle": "[MV] SEVENTEEN(세븐틴) _ VERY NICE(아주 NICE)",
+   "start": 36.99,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 32,
+   "h": 1080,
+   "full": 15.604,
+   "views": 162446687,
+   "auto": "2027-01-01"
+  },
+  "dumb-dumb-red-velvet": {
+   "video": "XGdbaEDVWp0",
+   "videoTitle": "Red Velvet 레드벨벳 'Dumb Dumb' MV",
+   "start": 164.58,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 10,
+   "h": 1080,
+   "full": 15.047,
+   "views": 159732287,
+   "auto": "2027-01-01"
+  },
+  "peek-a-boo-red-velvet": {
+   "video": "6uJf2IT2Zh8",
+   "videoTitle": "Red Velvet 레드벨벳 '피카부 (Peek-A-Boo)' MV",
+   "start": 59.83,
+   "len": 7.895,
+   "bar": 1.579,
+   "shots": 20,
+   "h": 1080,
+   "full": 15.79,
+   "views": 260689729,
+   "auto": "2027-01-01"
+  },
+  "queendom-red-velvet": {
+   "video": "c9RzZpV460k",
+   "videoTitle": "Red Velvet 레드벨벳 'Queendom' MV",
+   "start": 55.29,
+   "len": 8.173,
+   "bar": 2.043,
+   "shots": 21,
+   "h": 2160,
+   "full": 16.347,
+   "views": 135328434,
+   "auto": "2027-01-01"
+  },
+  "icy-itzy": {
+   "video": "zndvqTc4P9I",
+   "videoTitle": "ITZY \"ICY\" M/V @ITZY",
+   "start": 51.96,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 64,
+   "h": 2160,
+   "full": 15.604,
+   "views": 275563435,
+   "auto": "2027-01-01"
+  },
+  "haru-haru-bigbang": {
+   "video": "c2iy4wrGNBs",
+   "videoTitle": "[4K/60FPS] BIGBANG - Haru Haru",
+   "start": 108.1,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 19,
+   "h": 2160,
+   "full": 14.861,
+   "views": 37807,
+   "auto": "2027-01-01"
+  },
+  "my-soul-your-beats-lia": {
+   "video": "-zdQGK-JiRA",
+   "videoTitle": "My Soul, Your Beats! Lia opening",
+   "start": 59.29,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 17,
+   "h": 1080,
+   "full": 15.047,
+   "auto": "2027-01-01"
+  },
+  "sign-flow": {
+   "video": "io2YiRUQRiU",
+   "videoTitle": "Naruto Shippuden Opening 6 - Sign | 4K 60FPS",
+   "start": 114.39,
+   "len": 7.43,
+   "bar": 1.858,
+   "shots": 10,
+   "h": 2160,
+   "full": 14.861,
+   "auto": "2027-01-01"
+  },
+  "peace-sign-kenshi-yonezu": {
+   "video": "Pu8Aszf62Lc",
+   "videoTitle": "Peace Sign Kenshi Yonezu opening",
+   "start": 64.52,
+   "len": 7.245,
+   "bar": 2.415,
+   "shots": 74,
+   "h": 2160,
+   "full": 14.489,
+   "auto": "2027-01-01"
+  },
+  "the-day-porno-graffitti": {
+   "video": "wqzY2-ha_Ig",
+   "videoTitle": "THE DAY Porno Graffitti opening",
+   "start": 82.4,
+   "len": 7.802,
+   "bar": 1.3,
+   "shots": 38,
+   "h": 2160,
+   "auto": "2027-01-01"
+  },
+  "kanashimi-wo-yasashisa-ni-little-by-little": {
+   "video": "J46txjjGKf8",
+   "videoTitle": "Naruto | Opening 3 - Kanashimi wo Yasashisa ni | 4K Creditless",
+   "start": 80.03,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 5,
+   "h": 2160,
+   "auto": "2027-01-01"
+  },
+  "hero-s-come-back-nobodyknows": {
+   "video": "Qks7iQLlkAQ",
+   "videoTitle": "Naruto Shippuden Opening 1 Remastered - Hero's Come Back [4K | Creditless]",
+   "start": 43.81,
+   "len": 8.127,
+   "bar": 2.322,
+   "shots": 13,
+   "h": 2160,
+   "full": 15.093,
+   "auto": "2027-01-01"
+  },
+  "red-swan-yoshiki-feat-hyde": {
+   "video": "glmUGQwJOSs",
+   "videoTitle": "Attack on Titan - Opening 4 [Red Swan] | 4K/60FPS | Creditless",
+   "start": 79.83,
+   "len": 8.916,
+   "bar": 2.229,
+   "shots": 11,
+   "h": 2160,
+   "auto": "2027-01-01"
+  },
+  "vivid-vice-who-ya-extended": {
+   "video": "LFTE4W--Htk",
+   "videoTitle": "JUJUTSU KAISEN Opening 2 | Vivid Vice",
+   "start": 66.48,
+   "len": 7.802,
+   "bar": 1.95,
+   "shots": 34,
+   "h": 1080,
+   "full": 15.604,
+   "auto": "2027-01-01"
+  },
+  "kizuna-no-kiseki-man-with-a-mission-x-milet": {
+   "video": "05G4RyT9DjY",
+   "videoTitle": "Demon Slayer Season 3 Opening Theme - Kizuna no Kiseki",
+   "start": 71.28,
+   "len": 8.359,
+   "bar": 1.393,
+   "shots": 46,
+   "h": 1080,
+   "full": 15.325,
+   "auto": "2027-01-01"
+  },
+  "sono-chi-no-sadame-hiroaki-tommy-tominaga": {
+   "video": "1ZKAQzGYYSo",
+   "videoTitle": "JoJo's Bizarre Adventure : Phantom Blood - Opening 1 HD Creditless『Sono Chi No Sadame』",
+   "start": 67.21,
+   "len": 8.359,
+   "bar": 1.672,
+   "shots": 71,
+   "h": 1080,
+   "full": 15.047,
+   "auto": "2027-01-01"
   }
  }
 }
