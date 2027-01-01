@@ -1,24 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=d_HRMQ5ia34",
-      "title": "highest acapella (the eminence in shadow opening) 🗿",
-      "country": "Global",
-      "postedAt": "2026-12-01T15:58:44.904Z",
-      "videoId": "d_HRMQ5ia34",
-      "category": "meme-anime",
-      "titleSource": "highest"
-    },
-    {
-      "url": "https://www.youtube.com/watch?v=FsAHMJ7PJT0",
-      "title": "Michael Jackson - Smooth Criminal (Anime Remix)",
-      "country": "Global",
-      "postedAt": "2026-12-02T05:53:16.778Z",
-      "videoId": "FsAHMJ7PJT0",
-      "category": "edit-sound",
-      "titleSource": "Smooth Criminal"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=39E9PnqJai0",
       "title": "best romance anime 🔥 #romanceanime",
       "country": "Global",
@@ -305,6 +287,15 @@
       "videoId": "rxMtETmVuHk",
       "category": "edit-list",
       "titleSource": "known_anime"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jeG29wzn5mk",
+      "title": "Tones and I - Dance Monkey (Anime Remix)",
+      "country": "Global",
+      "postedAt": "2027-01-01T12:02:56.959Z",
+      "videoId": "jeG29wzn5mk",
+      "category": "edit-sound",
+      "titleSource": "Dance Monkey"
     }
   ]
 }
