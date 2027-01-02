@@ -1,17 +1,6 @@
 {
   "videos": [
     {
-      "url": "https://www.youtube.com/watch?v=9MjBkgWFBdE",
-      "title": "guess the kpop song from emojis 🤯 #kpop",
-      "country": "Global",
-      "postedAt": "2026-12-03T00:50:18.122Z",
-      "videoId": "9MjBkgWFBdE",
-      "category": "quiz-emoji",
-      "titleSource": "emoji-kpop-casual",
-      "quizFormat": "emoji",
-      "quizTheme": "kpop song"
-    },
-    {
       "url": "https://www.youtube.com/watch?v=M8g1SPwCmZs",
       "title": "guess the kpop idol (christmas edition) 🎄 #kpop",
       "country": "Global",
@@ -549,6 +538,28 @@
       "titleSource": "trivia-howwell",
       "quizFormat": "trivia",
       "quizTheme": "kpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OrR9lSCnJ40",
+      "title": "Evolution of Japanese music (1979 - 2023) 🔥 #jpop",
+      "country": "Asia",
+      "postedAt": "2027-01-02T09:21:07.484Z",
+      "videoId": "OrR9lSCnJ40",
+      "category": "quiz-songlist",
+      "titleSource": "songlist-evolution",
+      "quizFormat": "songlist",
+      "quizTheme": "evolution_jpop"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VzVkA-NytZo",
+      "title": "Asian Country Shape Quiz: How Many? 🤯 #geography",
+      "country": "Global",
+      "postedAt": "2027-01-02T09:23:07.461Z",
+      "videoId": "VzVkA-NytZo",
+      "category": "quiz-shape",
+      "titleSource": "shape-theme",
+      "quizFormat": "shape",
+      "quizTheme": "asia"
     }
   ]
 }

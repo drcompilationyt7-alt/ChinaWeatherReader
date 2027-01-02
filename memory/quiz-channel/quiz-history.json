@@ -5764,6 +5764,53 @@
     "titleStyle": "challenge",
     "descHook": "op-score-challenge"
    }
+  },
+  {
+   "videoId": "OrR9lSCnJ40",
+   "url": "https://www.youtube.com/watch?v=OrR9lSCnJ40",
+   "postedAt": "2027-01-02T09:21:07.480Z",
+   "publishAt": "2027-01-02T13:00:00.000Z",
+   "format": "songlist",
+   "theme": "evolution_jpop",
+   "seed": null,
+   "length": "list",
+   "hookV2": true,
+   "titleTemplate": "songlist-evolution",
+   "title": "Evolution of Japanese music (1979 - 2023) 🔥 #jpop",
+   "answers": [
+    "song:stay-with-me-miki-matsubara",
+    "song:first-love-hikaru-utada",
+    "song:senbonzakura-hatsune-miku",
+    "song:uchiage-hanabi-daoko-x-kenshi-yonezu",
+    "song:racing-into-the-night-yoasobi",
+    "song:usseewa-ado",
+    "song:show-ado"
+   ]
+  },
+  {
+   "videoId": "VzVkA-NytZo",
+   "url": "https://www.youtube.com/watch?v=VzVkA-NytZo",
+   "postedAt": "2027-01-02T09:23:07.459Z",
+   "publishAt": "2027-01-03T01:00:00.000Z",
+   "format": "shape",
+   "theme": "asia",
+   "seed": 622011577,
+   "length": "quick",
+   "hookV2": true,
+   "titleTemplate": "shape-theme",
+   "title": "Asian Country Shape Quiz: How Many? 🤯 #geography",
+   "answers": [
+    "IN",
+    "NP",
+    "SA"
+   ],
+   "meta": {
+    "contentType": "quiz",
+    "emojiSet": "op-hype-eyes",
+    "hashtagSet": "title-tag",
+    "titleStyle": "challenge",
+    "descHook": "no-peek"
+   }
   }
  ]
 }
