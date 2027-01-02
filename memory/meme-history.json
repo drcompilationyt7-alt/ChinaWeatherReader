@@ -5570,6 +5570,52 @@
    "onVideoTitle": null,
    "meta": null,
    "vibe": null
+  },
+  {
+   "videoId": "p0O76kBf9vA",
+   "url": "https://www.youtube.com/watch?v=p0O76kBf9vA",
+   "postedAt": "2027-01-02T09:44:39.804Z",
+   "publishAt": "2027-01-02T12:00:00.000Z",
+   "contentType": "list-edit",
+   "song": "opening_chills",
+   "theme": "anime",
+   "emoji": "🔥",
+   "title": "Anime openings that give you CHILLS 🔥 #anime",
+   "clipIds": [
+    "the-rumbling-sim",
+    "specialz-king-gnu",
+    "kick-back-kenshi-yonezu",
+    "crossing-field-lisa",
+    "colors-flow",
+    "imagination-spyair",
+    "reawaker-lisa"
+   ],
+   "clipChannels": [],
+   "settings": {
+    "topic": "opening_chills",
+    "keys": [
+     "song:the-rumbling-sim",
+     "song:specialz-king-gnu",
+     "song:kick-back-kenshi-yonezu",
+     "song:crossing-field-lisa",
+     "song:colors-flow",
+     "song:imagination-spyair",
+     "song:reawaker-lisa"
+    ],
+    "entries": [
+     "The Rumbling",
+     "SPECIALZ",
+     "KICK BACK",
+     "crossing field",
+     "COLORS",
+     "Imagination",
+     "ReawakeR"
+    ],
+    "pool": "list"
+   },
+   "onVideoTitle": null,
+   "meta": null,
+   "vibe": null
   }
  ]
 }
